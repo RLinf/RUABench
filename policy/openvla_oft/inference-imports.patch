@@ -1,0 +1,74 @@
+diff --git a/prismatic/__init__.py b/prismatic/__init__.py
+index fad1d6a..059a73f 100644
+--- a/prismatic/__init__.py
++++ b/prismatic/__init__.py
+@@ -1 +1,12 @@
+-from .models import available_model_names, available_models, get_model_description, load
++"""Lazy public exports: inference does not initialize training/data dependencies."""
++from importlib import import_module
++
++_EXPORTS = {'available_model_names': '.models', 'available_models': '.models', 'get_model_description': '.models', 'load': '.models'}
++
++
++def __getattr__(name):
++    if name not in _EXPORTS:
++        raise AttributeError(name)
++    value = getattr(import_module(_EXPORTS[name], __name__), name)
++    globals()[name] = value
++    return value
+diff --git a/prismatic/models/__init__.py b/prismatic/models/__init__.py
+index 073c620..b9ef9af 100644
+--- a/prismatic/models/__init__.py
++++ b/prismatic/models/__init__.py
+@@ -1,2 +1,12 @@
+-from .load import available_model_names, available_models, get_model_description, load, load_vla
+-from .materialize import get_llm_backbone_and_tokenizer, get_vision_backbone_and_transform, get_vlm
++"""Lazy public exports: inference does not initialize training/data dependencies."""
++from importlib import import_module
++
++_EXPORTS = {'available_model_names': '.load', 'available_models': '.load', 'get_model_description': '.load', 'load': '.load', 'load_vla': '.load', 'get_llm_backbone_and_tokenizer': '.materialize', 'get_vision_backbone_and_transform': '.materialize', 'get_vlm': '.materialize'}
++
++
++def __getattr__(name):
++    if name not in _EXPORTS:
++        raise AttributeError(name)
++    value = getattr(import_module(_EXPORTS[name], __name__), name)
++    globals()[name] = value
++    return value
+diff --git a/prismatic/training/__init__.py b/prismatic/training/__init__.py
+index 58c7f8c..a80195b 100644
+--- a/prismatic/training/__init__.py
++++ b/prismatic/training/__init__.py
+@@ -1,2 +1,12 @@
+-from .materialize import get_train_strategy
+-from .metrics import Metrics, VLAMetrics
++"""Lazy public exports: inference does not initialize training/data dependencies."""
++from importlib import import_module
++
++_EXPORTS = {'get_train_strategy': '.materialize', 'Metrics': '.metrics', 'VLAMetrics': '.metrics'}
++
++
++def __getattr__(name):
++    if name not in _EXPORTS:
++        raise AttributeError(name)
++    value = getattr(import_module(_EXPORTS[name], __name__), name)
++    globals()[name] = value
++    return value
+diff --git a/prismatic/vla/__init__.py b/prismatic/vla/__init__.py
+index 5d2af70..b2049d6 100644
+--- a/prismatic/vla/__init__.py
++++ b/prismatic/vla/__init__.py
+@@ -1 +1,12 @@
+-from .materialize import get_vla_dataset_and_collator
++"""Lazy public exports: inference does not initialize training/data dependencies."""
++from importlib import import_module
++
++_EXPORTS = {'get_vla_dataset_and_collator': '.materialize'}
++
++
++def __getattr__(name):
++    if name not in _EXPORTS:
++        raise AttributeError(name)
++    value = getattr(import_module(_EXPORTS[name], __name__), name)
++    globals()[name] = value
++    return value

@@ -1,0 +1,44 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv*/
+.pytest_cache/
+.ruff_cache/
+/.serena/
+build/
+dist/
+logs/
+outputs/
+.env
+.env.*
+*.mp4
+*.hdf5
+*.npz
+/rbench/env/scene/_contact_reader*.so
+
+# Local simulator artifacts and downloaded assets
+MUJOCO_LOG.TXT
+.DS_Store
+._*
+/assets
+.cache/
+/external_assets/
+
+# Local collaboration notes and generated documentation
+/AGENTS.md
+/GLOSSARY.md
+/WORK_ITEMS.md
+/DESIGN.md
+/docs/*
+!/docs/task_reviews/
+!/docs/task_reviews/**
+!/docs/README.md
+!/docs/DEVELOPER_GUIDE.html
+!/docs/DATA_COLLECTION_PIPELINE.md
+!/docs/source/
+!/docs/source/**
+/docs/_build/
+
+# Filesystem metadata remains ignored after documentation allowlists.
+._*
+.DS_Store

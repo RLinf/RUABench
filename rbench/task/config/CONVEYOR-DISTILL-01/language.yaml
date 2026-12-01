@@ -1,0 +1,16 @@
+description: >
+  The workspace contains two conveyor cups, a hexane/heptane/octane distillation setup, a head thermometer, and a product stand.
+  The thermometer indicates when to collect the heptane-rich middle fraction rather than the earlier or later waste fractions.
+  The robot's objective is to take both cups, collect waste separately from the heptane product, and place the product cup upright on the designated product stand.
+
+instructions:
+  - Retrieve both conveyor cups, use the head thermometer to collect waste separately from the heptane product, and place the product cup upright on the designated product stand.
+  - Collect both cups from the belt, follow the head thermometer to receive waste and the heptane-rich fraction in separate cups, and set the product cup upright on the product stand.
+  - Take both conveyor cups, use the head thermometer to collect the heptane product separately from waste, and put the product cup upright on the designated stand.
+  - Pick up both moving cups, follow the head thermometer to receive the heptane-rich fraction and waste in separate cups, and place the product cup upright on the product stand.
+  - Collect both conveyor cups, use the head thermometer to collect waste and the heptane product in separate cups, and set the product cup upright on the designated stand.
+  - Retrieve both cups from the moving belt, follow the head thermometer to collect the heptane-rich fraction separately from waste, and put the product cup upright on the product stand.
+  - Take both cups from the belt, use the head thermometer to receive waste separately from the heptane product, and place the product cup upright on the designated stand.
+  - Pick up both conveyor cups, follow the head thermometer to collect waste and the heptane-rich fraction in separate cups, and set the product cup upright on the product stand.
+  - Retrieve both moving cups, use the head thermometer to receive the heptane product separately from waste, and put the product cup upright on the designated product stand.
+  - Collect both cups from the conveyor, follow the head thermometer to receive waste and the heptane-rich fraction in separate cups, and place the product cup upright on the product stand.

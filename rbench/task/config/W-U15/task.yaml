@@ -1,0 +1,426 @@
+task_id: W-U15
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/warehouse_number_rules.yaml
+parameters:
+  required_dwell_s: 0.5
+  inspection_dwell_s: 0.25
+  inspection_outward_y_offset_m: 0.25
+  expert_slot_offset_x_m: -0.03
+  rule_kind: number
+  carrier_speed_m_s: 0.004
+  departure_y_m: 0.65
+  start_after_s: 0
+  layout:
+    object_x_m: -0.24
+    alternate_x_offset_m: 0.02
+    object_y_spacing_m: 0.14
+    object_z_m: 0.825
+    slot_x_m: 0.1
+    slot_first_y_m: -0.36
+    slot_spacing_y_m: 0.19
+    slot_z_m: 0.8376117590336712
+    row_first_y_m: -0.3
+    row_spacing_y_m: 0.19
+    grid_x_m: 0.24
+    grid_y_m: -0.12
+    grid_spacing_m: 0.13
+  minimum_pickup_spacing_m: 0.1
+  upright_tolerance_deg: 15
+asset_pool:
+  part0:
+    number_tile_robodojo_1_v2:
+      status: configuration_validated
+      entities:
+        part0:
+          asset: ../../../../assets/models/objects/number_tile/variants/robodojo_1/v2/parameters.yaml
+          asset_choices:
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_1/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_2/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_3/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_4/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_5/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_6/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_7/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_8/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_9/v2/parameters.yaml
+  part1:
+    number_tile_robodojo_1_v2:
+      status: configuration_validated
+      entities:
+        part1:
+          asset: ../../../../assets/models/objects/number_tile/variants/robodojo_1/v2/parameters.yaml
+          asset_choices:
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_1/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_2/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_3/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_4/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_5/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_6/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_7/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_8/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_9/v2/parameters.yaml
+  part2:
+    number_tile_robodojo_1_v2:
+      status: configuration_validated
+      entities:
+        part2:
+          asset: ../../../../assets/models/objects/number_tile/variants/robodojo_1/v2/parameters.yaml
+          asset_choices:
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_1/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_2/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_3/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_4/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_5/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_6/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_7/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_8/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_9/v2/parameters.yaml
+  part3:
+    number_tile_robodojo_1_v2:
+      status: configuration_validated
+      entities:
+        part3:
+          asset: ../../../../assets/models/objects/number_tile/variants/robodojo_1/v2/parameters.yaml
+          asset_choices:
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_1/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_2/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_3/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_4/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_5/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_6/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_7/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_8/v2/parameters.yaml
+          - ../../../../assets/models/objects/number_tile/variants/robodojo_9/v2/parameters.yaml
+  carrier0:
+    number_carrier_three_places_v2:
+      status: configuration_validated
+      entities:
+        carrier0:
+          asset: ../../../../assets/models/mechanisms/number_carrier/variants/three_places/v2/parameters.yaml
+          asset_choices:
+          - ../../../../assets/models/mechanisms/number_carrier/variants/three_places/v2/parameters.yaml
+          - ../../../../assets/models/mechanisms/number_carrier/variants/three_places_blue/v2/parameters.yaml
+      parameters:
+        tray_styles:
+        - white
+        - blue
+    letter_tray:
+      status: configuration_validated
+      parameters:
+        tray_styles:
+        - letter_tray
+      entities:
+        carrier0:
+          asset: ../../../../assets/models/mechanisms/number_carrier/variants/letter_tray/v1/parameters.yaml
+          asset_choices:
+          - ../../../../assets/models/mechanisms/number_carrier/variants/letter_tray/v1/parameters.yaml
+          position:
+          - 0.1
+          - -0.55
+          - 0.832693479552865
+    storage_tray:
+      status: configuration_validated
+      parameters:
+        tray_styles:
+        - storage_tray
+      entities:
+        carrier0:
+          asset: ../../../../assets/models/mechanisms/number_carrier/variants/storage_tray/v1/parameters.yaml
+          asset_choices:
+          - ../../../../assets/models/mechanisms/number_carrier/variants/storage_tray/v1/parameters.yaml
+          position:
+          - 0.1
+          - -0.55
+          - 0.8339512194488775
+asset_aliases:
+  current:
+    part0: number_tile_robodojo_1_v2
+    part1: number_tile_robodojo_1_v2
+    part2: number_tile_robodojo_1_v2
+    part3: number_tile_robodojo_1_v2
+    carrier0: number_carrier_three_places_v2
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    reuse_prim: true
+    contact_target: true
+    half_size:
+    - 0.4
+    - 0.6
+    - 0.025
+    support_height_m: 0.025
+- entity_id: table_slab_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/table_slab/root/slab_collision
+  parameters:
+    reuse_prim: true
+    contact_target: false
+    half_size:
+    - 0.4
+    - 0.6
+    - 0.025
+    support_height_m: 0.025
+- entity_id: part0
+  role: movable
+  position:
+  - -0.24
+  - -0.21000000000000002
+  - 0.825
+- entity_id: part1
+  role: movable
+  position:
+  - -0.22
+  - -0.07
+  - 0.825
+- entity_id: part2
+  role: movable
+  position:
+  - -0.24
+  - 0.07
+  - 0.825
+- entity_id: part3
+  role: movable
+  position:
+  - -0.22
+  - 0.21000000000000002
+  - 0.825
+- entity_id: carrier0
+  kind: slider
+  role: mechanism
+  position:
+  - 0.1
+  - -0.55
+  - 0.8376117590336712
+layout:
+  pickup:
+    offset_m:
+      x:
+      - -0.04
+      - 0.04
+      y:
+      - -0.04
+      - 0.04
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: false
+  reason: 保留任务原有干扰物；额外干扰区域尚未适配
+expert:
+  steps:
+  - repeat:
+      selector: inspect_tiles
+      steps:
+      # Return empty-handed to the task's initial joint branch before each tile.
+      - skill: move
+        goal: $neutral_joint_goal
+      - skill: grasp
+        object_id: $object_id
+        support_id: table_support
+        settings:
+          transport_height_m: 1.1
+          retreat_height_m: 1.1
+          approach_clearance_m: 0.18
+          # Keep the open fingers aligned before lowering around the tile.
+          approach_tolerance_m: 0.004
+          grasp_tolerance_m: 0.004
+          grasp_position_bias_limit_m: 0.005
+          descent_linear_axis: z
+          keep_object_upright: false
+          grasp_orientation_wxyz:
+          - 0
+          - 1
+          - 0
+          - 0
+          grasp_tool_offset_m:
+          # Preserve the wrist clearance while flipping toward the robot base.
+          - 0.025
+          - 0
+          - 0
+        # These IDs stay on the positive-Y side under the configured jitter.
+        # Use the symmetric grasp yaw on this side of the robot.
+        settings_by_object:
+          part2:
+            grasp_orientation_wxyz: [0, 0, 1, 0]
+            grasp_tool_offset_m: [-0.025, 0, 0]
+          part3:
+            grasp_orientation_wxyz: [0, 0, 1, 0]
+            grasp_tool_offset_m: [-0.025, 0, 0]
+      - skill: place
+        object_id: $object_id
+        target_id: table_support
+        target_query: tile_edge_parking
+        contacts:
+        - - table_slab_support
+          - - held_object
+        until:
+          name: tile_edge_parked
+          object_id: $object_id
+        settings:
+          transport_height_m: 1.1
+          retreat_height_m: 1.1
+          align_held_object: true
+          held_offset_follows_rotation: true
+          held_orientation_path_tolerance_rad: 0.3
+          placement_yaw_rad: 0.0
+          # Aim 1 mm below the nominal edge root; real table contact stops descent.
+          # The task's original 0.825 m parked-height check remains unchanged.
+          placement_root_height_m: 0.024
+          placement_clearance_m: 0.0
+          placement_entry_clearance_m: 0.03
+          descent_linear_axis: z
+          placement_prelower_linear_z: true
+          placement_descent_orientation_path_tolerance_rad: 0.12
+          placement_orientation_wxyz:
+          - 0.7071067811865476
+          - 0
+          - 0.7071067811865476
+          - 0
+          release_on_support: true
+          stop_on_support: true
+          placement_support_ids:
+          - table_support
+          - table_slab_support
+          placement_contact_tolerance_m: 0.004
+          placement_contact_overshoot_m: 0.002
+          require_precise_placement: false
+          retreat_with_release_orientation: true
+        # Outer tiles use fewer bounded rotations to reach the moving tray earlier.
+        # Inner tiles retain the 0.3 rad guard needed by their measured arm branch.
+        settings_by_object:
+          part0:
+            held_orientation_path_tolerance_rad: 0.6
+          part3:
+            held_orientation_path_tolerance_rad: 0.6
+      - skill: grasp
+        object_id: $object_id
+        support_id: table_support
+        settings:
+          transport_height_m: 1.1
+          retreat_height_m: 1.1
+          approach_clearance_m: 0.18
+          # Keep the open fingers vertically aligned around the standing tile.
+          # A 4 mm gate stays above the shared 3 mm Cartesian arrival threshold.
+          approach_tolerance_m: 0.004
+          grasp_tolerance_m: 0.004
+          grasp_position_bias_limit_m: 0.005
+          descent_linear_axis: z
+          keep_object_upright: false
+          grasp_orientation_wxyz:
+          - 0
+          - 1
+          - 0
+          - 0
+          grasp_tool_offset_m:
+          - 0.015
+          - 0
+          - 0
+        settings_by_object:
+          part2:
+            grasp_orientation_wxyz: [0, 0, 1, 0]
+            grasp_tool_offset_m: [-0.015, 0, 0]
+          part3:
+            grasp_orientation_wxyz: [0, 0, 1, 0]
+            grasp_tool_offset_m: [-0.015, 0, 0]
+      - skill: place
+        object_id: $object_id
+        target_id: table_support
+        target_query: tile_parking
+        contacts:
+        - - table_slab_support
+          - - held_object
+        until:
+          name: tile_parked
+          object_id: $object_id
+        settings:
+          transport_height_m: 1.1
+          retreat_height_m: 1.1
+          align_held_object: true
+          held_offset_follows_rotation: true
+          held_orientation_path_tolerance_rad: 0.3
+          placement_yaw_rad: 0.0
+          placement_root_height_m: 0.02
+          # Keep the original second grasp and leave clearance for the full wrist.
+          placement_clearance_m: 0.015
+          placement_entry_clearance_m: 0.03
+          descent_linear_axis: z
+          placement_prelower_linear_z: true
+          placement_descent_orientation_path_tolerance_rad: 0.12
+          retreat_with_release_orientation: true
+        # Outer tiles use fewer bounded rotations to reach the moving tray earlier.
+        # Inner tiles retain the 0.3 rad guard needed by their measured arm branch.
+        settings_by_object:
+          part0:
+            held_orientation_path_tolerance_rad: 0.6
+          part3:
+            held_orientation_path_tolerance_rad: 0.6
+      - skill: wait
+        condition:
+          name: digit_revealed
+          object_id: $object_id
+  - repeat:
+      selector: rules
+      steps:
+      - skill: grasp
+        object_id: $object_id
+        settings:
+          transport_height_m: 1.1
+          retreat_height_m: 1.1
+          approach_clearance_m: 0.18
+      - skill: place
+        object_id: $object_id
+        target_id: $target_id
+        # Align the held tile and release close to the tray to limit airborne yaw.
+        # Eight millimeters also preserves the attached-sphere conveyor clearance.
+        settings:
+          transport_height_m: 1.1
+          retreat_height_m: 1.1
+          approach_clearance_m: 0.18
+          align_held_object: true
+          held_offset_follows_rotation: true
+          placement_yaw_rad: 0.0
+          placement_root_height_m: 0.02
+          placement_clearance_m: 0.008
+          placement_entry_clearance_m: 0.03
+          descent_linear_axis: z
+          placement_prelower_linear_z: true
+          placement_descent_orientation_path_tolerance_rad: 0.12
+          release_on_support: false
+          stop_on_support: false
+          require_precise_placement: false
+          placement_tolerance_m: 0.009
+        until:
+          name: rule_seated
+          object_id: $object_id
+          j: $j
+        placement_goal: $placement_goal
+overrides:
+  scene:
+    kind: warehouse
+  robot:
+    motion:
+      goal_timeout_s: 60
+      guarded_pose_local_ik: true
+      guarded_pose_max_joint_delta_rad: 1.2
+  runtime:
+    max_env_steps: 48000
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+randomization: {}
+
+variants:
+  random: {}

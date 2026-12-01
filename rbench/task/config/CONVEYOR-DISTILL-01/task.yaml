@@ -1,0 +1,959 @@
+task_id: CONVEYOR-DISTILL-01
+defaults:
+  scene: ../../../../assets/scenes/composed/configs/uniform_conveyor_090_main_v2.yaml
+parameters:
+  required_dwell_s: 0.5
+  process_kind: distill
+  work_ids:
+  - work
+  destination_ids:
+  - home
+  source_ids: []
+  button_ids: []
+  variant: 1
+  process_rate: 1.0
+  lid_id: lid
+  parking_id: park
+  visual_hz: 5
+  rod_tip_local_m:
+  - 0.0
+  - 0.0
+  - -0.094
+  reaction_center_m:
+  - -0.35
+  - 0.18
+  beam_origin_m:
+  - -0.32
+  - -0.55
+  - 0.81
+  flow_origin_m:
+  - -0.35
+  - 0.18
+  - 1.302
+  shutter_id: shutter
+  heads_id: waste
+  supply_speed_m_s: 0.009
+  supply_departure_y_m: 0.65
+  distillation_model: ideal_column_v1
+  thermometer_id: head_thermometer
+randomization:
+  pickup_jitter_m:
+  - 0.006
+  - 0.015
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/compound
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    usd_path: ../../../../assets/scenes/composed/uniform_conveyor_090_main/v2/asset.usd
+    reuse_prim: true
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    support_height_m: 0.025
+    contact_target: true
+    parts:
+    - name: main
+      half_size:
+      - 0.4
+      - 1.75
+      - 0.025
+      position:
+      - 0
+      - 0
+      - 0
+      collision: true
+      visible: false
+    surface_exclusion_xy_m:
+    - -0.82
+    - -0.4
+    - -0.2
+    - 0.2
+    collider_contacts: false
+- entity_id: home
+  role: static
+  position:
+  - -0.32
+  - -0.55
+  - 0.81
+  prim_path: /World/Task_home
+  asset: ../../../../assets/models/furniture/compound/parameters/compound_home_4.yaml
+  parameters:
+    half_size:
+    - 0.047
+    - 0.047
+    - 0.005
+    usd_path: ../../../../assets/models/furniture/compound/variants/home_0077/v1/asset.usd
+    collider_contacts: false
+- entity_id: dest
+  role: static
+  position:
+  - -0.35
+  - 0.18
+  - 0.81
+  prim_path: /World/Task_dest
+  asset: ../../../../assets/models/furniture/compound/parameters/compound_home_4.yaml
+  parameters:
+    half_size:
+    - 0.047
+    - 0.047
+    - 0.005
+    usd_path: ../../../../assets/models/furniture/compound/variants/home_0077/v1/asset.usd
+    collider_contacts: false
+- entity_id: storage
+  role: static
+  position:
+  - -0.27
+  - -0.3
+  - 0.81
+  prim_path: /World/Task_storage
+  asset: ../../../../assets/models/furniture/compound/parameters/compound_home_4.yaml
+  parameters:
+    half_size:
+    - 0.047
+    - 0.047
+    - 0.005
+    usd_path: ../../../../assets/models/furniture/compound/variants/home_0077/v1/asset.usd
+    collider_contacts: false
+- entity_id: work
+  role: movable
+  position:
+  - 0.13
+  - -0.22
+  - 0.842
+  prim_path: /World/Task_work
+  asset: ../../../../assets/models/containers/laboratory_receiver/variants/artvip_clear_63mm/v3/parameters.yaml
+  parameters:
+    support_contacts:
+    - conveyor
+    - dest
+    - home
+    - storage
+    robot_contact: true
+    grasp_local_offset_m:
+    - 0
+    - 0
+    - 0.065
+    collider_contacts: false
+    grasp_offset_m: 0.065
+    place_offset_m: 0.065
+    mesh_attachment_radius_m: 0.03
+    mesh_attachment_min_cells: 1
+- entity_id: waste
+  role: movable
+  position:
+  - 0.13
+  - -0.1
+  - 0.842
+  prim_path: /World/Task_waste
+  asset: ../../../../assets/models/containers/laboratory_receiver/variants/artvip_clear_63mm/v3/parameters.yaml
+  parameters:
+    support_contacts:
+    - conveyor
+    - dest
+    - home
+    - storage
+    - table_support
+    robot_contact: true
+    grasp_local_offset_m:
+    - 0
+    - 0
+    - 0.065
+    collider_contacts: false
+    grasp_offset_m: 0.065
+    place_offset_m: 0.065
+    mesh_attachment_radius_m: 0.03
+    mesh_attachment_min_cells: 1
+- entity_id: apparatus
+  role: static
+  position:
+  - -0.43
+  - 0.4
+  - 0
+  prim_path: /World/Task_apparatus
+  asset: ../../../../assets/models/furniture/distillation_assembly/variants/wide_base_satin_enamel_white/v3/parameters.yaml
+  parameters:
+    collider_contacts: false
+- entity_id: flow_display
+  role: static
+  position:
+  - 0
+  - 0
+  - 0
+  prim_path: /World/Task_flow_display
+  asset: ../../../../assets/models/furniture/compound/parameters/compound_flow_display_4.yaml
+  parameters:
+    half_size:
+    - 0.02
+    - 0.02
+    - 0.02
+    usd_path: ../../../../assets/models/furniture/compound/variants/flow_display_0080/v1/asset.usd
+    collider_contacts: false
+- entity_id: head_thermometer
+  role: static
+  position:
+  - -0.32
+  - 0.95
+  - 0.8
+  asset: ../../../../assets/models/furniture/temperature_display/variants/distill_footed_molded_polymer_white/v3/parameters.yaml
+  parameters:
+    initial_orientation_wxyz:
+    - 0.9914448613738104
+    - 0
+    - 0
+    - -0.13052619222005157
+    collider_contacts: false
+overrides:
+  rendering:
+    settings:
+      carb_settings:
+        /app/useFabricSceneDelegate: false
+      dlss_mode: 0
+      antialiasing_mode: DLSS
+  scene:
+    kind: laboratory
+  runtime:
+    max_env_steps: 30000
+  robot:
+    motion:
+      attachment_spheres: 512
+      trajectory_iterations: 100
+      compact_attachment_cover: true
+      startup_timeout_s: 900
+      ik_seeds: 8
+      trajectory_seeds: 2
+      goal_timeout_s: 300
+      settle_error_rad: 0.01
+      max_attempts: 8
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+  policy:
+    kind: none
+asset_pool:
+  combinations:
+    current:
+      status: configuration_validated
+      task: {}
+expert:
+  steps:
+  - skill: grasp
+    object_id: waste
+    settings:
+      keep_object_upright: true
+      hold_release_pose: true
+      align_held_object: true
+      held_offset_follows_rotation: true
+      transport_height_m: 1.08
+      lifted_height_m: 0.91
+      retreat_height_m: 1.17
+      placement_tolerance_m: 0.008
+      pre_grasp_width_m: 0.08
+      grasp_tolerance_m: 0.006
+      gripper_closing_effort_n: 10
+      gripper_yaw_rad: 1.5707963267948966
+      symmetric_grasp_yaw: true
+      pickup_prediction_limit_s: 0.5
+      grasp_position_bias_limit_m: 0.006
+      approach_clearance_m: 0
+      close_duration_s: 0.2
+      lift_contact_completion: true
+      approach_tolerance_m: 0.012
+      grasp_orientation_wxyz:
+      - 0
+      - 0.7071067811865476
+      - 0
+      - 0.7071067811865476
+      hold_grasp_orientation: true
+      follow_object_yaw: false
+      follow_object_tilt: false
+      grasp_clearance_m: 0
+      approach_offset_xy_m:
+      - -0.04
+      - 0
+      descent_linear_axis: x
+      lift_linear_axis: z
+      descent_correction_radius_m: 0.018
+      prediction_s: 0.5
+      pre_grasp_waypoints_m:
+      - - 0.0
+        - -0.2
+        - 1.15
+      grasp_tool_offset_m:
+      - 0
+      - 0
+      - -0.055
+    contacts:
+    - - waste
+      - - panda_hand
+        - panda_leftfinger
+        - panda_rightfinger
+  - skill: move_object
+    object_id: waste
+    position_m: &id001
+    - -0.15
+    - 0.18
+    - 1.0
+    orientation_wxyz: &id002
+    - 0.7071067811865476
+    - 0
+    - -0.7071067811865476
+    - 0
+    target_query: receiver_gripper_turn
+    time_scale: 2
+    tolerance_m: 0.025
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    timeout_s: 30
+    until:
+      name: receiver_hand_at_waypoint
+      object_id: waste
+      position_m: *id001
+      orientation_wxyz: *id002
+  - skill: move_object
+    object_id: waste
+    position_m: &id003
+    - -0.35
+    - 0.18
+    - 1.0
+    target_query: receiver_translation
+    orientation_path_tolerance_rad: 0.2
+    time_scale: 1.5
+    tolerance_m: 0.025
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    timeout_s: 30
+    until:
+      name: receiver_at_waypoint
+      object_id: waste
+      position_m: *id003
+      require_flow: true
+    linear_axis: x
+  - skill: wait
+    condition:
+      field: process.volumes_ml.heads
+      min: 0.35
+    timeout_s: 8
+  - skill: wait
+    condition:
+      field: process.thermometer_c
+      min: 90
+    timeout_s: 25
+  - skill: move_object
+    object_id: waste
+    position_m: &id004
+    - -0.24
+    - -0.08
+    - 0.92
+    orientation_wxyz: &id005
+    - 0.6532814824381883
+    - 0.2705980500730985
+    - -0.6532814824381883
+    - 0.2705980500730985
+    target_query: receiver_gripper_turn
+    time_scale: 1.5
+    tolerance_m: 0.025
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    timeout_s: 30
+    until:
+      name: receiver_hand_at_waypoint
+      object_id: waste
+      position_m: *id004
+      orientation_wxyz: *id005
+    orientation_path_tolerance_rad: 0.9
+  - skill: place
+    object_id: waste
+    target_id: table_support
+    settings:
+      held_orientation_path_tolerance_rad: 0.2
+      held_time_scale: 1.0
+      keep_object_upright: true
+      hold_release_pose: true
+      align_held_object: true
+      held_offset_follows_rotation: true
+      transport_height_m: 1.03
+      lifted_height_m: 0.91
+      retreat_height_m: 1.17
+      placement_tolerance_m: 0.02
+      pre_grasp_width_m: 0.08
+      grasp_tolerance_m: 0.006
+      gripper_closing_effort_n: 5
+      placement_root_height_m: 0
+      placement_clearance_m: 0
+      release_on_support: false
+      stop_on_support: false
+      placement_contact_tolerance_m: 0.005
+      allow_free_contact_placement: true
+      release_width_m: 0.08
+      withdraw_on_support: true
+      transfer_alignment_tolerance_m: 0.008
+      require_upright_placement: true
+      descent_linear_axis: z
+      require_precise_placement: true
+      placement_contact_overshoot_m: 0.012
+      retreat_with_release_orientation: true
+      retreat_keep_orientation: true
+      release_retract_m: 0.07
+      release_duration_s: 0.4
+      placement_support_id: table_support
+      hold_grasp_orientation: true
+      retreat_offset_xy_m:
+      - 0.12
+      - 0
+      release_retract_world_z: true
+      held_settle_error_rad: 0.002
+      placement_orientation_tolerance_rad: 0.15
+    contacts:
+    - - table_support
+      - - held_object
+    until:
+      all:
+      - field: entities.waste.support_contact_n.table_support
+        min: 0.01
+        dwell_s: 0.2
+      - field: entities.waste.grasped
+        equals: false
+      - field: entities.waste.rotation.2.2
+        min: 0.99
+      - field: entities.waste.position.0
+        min: -0.26
+        max: -0.22
+      - field: entities.waste.position.1
+        min: -0.1
+        max: -0.06
+      - field: entities.waste.position.2
+        min: 0.79
+        max: 0.815
+      - field: entities.waste.velocity.0
+        min: -0.025
+        max: 0.025
+      - field: entities.waste.velocity.1
+        min: -0.025
+        max: 0.025
+      - field: entities.waste.velocity.2
+        min: -0.025
+        max: 0.025
+      - field: entities.waste.contact_force_n.left_finger_n
+        max: 0.08
+      - field: entities.waste.contact_force_n.right_finger_n
+        max: 0.08
+    timeout_s: 25
+    target_query: temporary_waste_cache
+  - skill: wait
+    condition:
+      field: entities.work.position.1
+      min: -0.03
+    timeout_s: 15
+  - skill: grasp
+    object_id: work
+    settings:
+      keep_object_upright: true
+      hold_release_pose: true
+      align_held_object: true
+      held_offset_follows_rotation: true
+      transport_height_m: 1.08
+      lifted_height_m: 0.91
+      retreat_height_m: 1.17
+      placement_tolerance_m: 0.008
+      pre_grasp_width_m: 0.08
+      grasp_tolerance_m: 0.006
+      gripper_closing_effort_n: 20
+      gripper_yaw_rad: 1.5707963267948966
+      symmetric_grasp_yaw: true
+      pickup_prediction_limit_s: 0.5
+      grasp_position_bias_limit_m: 0.006
+      approach_clearance_m: 0
+      close_duration_s: 0.2
+      lift_contact_completion: true
+      approach_tolerance_m: 0.012
+      grasp_orientation_wxyz:
+      - -0.09229595564125725
+      - 0.7010573846499779
+      - 0.09229595564125725
+      - 0.7010573846499779
+      hold_grasp_orientation: true
+      follow_object_yaw: false
+      follow_object_tilt: false
+      grasp_clearance_m: 0
+      approach_offset_xy_m:
+      - -0.038637033051562734
+      - -0.01035276180410083
+      descent_linear_axis: null
+      lift_linear_axis: z
+      descent_correction_radius_m: 0.018
+      prediction_s: 0.5
+      pre_grasp_waypoints_m: []
+      grasp_tool_offset_m:
+      - 0
+      - 0
+      - -0.055
+      held_orientation_path_tolerance_rad: 0.2
+    contacts:
+    - - work
+      - - panda_hand
+        - panda_leftfinger
+        - panda_rightfinger
+  - skill: move_object
+    object_id: work
+    position_m: &id006
+    - -0.15
+    - 0.18
+    - 1.0
+    orientation_wxyz: *id002
+    target_query: receiver_gripper_turn
+    time_scale: 2
+    tolerance_m: 0.025
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    timeout_s: 30
+    until:
+      name: receiver_hand_at_waypoint
+      object_id: work
+      position_m: *id006
+      orientation_wxyz: *id002
+  - skill: move_object
+    object_id: work
+    position_m: &id007
+    - -0.35
+    - 0.18
+    - 1.0
+    target_query: receiver_translation
+    orientation_path_tolerance_rad: 0.2
+    time_scale: 1.5
+    tolerance_m: 0.025
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    timeout_s: 30
+    until:
+      name: receiver_at_waypoint
+      object_id: work
+      position_m: *id007
+      require_flow: true
+    linear_axis: x
+  - skill: wait
+    condition:
+      field: process.desired_distillate_ml
+      min: 11
+  - skill: move_object
+    object_id: work
+    position_m: &id008
+    - -0.24
+    - -0.08
+    - 1.05
+    target_query: receiver_translation
+    orientation_path_tolerance_rad: 0.2
+    time_scale: 1.5
+    tolerance_m: 0.025
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    timeout_s: 30
+    until:
+      name: receiver_at_waypoint
+      object_id: work
+      position_m: *id008
+      require_flow: false
+  - skill: move_object
+    object_id: work
+    position_m: &id009
+    - -0.24
+    - -0.08
+    - 1.05
+    orientation_wxyz: *id005
+    target_query: receiver_gripper_turn
+    time_scale: 1.5
+    tolerance_m: 0.025
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    timeout_s: 30
+    until:
+      name: receiver_hand_at_waypoint
+      object_id: work
+      position_m: *id009
+      orientation_wxyz: *id005
+    orientation_path_tolerance_rad: 0.9
+  - skill: move_object
+    object_id: work
+    position_m: &id010
+    - -0.24
+    - -0.2
+    - 1.05
+    target_query: receiver_translation
+    orientation_path_tolerance_rad: 0.2
+    time_scale: 1.5
+    tolerance_m: 0.015
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    timeout_s: 30
+    until:
+      name: receiver_at_waypoint
+      object_id: work
+      position_m: *id010
+      require_flow: false
+      radius_m: 0.015
+    linear_axis: y
+  - skill: move_object
+    object_id: work
+    position_m: &id011
+    - -0.24
+    - -0.35
+    - 1.05
+    target_query: receiver_translation
+    orientation_path_tolerance_rad: 0.2
+    time_scale: 1.5
+    tolerance_m: 0.015
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    timeout_s: 30
+    until:
+      name: receiver_at_waypoint
+      object_id: work
+      position_m: *id011
+      require_flow: false
+      radius_m: 0.015
+    linear_axis: y
+  - skill: move_object
+    object_id: work
+    position_m: &id012
+    - -0.32
+    - -0.35
+    - 1.05
+    target_query: receiver_translation
+    orientation_path_tolerance_rad: 0.2
+    time_scale: 1.5
+    tolerance_m: 0.015
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    timeout_s: 30
+    until:
+      name: receiver_at_waypoint
+      object_id: work
+      position_m: *id012
+      require_flow: false
+      radius_m: 0.015
+    linear_axis: x
+  - skill: move_object
+    object_id: work
+    position_m: &id013
+    - -0.32
+    - -0.45
+    - 1.05
+    target_query: receiver_translation
+    orientation_path_tolerance_rad: 0.2
+    time_scale: 1.5
+    tolerance_m: 0.015
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    timeout_s: 30
+    until:
+      name: receiver_at_waypoint
+      object_id: work
+      position_m: *id013
+      require_flow: false
+      radius_m: 0.015
+    linear_axis: y
+  - skill: move_object
+    object_id: work
+    position_m: &id014
+    - -0.32
+    - -0.45
+    - 0.95
+    target_query: receiver_translation
+    orientation_path_tolerance_rad: 0.2
+    time_scale: 1.5
+    tolerance_m: 0.015
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    timeout_s: 30
+    until:
+      name: receiver_at_waypoint
+      object_id: work
+      position_m: *id014
+      require_flow: false
+      radius_m: 0.015
+    linear_axis: z
+  - skill: move_object
+    object_id: work
+    position_m: &id015
+    - -0.32
+    - -0.55
+    - 0.95
+    target_query: receiver_translation
+    orientation_path_tolerance_rad: 0.2
+    time_scale: 1.5
+    tolerance_m: 0.015
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    timeout_s: 30
+    until:
+      name: receiver_at_waypoint
+      object_id: work
+      position_m: *id015
+      require_flow: false
+      radius_m: 0.015
+    linear_axis: y
+  - skill: place
+    object_id: work
+    target_id: home
+    settings:
+      held_orientation_path_tolerance_rad: 0.2
+      held_time_scale: 1.5
+      keep_object_upright: true
+      hold_release_pose: true
+      align_held_object: true
+      held_offset_follows_rotation: true
+      transport_height_m: 0.95
+      lifted_height_m: 0.91
+      retreat_height_m: 1.17
+      placement_tolerance_m: 0.02
+      pre_grasp_width_m: 0.08
+      grasp_tolerance_m: 0.006
+      gripper_closing_effort_n: 5
+      placement_root_height_m: 0
+      placement_clearance_m: 0
+      release_on_support: false
+      stop_on_support: false
+      placement_contact_tolerance_m: 0.004
+      allow_free_contact_placement: true
+      release_width_m: 0.08
+      withdraw_on_support: true
+      transfer_alignment_tolerance_m: 0.008
+      require_upright_placement: true
+      descent_linear_axis: z
+      require_precise_placement: true
+      placement_contact_overshoot_m: 0.004
+      retreat_with_release_orientation: true
+      retreat_keep_orientation: true
+      release_retract_m: 0.07
+      release_duration_s: 0.4
+      hold_grasp_orientation: true
+      retreat_offset_xy_m:
+      - 0.12
+      - 0
+      release_retract_world_z: true
+      held_settle_error_rad: 0.002
+      placement_orientation_tolerance_rad: 0.15
+    contacts:
+    - - table_support
+      - - held_object
+    until:
+      name: receiver_parked
+      object_id: work
+      target_id: home
+  - skill: move
+    position_m:
+    - 0
+    - -0.1
+    - 1.14
+    grip: 1
+  - skill: grasp
+    object_id: waste
+    settings:
+      keep_object_upright: true
+      hold_release_pose: true
+      align_held_object: true
+      held_offset_follows_rotation: true
+      transport_height_m: 1.17
+      lifted_height_m: 0.91
+      retreat_height_m: 1.17
+      placement_tolerance_m: 0.008
+      pre_grasp_width_m: 0.08
+      grasp_tolerance_m: 0.006
+      gripper_closing_effort_n: 10
+      gripper_yaw_rad: 1.5707963267948966
+      symmetric_grasp_yaw: true
+      pickup_prediction_limit_s: 0.5
+      grasp_position_bias_limit_m: 0.006
+      approach_clearance_m: 0.12
+      close_duration_s: 0.2
+      lift_contact_completion: true
+      approach_tolerance_m: 0.012
+      grasp_orientation_wxyz:
+      - -0.6532814824381883
+      - -0.2705980500730985
+      - 0.6532814824381883
+      - -0.2705980500730985
+      hold_grasp_orientation: true
+      follow_object_yaw: false
+      follow_object_tilt: false
+      grasp_clearance_m: 0
+      approach_offset_xy_m:
+      - 0
+      - 0
+      descent_linear_axis: z
+      lift_linear_axis: z
+      descent_correction_radius_m: 0.018
+      prediction_s: 0.5
+      pre_grasp_waypoints_m:
+      - - -0.05
+        - 0.1
+        - 1.15
+      grasp_tool_offset_m:
+      - 0
+      - 0
+      - -0.055
+    contacts:
+    - - waste
+      - - panda_hand
+        - panda_leftfinger
+        - panda_rightfinger
+  - skill: move_object
+    object_id: waste
+    position_m: &id016
+    - -0.24
+    - -0.08
+    - 1.05
+    orientation_path_tolerance_rad: 0.2
+    time_scale: 1.5
+    tolerance_m: 0.004
+    timeout_s: 30
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.25
+      max_retries: 3
+    linear_axis: z
+    target_query: receiver_translation
+    until:
+      name: receiver_at_waypoint
+      object_id: waste
+      position_m: *id016
+  - skill: move_object
+    object_id: waste
+    position_m: &id017
+    - -0.1
+    - -0.08
+    - 1.05
+    orientation_path_tolerance_rad: 0.2
+    time_scale: 1.5
+    tolerance_m: 0.004
+    timeout_s: 30
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.25
+      max_retries: 3
+    linear_axis: x
+    target_query: receiver_translation
+    until:
+      name: receiver_at_waypoint
+      object_id: waste
+      position_m: *id017
+  - skill: move_object
+    object_id: waste
+    position_m: &id018
+    - -0.1
+    - -0.3
+    - 1.05
+    orientation_path_tolerance_rad: 0.2
+    time_scale: 1.5
+    tolerance_m: 0.004
+    timeout_s: 30
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.25
+      max_retries: 3
+    linear_axis: y
+    target_query: receiver_translation
+    until:
+      name: receiver_at_waypoint
+      object_id: waste
+      position_m: *id018
+  - skill: move_object
+    object_id: waste
+    position_m: &id019
+    - -0.27
+    - -0.3
+    - 1.05
+    orientation_path_tolerance_rad: 0.2
+    time_scale: 1.5
+    tolerance_m: 0.004
+    timeout_s: 30
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.25
+      max_retries: 3
+    linear_axis: x
+    target_query: receiver_translation
+    until:
+      name: receiver_at_waypoint
+      object_id: waste
+      position_m: *id019
+  - skill: place
+    object_id: waste
+    target_id: storage
+    settings:
+      held_orientation_path_tolerance_rad: 0.2
+      held_time_scale: 1.0
+      keep_object_upright: true
+      hold_release_pose: true
+      align_held_object: true
+      held_offset_follows_rotation: true
+      transport_height_m: 1.17
+      lifted_height_m: 0.91
+      retreat_height_m: 1.17
+      placement_tolerance_m: 0.02
+      pre_grasp_width_m: 0.08
+      grasp_tolerance_m: 0.006
+      gripper_closing_effort_n: 5
+      placement_root_height_m: 0
+      placement_clearance_m: 0
+      release_on_support: false
+      stop_on_support: false
+      placement_contact_tolerance_m: 0.004
+      allow_free_contact_placement: true
+      release_width_m: 0.08
+      withdraw_on_support: true
+      transfer_alignment_tolerance_m: 0.008
+      require_upright_placement: true
+      descent_linear_axis: z
+      require_precise_placement: true
+      placement_contact_overshoot_m: 0.004
+      retreat_with_release_orientation: true
+      retreat_keep_orientation: true
+      release_retract_m: 0.07
+      release_duration_s: 0.4
+      hold_grasp_orientation: true
+      retreat_offset_xy_m:
+      - 0.12
+      - 0
+      release_retract_world_z: true
+      held_settle_error_rad: 0.002
+      placement_orientation_tolerance_rad: 0.15
+    contacts:
+    - - table_support
+      - - held_object
+    until:
+      name: receiver_parked
+      object_id: waste
+      target_id: storage

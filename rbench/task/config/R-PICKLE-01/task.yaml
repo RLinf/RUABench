@@ -1,0 +1,999 @@
+task_id: R-PICKLE-01
+defaults:
+  scene: ../../../../assets/scenes/rust_pickling/configs/scene-v3.yaml
+parameters:
+  plate_id: plate
+  bath_id: bath
+  tray_id: tray
+  model: {}
+  liquid_bounds_m:
+  - - -0.19
+    - -0.11
+    - 0.006
+  - - 0.19
+    - 0.11
+    - 0.225
+  tray_inner_half_size_m:
+  - 0.2
+  - 0.2
+  tray_floor_m: 0.008
+  visual_hz: 10
+  required_dwell_s: 0.7
+  episode_layout:
+    stand_id: stand
+    bath_x_m: [-0.13, 0.04]
+    bath_y_m: [-0.09, 0.09]
+    bath_yaw_deg: 5
+    # These side ranges keep the raised plate within the Panda workspace.
+    stand_x_m: [-0.09, 0.04]
+    stand_abs_y_m: [0.33, 0.46]
+    stand_yaw_deg: 30
+    tray_x_m: [-0.10, 0.02]
+    tray_abs_y_m: [0.42, 0.52]
+    tray_yaw_deg: 25
+    clutter_assets:
+    - chemlab_duran_gl45_100ml_amber
+    - chemlab_globe_weighing_boat_3620
+    - chemlab_nest_12_reservoir_15ml
+    - chemlab_opentrons_flex_tiprack_200ul
+    - laboratory_beaker_tall_spout_clear_blue
+    - laboratory_beaker_low_plain_clear_white
+    - incubation_vial_round_molded_polymer_graphite
+    - incubation_vial_wide_satin_enamel_white
+    - sample_beaker_low_spout_clear_blue
+    - sample_beaker_tall_plain_clear_green
+    - sample_beaker_heavy_wall_clear_white
+    - sample_beaker_low_plain_clear_orange
+    - tape_measure_robodojo_yellow_5m
+    - correction_tape_robodojo_clear
+    - glue_stick_robodojo_blue
+    - action_camera_robodojo_00000
+    - computer_mouse_robodojo_00006
+    - eraser_robodojo_tabletop
+    - lotion_tube_robodojo_pink
+    - food_can_tomato_soup
+    - food_can_tuna_fish
+    - food_box_pudding
+    - food_box_gelatin
+    - food_box_printed_carton_tabletop
+    - book_polyhaven_cover_02
+    - book_polyhaven_cover_07
+    - drinking_cup_robodojo_yellow_desk
+    - drinking_cup_ivory_blue
+    - mug_robodojo_00000
+    - bottle_profile_00005
+randomization:
+  pickup_jitter_m:
+  - 0.0
+  - 0.0
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    support_height_m: 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: bath
+  role: static
+  position:
+  - -0.1
+  - 0
+  - 0.8
+  prim_path: /World/Task_bath
+  asset: ../../../../assets/models/containers/rust_pickling_bath/variants/baseline/v2/parameters.yaml
+  parameters:
+    initial_orientation_wxyz: &id001
+    - 0.7071067811865476
+    - 0
+    - 0
+    - 0.7071067811865476
+- entity_id: tray
+  role: static
+  position:
+  - 0
+  - 0.46
+  - 0.8
+  prim_path: /World/Task_tray
+  asset: ../../../../assets/models/containers/rust_pickling_tray/variants/baseline/v1/parameters.yaml
+  parameters:
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+- entity_id: stand
+  role: static
+  position:
+  - 0.03
+  - -0.39
+  - 0.8
+  prim_path: /World/Task_stand
+  asset: ../../../../assets/models/containers/rust_pickling_stand/variants/baseline/v1/parameters.yaml
+  parameters:
+    initial_orientation_wxyz: *id001
+- entity_id: plate
+  role: movable
+  position:
+  - 0.03
+  - -0.39
+  - 0.898
+  prim_path: /World/Task_plate
+  asset: ../../../../assets/models/objects/rust_pickling_plate/variants/baseline/v1/parameters.yaml
+  parameters:
+    support_contacts:
+    - stand
+    - tray
+    - bath
+    collider_contacts: false
+    robot_contact: true
+    solver_position_iteration_count: 16
+    thin_attachment_radius_m: 0.01
+    initial_orientation_wxyz: *id001
+expert:
+  steps:
+  -
+    skill: grasp
+    object_id: plate
+    support_id: stand
+    settings:
+      grasp_tolerance_m: 0.012
+      grasp_clearance_m: 0.0
+      pre_grasp_width_m: 0.065
+      transport_height_m: 1.22
+      lifted_height_m: 0.955
+      approach_clearance_m: 0.12
+      close_duration_s: 0.6
+      keep_object_upright: true
+      descent_linear_axis: z
+      follow_object_yaw: true
+  -
+    skill: move_object
+    object_id: plate
+    target_query: rust_bath_pose
+    position_m:
+    - -0.1
+    - 0
+    - 1.2
+    orientation_wxyz: *id001
+    tolerance_m: 0.012
+  -
+    skill: move_object
+    object_id: plate
+    target_query: rust_bath_pose
+    position_m:
+    - -0.1
+    - 0
+    - 0.925
+    orientation_wxyz: *id001
+    linear_axis: z
+    tolerance_m: 0.008
+  -
+    skill: wait
+    condition:
+      name: rust_ready
+  -
+    skill: move_object
+    object_id: plate
+    target_query: rust_bath_pose
+    position_m:
+    - -0.1
+    - 0
+    - 1.2
+    orientation_wxyz: *id001
+    linear_axis: z
+    tolerance_m: 0.012
+  - skill: move_object
+    object_id: plate
+    target_query: rust_delivery_tilt
+    position_m:
+    - -0.1
+    - 0
+    - 1.2
+    orientation_wxyz:
+    - 0.6830127018922194
+    - 0.6830127018922194
+    - 0.1830127018922194
+    - 0.1830127018922194
+    tolerance_m: 0.008
+  - skill: move
+    object_id: plate
+    target_query: rust_level_z
+    position_m:
+    - 0
+    - 0.495
+    - 1.2
+    grip: -1
+    keep_orientation: true
+    linear_axis: z
+    tolerance_m: 0.006
+  - skill: move
+    object_id: plate
+    target_query: rust_level_y
+    position_m:
+    - 0
+    - 0.495
+    - 1.2
+    grip: -1
+    keep_orientation: true
+    linear_axis: y
+    tolerance_m: 0.006
+  - skill: move
+    object_id: plate
+    target_query: rust_level_x
+    position_m:
+    - 0
+    - 0.495
+    - 1.2
+    grip: -1
+    keep_orientation: true
+    linear_axis: x
+    tolerance_m: 0.006
+  - skill: move
+    object_id: plate
+    target_query: rust_lower_z
+    position_m:
+    - 0
+    - 0.495
+    - 1.02
+    grip: -1
+    keep_orientation: true
+    linear_axis: z
+    tolerance_m: 0.006
+  - skill: wait
+    condition:
+      name: rust_release_ready
+      dwell_s: 0.3
+  - skill: set_gripper
+    width_m: 0.075
+  - skill: move
+    target_query: rust_withdraw
+    offset_m:
+    - 0
+    - -0.08
+    - 0
+    grip: 0
+    keep_orientation: true
+    linear_axis: y
+    tolerance_m: 0.008
+    contacts:
+    - - plate
+      - - panda_leftfinger
+        - panda_rightfinger
+  - skill: wait
+    condition:
+      name: rust_fingers_clear
+      dwell_s: 0.1
+  - skill: move
+    target_query: rust_retreat
+    offset_m:
+    - 0
+    - 0
+    - 0.16
+    grip: 0
+    keep_orientation: true
+    tolerance_m: 0.012
+  - skill: wait
+    condition:
+      name: rust_delivered
+      dwell_s: 0.8
+overrides:
+  scene:
+    kind: laboratory
+  runtime:
+    max_env_steps: 36000
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+  robot:
+    arm_stiffness: 4000.0
+    arm_damping: 200.0
+    motion:
+      goal_timeout_s: 60
+      startup_timeout_s: 180
+      attachment_spheres: 512
+      compact_attachment_cover: true
+      trajectory_seeds: 2
+      trajectory_iterations: 25
+      trajectory_time_scale: 2.5
+  rendering:
+    settings:
+      antialiasing_mode: DLSS
+      dlss_mode: 0
+      carb_settings:
+        # Dynamic rust patches use the USD scene delegate in the camera process.
+        /app/useFabricSceneDelegate: false
+        /rtx/translucency/worldEps: 0.001
+        /rtx/translucency/maxRefractionBounces: 8
+variants:
+  design_01:
+    parameters:
+      episode_layout: null
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: bath
+      role: static
+      position:
+      - -0.1
+      - 0
+      - 0.8
+      prim_path: /World/Task_bath
+      asset: ../../../../assets/models/containers/rust_pickling_bath/variants/plain_base_clear_blue/v2/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: tray
+      role: static
+      position:
+      - 0
+      - 0.46
+      - 0.8
+      prim_path: /World/Task_tray
+      asset: ../../../../assets/models/containers/rust_pickling_tray/variants/plain_shallow_fine_grain_green/v1/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 1
+        - 0
+        - 0
+        - 0
+    - entity_id: stand
+      role: static
+      position:
+      - 0.03
+      - -0.39
+      - 0.8
+      prim_path: /World/Task_stand
+      asset: ../../../../assets/models/containers/rust_pickling_stand/variants/continuous_channel_fine_grain_ivory/v1/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: plate
+      role: movable
+      position:
+      - 0.03
+      - -0.39
+      - 0.898
+      prim_path: /World/Task_plate
+      asset: ../../../../assets/models/objects/rust_pickling_plate/variants/straight_grip_fine_grain_graphite/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - stand
+        - tray
+        - bath
+        collider_contacts: false
+        robot_contact: true
+        solver_position_iteration_count: 16
+        thin_attachment_radius_m: 0.01
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    expert:
+      steps:
+      - skill: grasp
+        object_id: plate
+        support_id: stand
+        settings:
+          grasp_tolerance_m: 0.012
+          grasp_clearance_m: 0.0
+          pre_grasp_width_m: 0.065
+          transport_height_m: 1.22
+          lifted_height_m: 0.955
+          approach_clearance_m: 0.12
+          close_duration_s: 0.6
+          keep_object_upright: true
+          descent_linear_axis: z
+          follow_object_yaw: true
+      - skill: move_object
+        object_id: plate
+        position_m:
+        - -0.1
+        - 0
+        - 1.2
+        orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+        tolerance_m: 0.012
+      - skill: move_object
+        object_id: plate
+        position_m:
+        - -0.1
+        - 0
+        - 0.925
+        orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+        linear_axis: z
+        tolerance_m: 0.008
+      - skill: wait
+        condition:
+          elapsed_s: 24
+      - skill: move_object
+        object_id: plate
+        position_m:
+        - -0.1
+        - 0
+        - 1.2
+        orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+        linear_axis: z
+        tolerance_m: 0.012
+      - skill: move_object
+        object_id: plate
+        position_m:
+        - -0.1
+        - 0
+        - 1.2
+        orientation_wxyz:
+        - 0.6830127018922194
+        - 0.6830127018922194
+        - 0.1830127018922194
+        - 0.1830127018922194
+        tolerance_m: 0.008
+      - skill: move
+        object_id: plate
+        target_query: rust_level_z
+        position_m:
+        - 0
+        - 0.495
+        - 1.2
+        grip: -1
+        keep_orientation: true
+        linear_axis: z
+        tolerance_m: 0.006
+      - skill: move
+        object_id: plate
+        target_query: rust_level_y
+        position_m:
+        - 0
+        - 0.495
+        - 1.2
+        grip: -1
+        keep_orientation: true
+        linear_axis: y
+        tolerance_m: 0.006
+      - skill: move
+        object_id: plate
+        target_query: rust_level_x
+        position_m:
+        - 0
+        - 0.495
+        - 1.2
+        grip: -1
+        keep_orientation: true
+        linear_axis: x
+        tolerance_m: 0.006
+      - skill: move
+        object_id: plate
+        target_query: rust_lower_z
+        position_m:
+        - 0
+        - 0.495
+        - 1.02
+        grip: -1
+        keep_orientation: true
+        linear_axis: z
+        tolerance_m: 0.006
+      - skill: wait
+        condition:
+          name: rust_release_ready
+          dwell_s: 0.3
+      - skill: set_gripper
+        width_m: 0.075
+      - skill: move
+        target_query: rust_withdraw
+        offset_m:
+        - 0
+        - -0.08
+        - 0
+        grip: 0
+        keep_orientation: true
+        linear_axis: y
+        tolerance_m: 0.008
+        contacts:
+        - - plate
+          - - panda_leftfinger
+            - panda_rightfinger
+      - skill: wait
+        condition:
+          name: rust_fingers_clear
+          dwell_s: 0.1
+      - skill: move
+        target_query: rust_retreat
+        offset_m:
+        - 0
+        - 0
+        - 0.16
+        grip: 0
+        keep_orientation: true
+        tolerance_m: 0.012
+      - skill: wait
+        condition:
+          name: rust_delivered
+          dwell_s: 0.8
+  design_02:
+    parameters:
+      episode_layout: null
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: bath
+      role: static
+      position:
+      - -0.1
+      - 0
+      - 0.8
+      prim_path: /World/Task_bath
+      asset: ../../../../assets/models/containers/rust_pickling_bath/variants/rounded_outer_base_clear_green/v2/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: tray
+      role: static
+      position:
+      - 0
+      - 0.46
+      - 0.8
+      prim_path: /World/Task_tray
+      asset: ../../../../assets/models/containers/rust_pickling_tray/variants/rounded_outer_fine_grain_ivory/v1/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 1
+        - 0
+        - 0
+        - 0
+    - entity_id: stand
+      role: static
+      position:
+      - 0.03
+      - -0.39
+      - 0.8
+      prim_path: /World/Task_stand
+      asset: ../../../../assets/models/containers/rust_pickling_stand/variants/twin_saddles_fine_grain_orange/v1/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: plate
+      role: movable
+      position:
+      - 0.03
+      - -0.39
+      - 0.898
+      prim_path: /World/Task_plate
+      asset: ../../../../assets/models/objects/rust_pickling_plate/variants/chamfered_lower_grip_fine_grain_blue/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - stand
+        - tray
+        - bath
+        collider_contacts: false
+        robot_contact: true
+        solver_position_iteration_count: 16
+        thin_attachment_radius_m: 0.01
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+  design_03:
+    parameters:
+      episode_layout: null
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: bath
+      role: static
+      position:
+      - -0.1
+      - 0
+      - 0.8
+      prim_path: /World/Task_bath
+      asset: ../../../../assets/models/containers/rust_pickling_bath/variants/reinforced_rim_clear_ivory/v2/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: tray
+      role: static
+      position:
+      - 0
+      - 0.46
+      - 0.8
+      prim_path: /World/Task_tray
+      asset: ../../../../assets/models/containers/rust_pickling_tray/variants/rolled_rim_fine_grain_orange/v1/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 1
+        - 0
+        - 0
+        - 0
+    - entity_id: stand
+      role: static
+      position:
+      - 0.03
+      - -0.39
+      - 0.8
+      prim_path: /World/Task_stand
+      asset: ../../../../assets/models/containers/rust_pickling_stand/variants/ribbed_channel_fine_grain_graphite/v1/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: plate
+      role: movable
+      position:
+      - 0.03
+      - -0.39
+      - 0.898
+      prim_path: /World/Task_plate
+      asset: ../../../../assets/models/objects/rust_pickling_plate/variants/round_corner_lower_grip_fine_grain_green/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - stand
+        - tray
+        - bath
+        collider_contacts: false
+        robot_contact: true
+        solver_position_iteration_count: 16
+        thin_attachment_radius_m: 0.01
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+  design_04:
+    parameters:
+      episode_layout: null
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: bath
+      role: static
+      position:
+      - -0.1
+      - 0
+      - 0.8
+      prim_path: /World/Task_bath
+      asset: ../../../../assets/models/containers/rust_pickling_bath/variants/external_end_grips_clear_orange/v2/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: tray
+      role: static
+      position:
+      - 0
+      - 0.46
+      - 0.8
+      prim_path: /World/Task_tray
+      asset: ../../../../assets/models/containers/rust_pickling_tray/variants/external_ears_fine_grain_graphite/v1/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 1
+        - 0
+        - 0
+        - 0
+    - entity_id: stand
+      role: static
+      position:
+      - 0.03
+      - -0.39
+      - 0.8
+      prim_path: /World/Task_stand
+      asset: ../../../../assets/models/containers/rust_pickling_stand/variants/flared_entry_fine_grain_blue/v1/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: plate
+      role: movable
+      position:
+      - 0.03
+      - -0.39
+      - 0.898
+      prim_path: /World/Task_plate
+      asset: ../../../../assets/models/objects/rust_pickling_plate/variants/waisted_lower_grip_fine_grain_ivory/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - stand
+        - tray
+        - bath
+        collider_contacts: false
+        robot_contact: true
+        solver_position_iteration_count: 16
+        thin_attachment_radius_m: 0.01
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+  design_05:
+    parameters:
+      episode_layout: null
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: bath
+      role: static
+      position:
+      - -0.1
+      - 0
+      - 0.8
+      prim_path: /World/Task_bath
+      asset: ../../../../assets/models/containers/rust_pickling_bath/variants/corner_guard_frame_clear_graphite/v2/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: tray
+      role: static
+      position:
+      - 0
+      - 0.46
+      - 0.8
+      prim_path: /World/Task_tray
+      asset: ../../../../assets/models/containers/rust_pickling_tray/variants/tapered_stackable_fine_grain_blue/v1/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 1
+        - 0
+        - 0
+        - 0
+    - entity_id: stand
+      role: static
+      position:
+      - 0.03
+      - -0.39
+      - 0.8
+      prim_path: /World/Task_stand
+      asset: ../../../../assets/models/containers/rust_pickling_stand/variants/four_foot_channel_fine_grain_green/v1/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: plate
+      role: movable
+      position:
+      - 0.03
+      - -0.39
+      - 0.898
+      prim_path: /World/Task_plate
+      asset: ../../../../assets/models/objects/rust_pickling_plate/variants/wide_lower_shoulder_fine_grain_orange/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - stand
+        - tray
+        - bath
+        collider_contacts: false
+        robot_contact: true
+        solver_position_iteration_count: 16
+        thin_attachment_radius_m: 0.01
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    expert:
+      steps:
+      - skill: grasp
+        object_id: plate
+        support_id: stand
+        settings:
+          grasp_tolerance_m: 0.012
+          grasp_clearance_m: 0.0
+          pre_grasp_width_m: 0.065
+          transport_height_m: 1.22
+          lifted_height_m: 0.955
+          approach_clearance_m: 0.12
+          close_duration_s: 0.6
+          keep_object_upright: true
+          descent_linear_axis: z
+          follow_object_yaw: true
+      - skill: move_object
+        object_id: plate
+        position_m:
+        - -0.1
+        - 0
+        - 1.2
+        orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+        tolerance_m: 0.012
+      - skill: move_object
+        object_id: plate
+        position_m:
+        - -0.1
+        - 0
+        - 0.925
+        orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+        linear_axis: z
+        tolerance_m: 0.008
+      - skill: wait
+        condition:
+          name: rust_ready
+      - skill: move_object
+        object_id: plate
+        position_m:
+        - -0.1
+        - 0
+        - 1.2
+        orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+        linear_axis: z
+        tolerance_m: 0.012
+      - skill: move_object
+        object_id: plate
+        position_m:
+        - -0.1
+        - 0
+        - 1.2
+        orientation_wxyz:
+        - 0.6830127018922194
+        - 0.6830127018922194
+        - 0.1830127018922194
+        - 0.1830127018922194
+        tolerance_m: 0.008
+      - skill: move
+        object_id: plate
+        target_query: rust_level_z
+        position_m:
+        - -0.01
+        - 0.52
+        - 1.2
+        grip: -1
+        keep_orientation: true
+        linear_axis: z
+        tolerance_m: 0.006
+      - skill: move
+        object_id: plate
+        target_query: rust_level_y
+        position_m:
+        - -0.01
+        - 0.52
+        - 1.2
+        grip: -1
+        keep_orientation: true
+        linear_axis: y
+        tolerance_m: 0.006
+      - skill: move
+        object_id: plate
+        target_query: rust_level_x
+        position_m:
+        - -0.01
+        - 0.52
+        - 1.2
+        grip: -1
+        keep_orientation: true
+        linear_axis: x
+        tolerance_m: 0.006
+      - skill: move
+        object_id: plate
+        target_query: rust_lower_z
+        position_m:
+        - -0.01
+        - 0.52
+        - 1.02
+        grip: -1
+        keep_orientation: true
+        linear_axis: z
+        tolerance_m: 0.006
+      - skill: wait
+        condition:
+          name: rust_release_ready
+          dwell_s: 0.3
+      - skill: set_gripper
+        width_m: 0.075
+      - skill: move
+        target_query: rust_withdraw
+        offset_m:
+        - 0.02
+        - -0.07745966692414834
+        - 0
+        grip: 0
+        keep_orientation: true
+        linear_axis: null
+        tolerance_m: 0.008
+        contacts:
+        - - plate
+          - - panda_leftfinger
+            - panda_rightfinger
+      - skill: wait
+        condition:
+          name: rust_fingers_clear
+          dwell_s: 0.1
+      - skill: move
+        target_query: rust_retreat
+        offset_m:
+        - 0
+        - 0
+        - 0.16
+        grip: 0
+        keep_orientation: true
+        tolerance_m: 0.012
+      - skill: wait
+        condition:
+          name: rust_delivered
+          dwell_s: 0.8
+
+# Seeded ordinary clutter; core manipulation and process cues are reserved.
+
+# Seeded ordinary clutter; core manipulation and process cues are reserved.
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool:
+  - ../shared/clutter_variety_acid_20261105.yaml
+  - ../shared/laboratory_clutter_pool.yaml
+  - ../shared/clutter_pool.yaml
+  count: [5, 8]
+  minimum_categories: 3
+  near_count: [3, 4]
+  regions:
+  - support: table_support
+    near: true
+    bounds_xy_m: [[0.13, -0.49], [0.39, 0.49]]
+    surface_z_m: 0.8
+  - support: table_support
+    bounds_xy_m: [[-0.34, -1.21], [0.39, -0.70]]
+    surface_z_m: 0.8
+  - support: table_support
+    bounds_xy_m: [[-0.34, 0.70], [0.39, 1.21]]
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - [[-0.40, -0.68], [0.13, 0.68]]

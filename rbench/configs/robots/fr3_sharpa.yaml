@@ -1,0 +1,9 @@
+# Direct joint control by default; cuRobo is enabled separately.
+profile: fr3_sharpa
+usd_path: ../../../assets/models/robots/fr3_sharpa/v2/FR3_Sharpa_right.usd
+position_m: [-0.56, 0.0, 0.852]
+joint_control_hz: 200
+camera_config: ../cameras/fr3_sharpa.yaml
+planner_model: ../../motion/robots/fr3_sharpa.yaml
+motion:
+  device: null

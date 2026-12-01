@@ -1,0 +1,1161 @@
+task_id: LID-PROP-01
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+parameters:
+  required_dwell_s: 0.5
+  expert_recovery_clearance_height_m: 1.115
+  expert_recovery_position_xy_m:
+  - -0.13
+  - 0.34
+  expert_prop_offset_box_m:
+  - 0.03
+  - 0.065
+  - 0
+  expert_prop_orientation_wxyz:
+  - 0.9800665778412416
+  - 0
+  - -0.19866933079506122
+  - 0
+  layout_randomization:
+    box_translation_xy_m:
+    - 0.01
+    - 0.01
+    box_yaw_degrees: 0
+    tool_translation_xy_m:
+    - 0.015
+    - 0.015
+    tool_yaw_degrees: 25
+    translation_xy_m:
+      delivery:
+      - 0.09
+      - 0.12
+      long_prop:
+      - 0.07
+      - 0.12
+      short_prop:
+      - 0.07
+      - 0.1
+    yaw_degrees:
+      delivery: 30
+      long_prop: 65
+      short_prop: 90
+    clearance_m: 0.025
+    robot_base_xy_m:
+    - -0.6
+    - 0
+    max_pickup_radius_m: 0.75
+    box_nominal_yaw_degrees: 0
+    prop_sampling_regions_xy_m:
+    - - -0.3
+      - 0.2
+      - -0.5
+      - 0.5
+  expert_recovery_joint_positions_rad: &id002
+  - -0.8533639311790466
+  - 0.19696831703186035
+  - 0.28216901421546936
+  - -2.0979695320129395
+  - -0.6746131181716919
+  - 2.0957863330841064
+  - -0.3778911530971527
+asset_pool:
+  box:
+    toolbox_blue_steel_rolled_hinges_v5:
+      status: configuration_validated
+      entities:
+        box:
+          asset: ../../../../assets/models/containers/toolbox/variants/blue_steel_rolled_hinges/v5/parameters.yaml
+          parameters:
+            initial_orientation_wxyz:
+            - 0
+            - 0
+            - 0
+            - 1
+    toolbox_deep_red_rolled_hinges_v1:
+      status: configuration_validated
+      entities:
+        box:
+          asset: ../../../../assets/models/containers/toolbox/variants/deep_red_rolled_hinges/v1/parameters.yaml
+          parameters:
+            initial_orientation_wxyz:
+            - 0
+            - 0
+            - 0
+            - 1
+    toolbox_graphite_rolled_hinges_v1:
+      status: configuration_validated
+      entities:
+        box:
+          asset: ../../../../assets/models/containers/toolbox/variants/graphite_rolled_hinges/v1/parameters.yaml
+          parameters:
+            initial_orientation_wxyz:
+            - 0
+            - 0
+            - 0
+            - 1
+  lid:
+    toolbox_lid_blue_steel_rolled_hinges_v5:
+      status: configuration_validated
+      entities:
+        lid:
+          asset: ../../../../assets/models/mechanisms/toolbox_lid/variants/blue_steel_rolled_hinges/v5/parameters.yaml
+          parameters:
+            initial_orientation_wxyz:
+            - 0
+            - 0
+            - 0
+            - 1
+      requires:
+        box:
+        - toolbox_blue_steel_rolled_hinges_v5
+    toolbox_lid_deep_red_rolled_hinges_v1:
+      status: configuration_validated
+      entities:
+        lid:
+          asset: ../../../../assets/models/mechanisms/toolbox_lid/variants/deep_red_rolled_hinges/v1/parameters.yaml
+          parameters:
+            initial_orientation_wxyz:
+            - 0
+            - 0
+            - 0
+            - 1
+      requires:
+        box:
+        - toolbox_deep_red_rolled_hinges_v1
+    toolbox_lid_graphite_rolled_hinges_v1:
+      status: configuration_validated
+      entities:
+        lid:
+          asset: ../../../../assets/models/mechanisms/toolbox_lid/variants/graphite_rolled_hinges/v1/parameters.yaml
+          parameters:
+            initial_orientation_wxyz:
+            - 0
+            - 0
+            - 0
+            - 1
+      requires:
+        box:
+        - toolbox_graphite_rolled_hinges_v1
+  long_prop:
+    support_rod_straight_capped_long_v1:
+      status: configuration_validated
+      entities:
+        long_prop:
+          asset: ../../../../assets/models/objects/support_rod/variants/straight_capped_long/v1/parameters.yaml
+          parameters:
+            robot_contact: true
+            support_contacts:
+            - box
+            - lid
+            - table_support
+            initial_orientation_wxyz: &id001
+            - 0.7071067811865476
+            - -0.7071067811865476
+            - 0
+            - 0
+            grasp_local_offset_m:
+            - 0
+            - 0
+            - 0
+    support_rod_black_anodized_long_v1:
+      status: configuration_validated
+      entities:
+        long_prop:
+          asset: ../../../../assets/models/objects/support_rod/variants/black_anodized_long/v1/parameters.yaml
+          parameters:
+            robot_contact: true
+            support_contacts:
+            - box
+            - lid
+            - table_support
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - -0.7071067811865476
+            - 0
+            - 0
+            grasp_local_offset_m:
+            - 0
+            - 0
+            - 0
+    support_rod_champagne_anodized_long_v1:
+      status: configuration_validated
+      entities:
+        long_prop:
+          asset: ../../../../assets/models/objects/support_rod/variants/champagne_anodized_long/v1/parameters.yaml
+          parameters:
+            robot_contact: true
+            support_contacts:
+            - box
+            - lid
+            - table_support
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - -0.7071067811865476
+            - 0
+            - 0
+            grasp_local_offset_m:
+            - 0
+            - 0
+            - 0
+  short_prop:
+    support_rod_straight_capped_short_v1:
+      status: configuration_validated
+      entities:
+        short_prop:
+          asset: ../../../../assets/models/objects/support_rod/variants/straight_capped_short/v1/parameters.yaml
+          parameters:
+            robot_contact: true
+            support_contacts:
+            - box
+            - lid
+            - table_support
+            initial_orientation_wxyz: *id001
+            grasp_local_offset_m:
+            - 0
+            - 0
+            - 0
+    support_rod_black_anodized_short_v1:
+      status: configuration_validated
+      entities:
+        short_prop:
+          asset: ../../../../assets/models/objects/support_rod/variants/black_anodized_short/v1/parameters.yaml
+          parameters:
+            robot_contact: true
+            support_contacts:
+            - box
+            - lid
+            - table_support
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - -0.7071067811865476
+            - 0
+            - 0
+            grasp_local_offset_m:
+            - 0
+            - 0
+            - 0
+    support_rod_champagne_anodized_short_v1:
+      status: configuration_validated
+      entities:
+        short_prop:
+          asset: ../../../../assets/models/objects/support_rod/variants/champagne_anodized_short/v1/parameters.yaml
+          parameters:
+            robot_contact: true
+            support_contacts:
+            - box
+            - lid
+            - table_support
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - -0.7071067811865476
+            - 0
+            - 0
+            grasp_local_offset_m:
+            - 0
+            - 0
+            - 0
+  tool:
+    wrench_robodojo_adjustable_v2:
+      status: configuration_validated
+      entities:
+        tool:
+          asset: ../../../../assets/models/tools/wrench/variants/robodojo_adjustable/v2/parameters.yaml
+          parameters:
+            mesh_attachment_convex_cells: true
+            mesh_attachment_radius_m: 0.0032
+            rigid_properties:
+              enable_ccd: true
+            support_contacts:
+            - box
+            - lid
+            - delivery
+            - insert
+            initial_orientation_wxyz:
+            - -0.4617486132350339
+            - 0
+            - 0
+            - 0.8870108331782217
+            grasp_local_offset_m:
+            - -0.004
+            - 0
+            - 0.039
+    wrench_robodojo_chrome_adjustable_v1:
+      status: configuration_validated
+      entities:
+        tool:
+          asset: ../../../../assets/models/tools/wrench/variants/robodojo_chrome_adjustable/v1/parameters.yaml
+          parameters:
+            mesh_attachment_convex_cells: true
+            mesh_attachment_clip_cells: true
+            mesh_attachment_radius_m: 0.0032
+            rigid_properties:
+              enable_ccd: true
+            support_contacts:
+            - box
+            - lid
+            - delivery
+            - insert
+            initial_orientation_wxyz:
+            - -0.4617486132350339
+            - 0
+            - 0
+            - 0.8870108331782217
+            grasp_local_offset_m:
+            - -0.004
+            - 0
+            - 0
+          position:
+          - -0.13
+          - 0.055
+          - 0.8956786664476385
+        table_support:
+          prim_path: /World/Workcell/table_slab
+          position:
+          - 0
+          - 0
+          - 0.75
+          parameters:
+            half_size:
+            - 0.4
+            - 0.6
+            - 0.05
+            support_height_m: 0.05
+        long_prop:
+          parameters:
+            excluded_entity_collisions:
+            - legacy_table_support
+        short_prop:
+          parameters:
+            excluded_entity_collisions:
+            - legacy_table_support
+      expert_steps:
+        '16':
+          settings:
+            placement_root_height_m: 0.003178666447638534
+        '10':
+          settings:
+            grasp_tool_offset_m:
+            - 0
+            - 0
+            - -0.035
+            pre_grasp_width_m: 0.035
+            grasp_clearance_m: 0.003
+            grasp_position_bias_limit_m: 0.012
+            close_duration_s: 0.6
+            approach_clearance_m: 0.002
+            approach_tolerance_m: 0.004
+            descent_linear_axis: z
+      parameters:
+        expert_recovery_joint_reset: true
+        expert_recovery_clearance_height_m: 1.115
+        expert_recovery_position_xy_m:
+        - -0.13
+        - 0.34
+        expert_tool_lift_free_path: true
+    wrench_robodojo_long_adjustable_v1:
+      status: configuration_validated
+      entities:
+        tool:
+          asset: ../../../../assets/models/tools/wrench/variants/robodojo_long_adjustable/v1/parameters.yaml
+          parameters:
+            mesh_attachment_convex_cells: true
+            mesh_attachment_radius_m: 0.0032
+            rigid_properties:
+              enable_ccd: true
+            support_contacts:
+            - box
+            - lid
+            - delivery
+            - insert
+            initial_orientation_wxyz:
+            - -0.4617486132350339
+            - 0
+            - 0
+            - 0.8870108331782217
+            grasp_local_offset_m:
+            - 0.008
+            - 0
+            - 0
+          position:
+          - -0.13
+          - 0.055
+          - 0.896192810880442
+        table_support:
+          prim_path: /World/Workcell/table_slab
+          position:
+          - 0
+          - 0
+          - 0.75
+          parameters:
+            half_size:
+            - 0.4
+            - 0.6
+            - 0.05
+            support_height_m: 0.05
+        long_prop:
+          parameters:
+            excluded_entity_collisions:
+            - legacy_table_support
+        short_prop:
+          parameters:
+            excluded_entity_collisions:
+            - legacy_table_support
+      expert_steps:
+        '16':
+          settings:
+            placement_root_height_m: 0.0036928108804420386
+        '10':
+          settings:
+            grasp_tool_offset_m:
+            - 0
+            - 0
+            - -0.035
+            pre_grasp_width_m: 0.035
+            grasp_clearance_m: 0.005
+            grasp_position_bias_limit_m: 0.012
+            close_duration_s: 0.6
+            approach_clearance_m: 0.122
+            grasp_orientation_wxyz: [0.06027028824845828, 0.8794223325374501, 0.45779828983835735, -0.11577814651268865]
+            approach_tolerance_m: 0.004
+            descent_linear_axis: z
+      parameters:
+        expert_recovery_joint_reset: true
+        expert_recovery_clearance_height_m: 1.115
+        expert_recovery_position_xy_m:
+        - -0.13
+        - 0.34
+        expert_tool_lift_free_path: true
+        expert_tool_preserve_orientation: true
+  delivery:
+    source_tray_white_open_delivery_v1:
+      status: configuration_validated
+      entities:
+        delivery:
+          asset: ../../../../assets/models/containers/source_tray/variants/white_open_delivery/v1/parameters.yaml
+          parameters:
+            delivery_interior_half_size_m:
+            - 0.105
+            - 0.14
+    source_tray_robodojo_basket_delivery_v2:
+      status: configuration_validated
+      entities:
+        delivery:
+          asset: ../../../../assets/models/containers/source_tray/variants/t01/v2/parameters.yaml
+          parameters:
+            delivery_interior_half_size_m:
+            - 0.065
+            - 0.105
+      expert_steps:
+        '16':
+          settings:
+            placement_clearance_m: 0.09
+    source_tray_artvip_letter_delivery_v1:
+      status: configuration_validated
+      entities:
+        delivery:
+          asset: ../../../../assets/models/containers/source_tray/variants/artvip_green_letter_delivery/v1/parameters.yaml
+          parameters:
+            delivery_interior_half_size_m:
+            - 0.105
+            - 0.14
+  insert:
+    toolbox_insert_black_foam_v2:
+      status: configuration_validated
+      entities:
+        insert:
+          asset: ../../../../assets/models/furniture/toolbox_insert/variants/black_foam/v2/parameters.yaml
+          parameters:
+            initial_orientation_wxyz:
+            - 0
+            - 0
+            - 0
+            - 1
+      requires:
+        tool:
+        - wrench_robodojo_adjustable_v2
+    toolbox_insert_wrench_access_v1:
+      status: configuration_validated
+      requires:
+        tool:
+        - wrench_robodojo_long_adjustable_v1
+        - wrench_robodojo_chrome_adjustable_v1
+      entities:
+        insert:
+          asset: ../../../../assets/models/furniture/toolbox_insert/variants/wrench_access/v1/parameters.yaml
+          parameters:
+            initial_orientation_wxyz:
+            - 0
+            - 0
+            - 0
+            - 1
+entities:
+- entity_id: box
+  role: static
+  position:
+  - -0.18
+  - 0
+  - 0.8
+- entity_id: lid
+  kind: hinge
+  role: mechanism
+  position:
+  - -0.333
+  - 0
+  - 0.914
+- entity_id: long_prop
+  role: movable
+  parameters:
+    excluded_entity_collisions:
+    - legacy_table_support
+  position:
+  - -0.14
+  - 0.32
+  - 0.8145
+- entity_id: short_prop
+  role: movable
+  parameters:
+    excluded_entity_collisions:
+    - legacy_table_support
+  position:
+  - 0.08
+  - 0.3
+  - 0.8145
+- entity_id: tool
+  role: movable
+  parameters:
+    rigid_properties:
+      enable_ccd: true
+  position:
+  - -0.13
+  - 0.055
+  - 0.8972222536895424
+- entity_id: delivery
+  role: static
+  position:
+  - -0.21
+  - -0.35
+  - 0.8
+- entity_id: insert
+  role: static
+  position:
+  - -0.135
+  - 0.055
+  - 0.8125
+- entity_id: table_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.75
+  prim_path: /World/Workcell/table_slab
+  asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_table_support.yaml
+  parameters:
+    half_size:
+    - 0.4
+    - 0.6
+    - 0.05
+    support_height_m: 0.05
+- entity_id: legacy_table_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_table_support.yaml
+  parameters:
+    half_size:
+    - 0.4
+    - 0.6
+    - 0.025
+    contact_target: false
+- entity_id: clutter_mouse
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8006
+  asset: ../../../../assets/models/objects/computer_mouse/variants/robodojo_00006/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+- entity_id: clutter_stapler
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8005
+  asset: ../../../../assets/models/objects/stapler/variants/robodojo_00000/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+- entity_id: clutter_tape_measure
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8012
+  asset: ../../../../assets/models/objects/tape_measure/variants/robodojo_00000/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+- entity_id: clutter_game
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8005
+  asset: ../../../../assets/models/objects/game_machine/variants/robodojo_00000/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+- entity_id: clutter_car
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8005
+  asset: ../../../../assets/models/objects/toy_car/variants/robodojo_00000/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+- entity_id: clutter_corrector
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8053
+  asset: ../../../../assets/models/objects/correction_tape/variants/compact/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+- entity_id: clutter_marker
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8047
+  asset: ../../../../assets/models/objects/pen/variants/marker_low/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+- entity_id: clutter_tape
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8135
+  asset: ../../../../assets/models/objects/adhesive_tape/variants/robodojo_tabletop/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+- entity_id: clutter_teddy
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8635
+  asset: ../../../../assets/models/objects/desk_toy/variants/robodojo_teddy/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+- entity_id: clutter_figure
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8605
+  asset: ../../../../assets/models/objects/desk_figurine/variants/robodojo_hat_child/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+- entity_id: clutter_camera
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8005
+  asset: ../../../../assets/models/objects/action_camera/variants/robodojo_00000/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+- entity_id: clutter_can
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8735
+  asset: ../../../../assets/models/containers/drink_can/variants/robodojo_energy_desk/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+- entity_id: clutter_bottle
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8566
+  asset: ../../../../assets/models/containers/soda_bottle/variants/recovery_tea/v2/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+- entity_id: clutter_cup_yellow
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8365
+  asset: ../../../../assets/models/containers/drinking_cup/variants/robodojo_yellow_desk/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+- entity_id: clutter_cup_orange
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8251
+  asset: ../../../../assets/models/containers/tumbler/variants/tapered_compact/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: false
+  reason: Task-local seeded physical distractors are sampled with manipulation and
+    wind clearances.
+expert:
+  steps:
+  - skill: turn_handle
+    target_id: lid
+    angle_rad: 1.43
+    settings:
+      approach_height_m: 1.15
+      retreat_height_m: 1.26
+      grasp_height_offset_m: 0
+      grasp_orientation_wxyz:
+      - 0
+      - -0.7071067811865476
+      - 0.7071067811865476
+      - 0
+      grasp_offset_xy_m:
+      - 0
+      - 0
+      retreat_xy_m:
+      - -0.12
+      - 0.17
+      gripper_open_width_m: 0.028
+      grasp_frame: world
+      track_hinge_during_grip: true
+      grasp_local_offset_m:
+      - 0
+      - 0
+      - -0.035
+    timeout_s: 90
+  - skill: grasp
+    object_id: long_prop
+    settings:
+      pre_grasp_width_m: 0.06
+      grasp_orientation_wxyz:
+      - 0
+      - 0.7071067811865476
+      - 0.7071067811865476
+      - 0
+      grasp_clearance_m: 0.046
+      lift_after_grasp: true
+      lifted_height_m: 1.04
+      transport_height_m: 1.2
+      grasp_tolerance_m: 0.003
+      grasp_stable_dwell_s: 0.2
+      grasp_stability_requires_upright: false
+      grasp_tool_offset_m:
+      - 0
+      - 0
+      - 0
+    timeout_s: 90
+  - skill: move_object
+    object_id: long_prop
+    target_id: long_prop
+    height_m: 1.23
+    predict_target: false
+    linear_axis: z
+    tolerance_m: 0.004
+    contacts:
+    - - lid
+      - - held_object
+    - - box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    - - legacy_table_support
+      - - held_object
+    timeout_s: 60
+  - skill: move_object
+    object_id: long_prop
+    measured_pose_feedback: true
+    position_m:
+    - 0.1
+    - -0.08
+    - 1.23
+    orientation_wxyz:
+    - 0.7071067811865476
+    - -0.7071067811865476
+    - 0
+    - 0
+    contacts:
+    - - lid
+      - - held_object
+    - - box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    - - legacy_table_support
+      - - held_object
+    timeout_s: 90
+    tolerance_m: 0.004
+  - skill: move_object
+    object_id: long_prop
+    position_m:
+    - 0.06
+    - -0.22
+    - 1.15
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    contacts:
+    - - lid
+      - - held_object
+    - - box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    - - legacy_table_support
+      - - held_object
+    timeout_s: 90
+    tolerance_m: 0.004
+  - skill: move_object
+    object_id: long_prop
+    position_m:
+    - -0.0684
+    - -0.22
+    - 1.115
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    contacts:
+    - - lid
+      - - held_object
+    - - box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    - - legacy_table_support
+      - - held_object
+    timeout_s: 90
+    tolerance_m: 0.004
+  - skill: move_object
+    object_id: long_prop
+    position_m:
+    - -0.0684
+    - -0.065
+    - 1.115
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    contacts:
+    - - lid
+      - - held_object
+    - - box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    - - legacy_table_support
+      - - held_object
+    timeout_s: 90
+    tolerance_m: 0.004
+  - skill: move_object
+    object_id: long_prop
+    position_m:
+    - -0.0684
+    - -0.065
+    - 0.99
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    contacts:
+    - - lid
+      - - held_object
+    - - box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    - - legacy_table_support
+      - - held_object
+    timeout_s: 90
+    tolerance_m: 0.004
+    linear_axis: z
+  - skill: move_object
+    object_id: long_prop
+    position_m:
+    - -0.21
+    - -0.065
+    - 0.99
+    orientation_wxyz:
+    - 0.9800665778412416
+    - 0
+    - -0.19866933079506122
+    - 0
+    contacts:
+    - - lid
+      - - held_object
+    - - box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    - - legacy_table_support
+      - - held_object
+    timeout_s: 90
+    tolerance_m: 0.004
+  - skill: place
+    object_id: long_prop
+    target_id: box
+    target_query: prop_site
+    contacts:
+    - - lid
+      - - held_object
+    - - box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    - - legacy_table_support
+      - - held_object
+    settings:
+      align_held_object: true
+      held_offset_follows_rotation: true
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      release_duration_s: 0.5
+      transport_height_m: 0.99
+      placement_root_height_m: 0.16144809997886883
+      retreat_height_m: 1.25
+      placement_tolerance_m: 0.004
+      descent_linear_axis: z
+      gripper_yaw_rad: 0
+      keep_object_upright: false
+      placement_contact_tolerance_m: 0.006
+      release_on_support: true
+      release_retract_m: 0.06
+      placement_support_id: lid
+      placement_yaw_rad: 0
+      hold_grasp_orientation: true
+      retreat_keep_orientation: true
+      placement_contact_overshoot_m: 0.001
+    until:
+      name: lid_propped
+      dwell_s: 2
+    timeout_s: 90
+  - skill: grasp
+    object_id: tool
+    support_id: insert
+    settings:
+      align_held_object: true
+      held_offset_follows_rotation: true
+      pre_grasp_width_m: 0.045
+      release_width_m: 0.08
+      release_duration_s: 0.5
+      transport_height_m: 1.12
+      approach_clearance_m: 0.002
+      lifted_height_m: 0.85
+      gripper_yaw_rad: 0.9599310885968813
+      grasp_clearance_m: 0.005
+      lift_after_grasp: false
+      pre_grasp_waypoints_m:
+      - - -0.02
+        - 0.24
+        - 1.3
+      - - -0.12
+        - 0.24
+        - 1.0
+      grasp_orientation_wxyz:
+      - 0.11950933515490465
+      - 0.8567866719650288
+      - 0.44601491077688155
+      - -0.22957529683877867
+      grasp_tolerance_m: 0.003
+    timeout_s: 90
+    contacts:
+    - - insert
+      - - panda_leftfinger
+        - panda_rightfinger
+  - skill: wait
+    until:
+      name: lid_propped
+      dwell_s: 0.5
+    timeout_s: 30
+  - skill: move_object
+    object_id: tool
+    time_scale: 2
+    contacts:
+    - - box
+      - - held_object
+    - - insert
+      - - held_object
+    - - insert
+      - - panda_leftfinger
+        - panda_rightfinger
+    timeout_s: 60
+    target_query: tool_center_clear
+    predict_target: false
+  - skill: move_object
+    object_id: tool
+    time_scale: 2
+    contacts:
+    - - box
+      - - held_object
+    - - insert
+      - - held_object
+    - - insert
+      - - panda_leftfinger
+        - panda_rightfinger
+    timeout_s: 60
+    target_query: tool_clear_rim
+    predict_target: false
+  - skill: move_object
+    object_id: tool
+    time_scale: 2
+    contacts:
+    - - box
+      - - held_object
+    - - insert
+      - - held_object
+    - - insert
+      - - panda_leftfinger
+        - panda_rightfinger
+    timeout_s: 60
+    target_query: tool_exit
+    predict_target: false
+  - skill: move_object
+    object_id: tool
+    position_m:
+    - -0.04
+    - 0.055
+    - 1.02
+    orientation_wxyz:
+    - -0.4617486132350339
+    - 0
+    - 0
+    - 0.8870108331782217
+    contacts:
+    - - box
+      - - held_object
+    - - insert
+      - - held_object
+    timeout_s: 60
+  - skill: place
+    object_id: tool
+    target_id: delivery
+    settings:
+      align_held_object: true
+      held_offset_follows_rotation: true
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      release_duration_s: 0.5
+      transport_height_m: 1.15
+      retreat_height_m: 1.15
+      placement_root_height_m: 0.004722254583612084
+      placement_clearance_m: 0.045
+      gripper_yaw_rad: 4.101523742186674
+      descent_linear_axis: z
+      stop_on_support: false
+      release_on_support: false
+      placement_support_id: delivery
+      placement_contact_tolerance_m: 0.006
+      placement_tolerance_m: 0.004
+      hold_grasp_orientation: true
+      retreat_keep_orientation: true
+    until:
+      name: tool_delivered
+    timeout_s: 90
+    contacts:
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    - - legacy_table_support
+      - - held_object
+  - skill: wait
+    condition:
+      name: tool_delivered
+      dwell_s: 0.5
+    timeout_s: 5
+
+overrides:
+  runtime:
+    max_env_steps: 72000
+  simulation:
+    physx:
+      enable_ccd: true
+    contact_sensor: true
+  robot:
+    motion:
+      expert_measured_settle: true
+      startup_timeout_s: 300
+      goal_timeout_s: 300
+      collision_sphere_padding_m:
+        panda_link3: 0.010
+      attachment_spheres: 768
+      settle_error_rad: 0.02
+      trajectory_iterations: 100
+      ik_seeds: 32
+      trajectory_seeds: 8
+      trajectory_time_scale: 2.0
+  scene:
+    kind: home
+    bindings: {}
+variants:
+  random: {}

@@ -1,0 +1,289 @@
+{
+  "schema": "task36.pr-validation.v1",
+  "task_number": 36,
+  "task_id": "D-LEAK-02",
+  "workflow": "Rescue brown carton and pale flat parcel to their assigned pads, then physically close the long-lever faucet; no catch cup.",
+  "native_source_base_commit": "bad84b8f1",
+  "integration_parent_commit": "54bae40daadf61a120a69be86c003f0b8549f9c7",
+  "native_scope": "Source-worktree offline reference expert; first completion and physical review tail separately recorded. Integration CPU/configuration checks are reported separately.",
+  "native": {
+    "seed": 0,
+    "outcome": "success",
+    "first_success_s": 36.834,
+    "demonstration_end_s": 42.004,
+    "expert_finished": true,
+    "physics_steps": 21002,
+    "both_parcels_supported_without_damage": true,
+    "catch_cup_in_scene": false,
+    "min_estimated_water_clearance_m": 0.04033
+  },
+  "source_tests": {
+    "core": 69,
+    "legacy_liquid_and_simulation": 83,
+    "total": 152
+  },
+  "asset_coverage": {
+    "faucet_designs": 5,
+    "faucet_appearance_combinations": 125,
+    "independent_mechanical_close_reopen_designs": 5,
+    "full_task_design": "round_column",
+    "visual_version": 2,
+    "physical_evidence_version": 1,
+    "physical_signature_equivalent": true,
+    "parcel_families_reused": true
+  },
+  "limitations": [
+    "Offline planning pauses physics; this is not VLA or wall-clock latency performance.",
+    "Water surface/stream and wet damage are simplified, not fluid or paper-deformation simulation.",
+    "Four alternative faucet shells have independent mechanical checks, while the complete rescue workflow is validated for the round baseline."
+  ],
+  "source_evidence_sha256": {
+    "full-rescue-first-r1/result.json": "5a3937a0c6ba1edf049a322b3351dbdea15f05f67d8c7f1117d41396e4efb778",
+    "full-rescue-first-r1/resolved.json": "c78d983daa51294592a8ab4ddc8d0374869d6994d163d6df47d675bffeb91fb1",
+    "full-rescue-first-r1/independent-flow-audit.json": "27813e10d28d61d39fb5cd4e34a2c66dc91e03f95b0c2d7f043fd458890c24a5",
+    "full-rescue-first-r1/independent-visual-audit/audit.json": "7dd11d35a58b81251e0fa50023e99939fd5dd56f08fb14bf7e659f3bd658e43d",
+    "five-design-independent-acceptance.json": "5a4696c85e50faff015699eb8ae2082f4aead008880097cfb6e0ebd37ff6a586",
+    "parcel-gallery-r1/web-manifest.json": "fc0c60e3f839c43d0b9b1d6704bbc741c7e7699145af2048b6eda0a31f7b837f"
+  },
+  "media": {
+    "full-run.mp4": {
+      "bytes": 8537229,
+      "sha256": "7cd32bd7b4ff36c14e6077511ac1a571fdfc1fc1e10683f4521c9f3d816b42aa"
+    },
+    "closeup.mp4": {
+      "bytes": 7229883,
+      "sha256": "56fe9469766afc9c2d1bfcfa3829766c63d19695949fb374bcbb9763c41327a5"
+    },
+    "parcels-overview.jpg": {
+      "bytes": 48814,
+      "sha256": "825432d64416810cb39fc683598a8296e7dcb70447cec101ebf1a092e632c3fc"
+    },
+    "parcels-collisions.jpg": {
+      "bytes": 74251,
+      "sha256": "88f89f6852b05744247027cf83f4b2a28b9cc409de1e483d58e2e57ddb04447c"
+    },
+    "parcel-finishes.jpg": {
+      "bytes": 144675,
+      "sha256": "33606218c25354a5fe13204d2f659be946810eb4b35d9b468afaa6716462c1f7"
+    },
+    "faucet-overview.jpg": {
+      "bytes": 87416,
+      "sha256": "1d872c505f98a59b86f85ad067f2f32366d8d069eb8b7ddbf6263d73c368d4ee"
+    },
+    "faucet-finishes.jpg": {
+      "bytes": 213918,
+      "sha256": "30b82d4a04d17be1670bee2fbfe6b76f5d06da5a019d09fac19bf37851fd191e"
+    },
+    "initial.jpg": {
+      "bytes": 101538,
+      "sha256": "3ca366eb4c602e141f9aa2aeaa7465c997a628d6967e215ec95eef74b66b7cb3"
+    },
+    "final.jpg": {
+      "bytes": 119990,
+      "sha256": "ee1ee563d92620f1a7e442a27fe5e3ff05cb7c288821795ab4e8a4dd0e81389f"
+    },
+    "final-collisions.jpg": {
+      "bytes": 116473,
+      "sha256": "102ee8caf31ab99f56a724bfdda6115a75f4cbf384ffc5a36e9b3fe630d902b5"
+    }
+  },
+  "integration_checks": {
+    "status": "passed",
+    "reviewer": "/root/task36_principle",
+    "integration_worktree": "/share/zhanghuanming-local/projects/RBench/outputs/worktrees/task36-pr61-20261026",
+    "base_pr_head": "54bae40daadf61a120a69be86c003f0b8549f9c7",
+    "scope": "Task36 source/config/docs/tests only. No merge or rebase of feat/Isaac; no git commit or push; no new native run. Root owns assets, media, index, publication.",
+    "production_changes": [
+      "Explicit FaucetLeakTask / MultiParcelLeakTask / prior DrainageTask dispatch, with boolean opt-ins",
+      "Final no-cup continuous faucet model/configuration; default and refined entry rescue both parcels before closing the physical lever",
+      "Shared LiquidTask adds default-True has_catch_vessel and guards only catch sampling / vessel visuals",
+      "Historical drainage files preserved as legacy*.yaml; 10 conflicting old task_design/task_optical aliases renamed exactly, preventing default faucet parameters mixing with drainage variants",
+      "Task36 section and task36 index row only in supply.md; other task descriptions retained"
+    ],
+    "shared_hook_review": {
+      "undo_three_edits_reproduces_pr_head_liquid_py_byte_exact": true,
+      "non_faucet_semantics": "All existing LiquidTask subclasses retain default True, so same cup sampling and visuals. Non-leak fill/dose branch unaffected. Model shared liquids.py unchanged.",
+      "upstream_preserved": [
+        "ProcessTask bond sampling",
+        "PartCollisionCommand and emissive visual support",
+        "Current package provenance/catalogue behavior",
+        "Current hinge side insertion and approach_offset_m opt-in APIs"
+      ],
+      "tests": "Existing full test_liquids plus drainage regressions pass; faucet tests prove old binary trajectories exact, continuous flow conservation, no-cup score/dwell and no hidden catch_id dependency."
+    },
+    "preserved_legacy_file_bytes": [
+      {
+        "original": "rbench/task/config/D-LEAK-02/task_design_braced.yaml",
+        "preserved": "rbench/task/config/D-LEAK-02/legacy_design_braced.yaml",
+        "sha256": "f7bc0401c28bc774567584c0096b9f406af1998cfca2c886d192148237fd7cc5",
+        "byte_identical": true
+      },
+      {
+        "original": "rbench/task/config/D-LEAK-02/task_design_legged.yaml",
+        "preserved": "rbench/task/config/D-LEAK-02/legacy_design_legged.yaml",
+        "sha256": "9c8c33b1727aa34e6d41cf4e12bd0107cf222da6f3a6804de28b7d25485c0d8e",
+        "byte_identical": true
+      },
+      {
+        "original": "rbench/task/config/D-LEAK-02/task_design_ribbed.yaml",
+        "preserved": "rbench/task/config/D-LEAK-02/legacy_design_ribbed.yaml",
+        "sha256": "afe5a2cdecc75c6d985310796f28bfaacdd8dfc25b5cf74326f3259c719a201d",
+        "byte_identical": true
+      },
+      {
+        "original": "rbench/task/config/D-LEAK-02/task_design_rimmed.yaml",
+        "preserved": "rbench/task/config/D-LEAK-02/legacy_design_rimmed.yaml",
+        "sha256": "5d396c378540c56e4d52012180be254efc0946489d012c06fa81ed6939131a1b",
+        "byte_identical": true
+      },
+      {
+        "original": "rbench/task/config/D-LEAK-02/task_design_round_feet.yaml",
+        "preserved": "rbench/task/config/D-LEAK-02/legacy_design_round_feet.yaml",
+        "sha256": "09f65f900591c3f18cce3b831e3ec9a905d9cc209306fb304697f17a0d8e4471",
+        "byte_identical": true
+      },
+      {
+        "original": "rbench/task/config/D-LEAK-02/task_optical_braced.yaml",
+        "preserved": "rbench/task/config/D-LEAK-02/legacy_optical_braced.yaml",
+        "sha256": "f7bc0401c28bc774567584c0096b9f406af1998cfca2c886d192148237fd7cc5",
+        "byte_identical": true
+      },
+      {
+        "original": "rbench/task/config/D-LEAK-02/task_optical_legged.yaml",
+        "preserved": "rbench/task/config/D-LEAK-02/legacy_optical_legged.yaml",
+        "sha256": "9c8c33b1727aa34e6d41cf4e12bd0107cf222da6f3a6804de28b7d25485c0d8e",
+        "byte_identical": true
+      },
+      {
+        "original": "rbench/task/config/D-LEAK-02/task_optical_ribbed.yaml",
+        "preserved": "rbench/task/config/D-LEAK-02/legacy_optical_ribbed.yaml",
+        "sha256": "afe5a2cdecc75c6d985310796f28bfaacdd8dfc25b5cf74326f3259c719a201d",
+        "byte_identical": true
+      },
+      {
+        "original": "rbench/task/config/D-LEAK-02/task_optical_rimmed.yaml",
+        "preserved": "rbench/task/config/D-LEAK-02/legacy_optical_rimmed.yaml",
+        "sha256": "5d396c378540c56e4d52012180be254efc0946489d012c06fa81ed6939131a1b",
+        "byte_identical": true
+      },
+      {
+        "original": "rbench/task/config/D-LEAK-02/task_optical_round_feet.yaml",
+        "preserved": "rbench/task/config/D-LEAK-02/legacy_optical_round_feet.yaml",
+        "sha256": "09f65f900591c3f18cce3b831e3ec9a905d9cc209306fb304697f17a0d8e4471",
+        "byte_identical": true
+      }
+    ],
+    "source_copy_verification": [
+      {
+        "path": "rbench/task/tasks/faucet_leak.py",
+        "byte_identical_to_source": false,
+        "source_sha256": "d0ce30f866d983ee51fcff8915bbc1e35cd71e720e06608d40acd9374fe3411d",
+        "integration_sha256": "325c892b351e7eea03b050e375926e75a97bba117ee501d58d2721d26f8a7f5e",
+        "executable_ast_identical": true,
+        "reason": "Ruff formatting only: blank line before property and wrapped boolean return."
+      },
+      {
+        "path": "rbench/task/tasks/d_leak_02.py",
+        "byte_identical_to_source": true,
+        "source_sha256": "5fb57abfea448135092f9c328bb4a340bc81e0672882070b882884a7f0391bd7",
+        "integration_sha256": "5fb57abfea448135092f9c328bb4a340bc81e0672882070b882884a7f0391bd7"
+      },
+      {
+        "path": "rbench/task/config/D-LEAK-02/task.yaml",
+        "byte_identical_to_source": true,
+        "source_sha256": "e565cfe9ed9916617c4cd52f0c0b96962d6853b80b94813f88fb9e57a8d32d8c",
+        "integration_sha256": "e565cfe9ed9916617c4cd52f0c0b96962d6853b80b94813f88fb9e57a8d32d8c"
+      },
+      {
+        "path": "rbench/task/config/D-LEAK-02/task_refined.yaml",
+        "byte_identical_to_source": true,
+        "source_sha256": "e565cfe9ed9916617c4cd52f0c0b96962d6853b80b94813f88fb9e57a8d32d8c",
+        "integration_sha256": "e565cfe9ed9916617c4cd52f0c0b96962d6853b80b94813f88fb9e57a8d32d8c"
+      },
+      {
+        "path": "tests/test_faucet_leak.py",
+        "byte_identical_to_source": true,
+        "source_sha256": "4f4d4d8801fc4636cd2d16bc9bfce00d89de288f5c8d25ddc5b3d15d828668df",
+        "integration_sha256": "4f4d4d8801fc4636cd2d16bc9bfce00d89de288f5c8d25ddc5b3d15d828668df"
+      }
+    ],
+    "test_results": [
+      {
+        "file": "integration-core-tests.xml",
+        "suite": [
+          {
+            "name": "pytest",
+            "errors": "0",
+            "failures": "0",
+            "skipped": "0",
+            "tests": "155",
+            "time": "12.078",
+            "timestamp": "2026-10-26T23:11:57.542430+08:00",
+            "hostname": "eva12-zhanghuanming"
+          }
+        ]
+      },
+      {
+        "file": "integration-entry-tests.xml",
+        "suite": [
+          {
+            "name": "pytest",
+            "errors": "0",
+            "failures": "0",
+            "skipped": "0",
+            "tests": "34",
+            "time": "10.077",
+            "timestamp": "2026-10-26T23:13:38.555712+08:00",
+            "hostname": "eva12-zhanghuanming"
+          }
+        ]
+      },
+      {
+        "file": "integration-entry-alias-tests.xml",
+        "suite": [
+          {
+            "name": "pytest",
+            "errors": "0",
+            "failures": "0",
+            "skipped": "0",
+            "tests": "16",
+            "time": "6.995",
+            "timestamp": "2026-10-26T23:14:42.932115+08:00",
+            "hostname": "eva12-zhanghuanming"
+          }
+        ]
+      }
+    ],
+    "count_interpretation": "155 core + 34 entry/compatibility/old-contract cases = 189 distinct selected cases. Final 16 entry cases rerun after adding legacy alias equivalence checks overlap those 34; do not sum to205.",
+    "test_migration_rationale": {
+      "tests/test_workflow_redesign.py": "Drainage-specific physical/overflow/reset expectations now select legacy.yaml explicitly. No expected outcomes weakened.",
+      "tests/test_standard_tasks.py": "Historical D-LEAK-02 contract checks remain against byte-preserved legacy configuration. New default/refined route covered separately.",
+      "tests/test_assembly.py": "Existing blocker collision attachment regression still checks original drainage blocker through legacy config.",
+      "tests/test_faucet_entries.py": "New default/refined no-cup scene and rescue-first recipe, all12 legacy direct and alias routes, both preserved pushbutton configs.",
+      "tests/test_multi_parcel_leak.py": "Preserves two-target damage, support, catch, button and reset semantics."
+    },
+    "initial_failure_and_fix": "First entry run found mixed default/old task_* drainage fields, resolved by exact legacy migration. Two new test failures were fixture expectation omitting robot panda and were corrected; no production workaround. Final runs pass.",
+    "lint": "Changed task/test Python Ruff check and format pass; git diff --check passed.",
+    "native_evidence_boundary": {
+      "source_worktree": "/share/zhanghuanming-local/projects/RBench/outputs/worktrees/task36-faucet-20261026",
+      "run": "full-rescue-first-r1",
+      "first_original_success_s": 36.834,
+      "demonstration_end_s": 42.004,
+      "integration_native_rerun": false,
+      "statement": "Native operability evidence remains source-worktree evidence. This report establishes integrated CPU/configuration compatibility and preserved source files, not a new native integration episode or VLA result."
+    },
+    "remaining_root_scope": [
+      "Asset packaging/index and byte/dependency validation",
+      "Media provenance and PR text",
+      "Final full staged diff and publication checks"
+    ]
+  },
+  "integration_asset_validation": {
+    "usd_files_checked": 252,
+    "unresolved_dependencies": [],
+    "copied_asset_files": 1290,
+    "copied_asset_bytes": 51807563,
+    "faucet_combinations": 125,
+    "source_copy_hashes_verified": true
+  }
+}

@@ -1,0 +1,15 @@
+description: >
+  The workspace contains an empty cup, a dispenser with start and stop controls, and a fixed delivery tray.
+  The robot's objective is to leave the cup about four-fifths full of water after stopping the dispenser and allowing residual flow to end, then deliver it upright to the tray without spilling.
+
+instructions:
+  - Fill the cup about four-fifths full of water, stopping the dispenser early enough to allow for residual flow, then wait for the flow to end and deliver the cup upright to the tray without spilling.
+  - Add water to the cup until it will be about four-fifths full after residual flow ends, turn off the dispenser, and once the flow stops place the cup upright on the tray without spilling.
+  - Fill the drinking cup about four-fifths full, allowing for residual flow when stopping the dispenser, then wait until the flow ends and transfer the cup upright to the delivery tray without spilling.
+  - Dispense water into the cup, stop early enough to leave it about four-fifths full after residual flow ends, and once the flow stops move it upright to the tray without spilling.
+  - Fill the cup about four-fifths full of water, shut off the dispenser in time to account for residual flow, and after the flow stops set the cup upright on the delivery tray without spilling.
+  - Add water to the drinking cup, stop the dispenser early enough for residual flow to leave it about four-fifths full, then wait for the flow to stop and deliver it upright to the tray without spilling.
+  - Fill the cup about four-fifths full, accounting for residual flow when turning off the dispenser, and once the flow ends transfer the cup upright to the tray without spilling.
+  - Dispense water into the drinking cup, shut off the dispenser early enough to leave it about four-fifths full after residual flow, then wait for the flow to end and place it upright on the tray without spilling.
+  - Fill the cup about four-fifths full of water, allowing for residual flow when shutting off the dispenser, then wait for the flow to stop and carry the cup upright to the delivery tray without spilling.
+  - Add water to the cup, turn off the dispenser in time for residual flow to leave it about four-fifths full, and after the flow ends set the cup upright on the tray without spilling.

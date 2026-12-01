@@ -1,0 +1,16 @@
+# Task 19
+description: >
+  The workspace contains a leaning row of books including a yellow book, a table, and a
+  movable bookend. The robot's objective is to remove the yellow book and lay it flat on
+  the table while keeping the others upright.
+instructions:
+  - Remove the yellow book and lay it flat on the table while keeping the others upright.
+  - Lift the yellow book out and place it flat on the table, keeping the others upright.
+  - Extract the yellow book, then set it flat on the table while the others stay upright.
+  - Pull the yellow book free and lay it flat on the table, and the others stay upright.
+  - Take the yellow book and put it flat on the table while keeping the others upright.
+  - Slide the yellow book out, then place it flat on the table while keeping the rest upright.
+  - Grab the yellow book and lay it flat on the table, finishing with the others upright.
+  - Retrieve the yellow book, then put it flat on the table while the others remain upright.
+  - Get the yellow book out and set it flat on the table, keeping the others upright.
+  - Pick the yellow book and finally lay it flat on the table while the others stand upright.

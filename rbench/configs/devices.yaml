@@ -1,0 +1,11 @@
+# Shared device placement for ordinary runs and parallel device groups.
+# All GPU numbers follow the caller's CUDA_VISIBLE_DEVICES ordering.
+devices:
+  env: cpu
+  render: [0]
+  model: [0]
+# Use env: [0], render: [0], model: [1] for GPU physics/cameras and a separate expert GPU.
+# Each role list is assigned round-robin to independent groups.
+# Group count defaults to the env list length, or the render list length for CPU physics.
+# A direct run selects group 0; --device-group selects another configured group.
+# groups: 1

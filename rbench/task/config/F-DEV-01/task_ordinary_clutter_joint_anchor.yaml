@@ -1,0 +1,203 @@
+# Review-only expert route stabilization; task model and scoring inherit the default.
+expert:
+  steps:
+  - skill: grasp
+    object_id: work0
+    settings:
+      gripper_yaw_rad: 0.0
+      grasp_clearance_m: 0.0
+      transport_height_m: 1.08
+      retreat_height_m: 1.12
+      lifted_height_m: 0.95
+      approach_clearance_m: 0.14
+      keep_object_upright: true
+      align_held_object: true
+      placement_tolerance_m: 0.009
+      hold_release_pose: true
+      release_duration_s: 0.8
+      release_width_m: 0.08
+      gripper_closing_effort_n: 0.0
+      close_duration_s: 0.35
+      grasp_settle_s: 0.0
+      held_time_scale: 1.0
+      held_settle_error_rad: 0.008
+      placement_root_height_m: 0.051813273342944464
+      placement_contact_tolerance_m: 0.008
+      placement_clearance_m: 0.007
+      lift_offset_xy_m:
+      - 0
+      - 0.12
+      approach_tolerance_m: 0.006
+      grasp_tolerance_m: 0.005
+      pre_grasp_width_m: 0.08
+      grasp_orientation_wxyz:
+      - 0.017476982411552426
+      - 0.9998451448994933
+      - 0.0012503687351423775
+      - 0.0016424803555068971
+  - skill: place
+    object_id: work0
+    target_id: station
+    settings:
+      gripper_yaw_rad: 0.0
+      grasp_clearance_m: 0.0
+      transport_height_m: 0.97
+      retreat_height_m: 0.97
+      lifted_height_m: 0.95
+      approach_clearance_m: 0.14
+      keep_object_upright: true
+      align_held_object: true
+      placement_tolerance_m: 0.009
+      hold_release_pose: true
+      release_duration_s: 0.8
+      release_width_m: 0.08
+      gripper_closing_effort_n: 0.0
+      close_duration_s: 0.35
+      grasp_settle_s: 0.0
+      held_time_scale: 1.0
+      held_settle_error_rad: 0.008
+      placement_root_height_m: 0.051813273342944464
+      placement_contact_tolerance_m: 0.008
+      placement_clearance_m: 0.007
+      lift_offset_xy_m:
+      - 0
+      - 0.12
+      retreat_offset_xy_m:
+      - 0.11
+      - 0
+      placement_settle_s: 0.4
+      release_retract_m: 0.025
+      approach_tolerance_m: 0.006
+      grasp_tolerance_m: 0.005
+      pre_grasp_width_m: 0.08
+  - skill: move
+    position_m:
+    - -0.27
+    - -0.15
+    - 1.22
+    grip: 1
+  - skill: press
+    target_id: button0
+    settings:
+      approach_height_m: 1.3
+      retreat_height_m: 1.3
+    until:
+      field: process.on
+      equals: true
+  - skill: wait
+    target_id: button1
+    height_m: 1.3
+    grip: -1
+    condition:
+      name: fill_stop
+      lead_ml: 12.0
+  - skill: press
+    target_id: button1
+    settings:
+      approach_height_m: 1.3
+      retreat_height_m: 1.3
+    until:
+      field: process.on
+      equals: false
+  - skill: wait
+    condition:
+      field: process.flow_ml_s
+      max: 0.0
+  - skill: move
+    goal:
+      joint_names:
+      - panda_joint1
+      - panda_joint2
+      - panda_joint3
+      - panda_joint4
+      - panda_joint5
+      - panda_joint6
+      - panda_joint7
+      positions_rad:
+      - -1.8192882537841797
+      - 0.5883079767227173
+      - 0.7640075087547302
+      - -2.2387783527374268
+      - -0.81317138671875
+      - 2.5680689811706543
+      - 0.34861668944358826
+    grip: 1
+    timeout_s: 30
+  - skill: grasp
+    object_id: work0
+    settings:
+      gripper_yaw_rad: 0.0
+      grasp_clearance_m: 0.0
+      transport_height_m: 0.97
+      retreat_height_m: 1.12
+      lifted_height_m: 0.9
+      approach_clearance_m: 0.096
+      keep_object_upright: true
+      align_held_object: true
+      placement_tolerance_m: 0.009
+      hold_release_pose: true
+      release_duration_s: 0.8
+      release_width_m: 0.08
+      gripper_closing_effort_n: 0.0
+      close_duration_s: 0.35
+      grasp_settle_s: 0.0
+      held_time_scale: 1.0
+      held_settle_error_rad: 0.008
+      placement_root_height_m: 0.051813273342944464
+      placement_contact_tolerance_m: 0.008
+      placement_clearance_m: 0.007
+      lift_offset_xy_m:
+      - 0
+      - 0.18
+      approach_tolerance_m: 0.006
+      grasp_tolerance_m: 0.005
+      pre_grasp_width_m: 0.08
+      grasp_orientation_wxyz:
+      - 0.017476982411552426
+      - 0.9998451448994933
+      - 0.0012503687351423775
+      - 0.0016424803555068971
+  - skill: place
+    object_id: work0
+    target_id: dest0
+    settings:
+      gripper_yaw_rad: 0.0
+      grasp_clearance_m: 0.0
+      transport_height_m: 1.08
+      retreat_height_m: 1.12
+      lifted_height_m: 0.95
+      approach_clearance_m: 0.14
+      keep_object_upright: true
+      align_held_object: true
+      placement_tolerance_m: 0.009
+      hold_release_pose: true
+      release_duration_s: 0.8
+      release_width_m: 0.08
+      gripper_closing_effort_n: 0.0
+      close_duration_s: 0.35
+      grasp_settle_s: 0.0
+      held_time_scale: 1.0
+      held_settle_error_rad: 0.008
+      placement_root_height_m: 0.051813273342944464
+      placement_contact_tolerance_m: 0.008
+      placement_clearance_m: 0.007
+      lift_offset_xy_m:
+      - 0
+      - 0.12
+      placement_prediction_limit_s: 0.4
+      placement_settle_s: 0.6
+      approach_tolerance_m: 0.006
+      grasp_tolerance_m: 0.005
+      pre_grasp_width_m: 0.08
+  - skill: move
+    position_m:
+    - -0.12
+    - 0.12
+    - 1.22
+    grip: 1
+  - skill: wait
+    condition:
+      name: work_delivered
+      index: 0
+      dwell_s: 0.5
+    timeout_s: 8.0

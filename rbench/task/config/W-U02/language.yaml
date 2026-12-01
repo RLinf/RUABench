@@ -1,0 +1,18 @@
+description: >
+  The workspace contains three bowls of different sizes on a conveyor, other objects, and a tray on
+  the worktable.
+  The robot's objective is to collect the three bowls and nest them by size in the tray, with the
+  largest on the bottom.
+
+
+instructions:
+  - Collect the three bowls from the conveyor and nest them by size in the tray on the worktable with the largest on the bottom.
+  - Take the three moving bowls and stack them inside one another by size in the tray on the worktable with the largest at the bottom.
+  - Collect the three conveyor bowls and set them inside one another by size in the tray on the worktable with the largest on the bottom.
+  - Retrieve the three bowls from the moving belt and nest them by size in the tray on the worktable with the largest at the bottom.
+  - Collect the three bowls from the belt and stack them in the tray on the worktable so each smaller bowl fits inside the next larger one, with the largest on the bottom.
+  - Take the three moving bowls and set them inside one another by size in the tray on the worktable with the largest at the bottom.
+  - Pick up the three conveyor bowls and nest them by size in the tray on the worktable with the largest on the bottom.
+  - Take the three bowls from the running belt and place them inside one another by size in the tray on the worktable with the largest at the bottom.
+  - Retrieve the three moving bowls and stack them inside each other by size in the tray on the worktable with the largest on the bottom.
+  - Collect the three bowls from the belt and put them inside one another by size in the tray on the worktable with the largest at the bottom.

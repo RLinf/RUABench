@@ -1,0 +1,77 @@
+# Proposed destination rbench/task/config/shared; no task has been edited.
+placement:
+  table_bounds_xy_m:
+  - - -0.4
+    - -0.6
+  - - 0.4
+    - 0.6
+  edge_clearance_m: 0.08
+  minimum_gap_m: 0.02
+table_colliders:
+- /World/Workcell/TableSupport
+- /World/Workcell/table_slab/root/slab_collision
+assets:
+- name: computer_mouse_robodojo_00006
+  category: office
+  asset: ../../../../assets/models/objects/computer_mouse/variants/robodojo_00006/v1/parameters.yaml
+  bounds_m:
+  - - -0.05575298623934139
+    - -0.03074240638393649
+    - -7.662514155662437e-05
+  - - 0.05581412779989434
+    - 0.030743876948890855
+    - 0.03687937750841187
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: action_camera_robodojo_00000
+  category: office
+  asset: ../../../../assets/models/objects/action_camera/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.03255461775179383
+    - -0.017707708987549784
+    - -8.211636537178157e-06
+  - - 0.032537357215133234
+    - 0.017712950307520677
+    - 0.046335430221086785
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: toy_car_robodojo_00000
+  category: toy
+  asset: ../../../../assets/models/objects/toy_car/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.03759479668230895
+    - -0.022982432655244238
+    - 0.0
+  - - 0.03759492592347791
+    - 0.022972980607759746
+    - 0.04267200082540512
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: incubation_vial_round_molded_polymer_graphite
+  category: laboratory
+  asset: ../../../../assets/models/containers/incubation_vial/variants/round_molded_polymer_graphite/v1/parameters.yaml
+  bounds_m:
+  - - -0.01899999938905239
+    - -0.01899999938905239
+    - -0.02999999971687794
+  - - 0.020100000023748725
+    - 0.01899999938905239
+    - 0.03600000005215406
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0

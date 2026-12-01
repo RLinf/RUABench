@@ -1,0 +1,2147 @@
+task_id: F-DEV-01
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+parameters:
+  required_dwell_s: 0.5
+  process_kind: fill
+  work_ids:
+  - work0
+  destination_ids:
+  - dest0
+  source_ids:
+  - home
+  button_ids:
+  - button0
+  - button1
+  variant: 1
+  process_rate: 1
+  lid_id: lid
+  parking_id: park
+  visual_hz: 25
+  flow_origin_m:
+  - -0.255
+  - -0.45
+  - 1.214
+  station_id: station
+  catch_id: catch
+  catchsite_id: catchsite
+  delivery_scoring:
+    # Measured USD rim opening; metadata grasp regions are not cavity bounds.
+    receiver_half_size_m: [0.0952, 0.0952]
+    receiver_floor_m: 0.008
+    # Measured inner wall/rim sections. Above the open rim no wall exists.
+    receiver_sections:
+    - {min_z_m: 0.0064, max_z_m: 0.0984, half_size_m: [0.0976, 0.0976]}
+    - {min_z_m: 0.0984, max_z_m: 0.1064, half_size_m: [0.0952, 0.0952]}
+  water_dispenser:
+    flow_ml_s: 9.6
+    supply_ml: 288.0
+    target_ml: 200.0
+    minimum_ml: 176.0
+    maximum_ml: 208.0
+    overflow_ml: 240.0
+    stop_tail_s: 0.5
+randomization:
+  pickup_jitter_m: [0, 0]
+  dispenser_translation_xy_m: [0.01, 0.015]
+  cup_translation_xy_m: [0.02, 0.02]
+  receiver_translation_xy_m: [0.02, 0.02]
+  # Main camera: negative world Y is image-left; positive Y is image-right.
+  # Right side turns the whole device so its column stays away from the robot.
+  # Small independent orientation jitter is drawn after the position choices.
+  dispenser_yaw_jitter_rad: 0.08726646259971647
+  dispenser_layouts:
+  - name: camera_left
+    station_xy_m: [-0.235, -0.45]
+    receiver_xy_m: [-0.18, 0.2]
+  - name: camera_right
+    station_xy_m: [-0.255, 0.40]
+    yaw_rad: 2.6179938779914944
+    cup_transfer_height_m: 0.962
+    receiver_xy_m: [-0.18, -0.25]
+  # Chosen independently of the dispenser side; the mat follows the cup.
+  cup_positions_xy_m: [[0.12, -0.2], [0.12, 0.0]]
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    support_height_m: 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: dest0
+  role: container
+  position:
+  - -0.18
+  - 0.2
+  - 0.801
+  prim_path: /World/Task_dest0
+  asset: ../../../../assets/models/containers/receptacle/variants/ribbed_tote_molded_polymer_ivory/v1/parameters.yaml
+  parameters:
+    support_height_m: 0.008
+- entity_id: home
+  role: static
+  position:
+  - 0.12
+  - 0.2
+  - 0.805
+  prim_path: /World/Task_home
+  asset: ../../../../assets/models/furniture/contact_support_mat/variants/quilted_pad_fine_rubber_ivory/v1/parameters.yaml
+- entity_id: station
+  role: container
+  position:
+  - -0.255
+  - -0.45
+  - 0.8
+  prim_path: /World/Task_station
+  asset: ../../../../assets/models/furniture/water_dispenser/variants/d4_side_molded_polymer_white/v4/parameters.yaml
+  parameters:
+    usd_path: ../../../../assets/models/furniture/water_dispenser/variants/task8_covered_controls/v1/asset.usda
+    initial_subtree_poses:
+    - paths: [shell_control_leg]
+      translation_m: [0.105, 0, 0]
+      yaw_rad: 0
+- entity_id: work0
+  role: movable
+  position:
+  - 0.12
+  - 0.2
+  - 0.8618132733429446
+  prim_path: /World/Task_work0
+  asset: ../../../../assets/models/containers/transfer_beaker/variants/200ml_tall_plain_clear_white/v1/parameters.yaml
+  parameters:
+    support_contacts:
+    - home
+    - station
+    - dest0
+    solver_position_iteration_count: 64
+    solver_velocity_iteration_count: 16
+    robot_contact: true
+    collider_contacts: true
+- entity_id: flow_display
+  role: static
+  position:
+  - 0
+  - 0
+  - 0
+  prim_path: /World/Task_flow_display
+  asset: ../../../../assets/models/furniture/compound/parameters/compound_flow_display_5.yaml
+  parameters:
+    usd_path: ../../../../assets/models/furniture/compound/variants/flow_display_0071/v1/asset.usd
+- entity_id: button0
+  kind: slider
+  role: mechanism
+  position:
+  - -0.43
+  - -0.37
+  - 0.99
+  prim_path: /World/Task_button0
+  asset: ../../../../assets/models/mechanisms/pushbutton/variants/square_molded_polymer_green/v1/parameters.yaml
+- entity_id: button1
+  kind: slider
+  role: mechanism
+  position:
+  - -0.43
+  - -0.26
+  - 0.99
+  prim_path: /World/Task_button1
+  asset: ../../../../assets/models/mechanisms/pushbutton/variants/square_molded_polymer_red/v1/parameters.yaml
+expert:
+  steps:
+  - skill: grasp
+    object_id: work0
+    settings:
+      gripper_yaw_rad: 0.0
+      grasp_clearance_m: 0.0
+      transport_height_m: 1.08
+      retreat_height_m: 1.12
+      lifted_height_m: 0.95
+      approach_clearance_m: 0.14
+      descent_linear_axis: z
+      keep_object_upright: true
+      align_held_object: true
+      placement_tolerance_m: 0.009
+      hold_release_pose: true
+      release_duration_s: 0.8
+      release_width_m: 0.08
+      gripper_closing_effort_n: 0.0
+      close_duration_s: 0.35
+      grasp_settle_s: 0.0
+      held_time_scale: 1.0
+      held_settle_error_rad: 0.008
+      placement_root_height_m: 0.051813273342944464
+      placement_contact_tolerance_m: 0.008
+      placement_clearance_m: 0.007
+      lift_offset_xy_m:
+      - 0
+      - 0.12
+      approach_tolerance_m: 0.006
+      grasp_tolerance_m: 0.005
+      pre_grasp_width_m: 0.08
+      grasp_orientation_wxyz: &id001
+      - 0.017476982411552426
+      - 0.9998451448994933
+      - 0.0012503687351423775
+      - 0.0016424803555068971
+  # Crossing into the right workspace first uses the clear central high area.
+  - repeat:
+      selector: dispenser_crossing_entry
+      steps:
+      - skill: move_object
+        object_id: work0
+        target_id: home
+        offset_m: [-0.22, 0, 0]
+        height_m: 1.278
+        until:
+          name: cup_at_station_entry
+          target_id: home
+          offset_m: [-0.22, 0, 0]
+          height_m: 1.278
+          tolerance_m: 0.008
+        orientation_path_tolerance_rad: 0.08
+        time_scale: 2.0
+        tolerance_m: 0.008
+  # Clear the dispenser before lowering the empty cup along its open side.
+  - skill: move_object
+    object_id: work0
+    position_m: &cup_entry_high [-0.105, -0.447, 1.278]
+    until:
+      name: cup_at_station_entry
+      position_m: *cup_entry_high
+      tolerance_m: 0.008
+    orientation_path_tolerance_rad: 0.08
+    time_scale: 2.0
+    tolerance_m: 0.008
+  - skill: move_object
+    object_id: work0
+    position_m: &cup_entry_low [-0.105, -0.447, 0.898]
+    linear_axis: z
+    until:
+      name: cup_at_station_entry
+      position_m: *cup_entry_low
+      tolerance_m: 0.008
+    orientation_path_tolerance_rad: 0.08
+    time_scale: 2.0
+    tolerance_m: 0.008
+  - skill: place
+    object_id: work0
+    target_id: station
+    settings:
+      gripper_yaw_rad: 0.0
+      grasp_clearance_m: 0.0
+      transport_height_m: 0.97
+      retreat_height_m: 0.97
+      lifted_height_m: 0.95
+      approach_clearance_m: 0.14
+      keep_object_upright: true
+      align_held_object: true
+      placement_tolerance_m: 0.009
+      hold_release_pose: true
+      release_duration_s: 0.8
+      release_width_m: 0.08
+      gripper_closing_effort_n: 0.0
+      close_duration_s: 0.35
+      grasp_settle_s: 0.0
+      held_time_scale: 1.0
+      held_settle_error_rad: 0.008
+      placement_root_height_m: 0.051813273342944464
+      placement_contact_tolerance_m: 0.008
+      placement_clearance_m: 0.007
+      lift_offset_xy_m: &id002
+      - 0
+      - 0.12
+      retreat_offset_xy_m:
+      - 0.11
+      - 0
+      placement_settle_s: 0.4
+      release_retract_m: 0.025
+      approach_tolerance_m: 0.006
+      grasp_tolerance_m: 0.005
+      pre_grasp_width_m: 0.08
+  - skill: move
+    position_m:
+    - -0.255
+    - -0.15
+    - 1.22
+    grip: 1
+  - skill: press
+    target_id: button0
+    settings:
+      approach_height_m: 1.3
+      retreat_height_m: 1.3
+    until:
+      field: process.on
+      equals: true
+  - skill: wait
+    target_id: button1
+    height_m: 1.3
+    grip: -1
+    condition:
+      name: fill_stop
+      lead_ml: 12.0
+  - skill: press
+    target_id: button1
+    settings:
+      approach_height_m: 1.3
+      retreat_height_m: 1.3
+    until:
+      field: process.on
+      equals: false
+  - skill: wait
+    condition:
+      field: process.flow_ml_s
+      max: 0.0
+  - skill: move
+    position_m: [-0.105, -0.447, 1.342]
+    orientation_wxyz: *id001
+    grip: 1
+    tolerance_m: 0.006
+  - skill: move
+    position_m: [-0.105, -0.447, 0.97]
+    linear_axis: z
+    orientation_wxyz: *id001
+    grip: 1
+    tolerance_m: 0.003
+  - skill: move
+    position_m: [-0.105, -0.447, 0.96]
+    orientation_wxyz: *id001
+    linear_axis: z
+    grip: 1
+    tolerance_m: 0.003
+  - skill: move
+    target_id: work0
+    height_m: 0.96
+    orientation_wxyz: *id001
+    grip: 1
+    tolerance_m: 0.003
+  - skill: grasp
+    object_id: work0
+    support_id: station
+    settings:
+      gripper_yaw_rad: 0.0
+      grasp_clearance_m: 0.0
+      transport_height_m: 0.97
+      retreat_height_m: 1.12
+      lifted_height_m: 0.9
+      approach_clearance_m: 0.09
+      descent_linear_axis: z
+      keep_object_upright: true
+      align_held_object: true
+      placement_tolerance_m: 0.009
+      hold_release_pose: true
+      release_duration_s: 0.8
+      release_width_m: 0.08
+      gripper_closing_effort_n: 0.0
+      close_duration_s: 0.35
+      grasp_settle_s: 0.0
+      held_time_scale: 1.0
+      held_settle_error_rad: 0.008
+      placement_root_height_m: 0.051813273342944464
+      placement_contact_tolerance_m: 0.008
+      placement_clearance_m: 0.007
+      lift_offset_xy_m:
+      - 0
+      - 0.18
+      approach_tolerance_m: 0.006
+      grasp_tolerance_m: 0.005
+      pre_grasp_width_m: 0.08
+      grasp_orientation_wxyz: *id001
+  - skill: place
+    object_id: work0
+    target_id: dest0
+    settings:
+      gripper_yaw_rad: 0.0
+      grasp_clearance_m: 0.0
+      transport_height_m: 1.08
+      retreat_height_m: 1.12
+      lifted_height_m: 0.95
+      approach_clearance_m: 0.14
+      keep_object_upright: true
+      align_held_object: true
+      placement_tolerance_m: 0.009
+      hold_release_pose: true
+      release_duration_s: 0.8
+      release_width_m: 0.08
+      gripper_closing_effort_n: 0.0
+      close_duration_s: 0.35
+      grasp_settle_s: 0.0
+      held_time_scale: 1.0
+      held_settle_error_rad: 0.008
+      placement_root_height_m: 0.051813273342944464
+      placement_contact_tolerance_m: 0.008
+      placement_clearance_m: 0.007
+      lift_offset_xy_m: *id002
+      placement_prediction_limit_s: 0.4
+      placement_settle_s: 0.6
+      approach_tolerance_m: 0.006
+      grasp_tolerance_m: 0.005
+      pre_grasp_width_m: 0.08
+  - skill: move
+    target_id: dest0
+    offset_m: [0.06, -0.08, 0]
+    height_m: 1.22
+    grip: 1
+  - skill: wait
+    condition:
+      name: work_delivered
+      index: 0
+      dwell_s: 0.5
+    timeout_s: 8.0
+overrides:
+  scene:
+    kind: home
+  rendering:
+    appearance:
+      enabled: true
+      independent_rng: true
+    background:
+      random: false
+    settings:
+      carb_settings:
+        /rtx/translucency/worldEps: 0.0001
+  runtime:
+    max_env_steps: 18000
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+    physx:
+      min_velocity_iteration_count: 2
+      enable_external_forces_every_iteration: true
+  robot:
+    motion:
+      attachment_spheres: 2304
+      goal_timeout_s: 180
+      trajectory_iterations: 25
+      startup_timeout_s: 900
+      ik_seeds: 8
+      trajectory_seeds: 2
+      compact_attachment_cover: true
+variants:
+  continuous_legacy:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    parameters:
+      delivery_scoring: null
+      required_dwell_s: 0.5
+      process_kind: fill
+      work_ids:
+      - work0
+      destination_ids:
+      - dest0
+      source_ids: []
+      button_ids: []
+      variant: 1
+      process_rate: 1
+      lid_id: lid
+      parking_id: park
+      visual_hz: 25
+      flow_origin_m:
+      - 0.08
+      - -0.22
+      - 1.379
+      station_id: station
+      catch_id: catch
+      catchsite_id: catchsite
+      water_dispenser: null
+    entities:
+    - entity_id: dest0
+      role: container
+      position:
+      - -0.22
+      - -0.04
+      - 0.81
+      prim_path: /World/Task_dest0
+      asset: ../../../../assets/models/containers/open_box/parameters/open_box_box_a.yaml
+      parameters:
+        usd_path: ../../../../assets/models/containers/open_box/variants/box_a_0007/v1/asset.usd
+        half_size:
+        - 0.067
+        - 0.067
+    - entity_id: process_pad
+      role: static
+      position:
+      - 0.08
+      - -0.22
+      - 0.8005
+      prim_path: /World/Task_process_pad
+      asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_process_pad.yaml
+      parameters:
+        usd_path: ../../../../assets/models/furniture/cuboid/variants/process_pad_0066/v1/asset.usd
+        half_size:
+        - 0.06
+        - 0.06
+        - 0.001
+    - entity_id: work0
+      role: movable
+      position:
+      - 0.08
+      - -0.22
+      - 0.821
+      prim_path: /World/Task_work0
+      asset: ../../../../assets/models/objects/compound/parameters/compound_work0_4.yaml
+      parameters:
+        usd_path: ../../../../assets/models/objects/compound/variants/work0_0067/v1/asset.usd
+        half_size:
+        - 0.02
+        - 0.02
+        - 0.02
+        mass_kg: 0.07
+    - entity_id: column
+      role: static
+      position:
+      - 0.22
+      - -0.22
+      - 1.12
+      prim_path: /World/Task_column
+      asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_column.yaml
+      parameters:
+        usd_path: ../../../../assets/models/furniture/cuboid/variants/column_0068/v1/asset.usd
+        half_size:
+        - 0.015
+        - 0.025
+        - 0.32
+    - entity_id: arm
+      role: static
+      position:
+      - 0.15
+      - -0.22
+      - 1.43
+      prim_path: /World/Task_arm
+      asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_arm.yaml
+      parameters:
+        usd_path: ../../../../assets/models/furniture/cuboid/variants/arm_0069/v1/asset.usd
+        half_size:
+        - 0.07
+        - 0.015
+        - 0.015
+    - entity_id: nozzle
+      role: static
+      position:
+      - 0.08
+      - -0.22
+      - 1.405
+      prim_path: /World/Task_nozzle
+      asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_nozzle_2.yaml
+      parameters:
+        usd_path: ../../../../assets/models/furniture/cuboid/variants/nozzle_0070/v1/asset.usd
+        half_size:
+        - 0.008
+        - 0.008
+        - 0.025
+    - entity_id: flow_display
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_flow_display
+      asset: ../../../../assets/models/furniture/compound/parameters/compound_flow_display_5.yaml
+      parameters:
+        usd_path: ../../../../assets/models/furniture/compound/variants/flow_display_0071/v1/asset.usd
+        half_size:
+        - 0.01
+        - 0.01
+        - 0.01
+    expert:
+      steps:
+      - repeat:
+          selector: workpieces
+          steps:
+          - skill: wait
+            condition:
+              name: work_value
+              index: $index
+              metric: volume
+              min: 22.8
+          - skill: grasp
+            object_id: $object_id
+            settings:
+              transport_height_m: 1.1
+              retreat_height_m: 1.1
+              approach_clearance_m: 0.18
+              keep_object_upright: true
+              align_held_object: true
+              placement_tolerance_m: 0.008
+          - skill: place
+            object_id: $object_id
+            target_id: $target_id
+            settings:
+              transport_height_m: 1.1
+              retreat_height_m: 1.1
+              approach_clearance_m: 0.18
+              keep_object_upright: true
+              align_held_object: true
+              placement_tolerance_m: 0.008
+      - skill: move
+        position_m:
+        - -0.08
+        - -0.32
+        - 1.12
+        grip: 1
+    overrides:
+      rendering:
+        appearance:
+          enabled: true
+        background:
+          random: false
+        settings:
+          carb_settings:
+            /rtx/translucency/worldEps: 0.0001
+      simulation:
+        contact_sensor: true
+        profile_timing: true
+        physx:
+          min_velocity_iteration_count: 0
+          enable_external_forces_every_iteration: true
+      robot:
+        motion:
+          attachment_spheres: 2048
+          goal_timeout_s: 180
+          trajectory_iterations: 25
+          startup_timeout_s: 120.0
+          ik_seeds: 12
+          trajectory_seeds: 2
+          compact_attachment_cover: false
+  dispenser_d1_box:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: dest0
+      role: container
+      position:
+      - -0.18
+      - 0.2
+      - 0.801
+      prim_path: /World/Task_dest0
+      asset: ../../../../assets/models/containers/receptacle/variants/wire_basket_molded_polymer_ivory/v1/parameters.yaml
+      parameters:
+        support_height_m: 0.008
+    - entity_id: home
+      role: static
+      position:
+      - 0.12
+      - 0.2
+      - 0.805
+      prim_path: /World/Task_home
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_ivory/v1/parameters.yaml
+    - entity_id: station
+      role: container
+      position:
+      - 0.08
+      - -0.22
+      - 0.8
+      prim_path: /World/Task_station
+      asset: ../../../../assets/models/furniture/water_dispenser/variants/d1_box_molded_polymer_white/v5/parameters.yaml
+    - entity_id: work0
+      role: movable
+      position:
+      - 0.12
+      - 0.2
+      - 0.8325421433877895
+      prim_path: /World/Task_work0
+      asset: ../../../../assets/models/containers/transfer_beaker/variants/25ml_low_spout_clear_white/v4/parameters.yaml
+      parameters:
+        support_contacts:
+        - home
+        - station
+        - dest0
+    - entity_id: flow_display
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_flow_display
+      asset: ../../../../assets/models/furniture/compound/parameters/compound_flow_display_5.yaml
+      parameters:
+        usd_path: ../../../../assets/models/furniture/compound/variants/flow_display_0071/v1/asset.usd
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.14
+      - 0.99
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_green/v1/parameters.yaml
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.03
+      - 0.99
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_red/v1/parameters.yaml
+    expert:
+      steps:
+      - skill: grasp
+        object_id: work0
+        settings:
+          transport_height_m: 1.02
+          retreat_height_m: 1.04
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.08
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m:
+          - -0.1
+          - 0.06
+      - skill: move
+        object_id: work0
+        goal:
+          joint_names:
+          - panda_joint1
+          - panda_joint2
+          - panda_joint3
+          - panda_joint4
+          - panda_joint5
+          - panda_joint6
+          - panda_joint7
+          positions_rad:
+          - 0.33045031019074067
+          - 1.1198431377686877
+          - -0.8
+          - -1.574293062986749
+          - 0.9774440010286347
+          - 2.2506538292701466
+          - -0.8439846935386635
+      - skill: place
+        object_id: work0
+        target_id: station
+        settings:
+          transport_height_m: 0.9
+          retreat_height_m: 0.95
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.08
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m:
+          - -0.1
+          - 0.06
+          placement_root_height_m: 0.02254214338778951
+          placement_contact_tolerance_m: 0.008
+          placement_clearance_m: 0.007
+          release_duration_s: 0.8
+          release_retract_m: 0.04
+          retreat_offset_xy_m:
+          - 0.0
+          - 0.18
+          placement_yaw_rad: 0.7853981633974483
+      - skill: move
+        position_m:
+        - 0.08
+        - -0.04
+        - 0.95
+        keep_orientation: true
+        grip: 1
+      - skill: press
+        target_id: button0
+        settings:
+          approach_height_m: 1.25
+          retreat_height_m: 1.25
+        until:
+          field: process.on
+          equals: true
+      - skill: wait
+        target_id: button1
+        height_m: 1.25
+        grip: -1
+        condition:
+          name: fill_stop
+          lead_ml: 1.5
+      - skill: press
+        target_id: button1
+        settings:
+          approach_height_m: 1.25
+          retreat_height_m: 1.25
+        until:
+          field: process.on
+          equals: false
+      - skill: wait
+        condition:
+          field: process.flow_ml_s
+          max: 0.0
+      - skill: grasp
+        object_id: work0
+        settings:
+          transport_height_m: 0.91
+          retreat_height_m: 1.04
+          lifted_height_m: 0.85
+          approach_clearance_m: 0.05
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m:
+          - 0.0
+          - 0.18
+          gripper_yaw_rad: 0.7853981633974483
+          pre_grasp_waypoints_m:
+          - - 0.08
+            - -0.04
+            - 0.9
+      - skill: place
+        object_id: work0
+        target_id: dest0
+        settings:
+          transport_height_m: 1.02
+          retreat_height_m: 1.04
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.08
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m:
+          - -0.1
+          - 0.06
+          placement_root_height_m: 0.02254214338778951
+          placement_contact_tolerance_m: 0.008
+          placement_clearance_m: 0.007
+          placement_yaw_rad: 0.7853981633974483
+          release_duration_s: 0.8
+      - skill: move
+        position_m:
+        - -0.12
+        - 0.12
+        - 1.12
+        grip: 1
+    parameters:
+      delivery_scoring: null
+      required_dwell_s: 0.5
+      process_kind: fill
+      work_ids:
+      - work0
+      destination_ids:
+      - dest0
+      source_ids:
+      - home
+      button_ids:
+      - button0
+      - button1
+      variant: 1
+      process_rate: 1
+      lid_id: lid
+      parking_id: park
+      visual_hz: 25
+      flow_origin_m:
+      - 0.08
+      - -0.22
+      - 1.214
+      station_id: station
+      catch_id: catch
+      catchsite_id: catchsite
+      water_dispenser:
+        flow_ml_s: 1.2
+        supply_ml: 36.0
+        target_ml: 25.0
+        minimum_ml: 22.0
+        maximum_ml: 26.0
+        overflow_ml: 30.0
+        stop_tail_s: 0.5
+    overrides:
+      rendering:
+        appearance:
+          enabled: true
+        background:
+          random: false
+        settings:
+          carb_settings:
+            /rtx/translucency/worldEps: 0.0001
+      simulation:
+        contact_sensor: true
+        profile_timing: true
+        physx:
+          min_velocity_iteration_count: 0
+          enable_external_forces_every_iteration: true
+      robot:
+        motion:
+          attachment_spheres: 2048
+          goal_timeout_s: 180
+          trajectory_iterations: 25
+          startup_timeout_s: 120.0
+          ik_seeds: 12
+          trajectory_seeds: 2
+          compact_attachment_cover: false
+  dispenser_d2_arch:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: dest0
+      role: container
+      position:
+      - -0.18
+      - 0.2
+      - 0.801
+      prim_path: /World/Task_dest0
+      asset: ../../../../assets/models/containers/receptacle/variants/perforated_bin_molded_polymer_ivory/v1/parameters.yaml
+      parameters:
+        support_height_m: 0.008
+    - entity_id: home
+      role: static
+      position:
+      - 0.12
+      - 0.2
+      - 0.805
+      prim_path: /World/Task_home
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/grid_pad_fine_rubber_ivory/v1/parameters.yaml
+    - entity_id: station
+      role: container
+      position:
+      - 0.08
+      - -0.22
+      - 0.8
+      prim_path: /World/Task_station
+      asset: ../../../../assets/models/furniture/water_dispenser/variants/d2_arch_molded_polymer_white/v4/parameters.yaml
+    - entity_id: work0
+      role: movable
+      position:
+      - 0.12
+      - 0.2
+      - 0.8325421433877895
+      prim_path: /World/Task_work0
+      asset: ../../../../assets/models/containers/transfer_beaker/variants/25ml_low_plain_clear_white/v4/parameters.yaml
+      parameters:
+        support_contacts:
+        - home
+        - station
+        - dest0
+    - entity_id: flow_display
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_flow_display
+      asset: ../../../../assets/models/furniture/compound/parameters/compound_flow_display_5.yaml
+      parameters:
+        usd_path: ../../../../assets/models/furniture/compound/variants/flow_display_0071/v1/asset.usd
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.14
+      - 0.99
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_raised_molded_polymer_green/v1/parameters.yaml
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.03
+      - 0.99
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_raised_molded_polymer_red/v1/parameters.yaml
+    expert:
+      steps:
+      - skill: grasp
+        object_id: work0
+        settings:
+          transport_height_m: 1.02
+          retreat_height_m: 1.04
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.08
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m:
+          - -0.1
+          - 0.06
+      - skill: place
+        object_id: work0
+        target_id: station
+        settings:
+          transport_height_m: 0.94
+          retreat_height_m: 0.95
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.08
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m:
+          - -0.1
+          - 0.06
+          placement_root_height_m: 0.02254214338778951
+          placement_contact_tolerance_m: 0.008
+          placement_clearance_m: 0.007
+          release_duration_s: 0.8
+          release_retract_m: 0.04
+          retreat_offset_xy_m:
+          - 0.0
+          - 0.18
+      - skill: press
+        target_id: button0
+        settings:
+          approach_height_m: 1.25
+          retreat_height_m: 1.25
+          gripper_yaw_rad: 1.5707963267948966
+        until:
+          field: process.on
+          equals: true
+      - skill: wait
+        target_id: button1
+        height_m: 1.25
+        grip: -1
+        condition:
+          name: fill_stop
+          lead_ml: 1.5
+      - skill: press
+        target_id: button1
+        settings:
+          approach_height_m: 1.25
+          retreat_height_m: 1.25
+          gripper_yaw_rad: 1.5707963267948966
+        until:
+          field: process.on
+          equals: false
+      - skill: wait
+        condition:
+          field: process.flow_ml_s
+          max: 0.0
+      - skill: grasp
+        object_id: work0
+        settings:
+          transport_height_m: 0.98
+          retreat_height_m: 1.04
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.07
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m:
+          - 0.0
+          - 0.18
+          gripper_yaw_rad: 0.0
+          pre_grasp_waypoints_m:
+          - - 0.08
+            - -0.07
+            - 0.96
+      - skill: place
+        object_id: work0
+        target_id: dest0
+        settings:
+          transport_height_m: 1.02
+          retreat_height_m: 1.04
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.08
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m:
+          - -0.1
+          - 0.06
+          placement_root_height_m: 0.02254214338778951
+          placement_contact_tolerance_m: 0.008
+          placement_clearance_m: 0.007
+          placement_yaw_rad: 0.7853981633974483
+          release_duration_s: 0.8
+      - skill: move
+        position_m:
+        - -0.12
+        - 0.12
+        - 1.12
+        grip: 1
+    parameters:
+      delivery_scoring: null
+      required_dwell_s: 0.5
+      process_kind: fill
+      work_ids:
+      - work0
+      destination_ids:
+      - dest0
+      source_ids:
+      - home
+      button_ids:
+      - button0
+      - button1
+      variant: 1
+      process_rate: 1
+      lid_id: lid
+      parking_id: park
+      visual_hz: 25
+      flow_origin_m:
+      - 0.08
+      - -0.22
+      - 1.214
+      station_id: station
+      catch_id: catch
+      catchsite_id: catchsite
+      water_dispenser:
+        flow_ml_s: 1.2
+        supply_ml: 36.0
+        target_ml: 25.0
+        minimum_ml: 22.0
+        maximum_ml: 26.0
+        overflow_ml: 30.0
+        stop_tail_s: 0.5
+    overrides:
+      rendering:
+        appearance:
+          enabled: true
+        background:
+          random: false
+        settings:
+          carb_settings:
+            /rtx/translucency/worldEps: 0.0001
+      simulation:
+        contact_sensor: true
+        profile_timing: true
+        physx:
+          min_velocity_iteration_count: 0
+          enable_external_forces_every_iteration: true
+      robot:
+        motion:
+          attachment_spheres: 2048
+          goal_timeout_s: 180
+          trajectory_iterations: 25
+          startup_timeout_s: 120.0
+          ik_seeds: 12
+          trajectory_seeds: 2
+          compact_attachment_cover: false
+  dispenser_d3_tower:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    parameters:
+      delivery_scoring: null
+      required_dwell_s: 5.0
+      process_kind: fill
+      work_ids:
+      - work0
+      destination_ids:
+      - dest0
+      source_ids:
+      - home
+      button_ids:
+      - button0
+      - button1
+      variant: 1
+      process_rate: 1
+      lid_id: lid
+      parking_id: park
+      visual_hz: 25
+      flow_origin_m:
+      - 0.08
+      - -0.22
+      - 1.214
+      station_id: station
+      catch_id: catch
+      catchsite_id: catchsite
+      water_dispenser:
+        flow_ml_s: 1.2
+        supply_ml: 36.0
+        target_ml: 25.0
+        minimum_ml: 22.0
+        maximum_ml: 26.0
+        overflow_ml: 30.0
+        stop_tail_s: 0.5
+    entities:
+    - entity_id: dest0
+      role: container
+      position:
+      - -0.18
+      - 0.2
+      - 0.801
+      prim_path: /World/Task_dest0
+      asset: ../../../../assets/models/containers/receptacle/variants/rounded_tub_molded_polymer_ivory/v1/parameters.yaml
+      parameters:
+        support_height_m: 0.008
+    - entity_id: home
+      role: static
+      position:
+      - 0.12
+      - 0.2
+      - 0.805
+      prim_path: /World/Task_home
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/diamond_pad_fine_rubber_ivory/v1/parameters.yaml
+    - entity_id: station
+      role: container
+      position:
+      - 0.08
+      - -0.22
+      - 0.8
+      prim_path: /World/Task_station
+      asset: ../../../../assets/models/furniture/water_dispenser/variants/d3_tower_molded_polymer_white/v4/parameters.yaml
+    - entity_id: work0
+      role: movable
+      position:
+      - 0.12
+      - 0.2
+      - 0.8359066366714722
+      prim_path: /World/Task_work0
+      asset: ../../../../assets/models/containers/transfer_beaker/variants/25ml_tall_spout_clear_white/v4/parameters.yaml
+      parameters:
+        support_contacts:
+        - home
+        - station
+        - dest0
+    - entity_id: flow_display
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_flow_display
+      asset: ../../../../assets/models/furniture/compound/parameters/compound_flow_display_5.yaml
+      parameters:
+        usd_path: ../../../../assets/models/furniture/compound/variants/flow_display_0071/v1/asset.usd
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.14
+      - 0.99
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/mushroom_molded_polymer_green/v1/parameters.yaml
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.03
+      - 0.99
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/mushroom_molded_polymer_red/v1/parameters.yaml
+    expert:
+      steps:
+      - skill: grasp
+        object_id: work0
+        settings:
+          transport_height_m: 1.02
+          retreat_height_m: 1.04
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.08
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m:
+          - -0.1
+          - 0.06
+      - skill: place
+        object_id: work0
+        target_id: station
+        settings:
+          transport_height_m: 0.94
+          retreat_height_m: 0.95
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.08
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m:
+          - -0.1
+          - 0.06
+          placement_root_height_m: 0.025906636671472232
+          placement_contact_tolerance_m: 0.008
+          placement_clearance_m: 0.007
+          release_duration_s: 0.8
+          release_retract_m: 0.04
+          retreat_offset_xy_m:
+          - 0.0
+          - 0.18
+          placement_yaw_rad: 0.7853981633974483
+      - skill: press
+        target_id: button0
+        settings:
+          approach_height_m: 1.25
+          retreat_height_m: 1.25
+        until:
+          field: process.on
+          equals: true
+      - skill: wait
+        target_id: button1
+        height_m: 1.25
+        grip: -1
+        condition:
+          name: fill_stop
+          lead_ml: 1.5
+      - skill: press
+        target_id: button1
+        settings:
+          approach_height_m: 1.25
+          retreat_height_m: 1.25
+        until:
+          field: process.on
+          equals: false
+      - skill: wait
+        condition:
+          field: process.flow_ml_s
+          max: 0.0
+      - skill: grasp
+        object_id: work0
+        settings:
+          transport_height_m: 0.98
+          retreat_height_m: 1.04
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.07
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m:
+          - 0.0
+          - 0.18
+          gripper_yaw_rad: 0.7853981633974483
+          pre_grasp_waypoints_m:
+          - - 0.08
+            - -0.07
+            - 0.96
+      - skill: place
+        object_id: work0
+        target_id: dest0
+        settings:
+          transport_height_m: 1.02
+          retreat_height_m: 1.04
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.08
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m:
+          - -0.1
+          - 0.06
+          placement_root_height_m: 0.025906636671472232
+          placement_contact_tolerance_m: 0.008
+          placement_clearance_m: 0.007
+          placement_yaw_rad: 0.7853981633974483
+          release_duration_s: 0.8
+      - skill: move
+        position_m:
+        - -0.12
+        - 0.12
+        - 1.12
+        grip: 1
+    overrides:
+      rendering:
+        appearance:
+          enabled: true
+        background:
+          random: false
+        settings:
+          carb_settings:
+            /rtx/translucency/worldEps: 0.0001
+      simulation:
+        contact_sensor: true
+        profile_timing: true
+        physx:
+          min_velocity_iteration_count: 0
+          enable_external_forces_every_iteration: true
+      robot:
+        motion:
+          attachment_spheres: 2048
+          goal_timeout_s: 180
+          trajectory_iterations: 25
+          startup_timeout_s: 120.0
+          ik_seeds: 12
+          trajectory_seeds: 2
+          compact_attachment_cover: false
+  dispenser_d4_side:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: dest0
+      role: container
+      position:
+      - -0.18
+      - 0.2
+      - 0.801
+      prim_path: /World/Task_dest0
+      asset: ../../../../assets/models/containers/receptacle/variants/ribbed_tote_molded_polymer_ivory/v1/parameters.yaml
+      parameters:
+        support_height_m: 0.008
+    - entity_id: home
+      role: static
+      position:
+      - 0.12
+      - 0.2
+      - 0.805
+      prim_path: /World/Task_home
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/quilted_pad_fine_rubber_ivory/v1/parameters.yaml
+    - entity_id: station
+      role: container
+      position:
+      - 0.08
+      - -0.22
+      - 0.8
+      prim_path: /World/Task_station
+      asset: ../../../../assets/models/furniture/water_dispenser/variants/d4_side_molded_polymer_white/v4/parameters.yaml
+    - entity_id: work0
+      role: movable
+      position:
+      - 0.12
+      - 0.2
+      - 0.8359066366714722
+      prim_path: /World/Task_work0
+      asset: ../../../../assets/models/containers/transfer_beaker/variants/25ml_tall_plain_clear_white/v4/parameters.yaml
+      parameters:
+        support_contacts:
+        - home
+        - station
+        - dest0
+    - entity_id: flow_display
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_flow_display
+      asset: ../../../../assets/models/furniture/compound/parameters/compound_flow_display_5.yaml
+      parameters:
+        usd_path: ../../../../assets/models/furniture/compound/variants/flow_display_0071/v1/asset.usd
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.14
+      - 0.99
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/square_molded_polymer_green/v1/parameters.yaml
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.03
+      - 0.99
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/square_molded_polymer_red/v1/parameters.yaml
+    parameters:
+      delivery_scoring: null
+      required_dwell_s: 0.5
+      process_kind: fill
+      work_ids:
+      - work0
+      destination_ids:
+      - dest0
+      source_ids:
+      - home
+      button_ids:
+      - button0
+      - button1
+      variant: 1
+      process_rate: 1
+      lid_id: lid
+      parking_id: park
+      visual_hz: 25
+      flow_origin_m:
+      - 0.08
+      - -0.22
+      - 1.214
+      station_id: station
+      catch_id: catch
+      catchsite_id: catchsite
+      water_dispenser:
+        flow_ml_s: 1.2
+        supply_ml: 36.0
+        target_ml: 25.0
+        minimum_ml: 22.0
+        maximum_ml: 26.0
+        overflow_ml: 30.0
+        stop_tail_s: 0.5
+    expert:
+      steps:
+      - skill: grasp
+        object_id: work0
+        settings:
+          transport_height_m: 1.02
+          retreat_height_m: 1.04
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.08
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m: &id003
+          - -0.1
+          - 0.06
+      - skill: place
+        object_id: work0
+        target_id: station
+        settings:
+          transport_height_m: 0.94
+          retreat_height_m: 0.95
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.08
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m: *id003
+          placement_root_height_m: 0.025906636671472232
+          placement_contact_tolerance_m: 0.008
+          placement_clearance_m: 0.007
+          release_duration_s: 0.8
+          release_retract_m: 0.04
+          retreat_offset_xy_m:
+          - 0.0
+          - 0.18
+      - skill: press
+        target_id: button0
+        settings: &id004
+          approach_height_m: 1.25
+          retreat_height_m: 1.25
+        until:
+          field: process.on
+          equals: true
+      - skill: wait
+        target_id: button1
+        height_m: 1.25
+        grip: -1
+        condition:
+          name: fill_stop
+          lead_ml: 1.5
+      - skill: press
+        target_id: button1
+        settings: *id004
+        until:
+          field: process.on
+          equals: false
+      - skill: wait
+        condition:
+          field: process.flow_ml_s
+          max: 0.0
+      - skill: grasp
+        object_id: work0
+        settings:
+          transport_height_m: 0.98
+          retreat_height_m: 1.04
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.07
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m:
+          - 0.0
+          - 0.18
+          gripper_yaw_rad: 0.0
+          pre_grasp_waypoints_m:
+          - - 0.08
+            - -0.07
+            - 0.96
+      - skill: place
+        object_id: work0
+        target_id: dest0
+        settings:
+          transport_height_m: 1.02
+          retreat_height_m: 1.04
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.08
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m: *id003
+          placement_root_height_m: 0.025906636671472232
+          placement_contact_tolerance_m: 0.008
+          placement_clearance_m: 0.007
+          placement_yaw_rad: 0.7853981633974483
+          release_duration_s: 0.8
+      - skill: move
+        position_m:
+        - -0.12
+        - 0.12
+        - 1.12
+        grip: 1
+    overrides:
+      rendering:
+        appearance:
+          enabled: true
+        background:
+          random: false
+        settings:
+          carb_settings:
+            /rtx/translucency/worldEps: 0.0001
+      simulation:
+        contact_sensor: true
+        profile_timing: true
+        physx:
+          min_velocity_iteration_count: 0
+          enable_external_forces_every_iteration: true
+      robot:
+        motion:
+          attachment_spheres: 2048
+          goal_timeout_s: 180
+          trajectory_iterations: 25
+          startup_timeout_s: 120.0
+          ik_seeds: 12
+          trajectory_seeds: 2
+          compact_attachment_cover: false
+  dispenser_d5_bridge:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: dest0
+      role: container
+      position:
+      - -0.18
+      - 0.2
+      - 0.801
+      prim_path: /World/Task_dest0
+      asset: ../../../../assets/models/containers/receptacle/variants/oval_basin_molded_polymer_ivory/v2/parameters.yaml
+      parameters:
+        support_height_m: 0.0064
+    - entity_id: home
+      role: static
+      position:
+      - 0.12
+      - 0.2
+      - 0.805
+      prim_path: /World/Task_home
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/bordered_pad_fine_rubber_ivory/v1/parameters.yaml
+    - entity_id: station
+      role: container
+      position:
+      - 0.08
+      - -0.22
+      - 0.8
+      prim_path: /World/Task_station
+      asset: ../../../../assets/models/furniture/water_dispenser/variants/d5_bridge_molded_polymer_white/v4/parameters.yaml
+    - entity_id: work0
+      role: movable
+      position:
+      - 0.12
+      - 0.2
+      - 0.8330045663927865
+      prim_path: /World/Task_work0
+      asset: ../../../../assets/models/containers/transfer_beaker/variants/25ml_heavy_wall_clear_white/v4/parameters.yaml
+      parameters:
+        support_contacts:
+        - home
+        - station
+        - dest0
+    - entity_id: flow_display
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_flow_display
+      asset: ../../../../assets/models/furniture/compound/parameters/compound_flow_display_5.yaml
+      parameters:
+        usd_path: ../../../../assets/models/furniture/compound/variants/flow_display_0071/v1/asset.usd
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.14
+      - 0.99
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/rectangular_molded_polymer_green/v1/parameters.yaml
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.03
+      - 0.99
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/rectangular_molded_polymer_red/v1/parameters.yaml
+    expert:
+      steps:
+      - skill: grasp
+        object_id: work0
+        settings:
+          transport_height_m: 1.02
+          retreat_height_m: 1.04
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.08
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m:
+          - -0.1
+          - 0.06
+      - skill: place
+        object_id: work0
+        target_id: station
+        settings:
+          transport_height_m: 0.94
+          retreat_height_m: 0.95
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.08
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m:
+          - -0.1
+          - 0.06
+          placement_root_height_m: 0.02300456639278644
+          placement_contact_tolerance_m: 0.008
+          placement_clearance_m: 0.007
+          release_duration_s: 0.8
+          release_retract_m: 0.04
+          retreat_offset_xy_m:
+          - 0.0
+          - 0.18
+      - skill: move
+        position_m:
+        - 0.08
+        - -0.04
+        - 0.95
+        keep_orientation: true
+        grip: 1
+      - skill: press
+        target_id: button0
+        settings:
+          approach_height_m: 1.25
+          retreat_height_m: 1.25
+          gripper_yaw_rad: 1.5707963267948966
+        until:
+          field: process.on
+          equals: true
+      - skill: wait
+        target_id: button1
+        height_m: 1.25
+        grip: -1
+        condition:
+          name: fill_stop
+          lead_ml: 1.5
+      - skill: press
+        target_id: button1
+        settings:
+          approach_height_m: 1.25
+          retreat_height_m: 1.25
+          gripper_yaw_rad: 1.5707963267948966
+        until:
+          field: process.on
+          equals: false
+      - skill: wait
+        condition:
+          field: process.flow_ml_s
+          max: 0.0
+      - skill: grasp
+        object_id: work0
+        settings:
+          transport_height_m: 0.98
+          retreat_height_m: 1.04
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.07
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m:
+          - 0.0
+          - 0.18
+          gripper_yaw_rad: 0.0
+          pre_grasp_waypoints_m:
+          - - 0.08
+            - -0.07
+            - 0.96
+      - skill: place
+        object_id: work0
+        target_id: dest0
+        settings:
+          transport_height_m: 1.02
+          retreat_height_m: 1.04
+          lifted_height_m: 0.88
+          approach_clearance_m: 0.08
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          lift_offset_xy_m:
+          - -0.1
+          - 0.06
+          placement_root_height_m: 0.02300456639278644
+          placement_contact_tolerance_m: 0.008
+          placement_clearance_m: 0.007
+          placement_yaw_rad: 0.7853981633974483
+          release_duration_s: 0.8
+      - skill: move
+        position_m:
+        - -0.12
+        - 0.12
+        - 1.12
+        grip: 1
+    parameters:
+      delivery_scoring: null
+      required_dwell_s: 0.5
+      process_kind: fill
+      work_ids:
+      - work0
+      destination_ids:
+      - dest0
+      source_ids:
+      - home
+      button_ids:
+      - button0
+      - button1
+      variant: 1
+      process_rate: 1
+      lid_id: lid
+      parking_id: park
+      visual_hz: 25
+      flow_origin_m:
+      - 0.08
+      - -0.22
+      - 1.214
+      station_id: station
+      catch_id: catch
+      catchsite_id: catchsite
+      water_dispenser:
+        flow_ml_s: 1.2
+        supply_ml: 36.0
+        target_ml: 25.0
+        minimum_ml: 22.0
+        maximum_ml: 26.0
+        overflow_ml: 30.0
+        stop_tail_s: 0.5
+    overrides:
+      rendering:
+        appearance:
+          enabled: true
+        background:
+          random: false
+        settings:
+          carb_settings:
+            /rtx/translucency/worldEps: 0.0001
+      simulation:
+        contact_sensor: true
+        profile_timing: true
+        physx:
+          min_velocity_iteration_count: 0
+          enable_external_forces_every_iteration: true
+      robot:
+        motion:
+          attachment_spheres: 2048
+          goal_timeout_s: 180
+          trajectory_iterations: 25
+          startup_timeout_s: 120.0
+          ik_seeds: 12
+          trajectory_seeds: 2
+          compact_attachment_cover: false
+  random: {}
+  large_cup_200ml:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    parameters:
+      water_dispenser:
+        flow_ml_s: 9.6
+        supply_ml: 288.0
+        target_ml: 200.0
+        minimum_ml: 176.0
+        maximum_ml: 208.0
+        overflow_ml: 240.0
+        stop_tail_s: 0.5
+      flow_origin_m:
+      - -0.27
+      - -0.45
+      - 1.214
+    entities:
+    - entity_id: dest0
+      role: container
+      position:
+      - -0.18
+      - 0.2
+      - 0.801
+      prim_path: /World/Task_dest0
+      asset: ../../../../assets/models/containers/receptacle/variants/ribbed_tote_molded_polymer_ivory/v1/parameters.yaml
+      parameters:
+        support_height_m: 0.008
+    - entity_id: home
+      role: static
+      position:
+      - 0.12
+      - 0.2
+      - 0.805
+      prim_path: /World/Task_home
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/quilted_pad_fine_rubber_ivory/v1/parameters.yaml
+    - entity_id: station
+      role: container
+      position:
+      - -0.27
+      - -0.45
+      - 0.8
+      prim_path: /World/Task_station
+      asset: ../../../../assets/models/furniture/water_dispenser/variants/d4_side_molded_polymer_white/v4/parameters.yaml
+    - entity_id: work0
+      role: movable
+      position:
+      - 0.12
+      - 0.2
+      - 0.8618132733429446
+      prim_path: /World/Task_work0
+      asset: ../../../../assets/models/containers/transfer_beaker/variants/200ml_tall_plain_clear_white/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - home
+        - station
+        - dest0
+        solver_position_iteration_count: 64
+        solver_velocity_iteration_count: 16
+        robot_contact: true
+        collider_contacts: true
+    - entity_id: flow_display
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_flow_display
+      asset: ../../../../assets/models/furniture/compound/parameters/compound_flow_display_5.yaml
+      parameters:
+        usd_path: ../../../../assets/models/furniture/compound/variants/flow_display_0071/v1/asset.usd
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.445
+      - -0.37
+      - 0.99
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/square_molded_polymer_green/v1/parameters.yaml
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.445
+      - -0.26
+      - 0.99
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/square_molded_polymer_red/v1/parameters.yaml
+    expert:
+      steps:
+      - skill: grasp
+        object_id: work0
+        settings:
+          gripper_yaw_rad: 0.0
+          grasp_clearance_m: 0.0
+          transport_height_m: 1.08
+          retreat_height_m: 1.12
+          lifted_height_m: 0.95
+          approach_clearance_m: 0.14
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.009
+          hold_release_pose: true
+          release_duration_s: 0.8
+          release_width_m: 0.08
+          gripper_closing_effort_n: 0.0
+          close_duration_s: 0.35
+          grasp_settle_s: 0.0
+          held_time_scale: 1.0
+          held_settle_error_rad: 0.008
+          placement_root_height_m: 0.051813273342944464
+          placement_contact_tolerance_m: 0.008
+          placement_clearance_m: 0.007
+          lift_offset_xy_m:
+          - 0
+          - 0.12
+          approach_tolerance_m: 0.006
+          grasp_tolerance_m: 0.005
+          pre_grasp_width_m: 0.08
+          grasp_orientation_wxyz: &id005
+          - 0.017476982411552426
+          - 0.9998451448994933
+          - 0.0012503687351423775
+          - 0.0016424803555068971
+      - skill: place
+        object_id: work0
+        target_id: station
+        settings:
+          gripper_yaw_rad: 0.0
+          grasp_clearance_m: 0.0
+          transport_height_m: 0.97
+          retreat_height_m: 0.97
+          lifted_height_m: 0.95
+          approach_clearance_m: 0.14
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.009
+          hold_release_pose: true
+          release_duration_s: 0.8
+          release_width_m: 0.08
+          gripper_closing_effort_n: 0.0
+          close_duration_s: 0.35
+          grasp_settle_s: 0.0
+          held_time_scale: 1.0
+          held_settle_error_rad: 0.008
+          placement_root_height_m: 0.051813273342944464
+          placement_contact_tolerance_m: 0.008
+          placement_clearance_m: 0.007
+          lift_offset_xy_m: &id006
+          - 0
+          - 0.12
+          retreat_offset_xy_m:
+          - 0.11
+          - 0
+          placement_settle_s: 0.4
+          release_retract_m: 0.025
+          approach_tolerance_m: 0.006
+          grasp_tolerance_m: 0.005
+          pre_grasp_width_m: 0.08
+      - skill: move
+        position_m:
+        - -0.27
+        - -0.15
+        - 1.22
+        grip: 1
+      - skill: press
+        target_id: button0
+        settings:
+          approach_height_m: 1.3
+          retreat_height_m: 1.3
+        until:
+          field: process.on
+          equals: true
+      - skill: wait
+        target_id: button1
+        height_m: 1.3
+        grip: -1
+        condition:
+          name: fill_stop
+          lead_ml: 12.0
+      - skill: press
+        target_id: button1
+        settings:
+          approach_height_m: 1.3
+          retreat_height_m: 1.3
+        until:
+          field: process.on
+          equals: false
+      - skill: wait
+        condition:
+          field: process.flow_ml_s
+          max: 0.0
+      - skill: grasp
+        object_id: work0
+        settings:
+          gripper_yaw_rad: 0.0
+          grasp_clearance_m: 0.0
+          transport_height_m: 0.97
+          retreat_height_m: 1.12
+          lifted_height_m: 0.9
+          approach_clearance_m: 0.096
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.009
+          hold_release_pose: true
+          release_duration_s: 0.8
+          release_width_m: 0.08
+          gripper_closing_effort_n: 0.0
+          close_duration_s: 0.35
+          grasp_settle_s: 0.0
+          held_time_scale: 1.0
+          held_settle_error_rad: 0.008
+          placement_root_height_m: 0.051813273342944464
+          placement_contact_tolerance_m: 0.008
+          placement_clearance_m: 0.007
+          lift_offset_xy_m:
+          - 0
+          - 0.18
+          pre_grasp_waypoints_m:
+          - - -0.16
+            - -0.447
+            - 0.97
+          approach_tolerance_m: 0.006
+          grasp_tolerance_m: 0.005
+          pre_grasp_width_m: 0.08
+          grasp_orientation_wxyz: *id005
+      - skill: place
+        object_id: work0
+        target_id: dest0
+        settings:
+          gripper_yaw_rad: 0.0
+          grasp_clearance_m: 0.0
+          transport_height_m: 1.08
+          retreat_height_m: 1.12
+          lifted_height_m: 0.95
+          approach_clearance_m: 0.14
+          keep_object_upright: true
+          align_held_object: true
+          placement_tolerance_m: 0.009
+          hold_release_pose: true
+          release_duration_s: 0.8
+          release_width_m: 0.08
+          gripper_closing_effort_n: 0.0
+          close_duration_s: 0.35
+          grasp_settle_s: 0.0
+          held_time_scale: 1.0
+          held_settle_error_rad: 0.008
+          placement_root_height_m: 0.051813273342944464
+          placement_contact_tolerance_m: 0.008
+          placement_clearance_m: 0.007
+          lift_offset_xy_m: *id006
+          placement_prediction_limit_s: 0.4
+          placement_settle_s: 0.6
+          approach_tolerance_m: 0.006
+          grasp_tolerance_m: 0.005
+          pre_grasp_width_m: 0.08
+      - skill: move
+        position_m:
+        - -0.12
+        - 0.12
+        - 1.22
+        grip: 1
+      - skill: wait
+        condition:
+          name: work_delivered
+          index: 0
+          dwell_s: 0.5
+        timeout_s: 8.0
+    overrides:
+      rendering:
+        appearance:
+          enabled: false
+        background:
+          random: false
+        settings:
+          carb_settings:
+            /rtx/translucency/worldEps: 0.0001
+      runtime:
+        max_env_steps: 18000
+      simulation:
+        contact_sensor: true
+        profile_timing: true
+        physx:
+          min_velocity_iteration_count: 2
+          enable_external_forces_every_iteration: true
+      robot:
+        motion:
+          attachment_spheres: 2304
+          goal_timeout_s: 180
+          trajectory_iterations: 25
+          startup_timeout_s: 900
+          ik_seeds: 8
+          trajectory_seeds: 2
+          compact_attachment_cover: true
+
+# Seeded ordinary clutter; core manipulation and process cues are reserved.
+
+# Seeded ordinary clutter; core manipulation and process cues are reserved.
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../shared/clutter_variety_water_20261105.yaml
+  count:
+  - 2
+  - 5
+  regions:
+  - support: table_support
+    bounds_xy_m:
+    - - 0.27
+      - -0.55
+    - - 0.4
+      - 0.55
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - - - -0.75
+      - -0.65
+    - - 0.24
+      - 0.74

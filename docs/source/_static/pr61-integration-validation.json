@@ -1,0 +1,1550 @@
+{
+  "recorded_utc": "2026-10-26T20:24:28.877662+00:00",
+  "target_branch": "feat/Isaac",
+  "target_commit": "b8cc2c6f71cca1ab4e0e146e92521557da29d8fa",
+  "original_pr61_head": "fe3f60872ba2309ffb26db3c2566d8dfd0e5efe9",
+  "integrated_runtime_commit": "5610b91996cac53111e90b6db9a09eb408a1e2bc",
+  "software": {
+    "selected_unique_tests": {
+      "total": 2002,
+      "passed": 2002,
+      "failed": 0,
+      "skipped": 0
+    },
+    "unaffected_config_scene_snapshots": {
+      "tasks": 65,
+      "seeds": [
+        0,
+        1
+      ],
+      "matched": 130,
+      "total": 130
+    },
+    "ruff_runtime_tests_scripts": "passed",
+    "archived_asset_design_lint_findings": 548,
+    "archived_lint_matches_target": true,
+    "target_reproduced_historical_test_failures": 56,
+    "retired_entry_inventory_failure_fixed": true,
+    "full_suite_pass_claimed": false
+  },
+  "native": {
+    "mode": "offline",
+    "planning_paused": true,
+    "task_ids": 21,
+    "seeds": [
+      0,
+      1
+    ],
+    "episodes": 42,
+    "successful": 40,
+    "pr61_successful": 18,
+    "pr63_pr64_successful": 22,
+    "all_tasks_at_least_one_success": true,
+    "frozen_runtime_changes": [],
+    "episodes_detail": [
+      {
+        "task_id": "F-DEV-01",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 43.142,
+        "task_result": {
+          "status": "success",
+          "reason": "process_complete",
+          "metrics": {}
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "05b72f2c2c7696dc50cb0834a2bcd01f8efc7c1f9b2a1b4ece5c2923fd187bac",
+        "video_frames": 432,
+        "video_duration_s": 43.2,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison03-20261027"
+      },
+      {
+        "task_id": "W-U08",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 67.924,
+        "task_result": {
+          "status": "success",
+          "reason": "all_blank_papers_stamped_and_lifted",
+          "metrics": {}
+        },
+        "process_exit_code": null,
+        "process_exit_status_captured": false,
+        "video_sha256": "7f75019efa41a9f77805291e1e5c7e6c817672670b44c90cb5b1bfa536691356",
+        "video_frames": 680,
+        "video_duration_s": 68.0,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison03-20261027"
+      },
+      {
+        "task_id": "W-U17",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 64.072,
+        "task_result": {
+          "status": "success",
+          "reason": "length_pieces_seated_in_moving_channels",
+          "metrics": {
+            "stable_channels": 3,
+            "placements": [
+              {
+                "object_id": "part0",
+                "carrier_id": "carrier3",
+                "length_m": 0.16,
+                "object_position": [
+                  0.1351914405822754,
+                  0.13506194949150085,
+                  0.8836586475372314
+                ],
+                "carrier_position": [
+                  0.13720649480819702,
+                  0.13563455641269684,
+                  0.8579999804496765
+                ],
+                "support_n": 0.6822791929985724,
+                "carrier_belt_support_n": 5.586811065673828,
+                "object_robot_contact_n": 0.0,
+                "carrier_robot_contact_n": 0.0,
+                "carrier_speed_m_s": 0.008995180018246174
+              },
+              {
+                "object_id": "part2",
+                "carrier_id": "carrier2",
+                "length_m": 0.065,
+                "object_position": [
+                  0.12810523808002472,
+                  -0.08995220065116882,
+                  0.8836247324943542
+                ],
+                "carrier_position": [
+                  0.13055483996868134,
+                  -0.08943817764520645,
+                  0.8579999804496765
+                ],
+                "support_n": 0.6849060316045351,
+                "carrier_belt_support_n": 5.591150760650635,
+                "object_robot_contact_n": 0.0,
+                "carrier_robot_contact_n": 0.0,
+                "carrier_speed_m_s": 0.008998771198093891
+              },
+              {
+                "object_id": "part1",
+                "carrier_id": "carrier4",
+                "length_m": 0.11,
+                "object_position": [
+                  0.1324337124824524,
+                  0.3558831512928009,
+                  0.8836197853088379
+                ],
+                "carrier_position": [
+                  0.13441713154315948,
+                  0.3549378216266632,
+                  0.8579999804496765
+                ],
+                "support_n": 0.6856906499969505,
+                "carrier_belt_support_n": 5.591239929199219,
+                "object_robot_contact_n": 0.0,
+                "carrier_robot_contact_n": 0.0,
+                "carrier_speed_m_s": 0.009000959806144238
+              }
+            ],
+            "inspected_boxes": 3
+          }
+        },
+        "process_exit_code": null,
+        "process_exit_status_captured": false,
+        "video_sha256": "a47ab73948c31424ad67e9005e26b59e5de36361593a287f0ee4d39fb466947d",
+        "video_frames": 641,
+        "video_duration_s": 64.1,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison03-20261027"
+      },
+      {
+        "task_id": "D-LEAK-02",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 35.698,
+        "task_result": {
+          "status": "success",
+          "reason": "process_complete",
+          "metrics": {}
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "1200c1d740dc20f3f952786eb9e55be033f47cbb4838e5da31bb12b82eff4755",
+        "video_frames": 357,
+        "video_duration_s": 35.7,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison06-faucet-20261027"
+      },
+      {
+        "task_id": "L-TITRATE-01",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 79.368,
+        "task_result": {
+          "status": "success",
+          "reason": "titrated_closed_released",
+          "metrics": {
+            "committed_ml": 3.437908053840043,
+            "mixed_ml": 3.4291671082974116,
+            "pending_ml": 0.008740945542644788,
+            "line_ml": 0.0,
+            "equivalence_ml": 3.516632777287572,
+            "committed_ratio": 0.9776136069833681,
+            "mixed_ratio": 0.9751280060985998,
+            "residual_ml": 0.008740945542644788,
+            "indicator_fraction": 0.4253840182957996,
+            "initial_receiver_ml": 117.2210925762524,
+            "stable_closed_s": 0.5,
+            "max_physics_dt_s": 0.002
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "484fd1480884b457a7e881ce474de485f5c9127df27a16ac6eb942501c1d1461",
+        "video_frames": 794,
+        "video_duration_s": 79.4,
+        "camera_size": [
+          1152,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison07-framing-20261027"
+      },
+      {
+        "task_id": "L-EXTRACT-01",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 122.44,
+        "task_result": {
+          "status": "success",
+          "reason": "process_complete",
+          "metrics": {}
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "1485b87423d834d91c74fd124fded0f8fc9e6a35924de8adc4e9f2a7202f1cca",
+        "video_frames": 1225,
+        "video_duration_s": 122.5,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "R-FOAM-01",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 300.0,
+        "task_result": {
+          "status": "success",
+          "reason": "foam_fixed_observation_complete",
+          "metrics": {
+            "time_s": 300,
+            "dose_ml": 9.005198074175862,
+            "min_do_percent": 43.7,
+            "max_foam_mm": 69.39412782302666
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "30fddc468f0b023072380283557595e1820d8b1755c03eaced60f6af7db4b9e6",
+        "video_frames": 3000,
+        "video_duration_s": 300.0,
+        "camera_size": [
+          1280,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison07-framing-20261027"
+      },
+      {
+        "task_id": "R-PICKLE-01",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 47.774,
+        "task_result": {
+          "status": "success",
+          "reason": "clean_intact_plate_delivered",
+          "metrics": {
+            "rust_coverage_fraction": 0.025714166625015633,
+            "damage_fraction": 0.0018279605118810029,
+            "quality_score": 0.9725048773442898
+          }
+        },
+        "process_exit_code": null,
+        "process_exit_status_captured": false,
+        "video_sha256": "35769fbdabe1f76fb35144e7d1253a11171a86d8d55b78687d8c90857dc66a26",
+        "video_frames": 478,
+        "video_duration_s": 47.8,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison04-20261027"
+      },
+      {
+        "task_id": "R-ELECTRORECOVERY-01",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 371.206,
+        "task_result": {
+          "status": "success",
+          "reason": "recovered_and_released_open",
+          "metrics": {
+            "cu_g": 0.011603343185663336,
+            "ni_g": 0.0001178925957895735,
+            "ni_mass_fraction": 0.010058034663556616,
+            "stable_open_s": 2.0000000000095497,
+            "circuit_off_s": 14.088000000067268,
+            "max_crossing_time_uncertainty_s": 0.002
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "619841619e3ac56bcb7480cca345da86aa61261ccf5a8edeefd89a25589bbba0",
+        "video_frames": 3713,
+        "video_duration_s": 371.3,
+        "camera_size": [
+          1152,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison07-framing-20261027"
+      },
+      {
+        "task_id": "R-IRON-OXYGEN-01",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 120.492,
+        "task_result": {
+          "status": "success",
+          "reason": "sustained_iron_oxidation",
+          "metrics": {
+            "jar_conversion_fraction": 0.15002372640491995,
+            "sustained_reaction_s": 6.91999999999946,
+            "sample_temperature_k": 993.2802087517296,
+            "oxygen_fraction": 0.6475570545823798
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "2907b18c7ba9770b61d14028424d0495fca36af289a3762062c01d284be1559a",
+        "video_frames": 1205,
+        "video_duration_s": 120.5,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "L-CARBONATE-01",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 47.11,
+        "task_result": {
+          "status": "success",
+          "reason": "Retained calcium carbonate sample with gas stopped and stable post-close observation",
+          "metrics": {
+            "solid_mmol": 0.5662161524695626,
+            "retained_solid_lower_bound_mmol": 0.5662161354072235,
+            "target_solid_mmol": 0.4,
+            "solid_fraction": 0.943693587449271,
+            "outlet_flow_ml_min": 8.531875064499464e-07,
+            "pending_carbon_mmol": 1.6920141224935413e-08,
+            "stable_hold_s": 4.0,
+            "actual_valve_angle_rad": -1.55000465964343,
+            "balance_error_calcium_mmol": 1.4432899320127035e-15,
+            "balance_error_absorbed_carbon_mmol": 6.994405055138486e-15,
+            "balance_error_line_gas_ml": 9.157693101408908e-14
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "9567e9a503f484c1cd1fbbfa864a5bab0e0f88a26f8999e7ee73a28b50fb4d27",
+        "video_frames": 472,
+        "video_duration_s": 47.2,
+        "camera_size": [
+          1280,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison07-framing-20261027"
+      },
+      {
+        "task_id": "W-U15",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 116.522,
+        "task_result": {
+          "status": "success",
+          "reason": "rule_complete",
+          "metrics": {}
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "f10b8a0479524a36f454f176d8a17f6b5ffff7066fa2886fc5c5371d31e5ace3",
+        "video_frames": 1166,
+        "video_duration_s": 116.6,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "TRACK-CLEAR-01",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 135.76,
+        "task_result": {
+          "status": "success",
+          "reason": "track_cleared_and_patrolled",
+          "metrics": {
+            "laps": 1.0046094615709191,
+            "stall_s": 0.03800000000000002,
+            "collisions": 0,
+            "low_obstacles_in_place": true,
+            "required_removals": 3,
+            "support_contact_gap": false
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "e7869df5d41d7ce2a8fbea45cbab9504bb323eecaa4105e1f1bd04b696f7f644",
+        "video_frames": 1358,
+        "video_duration_s": 135.8,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "CUP-SEARCH-01",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 31.312,
+        "task_result": {
+          "status": "success",
+          "reason": "hidden_ball_delivered",
+          "metrics": {}
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "5443ce79502f7e379595001679b80ac3cbf4bbb9e6d66f7d274a1b0c85e0a0ed",
+        "video_frames": 314,
+        "video_duration_s": 31.4,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "W-U03",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 61.952,
+        "task_result": {
+          "status": "success",
+          "reason": "assembly_complete",
+          "metrics": {}
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "4bef9f5fd63a10429215a5b2d5459f9d88d70ccf474c315d4d4bb8e4066e01cf",
+        "video_frames": 620,
+        "video_duration_s": 62.0,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "BOOK-EXTRACT-01",
+        "seed": 0,
+        "valid": true,
+        "outcome": "expert_failed",
+        "accepted_success": false,
+        "sim_time_s": 13.966000000000001,
+        "task_result": {
+          "status": "failure",
+          "reason": "1:8:wait: skill timeout",
+          "metrics": {}
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "bbaccc14dd1350b40d568022dafdf6387a5fbcd2211e51171f49ad3387fda569",
+        "video_frames": 139,
+        "video_duration_s": 13.9,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "BASKET-RECOVER-01",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 30.124000000000002,
+        "task_result": {
+          "status": "success",
+          "reason": "three_balls_recovered",
+          "metrics": {
+            "released_count": 3,
+            "recovered_count": 3,
+            "missed_count": 0,
+            "caught_count": 3
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "27d4986118d0a90c13b9d5b631c5cb74feb940a516bf1708ae924cfe13b5d8e3",
+        "video_frames": 302,
+        "video_duration_s": 30.2,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "COLD-RETRIEVE-01",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 60.466,
+        "task_result": {
+          "status": "success",
+          "reason": "food_retrieved_and_cabinet_closed",
+          "metrics": {
+            "open_time_s": 53.628000000019576,
+            "remaining_peak_c": 7.604412184969474
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "5cd1b5e8760a700aa2d1e34c8c15f0e4743478942d77dc8cd987a9185783324e",
+        "video_frames": 605,
+        "video_duration_s": 60.5,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "CARTON-SHIP-01",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 110.33200000000001,
+        "task_result": {
+          "status": "success",
+          "reason": "closed_carton_shipped",
+          "metrics": {
+            "packed_count": 4,
+            "required_objects": 4,
+            "closed": 1.0,
+            "loaded": 1.0,
+            "stable_s": 2.0,
+            "tray_y_m": 0.032107897102832794,
+            "tray_support_n": 12.273149781678562
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "8d9c430d8b65364211644b5a77d64e7cac0e294d4647262caa5fa41a844b6ded",
+        "video_frames": 1104,
+        "video_duration_s": 110.4,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "LID-PROP-01",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 182.358,
+        "task_result": {
+          "status": "success",
+          "reason": "tool_retrieved_and_lid_closed",
+          "metrics": {}
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "b8f03b6a6502aac8f6cfeb7dc5442aa3a3e4281b4adce904ccf04d81d2e6f8e6",
+        "video_frames": 1824,
+        "video_duration_s": 182.4,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "WIND-SHIELD-01",
+        "seed": 0,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 42.002,
+        "task_result": {
+          "status": "success",
+          "reason": "balls_protected",
+          "metrics": {
+            "wind_on": 1,
+            "ball_displacement_limit_m": 0.005,
+            "ball0_max_displacement_m": 4.11038446314521e-08,
+            "ball1_max_displacement_m": 4.107361720569937e-08
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "26acbdea799b51f36da8256a2c202705263ec50708504b6f77d2308d8f2bf1ba",
+        "video_frames": 421,
+        "video_duration_s": 42.1,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "F-DEV-01",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 43.178000000000004,
+        "task_result": {
+          "status": "success",
+          "reason": "process_complete",
+          "metrics": {}
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "c2f1b4bb9262ad5a6d4bcf61f9243606fc4f5a844135b5cec30ce5d9be6d1602",
+        "video_frames": 432,
+        "video_duration_s": 43.2,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "W-U08",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 40.092,
+        "task_result": {
+          "status": "success",
+          "reason": "all_blank_papers_stamped_and_lifted",
+          "metrics": {}
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "3e00dda6b2914cb15e3f2c3c8291ec398537f411560155781e0192b8c1abd3fa",
+        "video_frames": 401,
+        "video_duration_s": 40.1,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "W-U17",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 108.038,
+        "task_result": {
+          "status": "success",
+          "reason": "length_pieces_seated_in_moving_channels",
+          "metrics": {
+            "stable_channels": 3,
+            "placements": [
+              {
+                "object_id": "part2",
+                "carrier_id": "carrier0",
+                "length_m": 0.065,
+                "object_position": [
+                  0.13076399266719818,
+                  -0.1581323891878128,
+                  0.8836228251457214
+                ],
+                "carrier_position": [
+                  0.13357776403427124,
+                  -0.15735316276550293,
+                  0.8579999804496765
+                ],
+                "support_n": 0.6850433469976914,
+                "carrier_belt_support_n": 5.590245723724365,
+                "object_robot_contact_n": 0.0,
+                "carrier_robot_contact_n": 0.0,
+                "carrier_speed_m_s": 0.00900714285671711
+              },
+              {
+                "object_id": "part1",
+                "carrier_id": "carrier1",
+                "length_m": 0.16,
+                "object_position": [
+                  0.13159248232841492,
+                  0.06180886924266815,
+                  0.8836559653282166
+                ],
+                "carrier_position": [
+                  0.13358992338180542,
+                  0.06237998604774475,
+                  0.8579999804496765
+                ],
+                "support_n": 0.6866924415037472,
+                "carrier_belt_support_n": 5.5904645919799805,
+                "object_robot_contact_n": 0.0,
+                "carrier_robot_contact_n": 0.0,
+                "carrier_speed_m_s": 0.008998132310807705
+              },
+              {
+                "object_id": "part0",
+                "carrier_id": "carrier4",
+                "length_m": 0.11,
+                "object_position": [
+                  0.13284122943878174,
+                  0.7236285209655762,
+                  0.883621096611023
+                ],
+                "carrier_position": [
+                  0.1349259316921234,
+                  0.7222452163696289,
+                  0.8579999804496765
+                ],
+                "support_n": 0.6864100300221572,
+                "carrier_belt_support_n": 5.591187000274658,
+                "object_robot_contact_n": 0.0,
+                "carrier_robot_contact_n": 0.0,
+                "carrier_speed_m_s": 0.008994539268314838
+              }
+            ],
+            "inspected_boxes": 5
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "e18f58417de3b2bce660cf6e8c8bfa9adcdec0823bce0648d2bb67441cd89247",
+        "video_frames": 1081,
+        "video_duration_s": 108.1,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "D-LEAK-02",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 35.698,
+        "task_result": {
+          "status": "success",
+          "reason": "process_complete",
+          "metrics": {}
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "0681b5c2480f5197c3c491f05481d90ab1473cd6f057aea5909514eeb0188b2a",
+        "video_frames": 357,
+        "video_duration_s": 35.7,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "L-TITRATE-01",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 63.128,
+        "task_result": {
+          "status": "success",
+          "reason": "titrated_closed_released",
+          "metrics": {
+            "committed_ml": 2.45180753343944,
+            "mixed_ml": 2.441784441421897,
+            "pending_ml": 0.010023092017555973,
+            "line_ml": 0.0,
+            "equivalence_ml": 2.4515463661686017,
+            "committed_ratio": 1.0001065316464914,
+            "mixed_ratio": 0.9960180542039019,
+            "residual_ml": 0.010023092017555973,
+            "indicator_fraction": 0.48805416261170564,
+            "initial_receiver_ml": 81.71821220562006,
+            "stable_closed_s": 0.5,
+            "max_physics_dt_s": 0.002
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "47e77212ea3a14d1e3b7edb9f80fd0c964432a55e413579f7c204a961eb44e65",
+        "video_frames": 632,
+        "video_duration_s": 63.2,
+        "camera_size": [
+          1152,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison08-titration-seed1-20261027"
+      },
+      {
+        "task_id": "L-EXTRACT-01",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 122.372,
+        "task_result": {
+          "status": "success",
+          "reason": "process_complete",
+          "metrics": {}
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "5e77417d9e71aa1c4139973b080148e475545f67b18735f144edab24a5452745",
+        "video_frames": 1224,
+        "video_duration_s": 122.4,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison09-extraction-seed1-20261027"
+      },
+      {
+        "task_id": "R-FOAM-01",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 300.0,
+        "task_result": {
+          "status": "success",
+          "reason": "foam_fixed_observation_complete",
+          "metrics": {
+            "time_s": 300,
+            "dose_ml": 9.005198074175862,
+            "min_do_percent": 43.7,
+            "max_foam_mm": 69.39412782302666
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "ece23a2971f8b4295552a6e5de215121060fcf2c61734f8c3427641f3c224a97",
+        "video_frames": 3000,
+        "video_duration_s": 300.0,
+        "camera_size": [
+          1280,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "R-PICKLE-01",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 47.71,
+        "task_result": {
+          "status": "success",
+          "reason": "clean_intact_plate_delivered",
+          "metrics": {
+            "rust_coverage_fraction": 0.025004626327981436,
+            "damage_fraction": 0.00119696265310956,
+            "quality_score": 0.9738283406227787
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "d361a749ff8027e4f5fd9c023da1cf71a16aa89b60f09e2e6b43b4f1f26c41a1",
+        "video_frames": 478,
+        "video_duration_s": 47.8,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "R-ELECTRORECOVERY-01",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 371.206,
+        "task_result": {
+          "status": "success",
+          "reason": "recovered_and_released_open",
+          "metrics": {
+            "cu_g": 0.011603343185663336,
+            "ni_g": 0.0001178925957895735,
+            "ni_mass_fraction": 0.010058034663556616,
+            "stable_open_s": 2.0000000000095497,
+            "circuit_off_s": 14.088000000067268,
+            "max_crossing_time_uncertainty_s": 0.002
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "72e9744b2857777e75c95e24016050b51f806861a95a36e071b1daddb03ff730",
+        "video_frames": 3713,
+        "video_duration_s": 371.3,
+        "camera_size": [
+          1152,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "R-IRON-OXYGEN-01",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 113.736,
+        "task_result": {
+          "status": "success",
+          "reason": "sustained_iron_oxidation",
+          "metrics": {
+            "jar_conversion_fraction": 0.15001991133709439,
+            "sustained_reaction_s": 7.235999999999425,
+            "sample_temperature_k": 988.3361255561604,
+            "oxygen_fraction": 0.6378317620247718
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "9a13dde3adeff56a76cd0685a00bf9bcc1e1ac1288f1e5df24b206d692baa32a",
+        "video_frames": 1138,
+        "video_duration_s": 113.8,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "L-CARBONATE-01",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 47.11,
+        "task_result": {
+          "status": "success",
+          "reason": "Retained calcium carbonate sample with gas stopped and stable post-close observation",
+          "metrics": {
+            "solid_mmol": 0.5662161524695626,
+            "retained_solid_lower_bound_mmol": 0.5662161354072235,
+            "target_solid_mmol": 0.4,
+            "solid_fraction": 0.943693587449271,
+            "outlet_flow_ml_min": 8.531875064499464e-07,
+            "pending_carbon_mmol": 1.6920141224935413e-08,
+            "stable_hold_s": 4.0,
+            "actual_valve_angle_rad": -1.55000465964343,
+            "balance_error_calcium_mmol": 1.4432899320127035e-15,
+            "balance_error_absorbed_carbon_mmol": 6.994405055138486e-15,
+            "balance_error_line_gas_ml": 9.157693101408908e-14
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "7eed3ec7d5dbc545c9d9fe41e33c3b54f0038e2a55aca66e1cb5d40a6a531478",
+        "video_frames": 472,
+        "video_duration_s": 47.2,
+        "camera_size": [
+          1280,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "W-U15",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 116.078,
+        "task_result": {
+          "status": "success",
+          "reason": "rule_complete",
+          "metrics": {}
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "bcbd605da78660023450ed964bc67d6c99af14bd33bf88a41a707deb9282c381",
+        "video_frames": 1161,
+        "video_duration_s": 116.1,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "TRACK-CLEAR-01",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 133.576,
+        "task_result": {
+          "status": "success",
+          "reason": "track_cleared_and_patrolled",
+          "metrics": {
+            "laps": 1.0048780539981181,
+            "stall_s": 0.03800000000000002,
+            "collisions": 0,
+            "low_obstacles_in_place": true,
+            "required_removals": 3,
+            "support_contact_gap": false
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "41a72e8bd6b127b7be981b9837face8078bdd8c366e1b0ce9389561e72dafddd",
+        "video_frames": 1336,
+        "video_duration_s": 133.6,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "CUP-SEARCH-01",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 20.154,
+        "task_result": {
+          "status": "success",
+          "reason": "hidden_ball_delivered",
+          "metrics": {}
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "2b3ed10dfed9e4f4be09dd9cea2060ed8e3d146faec47f39e4159955778b85c5",
+        "video_frames": 202,
+        "video_duration_s": 20.2,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "W-U03",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 60.702,
+        "task_result": {
+          "status": "success",
+          "reason": "assembly_complete",
+          "metrics": {}
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "61453dea367da7c7b9f9728026f9d89245610ef87924ad6619416ce874274763",
+        "video_frames": 608,
+        "video_duration_s": 60.8,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "BOOK-EXTRACT-01",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 21.276,
+        "task_result": {
+          "status": "success",
+          "reason": "book_extracted_and_laid_flat",
+          "metrics": {}
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "4f829eaffdc9bf5499c90f0b0bb3c04d1bd3ef3ff43f446c38f964fff08ed2d3",
+        "video_frames": 213,
+        "video_duration_s": 21.3,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "BASKET-RECOVER-01",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 30.39,
+        "task_result": {
+          "status": "success",
+          "reason": "three_balls_recovered",
+          "metrics": {
+            "released_count": 3,
+            "recovered_count": 3,
+            "missed_count": 0,
+            "caught_count": 3
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "6851d46159fe3d8f21dec843822ffe8055cdc2041c49919dc559b5d3c4492c96",
+        "video_frames": 304,
+        "video_duration_s": 30.4,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "COLD-RETRIEVE-01",
+        "seed": 1,
+        "valid": true,
+        "outcome": "failure",
+        "accepted_success": false,
+        "sim_time_s": 64.572,
+        "task_result": {
+          "status": "failure",
+          "reason": "remaining_food_overheated",
+          "metrics": {
+            "open_time_s": 60.31600000002775,
+            "remaining_peak_c": 8.00003133734675
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "af6eeded5514e089922d574e8252f5b4ae2c21d8f56120b0a15bd4fe80a4cf91",
+        "video_frames": 646,
+        "video_duration_s": 64.6,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "CARTON-SHIP-01",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 97.744,
+        "task_result": {
+          "status": "success",
+          "reason": "closed_carton_shipped",
+          "metrics": {
+            "packed_count": 4,
+            "required_objects": 4,
+            "closed": 1.0,
+            "loaded": 1.0,
+            "stable_s": 2.0,
+            "tray_y_m": -0.024526387453079224,
+            "tray_support_n": 10.707537318534737
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "9c184fc816c3535f74b01a825f8854e5f22d9e23c09f07b29f12645dff9234e7",
+        "video_frames": 978,
+        "video_duration_s": 97.8,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      },
+      {
+        "task_id": "LID-PROP-01",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 176.204,
+        "task_result": {
+          "status": "success",
+          "reason": "tool_retrieved_and_lid_closed",
+          "metrics": {}
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "b2368307c7c6769032f78de7532c9b4820bfc30075369ed49a111a880fec5acc",
+        "video_frames": 1763,
+        "video_duration_s": 176.3,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison10-lid-seed1-20261027"
+      },
+      {
+        "task_id": "WIND-SHIELD-01",
+        "seed": 1,
+        "valid": true,
+        "outcome": "success",
+        "accepted_success": true,
+        "sim_time_s": 42.002,
+        "task_result": {
+          "status": "success",
+          "reason": "balls_protected",
+          "metrics": {
+            "wind_on": 1,
+            "ball_displacement_limit_m": 0.005,
+            "ball0_max_displacement_m": 4.141693331176201e-08,
+            "ball1_max_displacement_m": 4.1175207029537686e-08
+          }
+        },
+        "process_exit_code": 0,
+        "process_exit_status_captured": true,
+        "video_sha256": "f5aa3fbdc644ffb7b924a4aa038f46717517e95625102577817584e6b52582a0",
+        "video_frames": 421,
+        "video_duration_s": 42.1,
+        "camera_size": [
+          960,
+          720
+        ],
+        "camera_matches_default_pose_and_aspect": true,
+        "gpu_roles_match": true,
+        "source_freeze": "native-comparison05-20261027"
+      }
+    ]
+  },
+  "limits": [
+    "Offline privileged expert recordings do not measure model inference latency or realtime ranking.",
+    "Two seeds of registered defaults do not validate every asset or geometry variant.",
+    "Three reused completed episodes retain valid results and decoded recordings, but their orphaned wrapper process exit statuses were not captured.",
+    "Startup failures, cropped-camera diagnostics and harness errors were preserved separately and replaced by correctly framed independent native reruns.",
+    "Feishu demonstration videos are curated examples, not paired population success-rate baselines.",
+    "Book seed 0 expert wait timeout and cold seed 1 food-overheat failure are retained without relaxing task conditions."
+  ],
+  "previous_native_comparison": [
+    {
+      "task_id": "W-U03",
+      "seed": 0,
+      "previous_outcome": "success",
+      "current_outcome": "success",
+      "previous_sim_time_s": 62.034,
+      "current_sim_time_s": 61.952,
+      "outcome_and_reason_match": true,
+      "sim_time_matches": false,
+      "previous_result_sha256": "359027b6709e5f99fc055736980d1344edf0dabccf5135a4b8601438f939a045"
+    },
+    {
+      "task_id": "W-U03",
+      "seed": 1,
+      "previous_outcome": "success",
+      "current_outcome": "success",
+      "previous_sim_time_s": 60.714,
+      "current_sim_time_s": 60.702,
+      "outcome_and_reason_match": true,
+      "sim_time_matches": false,
+      "previous_result_sha256": "4752aeb718450299f07bc7e915727de7b75b293b60f465332c3b5a9c3fa51874"
+    },
+    {
+      "task_id": "W-U08",
+      "seed": 0,
+      "previous_outcome": "success",
+      "current_outcome": "success",
+      "previous_sim_time_s": 67.924,
+      "current_sim_time_s": 67.924,
+      "outcome_and_reason_match": true,
+      "sim_time_matches": true,
+      "previous_result_sha256": "76cf13035c4cd21ee898169df5bcfe3658ba3a31710fbdee4257f689fb4addef"
+    },
+    {
+      "task_id": "W-U08",
+      "seed": 1,
+      "previous_outcome": "success",
+      "current_outcome": "success",
+      "previous_sim_time_s": 40.092,
+      "current_sim_time_s": 40.092,
+      "outcome_and_reason_match": true,
+      "sim_time_matches": true,
+      "previous_result_sha256": "4c682a42bc15b5fd16aaa42b170a25fc0251c5f3abb9184ae3b28d6a0e3b02e1"
+    },
+    {
+      "task_id": "BOOK-EXTRACT-01",
+      "seed": 0,
+      "previous_outcome": "expert_failed",
+      "current_outcome": "expert_failed",
+      "previous_sim_time_s": 13.966000000000001,
+      "current_sim_time_s": 13.966000000000001,
+      "outcome_and_reason_match": true,
+      "sim_time_matches": true,
+      "previous_result_sha256": "5411f9892590820d5f0c1965f28950b894e05898c661da9cbc5c992767b5394d"
+    },
+    {
+      "task_id": "BOOK-EXTRACT-01",
+      "seed": 1,
+      "previous_outcome": "success",
+      "current_outcome": "success",
+      "previous_sim_time_s": 21.276,
+      "current_sim_time_s": 21.276,
+      "outcome_and_reason_match": true,
+      "sim_time_matches": true,
+      "previous_result_sha256": "d0281abc904d46e68c2a6f86a71c98000805c7fc27d78cd9395b51941bb35591"
+    },
+    {
+      "task_id": "BASKET-RECOVER-01",
+      "seed": 0,
+      "previous_outcome": "success",
+      "current_outcome": "success",
+      "previous_sim_time_s": 30.124000000000002,
+      "current_sim_time_s": 30.124000000000002,
+      "outcome_and_reason_match": true,
+      "sim_time_matches": true,
+      "previous_result_sha256": "2cd1d4761917d1c8ea59bc62bbf228d740aa1b8cb5800fe27b0f8fe83c110563"
+    },
+    {
+      "task_id": "BASKET-RECOVER-01",
+      "seed": 1,
+      "previous_outcome": "success",
+      "current_outcome": "success",
+      "previous_sim_time_s": 30.39,
+      "current_sim_time_s": 30.39,
+      "outcome_and_reason_match": true,
+      "sim_time_matches": true,
+      "previous_result_sha256": "aff777a75943cf98759d7f46d95095ab4b66f6d6b0aeb2f3ad2cd3140f94ccc3"
+    },
+    {
+      "task_id": "COLD-RETRIEVE-01",
+      "seed": 0,
+      "previous_outcome": "success",
+      "current_outcome": "success",
+      "previous_sim_time_s": 60.466,
+      "current_sim_time_s": 60.466,
+      "outcome_and_reason_match": true,
+      "sim_time_matches": true,
+      "previous_result_sha256": "a2ce7d8e604db1a17c9aee39159cbd664bb1cbb1499cdd0861fb1352823fc269"
+    },
+    {
+      "task_id": "COLD-RETRIEVE-01",
+      "seed": 1,
+      "previous_outcome": "failure",
+      "current_outcome": "failure",
+      "previous_sim_time_s": 64.572,
+      "current_sim_time_s": 64.572,
+      "outcome_and_reason_match": true,
+      "sim_time_matches": true,
+      "previous_result_sha256": "46a786055b22573eb13dddf8f82f34b6f1c1d41c1f103d8fc3ef86d4da463e83"
+    },
+    {
+      "task_id": "CARTON-SHIP-01",
+      "seed": 0,
+      "previous_outcome": "success",
+      "current_outcome": "success",
+      "previous_sim_time_s": 110.33200000000001,
+      "current_sim_time_s": 110.33200000000001,
+      "outcome_and_reason_match": true,
+      "sim_time_matches": true,
+      "previous_result_sha256": "2f2b2e23c4e3aeba324f5e0c1107de59450e954f38b65421d13e13ede62f8fbc"
+    },
+    {
+      "task_id": "CARTON-SHIP-01",
+      "seed": 1,
+      "previous_outcome": "success",
+      "current_outcome": "success",
+      "previous_sim_time_s": 97.744,
+      "current_sim_time_s": 97.744,
+      "outcome_and_reason_match": true,
+      "sim_time_matches": true,
+      "previous_result_sha256": "d9cd5b017bd63ef79f13ed0f18bd9ab9ba19c9470a11cf07d4878f030d928e9d"
+    },
+    {
+      "task_id": "LID-PROP-01",
+      "seed": 0,
+      "previous_outcome": "success",
+      "current_outcome": "success",
+      "previous_sim_time_s": 182.358,
+      "current_sim_time_s": 182.358,
+      "outcome_and_reason_match": true,
+      "sim_time_matches": true,
+      "previous_result_sha256": "bdfda0f43ce36f72942a8c2dc45335a54d3e80bda43ff0dd3b5becccd1b3c0d3"
+    },
+    {
+      "task_id": "WIND-SHIELD-01",
+      "seed": 0,
+      "previous_outcome": "success",
+      "current_outcome": "success",
+      "previous_sim_time_s": 42.002,
+      "current_sim_time_s": 42.002,
+      "outcome_and_reason_match": true,
+      "sim_time_matches": true,
+      "previous_result_sha256": "1db4ddc57415ff9fa6e7017053977c4545cd70ce873ff5cec8463e35f10a4447"
+    },
+    {
+      "task_id": "WIND-SHIELD-01",
+      "seed": 1,
+      "previous_outcome": "success",
+      "current_outcome": "success",
+      "previous_sim_time_s": 42.002,
+      "current_sim_time_s": 42.002,
+      "outcome_and_reason_match": true,
+      "sim_time_matches": true,
+      "previous_result_sha256": "fe736d192cce4c9c5a970dd0345f3dceee9f254f3f182a9faa18d44f167d602c"
+    }
+  ]
+}

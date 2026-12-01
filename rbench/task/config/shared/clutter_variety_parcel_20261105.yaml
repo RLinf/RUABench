@@ -1,0 +1,168 @@
+# Same scene pool and physics; optional colors affect only explicitly audited material inputs.
+placement:
+  table_bounds_xy_m:
+  - - -0.4
+    - -0.6
+  - - 0.4
+    - 0.6
+  edge_clearance_m: 0.08
+  minimum_gap_m: 0.02
+table_colliders:
+- /World/Workcell/TableSupport
+- /World/Workcell/table_slab/root/slab_collision
+assets:
+- name: book_polyhaven_cover_02
+  category: book
+  asset: ../../../../assets/models/objects/book/variants/polyhaven_cover_02/v2/parameters.yaml
+  bounds_m:
+  - - -0.06500000000000002
+    - -0.007499999999999994
+    - -0.05499999999999997
+  - - 0.065
+    - 0.007500000000000007
+    - 0.055000000000000014
+  functional: false
+  orientation_wxyz:
+  - 0.7071067811865476
+  - 0.7071067811865476
+  - 0
+  - 0
+- name: food_can_tuna_fish
+  category: food_package
+  asset: ../../../../assets/models/objects/food_can/variants/tuna_fish/v1/parameters.yaml
+  bounds_m:
+  - - -0.046330999583005905
+    - -0.04814198240637779
+    - -0.0002192863030359149
+  - - 0.04619387164711952
+    - 0.04834253713488579
+    - 0.031411479227244854
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: toy_car_robodojo_00000
+  category: toy
+  asset: ../../../../assets/models/objects/toy_car/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.03759479668230895
+    - -0.022982432655244238
+    - 0.0
+  - - 0.03759492592347791
+    - 0.022972980607759746
+    - 0.04267200082540512
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: wooden_toy_robodojo_00000
+  category: toy
+  asset: ../../../../assets/models/objects/wooden_toy/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.021442183293402195
+    - -0.037800002843141556
+    - 0.0
+  - - 0.021442183293402195
+    - 0.037800002843141556
+    - 0.07108334824442863
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: tape_measure_robodojo_yellow_5m
+  category: office
+  asset: ../../../../assets/models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parameters.yaml
+  bounds_m:
+  - - -0.021482648327946663
+    - -0.032079730182886124
+    - -0.03938571736216545
+  - - 0.016963958740234375
+    - 0.06488923728466034
+    - 0.03170418739318848
+  functional: false
+  orientation_wxyz:
+  - 0.7067944997394011
+  - -0.00029123504404169205
+  - 0.707418864832059
+  - 0.0
+  color_variants:
+  - name: source
+    asset: ../../../../assets/models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parameters.yaml
+  - name: blue
+    asset: ../../../../assets/models/tools/tape_measure/variants/robodojo_yellow_5m_color_blue/v1/parameters.yaml
+  - name: green
+    asset: ../../../../assets/models/tools/tape_measure/variants/robodojo_yellow_5m_color_green/v1/parameters.yaml
+  - name: charcoal
+    asset: ../../../../assets/models/tools/tape_measure/variants/robodojo_yellow_5m_color_charcoal/v1/parameters.yaml
+  - name: ivory
+    asset: ../../../../assets/models/tools/tape_measure/variants/robodojo_yellow_5m_color_ivory/v1/parameters.yaml
+- name: correction_tape_robodojo_clear
+  category: office
+  asset: ../../../../assets/models/tools/correction_tape/variants/robodojo_clear/v1/parameters.yaml
+  bounds_m:
+  - - -0.07207923382520676
+    - -0.030140811577439308
+    - -0.012160125188529491
+  - - 0.07192076742649078
+    - 0.030266746878623962
+    - 0.012065269984304905
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: glue_stick_robodojo_blue
+  category: office
+  asset: ../../../../assets/models/objects/glue_stick/variants/robodojo_blue/v1/parameters.yaml
+  bounds_m:
+  - - -0.018387319520115852
+    - -0.01822027936577797
+    - -0.06005588173866272
+  - - 0.018270816653966904
+    - 0.018376512452960014
+    - 0.059944115579128265
+  functional: false
+  orientation_wxyz:
+  - 0.7075823714282926
+  - 0.7066154069749336
+  - -0.0046748550311628105
+  - 0.0
+- name: food_box_pudding
+  category: food_package
+  asset: ../../../../assets/models/objects/food_box/variants/pudding/v1/parameters.yaml
+  bounds_m:
+  - - -0.04895893856883049
+    - -0.04238516837358475
+    - -0.0002172930253436789
+  - - 0.04930824786424637
+    - 0.042458947747945786
+    - 0.1064150482416153
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: food_box_gelatin
+  category: food_package
+  asset: ../../../../assets/models/objects/food_box/variants/gelatin/v1/parameters.yaml
+  bounds_m:
+  - - -0.038681698963046074
+    - -0.037535931915044785
+    - -0.00033171658287756145
+  - - 0.03911808878183365
+    - 0.037528809159994125
+    - 0.08364420384168625
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0

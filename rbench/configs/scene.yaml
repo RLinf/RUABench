@@ -1,0 +1,11 @@
+kind: warehouse
+imports: []
+workcell_path: ../../assets/scenes/warehouse/configs/warehouse_workcell.yaml
+workcell: null
+conveyor_width_m: null
+bindings: {}
+entities: []
+
+# Task defaults may be overridden by --scene, independently of the episode seed.
+# Null uses RBENCH_ROOM_SOURCES or <asset root>/scenes/rooms.
+sources: null

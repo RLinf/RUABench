@@ -1,0 +1,21 @@
+description: >
+  The workspace contains cups hiding a ball on a turntable, cup pads, a gated
+  ramp, rebound boards, and a basket. The robot's objective is to find and pick
+  up the hidden ball, then load that same ball onto the ramp and release it
+  before the gate opens.
+  Position and release a suitable board to guide the ball into the basket.
+  Finish with both cups stable and released on their respective pads and the
+  ball settled in the basket after travelling there from the ramp on its own.
+  Once the gate opens, do not manipulate the ball directly or through a held
+  or thrown object.
+instructions:
+  - Find the hidden ball, load and release it on the ramp before the gate opens, and position and release a board to guide it into the basket, finishing with the cups on their pads and the ball settled in the basket.
+  - Uncover and pick up the hidden ball, release it on the ramp before the gate opens, and set a board in place and let go to guide the ball into the basket, finishing with both cups on their pads and the ball settled.
+  - Retrieve the hidden ball, load and release it on the ramp before the gate opens, and place and release a board to guide its path into the basket, leaving the cups on their pads and the ball settled in the basket at completion.
+  - Find and pick up the ball under a cup, load and release it on the ramp before the gate opens, and position and release a board to guide it into the basket, completing the task with both cups on their pads and the ball settled.
+  - Uncover the ball, load it onto the ramp and let go before the gate opens, and place and release a board to guide the ball into the basket, finishing with the cups resting on their pads and the ball settled in the basket.
+  - Locate and retrieve the hidden ball, release it on the ramp before the gate opens, and set and release a board to guide it into the basket, leaving both cups on their pads and the ball settled at completion.
+  - Pick up the ball hidden beneath a cup, load and release it on the ramp before the gate opens, and position and release a board to guide its path into the basket, finishing with both cups on their pads and the ball settled.
+  - Find the concealed ball, place and release it on the ramp before the gate opens, and set a board in place and let go to guide it into the basket, completing the task with the cups on their pads and the ball settled in the basket.
+  - Reveal and retrieve the hidden ball, load it onto the ramp and release it before the gate opens, and place and release a board to guide it into the basket, finishing with the cups on their pads and the ball settled.
+  - Uncover and retrieve the ball, release it on the ramp before the gate opens, and position and release a board to guide it into the basket, leaving both cups on their pads and the ball settled in the basket at completion.

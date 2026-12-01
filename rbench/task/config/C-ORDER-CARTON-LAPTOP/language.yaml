@@ -1,0 +1,14 @@
+description: >-
+  A laptop shows which two of the three candidate goods belong in the carton. The order may change before handover. Match the latest screen order and return cancelled items to their original spots if needed. The final delivery is a closed carton inside the moving tray.
+
+instructions:
+  - Pack only the two goods on the latest laptop order, leave the third good at its starting spot, and deliver the carton inside the moving tray with all flaps closed.
+  - Match the carton to the two items currently on screen, leave the unlisted candidate where it started, and leave the carton closed inside the moving tray.
+  - Load just the two goods on the latest display, leave the remaining good in its original spot, and finish with the carton closed inside the passing tray.
+  - Use the latest laptop order to pack exactly two goods, return the third good to its starting spot if moved, and deliver the carton inside the moving tray with all flaps closed.
+  - Pack the two items currently shown on the laptop, leave the third candidate where it started, and leave the carton inside the moving tray with all flaps closed.
+  - Place only the two goods on the latest screen order in the carton, leave the unlisted good at its original spot, and finish with the carton closed inside the passing tray.
+  - Follow the current laptop order for both goods, put the remaining candidate back at its starting spot if moved, and leave the packed carton closed inside the moving tray.
+  - Pack exactly the two goods on the latest laptop display, leave the third good in its original spot, and leave the carton closed inside the moving tray.
+  - Load the carton with only the two goods currently on screen, return the unlisted candidate to its starting spot if moved, and deliver the carton inside the moving tray with all flaps closed.
+  - Use the latest screen order to select the two goods, leave the third candidate at its starting spot, and leave the carton closed inside the passing tray.

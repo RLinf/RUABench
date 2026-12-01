@@ -1,0 +1,734 @@
+task_id: W-U01
+defaults:
+  scene: ../../../../assets/selected_user_work/assembly/assets/scenes/warehouse/configs/warehouse_process.yaml
+parameters:
+  episode_layout:
+    fixture_x_m: [-0.27, -0.19]
+    table_edge_margin_m: 0.035
+    belt_edge_margin_m: 0.005
+    fixture_abs_y_m: [0.23, 0.60]
+    board_yaw_deg: 30
+    knife_yaw_deg: 40
+    bowl_y_m: [-0.42, -0.16]
+    bowl_yaw_deg: 35
+    parking_x_m: -0.24
+    parking_offset_m: 0.29
+    parking_radius_m: 0.105
+  belt_speed_m_s: 0.009
+  required_dwell_s: 0.5
+  plate_parking_xy_m:
+  - -0.28
+  - -0.52
+  return_plate_choose_gap: true
+  return_plate_xy_m:
+  - 0.1
+  - -0.2
+entities:
+- entity_id: conveyor
+  role: conveyor
+  asset_id: template/cuboid
+  position:
+  - 0.1
+  - 0
+  - 0.82
+  parameters:
+    half_size:
+    - 0.14
+    - 2.05
+    - 0.02
+    reuse_prim: true
+    contact_target: true
+    speed_m_s: 0.0
+    direction:
+    - 0
+    - 1
+    - 0
+# These declarations read the existing rail colliders without changing their physics.
+- entity_id: conveyor_rail_left
+  role: static
+  asset_id: template/cuboid
+  position: [-0.055, 0, 0.825]
+  prim_path: /World/Workcell/conveyor/root/rail_left_collision
+  parameters:
+    reuse_prim: true
+    half_size: [0.01, 2.05, 0.035]
+- entity_id: conveyor_rail_right
+  role: static
+  asset_id: template/cuboid
+  position: [0.255, 0, 0.825]
+  prim_path: /World/Workcell/conveyor/root/rail_right_collision
+  parameters:
+    reuse_prim: true
+    half_size: [0.01, 2.05, 0.035]
+- entity_id: table_support
+  role: static
+  asset_id: template/cube
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    reuse_prim: true
+    support_height_m: 0.025
+    contact_target: true
+- entity_id: plate
+  role: movable
+  asset: ../../../../assets/models/containers/bowl/variants/diameter_200/v1/parameters.yaml
+  position:
+  - 0.1
+  - -0.29
+  - 0.842
+  parameters:
+    collider_contacts: false
+    robot_contact: true
+    mass_kg: 0.5
+    # The bottom 0.25 mm of the bowl collision mesh fits within a 41 mm radius.
+    belt_base_radius_m: 0.041
+    carry_supported_objects: true
+    solver_position_iteration_count: 8
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    support_contacts:
+    - conveyor
+    - table_support
+    - conveyor_rail_left
+    - conveyor_rail_right
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - 0.7071067811865476
+- entity_id: infeed_plate
+  role: movable
+  asset: ../../../../assets/selected_user_work/assembly/assets/models/containers/serving_plate/variants/blue_ring_130/v1/parameters.yaml
+  position:
+  - 0.1
+  - -0.65
+  - 0.845
+  parameters:
+    passive_contacts: true
+    collider_contacts: false
+    support_contacts: []
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.0
+- entity_id: outfeed_plate
+  role: movable
+  asset: ../../../../assets/selected_user_work/assembly/assets/models/containers/serving_plate/variants/blue_ring_130/v1/parameters.yaml
+  position:
+  - 0.1
+  - 0.08
+  - 0.845
+  parameters:
+    passive_contacts: true
+    collider_contacts: false
+    support_contacts: []
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.0
+- entity_id: apple0
+  role: movable
+  asset: ../../../../assets/models/objects/apple/variants/robocasa_1/v1/parameters.yaml
+  position:
+  - 0.1
+  - -0.65
+  - 0.884829587
+  parameters:
+    passive_contacts: true
+    collider_contacts: false
+    support_contacts: []
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.0
+- entity_id: apple1
+  role: movable
+  asset: ../../../../assets/models/objects/apple/variants/robocasa_1/v1/parameters.yaml
+  position:
+  - 0.1
+  - 0.08
+  - 0.884829587
+  parameters:
+    passive_contacts: true
+    collider_contacts: false
+    support_contacts: []
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.0
+- entity_id: banana_left
+  role: movable
+  asset: ../../../../assets/models/objects/banana/variants/robocasa_large_two_piece_left/v1/parameters.yaml
+  position:
+  - 0.043724555894732474
+  - -0.27568402705714107
+  - 0.9402486214741677
+  parameters:
+    collider_contacts: false
+    robot_contact: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    support_contacts:
+    - plate
+    - cutting_board
+    carry_jointed_links: true
+    rigid_properties:
+      linear_damping: 0.05
+      angular_damping: 0.05
+    releasable_connections:
+    - id: cut_seam
+      other_entity: banana_right
+      anchor_local_m:
+      - 0.05627544410526753
+      - 0.034959027057141066
+      - 8.013937622308732e-06
+    mesh_attachment_radius_m: 0.0054
+- entity_id: banana_right
+  role: movable
+  asset: ../../../../assets/models/objects/banana/variants/robocasa_large_two_piece_right/v1/parameters.yaml
+  position:
+  - 0.14834955638507383
+  - -0.2697885199077427
+  - 0.9404127978115885
+  parameters:
+    mesh_attachment_radius_m: 0.0054
+    plate_center_offset_m:
+    - 0.05834955638507382
+    - 0.055211480092257265
+    - 0.00015616239979863167
+    collider_contacts: false
+    robot_contact: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    support_contacts:
+    - plate
+    - cutting_board
+    carry_jointed_links: true
+    rigid_properties:
+      linear_damping: 0.05
+      angular_damping: 0.05
+- entity_id: cutting_board
+  role: movable
+  asset: ../../../../assets/models/fixtures/cutting_board/variants/robocasa_0/v1/parameters.yaml
+  position:
+  - -0.28
+  - -0.3
+  - 0.8095
+  parameters:
+    rigid_properties:
+      kinematic_enabled: false
+    # Bounds of the flat top of Collision_0_001/Cube_002 in the board frame.
+    top_bounds_xy_m:
+    - [-0.075161, -0.142066]
+    - [0.075486, 0.141582]
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - 0.7071067811865476
+- entity_id: knife_rack
+  role: movable
+  asset: ../../../../assets/models/containers/utensil_rest/variants/knife_upright_cradle/v3/parameters.yaml
+  position:
+  - -0.28
+  - 0.22
+  - 0.8
+  parameters:
+    rigid_properties:
+      kinematic_enabled: false
+    # Center X, half length, half gap, and floor Z. Handle slot first, blade slot second.
+    slots_m:
+    - [-0.095, 0.006, 0.012, 0.075]
+    - [0.065, 0.006, 0.004, 0.075]
+- entity_id: knife
+  role: movable
+  asset: ../../../../assets/models/tools/knife/variants/robocasa_22_grip/v3/parameters.yaml
+  position:
+  - -0.28
+  - 0.22
+  - 0.895
+  parameters:
+    collider_contacts: true
+    robot_contact: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    grasp_local_offset_m:
+    - -0.065
+    - 0
+    - 0.008
+    support_contacts:
+    - knife_rack
+    - cutting_board
+    - banana_left
+    - banana_right
+    - table_support
+    max_contact_data_count_per_prim: 256
+expert:
+  steps:
+  - skill: grasp
+    object_id: plate
+    settings:
+      gripper_yaw_rad: 0
+      grasp_clearance_m: 0.014
+      pickup_prediction_limit_s: 0.12
+      transport_height_m: 1.12
+      retreat_height_m: 1.16
+      approach_clearance_m: 0.18
+      align_held_object: true
+      keep_object_upright: true
+      hold_release_pose: true
+      release_duration_s: 0.65
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.04
+      descent_linear_axis: z
+      lift_linear_axis: z
+      lift_contact_completion: true
+      gripper_closing_effort_n: 20
+      held_time_scale: 2.0
+      monitor_held_object: true
+      held_translation_limit_m: 0.05
+      grasp_stable_dwell_s: 0.5
+    contacts: &id001
+    - - banana_left
+      - - held_object
+    - - banana_right
+      - - held_object
+  - skill: place
+    object_id: plate
+    target_id: table_support
+    target_query: plate_parking
+    settings:
+      gripper_yaw_rad: 0
+      grasp_clearance_m: 0.02
+      pickup_prediction_limit_s: 0.12
+      transport_height_m: 1.12
+      retreat_height_m: 1.16
+      approach_clearance_m: 0.18
+      align_held_object: true
+      keep_object_upright: true
+      hold_release_pose: true
+      release_duration_s: 0.65
+      placement_tolerance_m: 0.008
+      placement_contact_tolerance_m: 0.006
+      placement_clearance_m: 0.004
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.04
+      descent_linear_axis: z
+      lift_linear_axis: z
+      lift_contact_completion: true
+      placement_root_height_m: 0.008
+      release_retract_m: 0.06
+      withdraw_on_support: true
+      gripper_closing_effort_n: 20
+      held_time_scale: 2.0
+      held_offset_follows_rotation: true
+    contacts: *id001
+    until:
+      name: plate_parked
+  - skill: grasp
+    object_id: banana_left
+    settings:
+      gripper_yaw_rad: 0
+      grasp_clearance_m: 0.05
+      pickup_prediction_limit_s: 0.12
+      transport_height_m: 1.18
+      retreat_height_m: 1.22
+      approach_clearance_m: 0.18
+      align_held_object: true
+      keep_object_upright: false
+      hold_release_pose: true
+      release_duration_s: 0.65
+      pre_grasp_width_m: 0.05
+      release_width_m: 0.08
+      descent_linear_axis: z
+      lift_linear_axis: z
+      lift_contact_completion: true
+      gripper_closing_effort_n: 20
+    contacts:
+    - - banana_right
+      - - held_object
+  - skill: place
+    object_id: banana_left
+    target_id: cutting_board
+    target_query: whole_on_board
+    release_when:
+      name: whole_supported_on_board
+      dwell_s: 0.15
+    settings:
+      gripper_yaw_rad: 0
+      grasp_clearance_m: 0.045
+      pickup_prediction_limit_s: 0.12
+      transport_height_m: 1.18
+      retreat_height_m: 1.14
+      approach_clearance_m: 0.18
+      align_held_object: true
+      keep_object_upright: false
+      hold_release_pose: true
+      release_duration_s: 0.65
+      placement_tolerance_m: 0.008
+      placement_contact_tolerance_m: 0.006
+      placement_clearance_m: 0.0
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      descent_linear_axis: z
+      lift_linear_axis: z
+      lift_contact_completion: true
+      placement_root_height_m: 0.075
+      require_precise_placement: true
+      release_on_support: false
+      stop_on_support: false
+      placement_contact_overshoot_m: 0.006
+      held_offset_follows_rotation: false
+      gripper_closing_effort_n: 20
+      placement_rotation_step_rad: 0.3
+      placement_translation_step_m: 0.06
+      held_time_scale: 1.5
+      monitor_held_object: true
+    contacts:
+    - [fixture:table_slab, [held_object]]
+    - [table_support, [held_object]]
+    - - banana_right
+      - - held_object
+    until:
+      name: on_board
+  - skill: grasp
+    object_id: knife
+    settings:
+      gripper_yaw_rad: 0
+      grasp_clearance_m: 0.035
+      pickup_prediction_limit_s: 0.12
+      transport_height_m: 1.2
+      retreat_height_m: 1.22
+      approach_clearance_m: 0.18
+      align_held_object: false
+      keep_object_upright: false
+      hold_release_pose: true
+      release_duration_s: 0.65
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      descent_linear_axis: z
+      lift_linear_axis: z
+      lift_contact_completion: true
+  - skill: move_object
+    object_id: knife
+    target_query: knife_above_seam
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+    tolerance_m: 0.006
+    contacts: &id002
+    - - banana_left
+      - - held_object
+    - - banana_right
+      - - held_object
+    - - cutting_board
+      - - held_object
+  - skill: move_object
+    object_id: knife
+    target_query: knife_end_cut
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+    linear_axis: z
+    tolerance_m: 0.004
+    contacts:
+    - - banana_left
+      - - held_object
+    - - banana_right
+      - - held_object
+    - - cutting_board
+      - - held_object
+    until:
+      name: cut_released
+  - skill: move_object
+    object_id: knife
+    target_query: knife_above_seam
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+    linear_axis: z
+    contacts:
+    - - banana_left
+      - - held_object
+    - - banana_right
+      - - held_object
+    - - cutting_board
+      - - held_object
+  - skill: move_object
+    object_id: knife
+    target_query: knife_end_cut
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+    linear_axis: z
+    tolerance_m: 0.004
+    contacts: *id002
+    until:
+      name: cut_complete
+  - skill: move_object
+    object_id: knife
+    target_query: knife_above_seam
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+    linear_axis: z
+    contacts: *id002
+  - skill: place
+    object_id: knife
+    target_id: knife_rack
+    target_query: knife_return
+    settings:
+      gripper_yaw_rad: 0
+      grasp_clearance_m: 0.035
+      pickup_prediction_limit_s: 0.12
+      transport_height_m: 1.2
+      retreat_height_m: 1.22
+      approach_clearance_m: 0.18
+      align_held_object: true
+      keep_object_upright: false
+      hold_release_pose: true
+      release_duration_s: 0.65
+      placement_tolerance_m: 0.008
+      placement_contact_tolerance_m: 0.006
+      placement_clearance_m: 0.004
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      descent_linear_axis: z
+      lift_linear_axis: z
+      lift_contact_completion: true
+      placement_root_height_m: 0.018
+      placement_yaw_rad: 0
+    until:
+      name: knife_home
+  - skill: grasp
+    object_id: banana_left
+    settings:
+      gripper_yaw_rad: 0
+      grasp_clearance_m: 0.045
+      pickup_prediction_limit_s: 0.12
+      transport_height_m: 1.2
+      retreat_height_m: 1.22
+      approach_clearance_m: 0.18
+      align_held_object: true
+      keep_object_upright: false
+      hold_release_pose: true
+      release_duration_s: 0.65
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      descent_linear_axis: z
+      lift_linear_axis: z
+      lift_contact_completion: true
+    contacts:
+    - - banana_right
+      - - held_object
+  - skill: place
+    object_id: banana_left
+    target_id: plate
+    target_query: half_to_plate
+    until:
+      name: half_on_plate
+      object_id: banana_left
+    settings:
+      gripper_yaw_rad: 0
+      grasp_clearance_m: 0.045
+      pickup_prediction_limit_s: 0.12
+      transport_height_m: 1.2
+      retreat_height_m: 1.22
+      approach_clearance_m: 0.18
+      align_held_object: true
+      keep_object_upright: false
+      hold_grasp_orientation: true
+      retreat_keep_orientation: true
+      held_orientation_path_tolerance_rad: 0.10
+      hold_release_pose: true
+      release_duration_s: 0.65
+      placement_tolerance_m: 0.008
+      placement_contact_tolerance_m: 0.006
+      placement_clearance_m: 0.004
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.06
+      release_retract_m: 0.06
+      withdraw_on_support: true
+      descent_linear_axis: z
+      lift_linear_axis: z
+      lift_contact_completion: true
+      placement_root_height_m: 0.105
+  - skill: grasp
+    object_id: banana_right
+    settings:
+      gripper_yaw_rad: 1.5707963267948966
+      grasp_clearance_m: 0.045
+      grasp_tolerance_m: 0.004
+      pickup_prediction_limit_s: 0.12
+      transport_height_m: 1.2
+      retreat_height_m: 1.22
+      approach_clearance_m: 0.18
+      align_held_object: true
+      keep_object_upright: false
+      hold_release_pose: true
+      release_duration_s: 0.65
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      descent_linear_axis: z
+      lift_linear_axis: z
+      lift_contact_completion: true
+  - skill: place
+    object_id: banana_right
+    target_id: plate
+    target_query: half_to_plate
+    until:
+      name: half_on_plate
+      object_id: banana_right
+    settings:
+      gripper_yaw_rad: 1.5707963267948966
+      grasp_clearance_m: 0.045
+      pickup_prediction_limit_s: 0.12
+      transport_height_m: 1.2
+      retreat_height_m: 1.22
+      approach_clearance_m: 0.18
+      align_held_object: true
+      keep_object_upright: false
+      hold_grasp_orientation: true
+      retreat_keep_orientation: true
+      held_orientation_path_tolerance_rad: 0.10
+      hold_release_pose: true
+      release_duration_s: 0.65
+      placement_tolerance_m: 0.008
+      placement_contact_tolerance_m: 0.006
+      placement_clearance_m: 0.004
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.06
+      release_retract_m: 0.06
+      withdraw_on_support: true
+      descent_linear_axis: z
+      lift_linear_axis: z
+      lift_contact_completion: true
+      placement_root_height_m: 0.105
+
+  - skill: grasp
+    object_id: plate
+    support_id: table_support
+    settings:
+      gripper_yaw_rad: 0
+      grasp_clearance_m: 0.02
+      pickup_prediction_limit_s: 0.12
+      transport_height_m: 1.12
+      retreat_height_m: 1.16
+      approach_clearance_m: 0.18
+      align_held_object: true
+      keep_object_upright: true
+      hold_release_pose: true
+      release_duration_s: 0.65
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.04
+      descent_linear_axis: z
+      lift_linear_axis: z
+      lift_contact_completion: true
+      gripper_closing_effort_n: 20
+      held_time_scale: 2.0
+      monitor_held_object: true
+      held_translation_limit_m: 0.035
+      grasp_stable_dwell_s: 0.5
+    contacts: *id001
+  - skill: place
+    object_id: plate
+    target_id: conveyor
+    target_query: plate_return
+    until:
+      name: plate_on_belt
+    settings:
+      gripper_yaw_rad: 0
+      grasp_clearance_m: 0.02
+      pickup_prediction_limit_s: 0.12
+      transport_height_m: 1.12
+      retreat_height_m: 1.16
+      approach_clearance_m: 0.18
+      align_held_object: true
+      keep_object_upright: true
+      hold_release_pose: true
+      release_duration_s: 0.65
+      placement_tolerance_m: 0.008
+      placement_contact_tolerance_m: 0.006
+      placement_clearance_m: 0.004
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.04
+      descent_linear_axis: z
+      lift_linear_axis: z
+      lift_contact_completion: true
+      placement_root_height_m: 0.008
+      release_retract_m: 0.06
+      withdraw_on_support: true
+      gripper_closing_effort_n: 20
+      held_time_scale: 2.0
+      held_offset_follows_rotation: true
+    contacts: *id001
+overrides:
+  runtime:
+    max_env_steps: 24000
+  simulation:
+    contact_sensor: true
+    device: cpu
+    profile_timing: true
+  rendering:
+    settings:
+      enable_ambient_occlusion: false
+      antialiasing_mode: DLSS
+      dlss_mode: 0
+  robot:
+    motion:
+      settle_error_rad: 0.015
+      attachment_spheres: 4096
+      startup_timeout_s: 600.0
+      goal_timeout_s: 180
+      ik_seeds: 64
+      trajectory_seeds: 1
+      trajectory_iterations: 50
+  scene:
+    kind: warehouse
+    bindings:
+      table_support: table_support
+randomization: {}
+
+variants:
+  random: {}
+
+# Shared physical clutter; regions exclude the task manipulation corridors.
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../shared/clutter_pool.yaml
+  count: [4, 6]
+  near_count: [2, 3]
+  regions:
+  - {support: table_support, bounds_xy_m: [[-0.39, -0.91], [-0.075, -0.32]], surface_z_m: 0.8, near: true}
+  - {support: table_support, bounds_xy_m: [[-0.39, 0.32], [-0.075, 0.91]], surface_z_m: 0.8, near: true}
+  - {support: table_support, bounds_xy_m: [[-0.39, -1.40], [-0.075, -0.92]], surface_z_m: 0.8}
+  - {support: table_support, bounds_xy_m: [[-0.39, 0.92], [-0.075, 1.40]], surface_z_m: 0.8}
+  reserved_xy_m: []

@@ -1,0 +1,162 @@
+{
+  "schema": "rbench.asset-handoff.v1",
+  "task_ids": [
+    "DRAWER-DISPATCH-01",
+    "W-CUP-RESCUE-01",
+    "L-COLD-CRYSTALLIZE-01"
+  ],
+  "base_git_snapshot": "9985098bef0a61fd65a58c560e31bee228712458",
+  "hf_published": false,
+  "files": [
+    {
+      "path": "assets/models/containers/dispatch_tray/variants/blue_two_parcels/v1/asset.usda",
+      "bytes": 683,
+      "sha256": "af9078e2063787516523fb99f3e08e592b2f8da31d70ebfecbce1b7b15a5cbb2"
+    },
+    {
+      "path": "assets/models/containers/dispatch_tray/variants/blue_two_parcels/v1/metadata.json",
+      "bytes": 511,
+      "sha256": "6183e3676230ec167eb2a03cb042796650ca5543e9205b6936b81d70fbc255ee"
+    },
+    {
+      "path": "assets/models/containers/dispatch_tray/variants/blue_two_parcels/v1/parameters.yaml",
+      "bytes": 589,
+      "sha256": "b5221dfec204a35b1eb4cb0dd7fe74600a49e5fb34951f5d9797570cacacd6b6"
+    },
+    {
+      "path": "assets/models/containers/rescue_basin/variants/two_dry_plinths/v1/asset.usda",
+      "bytes": 65739,
+      "sha256": "bd15ab7ac0d19fa5a4b81f9ad71725e8455f8e3470d6dade637777cab252b108"
+    },
+    {
+      "path": "assets/models/containers/rescue_basin/variants/two_dry_plinths/v1/metadata.json",
+      "bytes": 513,
+      "sha256": "96ed6704a71587e1c2183d8b16f27742f065d2acfd609cda91effa05e2545078"
+    },
+    {
+      "path": "assets/models/containers/rescue_basin/variants/two_dry_plinths/v1/mug_collision_triangles.npy",
+      "bytes": 5932064,
+      "sha256": "e9f302690244cf36fc5ed90c6432551a20f71ff10afa8f63913f3135a9ab609a"
+    },
+    {
+      "path": "assets/models/containers/rescue_basin/variants/two_dry_plinths/v1/parameters.yaml",
+      "bytes": 16516,
+      "sha256": "bad894e2949f6cba633a9661921cb927ae7e181d6ece559b3e7f5ee4092e0951"
+    },
+    {
+      "path": "assets/models/furniture/temperature_display/variants/sample_sim_atlas/v1/asset.json",
+      "bytes": 425,
+      "sha256": "29c3d6fe71330c6df1fb0fcf55dfcb8bf0a9a9e44d41ab27f1da5a50d177705b"
+    },
+    {
+      "path": "assets/models/furniture/temperature_display/variants/sample_sim_atlas/v1/asset.usd",
+      "bytes": 7213,
+      "sha256": "1277b842a975ef44a491dc7c9a7b16e6f2969abc11d85a70576e98b927e33a55"
+    },
+    {
+      "path": "assets/models/furniture/temperature_display/variants/sample_sim_atlas/v1/digits_atlas.png",
+      "bytes": 18871,
+      "sha256": "245829b6ca92544e496e84e01a195a63a60a76ec623213848bd085ca21481609"
+    },
+    {
+      "path": "assets/models/furniture/temperature_display/variants/sample_sim_atlas/v1/label.png",
+      "bytes": 9629,
+      "sha256": "ba54c871044064efe47a45843592807c97587b9badccc5f5a789f0c0c1718630"
+    },
+    {
+      "path": "assets/models/furniture/temperature_display/variants/sample_sim_atlas/v1/metadata.json",
+      "bytes": 1188,
+      "sha256": "82677491ca1d5c47a402e414225095cab7d262175ccd6dae29ab3c7a06372c1e"
+    },
+    {
+      "path": "assets/models/furniture/temperature_display/variants/sample_sim_atlas/v1/parameters.yaml",
+      "bytes": 1572,
+      "sha256": "c625599ac07fd09f12529661584365def6319f189d32146df47163eea1aa4b7a"
+    },
+    {
+      "path": "assets/models/furniture/temperature_display/variants/sample_sim_atlas_large/v1/asset.json",
+      "bytes": 458,
+      "sha256": "a934f76bc3847c044539154ec91a13db31f63a84510f3c1f013fa53fcaef3015"
+    },
+    {
+      "path": "assets/models/furniture/temperature_display/variants/sample_sim_atlas_large/v1/asset.usd",
+      "bytes": 4829,
+      "sha256": "0ddc57e3954b77421d86f2d5eba34bfa80a3b0dff8036d7280b04ef1b58a6b03"
+    },
+    {
+      "path": "assets/models/furniture/temperature_display/variants/sample_sim_atlas_large/v1/digits_atlas.png",
+      "bytes": 18871,
+      "sha256": "245829b6ca92544e496e84e01a195a63a60a76ec623213848bd085ca21481609"
+    },
+    {
+      "path": "assets/models/furniture/temperature_display/variants/sample_sim_atlas_large/v1/label.png",
+      "bytes": 9629,
+      "sha256": "ba54c871044064efe47a45843592807c97587b9badccc5f5a789f0c0c1718630"
+    },
+    {
+      "path": "assets/models/furniture/temperature_display/variants/sample_sim_atlas_large/v1/metadata.json",
+      "bytes": 1412,
+      "sha256": "7e581f017129611d06cb75bc6ef2516f83a20a62c311dc4574a1964050849f82"
+    },
+    {
+      "path": "assets/models/furniture/temperature_display/variants/sample_sim_atlas_large/v1/parameters.yaml",
+      "bytes": 1579,
+      "sha256": "771e36756dc9e8ab91b97212ba0b63a65f3fc30584186437010b5848712ae577"
+    },
+    {
+      "path": "assets/models/laboratory/copper_evaporation_beaker/variants/trial/v1/asset.usda",
+      "bytes": 38827,
+      "sha256": "9a0ac198e672d87605849bdf9e04d431d7454d1624fe09354b6f8fb96a8ac2c1"
+    },
+    {
+      "path": "assets/models/laboratory/copper_evaporation_beaker/variants/trial/v1/metadata.json",
+      "bytes": 694,
+      "sha256": "01d53285c9ddb566bbfad8fb7aaf787b3731c3638a61f600df06200079700c62"
+    },
+    {
+      "path": "assets/models/laboratory/copper_evaporation_beaker/variants/trial/v1/parameters.yaml",
+      "bytes": 1268,
+      "sha256": "79f12793b414e64d29c3447dc0db77e8ca836a45fb8d2dd65cdfb53dcef3339b"
+    },
+    {
+      "path": "assets/models/mechanisms/robodojo_cup_rack/variants/fixed_two_hooks/v1/asset.usda",
+      "bytes": 2319,
+      "sha256": "33101b4189a67262548f24e5b3c8c3b55f7c5394c95c71f5ef54795de959be51"
+    },
+    {
+      "path": "assets/models/mechanisms/robodojo_cup_rack/variants/fixed_two_hooks/v1/metadata.json",
+      "bytes": 5265,
+      "sha256": "187ad915be363ca25d2fe0cead0a5c497b418dcc588b33a0898c6f53c1a766f3"
+    },
+    {
+      "path": "assets/models/mechanisms/robodojo_cup_rack/variants/fixed_two_hooks/v1/parameters.yaml",
+      "bytes": 2839,
+      "sha256": "23f288c1ae90aa68fc36b0eeabd8e7a9c22c5bfc5c4f0ba257762c9ca0e3c85b"
+    },
+    {
+      "path": "assets/scenes/warehouse/configs/drawer_dispatch.yaml",
+      "bytes": 123,
+      "sha256": "75354c8dd685269106175890001dc97fa27a64f71655522c96fe936bf070392f"
+    },
+    {
+      "path": "assets/scenes/warehouse/configs/drawer_dispatch_workcell.yaml",
+      "bytes": 3925,
+      "sha256": "f19aa561455de31589711699092574796d0058d82560eeb355d55f1c7c3bd321"
+    },
+    {
+      "path": "assets/scenes/warehouse/drawer_dispatch/asset.json",
+      "bytes": 28257,
+      "sha256": "4e6e66fbecd1a511db397e96eaad98d34d41222fcb903be2b9ff7a3e7370047e"
+    },
+    {
+      "path": "assets/scenes/warehouse/drawer_dispatch/asset.usd",
+      "bytes": 2472,
+      "sha256": "97200fed92310f8f4ea1e719abb4da585c7244af50c77837c708721d524862e9"
+    },
+    {
+      "path": "assets/scenes/warehouse/drawer_dispatch/layout.json",
+      "bytes": 23037,
+      "sha256": "47a715e0d96301bf2c9615bcfd636f5d41e84be21a49e689e85ec86566392eba"
+    }
+  ]
+}

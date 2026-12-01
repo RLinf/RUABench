@@ -1,0 +1,15 @@
+python: null
+cache_dir: null
+device: cuda:0
+interpolation_dt_s: 0.02
+ik_seeds: 12
+trajectory_seeds: 2
+trajectory_iterations: 100
+max_attempts: 2
+# Cold CUDA compilation under concurrent runs can exceed two minutes.
+startup_timeout_s: 600.0
+goal_timeout_s: 10.0
+max_start_error_rad: 0.05
+settle_error_rad: 0.005
+gripper_settle_s: 0.35
+attachment_spheres: 256

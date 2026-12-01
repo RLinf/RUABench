@@ -1,0 +1,4883 @@
+{
+  "schema_version": 1,
+  "scope": "13 tasks,9 contextual pools,17 existing background recipes (12 ordinary,5 ChemLab); no source geometry or material edits.",
+  "source_worktree_commit_base": "ed4ee34058681de6498a4a8f730f7c576a42dca4",
+  "materialized_asset_root": "assets",
+  "baseline_asset_revision": "phase2 ed4ee3405 local asset bytes",
+  "asset_count": 17,
+  "distinct_pool_count": 9,
+  "assets_ignored_by_git": true,
+  "no_new_download": true,
+  "all_asset_dependency_bytes_equal_phase2": true,
+  "asset_files_differing_from_phase2": [],
+  "closed_bottle_scope": "Source cap revolute locked closed atq0 as existing single dynamic background derivative. No opening or original articulation equivalence.",
+  "assets": [
+    {
+      "name": "chemlab_duran_gl45_100ml_amber",
+      "asset_id": "chemlab_duran_gl45_100ml_amber_closed_cap_rigid_background",
+      "family": "chemlab_duran_gl45_100ml_amber",
+      "variant": "closed_cap_rigid_background",
+      "version": 1,
+      "recipe_path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/parameters.yaml",
+      "recipe_sha256": "4970a621b9c0ef673814ad297d73dc6d0dc9b3b92b4f103f66479dc2d0eb7f43",
+      "bundle_path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1",
+      "asset_usd_path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/asset.usd",
+      "asset_usd_sha256": "0f4d1e1bce76f82b5640f0205aafa82ad53ceeade70d928363311fb03f1b9310",
+      "declared_local_bounds_m": [
+        [
+          -0.029146369805121117,
+          -0.029146368255222734,
+          -9.499490256914545e-11
+        ],
+        [
+          0.029146369933647578,
+          0.029146369240264675,
+          0.10500000417232513
+        ]
+      ],
+      "local_dimensions_cm": [
+        5.8292739738768695,
+        5.829273749548741,
+        10.500000426732004
+      ],
+      "default_pool_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "placed_envelope_dimensions_cm": [
+        5.8292739738768695,
+        5.829273749548741,
+        10.500000426732004
+      ],
+      "mass_kg": 0.1565978,
+      "authored_collider_count": 82,
+      "collider_shape_histogram": {
+        "Cylinder": 2,
+        "Cube": 80
+      },
+      "rigid_bodies": [
+        {
+          "path": "/Model",
+          "enabled": true,
+          "kinematic": false
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/MBZUAI/ChemLab-Assets/tree/3b67020dcccb22e60be3235f32b39d03da5959ab/assets/labware/containers/duran_gl45_100ml_amber"
+      ],
+      "source_record": {
+        "repository": "MBZUAI/ChemLab-Assets",
+        "revision": "3b67020dcccb22e60be3235f32b39d03da5959ab",
+        "url": "https://huggingface.co/datasets/MBZUAI/ChemLab-Assets/tree/3b67020dcccb22e60be3235f32b39d03da5959ab/assets/labware/containers/duran_gl45_100ml_amber",
+        "license": "CC-BY-NC-4.0",
+        "manufacturer_cad_claim": false,
+        "contract": "source/asset.contract.json"
+      },
+      "license": "CC-BY-NC-4.0",
+      "license_scope": "Existing source declaration retained; no relicensing. ChemLab assets are CC-BY-NC-4.0; separate code MIT license does not cover model assets.",
+      "dependency_files": [
+        "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/LICENSE.txt",
+        "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/asset.json",
+        "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/asset.usd",
+        "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/metadata.json",
+        "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/parameters.yaml",
+        "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/ChemLab-LICENSE",
+        "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/ChemLab-LICENSE-ASSETS.txt",
+        "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/ChemLab-README.txt",
+        "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/asset.contract.json",
+        "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/body.urdf",
+        "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/cap.urdf",
+        "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/collision_proxies.json",
+        "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/geometry_manifest.json",
+        "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/model.glb",
+        "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/model.urdf",
+        "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/model_solid.urdf"
+      ],
+      "runtime_sdk_modules": [],
+      "used_by_tasks": [
+        "R-PICKLE-01",
+        "L-EXTRACT-01",
+        "L-CARBONATE-01",
+        "R-IRON-OXYGEN-01",
+        "R-ELECTRORECOVERY-01",
+        "R-FOAM-01",
+        "L-TITRATE-01",
+        "L-DISTILL-01",
+        "C-PICKLE-IRON-OXYGEN"
+      ],
+      "pool_placements": [
+        {
+          "task_id": "R-PICKLE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.029146369805121117,
+              -0.029146368255222734,
+              -9.499490256914545e-11
+            ],
+            [
+              0.029146369933647578,
+              0.029146369240264675,
+              0.10500000417232513
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-EXTRACT-01",
+          "pool": "rbench/task/config/shared/clutter_variety_separation_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.029146369805121117,
+              -0.029146368255222734,
+              -9.499490256914545e-11
+            ],
+            [
+              0.029146369933647578,
+              0.029146369240264675,
+              0.10500000417232513
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-CARBONATE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.029146369805121117,
+              -0.029146368255222734,
+              -9.499490256914545e-11
+            ],
+            [
+              0.029146369933647578,
+              0.029146369240264675,
+              0.10500000417232513
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-IRON-OXYGEN-01",
+          "pool": "rbench/task/config/shared/clutter_variety_thermal_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.029146369805121117,
+              -0.029146368255222734,
+              -9.499490256914545e-11
+            ],
+            [
+              0.029146369933647578,
+              0.029146369240264675,
+              0.10500000417232513
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-ELECTRORECOVERY-01",
+          "pool": "rbench/task/config/shared/clutter_variety_electrical_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.029146369805121117,
+              -0.029146368255222734,
+              -9.499490256914545e-11
+            ],
+            [
+              0.029146369933647578,
+              0.029146369240264675,
+              0.10500000417232513
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-FOAM-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.029146369805121117,
+              -0.029146368255222734,
+              -9.499490256914545e-11
+            ],
+            [
+              0.029146369933647578,
+              0.029146369240264675,
+              0.10500000417232513
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-TITRATE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_titration_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.029146369805121117,
+              -0.029146368255222734,
+              -9.499490256914545e-11
+            ],
+            [
+              0.029146369933647578,
+              0.029146369240264675,
+              0.10500000417232513
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-DISTILL-01",
+          "pool": "rbench/task/config/shared/clutter_variety_thermal_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.029146369805121117,
+              -0.029146368255222734,
+              -9.499490256914545e-11
+            ],
+            [
+              0.029146369933647578,
+              0.029146369240264675,
+              0.10500000417232513
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-PICKLE-IRON-OXYGEN",
+          "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.029146369805121117,
+              -0.029146368255222734,
+              -9.499490256914545e-11
+            ],
+            [
+              0.029146369933647578,
+              0.029146369240264675,
+              0.10500000417232513
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "background_function_scope": "Existing movable background rigid body; no tool operation, cap opening, page turning, liquid handling or per-hole manipulation claimed.",
+      "native_evidence_scope": "Separate Q5 native runs only where sampled. This inventory is CPU/file evidence, not complete-task acceptance."
+    },
+    {
+      "name": "chemlab_globe_weighing_boat_3620",
+      "asset_id": "chemlab_globe_weighing_boat_3620_source_original",
+      "family": "chemlab_globe_weighing_boat_3620",
+      "variant": "source_original",
+      "version": 1,
+      "recipe_path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/parameters.yaml",
+      "recipe_sha256": "73f2165ceb7a335b887e7af18fc15db7ac7efb555831aa8367c42950f3a57c4f",
+      "bundle_path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1",
+      "asset_usd_path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/asset.usd",
+      "asset_usd_sha256": "01090b298f9951125b5784ae3f4df347c94021c2cab5c44724d394a612328b35",
+      "declared_local_bounds_m": [
+        [
+          -0.020500000566244125,
+          -0.020500000566244125,
+          -8.229170935826481e-09
+        ],
+        [
+          0.020500000566244125,
+          0.020500000566244125,
+          0.008636008229170933
+        ]
+      ],
+      "local_dimensions_cm": [
+        4.100000113248825,
+        4.100000113248825,
+        0.863601645834187
+      ],
+      "default_pool_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "placed_envelope_dimensions_cm": [
+        4.100000113248825,
+        4.100000113248825,
+        0.863601645834187
+      ],
+      "mass_kg": 0.00129698,
+      "authored_collider_count": 5,
+      "collider_shape_histogram": {
+        "Cube": 5
+      },
+      "rigid_bodies": [
+        {
+          "path": "/Model",
+          "enabled": true,
+          "kinematic": false
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/MBZUAI/ChemLab-Assets/tree/3b67020dcccb22e60be3235f32b39d03da5959ab/assets/labware/tools/globe_weighing_boat_3620"
+      ],
+      "source_record": {
+        "repository": "MBZUAI/ChemLab-Assets",
+        "revision": "3b67020dcccb22e60be3235f32b39d03da5959ab",
+        "url": "https://huggingface.co/datasets/MBZUAI/ChemLab-Assets/tree/3b67020dcccb22e60be3235f32b39d03da5959ab/assets/labware/tools/globe_weighing_boat_3620",
+        "license": "CC-BY-NC-4.0",
+        "manufacturer_cad_claim": false,
+        "contract": "source/asset.contract.json"
+      },
+      "license": "CC-BY-NC-4.0",
+      "license_scope": "Existing source declaration retained; no relicensing. ChemLab assets are CC-BY-NC-4.0; separate code MIT license does not cover model assets.",
+      "dependency_files": [
+        "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/LICENSE.txt",
+        "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/asset.json",
+        "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/asset.usd",
+        "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/metadata.json",
+        "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/parameters.yaml",
+        "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/ChemLab-LICENSE",
+        "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/ChemLab-LICENSE-ASSETS.txt",
+        "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/ChemLab-README.txt",
+        "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/asset.contract.json",
+        "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/collision_proxies.json",
+        "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/geometry_manifest.json",
+        "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/model.glb",
+        "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/model.urdf"
+      ],
+      "runtime_sdk_modules": [],
+      "used_by_tasks": [
+        "R-PICKLE-01",
+        "L-EXTRACT-01",
+        "L-CARBONATE-01",
+        "R-IRON-OXYGEN-01",
+        "R-ELECTRORECOVERY-01",
+        "R-FOAM-01",
+        "L-TITRATE-01",
+        "L-DISTILL-01",
+        "C-PICKLE-IRON-OXYGEN"
+      ],
+      "pool_placements": [
+        {
+          "task_id": "R-PICKLE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.020500000566244125,
+              -0.020500000566244125,
+              -8.229170935826481e-09
+            ],
+            [
+              0.020500000566244125,
+              0.020500000566244125,
+              0.008636008229170933
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-EXTRACT-01",
+          "pool": "rbench/task/config/shared/clutter_variety_separation_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.020500000566244125,
+              -0.020500000566244125,
+              -8.229170935826481e-09
+            ],
+            [
+              0.020500000566244125,
+              0.020500000566244125,
+              0.008636008229170933
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-CARBONATE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.020500000566244125,
+              -0.020500000566244125,
+              -8.229170935826481e-09
+            ],
+            [
+              0.020500000566244125,
+              0.020500000566244125,
+              0.008636008229170933
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-IRON-OXYGEN-01",
+          "pool": "rbench/task/config/shared/clutter_variety_thermal_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.020500000566244125,
+              -0.020500000566244125,
+              -8.229170935826481e-09
+            ],
+            [
+              0.020500000566244125,
+              0.020500000566244125,
+              0.008636008229170933
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-ELECTRORECOVERY-01",
+          "pool": "rbench/task/config/shared/clutter_variety_electrical_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.020500000566244125,
+              -0.020500000566244125,
+              -8.229170935826481e-09
+            ],
+            [
+              0.020500000566244125,
+              0.020500000566244125,
+              0.008636008229170933
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-FOAM-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.020500000566244125,
+              -0.020500000566244125,
+              -8.229170935826481e-09
+            ],
+            [
+              0.020500000566244125,
+              0.020500000566244125,
+              0.008636008229170933
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-TITRATE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_titration_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.020500000566244125,
+              -0.020500000566244125,
+              -8.229170935826481e-09
+            ],
+            [
+              0.020500000566244125,
+              0.020500000566244125,
+              0.008636008229170933
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-DISTILL-01",
+          "pool": "rbench/task/config/shared/clutter_variety_thermal_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.020500000566244125,
+              -0.020500000566244125,
+              -8.229170935826481e-09
+            ],
+            [
+              0.020500000566244125,
+              0.020500000566244125,
+              0.008636008229170933
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-PICKLE-IRON-OXYGEN",
+          "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.020500000566244125,
+              -0.020500000566244125,
+              -8.229170935826481e-09
+            ],
+            [
+              0.020500000566244125,
+              0.020500000566244125,
+              0.008636008229170933
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "background_function_scope": "Existing movable background rigid body; no tool operation, cap opening, page turning, liquid handling or per-hole manipulation claimed.",
+      "native_evidence_scope": "Separate Q5 native runs only where sampled. This inventory is CPU/file evidence, not complete-task acceptance."
+    },
+    {
+      "name": "chemlab_nest_12_reservoir_15ml",
+      "asset_id": "chemlab_nest_12_reservoir_15ml_source_original",
+      "family": "chemlab_nest_12_reservoir_15ml",
+      "variant": "source_original",
+      "version": 1,
+      "recipe_path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/parameters.yaml",
+      "recipe_sha256": "3d246d506db5c5463bc7bb8bfb32eb96fee6ca7b625ae4deaf7c3af21c38e7eb",
+      "bundle_path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1",
+      "asset_usd_path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/asset.usd",
+      "asset_usd_sha256": "4fe071542ddcb009d43c085c3d2aec8ede35ec89026dcaf0a2605796d4ed8418",
+      "declared_local_bounds_m": [
+        [
+          -0.06387999653816223,
+          -0.042739998549222946,
+          0.0
+        ],
+        [
+          0.06387999653816223,
+          0.042739998549222946,
+          0.03139999940693378
+        ]
+      ],
+      "local_dimensions_cm": [
+        12.775999307632446,
+        8.54799970984459,
+        3.1399999406933783
+      ],
+      "default_pool_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "placed_envelope_dimensions_cm": [
+        12.775999307632446,
+        8.54799970984459,
+        3.1399999406933783
+      ],
+      "mass_kg": 0.0677013,
+      "authored_collider_count": 1,
+      "collider_shape_histogram": {
+        "Cube": 1
+      },
+      "rigid_bodies": [
+        {
+          "path": "/Model",
+          "enabled": true,
+          "kinematic": false
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/MBZUAI/ChemLab-Assets/tree/3b67020dcccb22e60be3235f32b39d03da5959ab/assets/labware/sbs/nest_12_reservoir_15ml"
+      ],
+      "source_record": {
+        "repository": "MBZUAI/ChemLab-Assets",
+        "revision": "3b67020dcccb22e60be3235f32b39d03da5959ab",
+        "url": "https://huggingface.co/datasets/MBZUAI/ChemLab-Assets/tree/3b67020dcccb22e60be3235f32b39d03da5959ab/assets/labware/sbs/nest_12_reservoir_15ml",
+        "license": "CC-BY-NC-4.0",
+        "manufacturer_cad_claim": false,
+        "contract": "source/asset.contract.json"
+      },
+      "license": "CC-BY-NC-4.0",
+      "license_scope": "Existing source declaration retained; no relicensing. ChemLab assets are CC-BY-NC-4.0; separate code MIT license does not cover model assets.",
+      "dependency_files": [
+        "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/LICENSE.txt",
+        "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/asset.json",
+        "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/asset.usd",
+        "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/metadata.json",
+        "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/parameters.yaml",
+        "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/ChemLab-LICENSE",
+        "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/ChemLab-LICENSE-ASSETS.txt",
+        "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/ChemLab-README.txt",
+        "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/asset.contract.json",
+        "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/collision_proxies.json",
+        "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/geometry_manifest.json",
+        "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/model.glb",
+        "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/model.urdf"
+      ],
+      "runtime_sdk_modules": [],
+      "used_by_tasks": [
+        "R-PICKLE-01",
+        "L-EXTRACT-01",
+        "L-CARBONATE-01",
+        "R-ELECTRORECOVERY-01",
+        "R-FOAM-01",
+        "L-TITRATE-01",
+        "C-PICKLE-IRON-OXYGEN"
+      ],
+      "pool_placements": [
+        {
+          "task_id": "R-PICKLE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.06387999653816223,
+              -0.042739998549222946,
+              0.0
+            ],
+            [
+              0.06387999653816223,
+              0.042739998549222946,
+              0.03139999940693378
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-EXTRACT-01",
+          "pool": "rbench/task/config/shared/clutter_variety_separation_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.06387999653816223,
+              -0.042739998549222946,
+              0.0
+            ],
+            [
+              0.06387999653816223,
+              0.042739998549222946,
+              0.03139999940693378
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-CARBONATE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.06387999653816223,
+              -0.042739998549222946,
+              0.0
+            ],
+            [
+              0.06387999653816223,
+              0.042739998549222946,
+              0.03139999940693378
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-ELECTRORECOVERY-01",
+          "pool": "rbench/task/config/shared/clutter_variety_electrical_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.06387999653816223,
+              -0.042739998549222946,
+              0.0
+            ],
+            [
+              0.06387999653816223,
+              0.042739998549222946,
+              0.03139999940693378
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-FOAM-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.06387999653816223,
+              -0.042739998549222946,
+              0.0
+            ],
+            [
+              0.06387999653816223,
+              0.042739998549222946,
+              0.03139999940693378
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-TITRATE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_titration_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.06387999653816223,
+              -0.042739998549222946,
+              0.0
+            ],
+            [
+              0.06387999653816223,
+              0.042739998549222946,
+              0.03139999940693378
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-PICKLE-IRON-OXYGEN",
+          "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.06387999653816223,
+              -0.042739998549222946,
+              0.0
+            ],
+            [
+              0.06387999653816223,
+              0.042739998549222946,
+              0.03139999940693378
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "background_function_scope": "Existing movable background rigid body; no tool operation, cap opening, page turning, liquid handling or per-hole manipulation claimed.",
+      "native_evidence_scope": "Separate Q5 native runs only where sampled. This inventory is CPU/file evidence, not complete-task acceptance."
+    },
+    {
+      "name": "chemlab_opentrons_flex_tiprack_200ul",
+      "asset_id": "chemlab_opentrons_flex_tiprack_200ul_source_original",
+      "family": "chemlab_opentrons_flex_tiprack_200ul",
+      "variant": "source_original",
+      "version": 1,
+      "recipe_path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/parameters.yaml",
+      "recipe_sha256": "bc66bd76ba87cc323ef9d41cd10c210ed5a330496c98f3c930f2b22ec4c2ef19",
+      "bundle_path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1",
+      "asset_usd_path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/asset.usd",
+      "asset_usd_sha256": "32d089798478184676d74a719df39f4e2f71e65b8468763389a50fed591f4fdc",
+      "declared_local_bounds_m": [
+        [
+          -0.0638749971985817,
+          -0.04287499934434891,
+          0.0
+        ],
+        [
+          0.0638749971985817,
+          0.04287499934434891,
+          0.10000000149011612
+        ]
+      ],
+      "local_dimensions_cm": [
+        12.774999439716339,
+        8.574999868869781,
+        10.000000149011612
+      ],
+      "default_pool_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "placed_envelope_dimensions_cm": [
+        12.774999439716339,
+        8.574999868869781,
+        10.000000149011612
+      ],
+      "mass_kg": 0.0937836,
+      "authored_collider_count": 1,
+      "collider_shape_histogram": {
+        "Cube": 1
+      },
+      "rigid_bodies": [
+        {
+          "path": "/Model",
+          "enabled": true,
+          "kinematic": false
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/MBZUAI/ChemLab-Assets/tree/3b67020dcccb22e60be3235f32b39d03da5959ab/assets/labware/sbs/opentrons_flex_tiprack_200ul"
+      ],
+      "source_record": {
+        "repository": "MBZUAI/ChemLab-Assets",
+        "revision": "3b67020dcccb22e60be3235f32b39d03da5959ab",
+        "url": "https://huggingface.co/datasets/MBZUAI/ChemLab-Assets/tree/3b67020dcccb22e60be3235f32b39d03da5959ab/assets/labware/sbs/opentrons_flex_tiprack_200ul",
+        "license": "CC-BY-NC-4.0",
+        "manufacturer_cad_claim": false,
+        "contract": "source/asset.contract.json"
+      },
+      "license": "CC-BY-NC-4.0",
+      "license_scope": "Existing source declaration retained; no relicensing. ChemLab assets are CC-BY-NC-4.0; separate code MIT license does not cover model assets.",
+      "dependency_files": [
+        "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/LICENSE.txt",
+        "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/asset.json",
+        "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/asset.usd",
+        "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/metadata.json",
+        "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/parameters.yaml",
+        "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/ChemLab-LICENSE",
+        "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/ChemLab-LICENSE-ASSETS.txt",
+        "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/ChemLab-README.txt",
+        "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/asset.contract.json",
+        "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/collision_proxies.json",
+        "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/geometry_manifest.json",
+        "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/model.glb",
+        "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/model.urdf"
+      ],
+      "runtime_sdk_modules": [],
+      "used_by_tasks": [
+        "R-PICKLE-01",
+        "L-EXTRACT-01",
+        "L-CARBONATE-01",
+        "R-IRON-OXYGEN-01",
+        "R-FOAM-01",
+        "L-TITRATE-01",
+        "L-DISTILL-01",
+        "C-PICKLE-IRON-OXYGEN"
+      ],
+      "pool_placements": [
+        {
+          "task_id": "R-PICKLE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.0638749971985817,
+              -0.04287499934434891,
+              0.0
+            ],
+            [
+              0.0638749971985817,
+              0.04287499934434891,
+              0.10000000149011612
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-EXTRACT-01",
+          "pool": "rbench/task/config/shared/clutter_variety_separation_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.0638749971985817,
+              -0.04287499934434891,
+              0.0
+            ],
+            [
+              0.0638749971985817,
+              0.04287499934434891,
+              0.10000000149011612
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-CARBONATE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.0638749971985817,
+              -0.04287499934434891,
+              0.0
+            ],
+            [
+              0.0638749971985817,
+              0.04287499934434891,
+              0.10000000149011612
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-IRON-OXYGEN-01",
+          "pool": "rbench/task/config/shared/clutter_variety_thermal_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.0638749971985817,
+              -0.04287499934434891,
+              0.0
+            ],
+            [
+              0.0638749971985817,
+              0.04287499934434891,
+              0.10000000149011612
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-FOAM-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.0638749971985817,
+              -0.04287499934434891,
+              0.0
+            ],
+            [
+              0.0638749971985817,
+              0.04287499934434891,
+              0.10000000149011612
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-TITRATE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_titration_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.0638749971985817,
+              -0.04287499934434891,
+              0.0
+            ],
+            [
+              0.0638749971985817,
+              0.04287499934434891,
+              0.10000000149011612
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-DISTILL-01",
+          "pool": "rbench/task/config/shared/clutter_variety_thermal_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.0638749971985817,
+              -0.04287499934434891,
+              0.0
+            ],
+            [
+              0.0638749971985817,
+              0.04287499934434891,
+              0.10000000149011612
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-PICKLE-IRON-OXYGEN",
+          "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.0638749971985817,
+              -0.04287499934434891,
+              0.0
+            ],
+            [
+              0.0638749971985817,
+              0.04287499934434891,
+              0.10000000149011612
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "background_function_scope": "Existing movable background rigid body; no tool operation, cap opening, page turning, liquid handling or per-hole manipulation claimed.",
+      "native_evidence_scope": "Separate Q5 native runs only where sampled. This inventory is CPU/file evidence, not complete-task acceptance."
+    },
+    {
+      "name": "tape_measure_robodojo_yellow_5m",
+      "asset_id": "tools_tape_measure_robodojo_yellow_5m",
+      "family": "tape_measure",
+      "variant": "robodojo_yellow_5m",
+      "version": 1,
+      "recipe_path": "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parameters.yaml",
+      "recipe_sha256": "4d1f2915b8070def972efe27e7db27ca4222f2836c811966d00730f8beee6f1d",
+      "bundle_path": "models/tools/tape_measure/variants/robodojo_yellow_5m/v1",
+      "asset_usd_path": "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/asset.usd",
+      "asset_usd_sha256": "150353872d3cbbcdb08a8ae6732173aab530543b3d5445ddc1e57ea90ae728ec",
+      "declared_local_bounds_m": [
+        [
+          -0.021482648327946663,
+          -0.032079730182886124,
+          -0.03938571736216545
+        ],
+        [
+          0.016963958740234375,
+          0.06488923728466034,
+          0.03170418739318848
+        ]
+      ],
+      "local_dimensions_cm": [
+        3.844660706818104,
+        9.696896746754646,
+        7.108990475535393
+      ],
+      "default_pool_orientation_wxyz": [
+        0.7067944997394011,
+        -0.00029123504404169205,
+        0.707418864832059,
+        0.0
+      ],
+      "placed_envelope_dimensions_cm": [
+        7.116377164146578,
+        9.701405972027906,
+        3.854928703115416
+      ],
+      "mass_kg": 0.065,
+      "authored_collider_count": 1,
+      "collider_shape_histogram": {
+        "Mesh:convexDecomposition": 1
+      },
+      "rigid_bodies": [
+        {
+          "path": "/Model",
+          "enabled": true,
+          "kinematic": false
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/tree/269457a3b42d8d0ae69898a601f2c1487c2f826e/Assets/Object/RoboDojo/Clutter/tape_measure/00000"
+      ],
+      "source_record": {
+        "source_path": "Clutter/tape_measure/00000",
+        "source_revision": "269457a3b42d8d0ae69898a601f2c1487c2f826e",
+        "dataset": "RoboDojo-Benchmark/RoboDojo",
+        "source_url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/tree/269457a3b42d8d0ae69898a601f2c1487c2f826e/Assets/Object/RoboDojo/Clutter/tape_measure/00000",
+        "license_reference": "assets/shared/sources/robodojo/DATASET_CARD.md"
+      },
+      "license": "Apache-2.0",
+      "license_scope": "Fixed-revision local source dataset card says license: apache-2.0.",
+      "dependency_files": [
+        "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/asset.json",
+        "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/asset.usd",
+        "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/metadata.json",
+        "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parameters.yaml",
+        "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parts/source-metadata.json",
+        "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parts/source.usdz",
+        "shared/sources/robodojo/DATASET_CARD.md"
+      ],
+      "runtime_sdk_modules": [],
+      "used_by_tasks": [
+        "R-PICKLE-01",
+        "R-IRON-OXYGEN-01",
+        "R-ELECTRORECOVERY-01",
+        "L-DISTILL-01",
+        "D-LEAK-02",
+        "C-PICKLE-IRON-OXYGEN"
+      ],
+      "pool_placements": [
+        {
+          "task_id": "R-PICKLE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.021482648327946663,
+              -0.032079730182886124,
+              -0.03938571736216545
+            ],
+            [
+              0.016963958740234375,
+              0.06488923728466034,
+              0.03170418739318848
+            ]
+          ],
+          "orientation_wxyz": [
+            0.7067944997394011,
+            -0.00029123504404169205,
+            0.707418864832059,
+            0.0
+          ]
+        },
+        {
+          "task_id": "R-IRON-OXYGEN-01",
+          "pool": "rbench/task/config/shared/clutter_variety_thermal_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.021482648327946663,
+              -0.032079730182886124,
+              -0.03938571736216545
+            ],
+            [
+              0.016963958740234375,
+              0.06488923728466034,
+              0.03170418739318848
+            ]
+          ],
+          "orientation_wxyz": [
+            0.7067944997394011,
+            -0.00029123504404169205,
+            0.707418864832059,
+            0.0
+          ]
+        },
+        {
+          "task_id": "R-ELECTRORECOVERY-01",
+          "pool": "rbench/task/config/shared/clutter_variety_electrical_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.021482648327946663,
+              -0.032079730182886124,
+              -0.03938571736216545
+            ],
+            [
+              0.016963958740234375,
+              0.06488923728466034,
+              0.03170418739318848
+            ]
+          ],
+          "orientation_wxyz": [
+            0.7067944997394011,
+            -0.00029123504404169205,
+            0.707418864832059,
+            0.0
+          ]
+        },
+        {
+          "task_id": "L-DISTILL-01",
+          "pool": "rbench/task/config/shared/clutter_variety_thermal_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.021482648327946663,
+              -0.032079730182886124,
+              -0.03938571736216545
+            ],
+            [
+              0.016963958740234375,
+              0.06488923728466034,
+              0.03170418739318848
+            ]
+          ],
+          "orientation_wxyz": [
+            0.7067944997394011,
+            -0.00029123504404169205,
+            0.707418864832059,
+            0.0
+          ]
+        },
+        {
+          "task_id": "D-LEAK-02",
+          "pool": "rbench/task/config/shared/clutter_variety_parcel_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.021482648327946663,
+              -0.032079730182886124,
+              -0.03938571736216545
+            ],
+            [
+              0.016963958740234375,
+              0.06488923728466034,
+              0.03170418739318848
+            ]
+          ],
+          "orientation_wxyz": [
+            0.7067944997394011,
+            -0.00029123504404169205,
+            0.707418864832059,
+            0.0
+          ]
+        },
+        {
+          "task_id": "C-PICKLE-IRON-OXYGEN",
+          "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.021482648327946663,
+              -0.032079730182886124,
+              -0.03938571736216545
+            ],
+            [
+              0.016963958740234375,
+              0.06488923728466034,
+              0.03170418739318848
+            ]
+          ],
+          "orientation_wxyz": [
+            0.7067944997394011,
+            -0.00029123504404169205,
+            0.707418864832059,
+            0.0
+          ]
+        }
+      ],
+      "background_function_scope": "Existing movable background rigid body; no tool operation, cap opening, page turning, liquid handling or per-hole manipulation claimed.",
+      "native_evidence_scope": "Separate Q5 native runs only where sampled. This inventory is CPU/file evidence, not complete-task acceptance."
+    },
+    {
+      "name": "correction_tape_robodojo_clear",
+      "asset_id": "tools_correction_tape_robodojo_clear",
+      "family": "correction_tape",
+      "variant": "robodojo_clear",
+      "version": 1,
+      "recipe_path": "models/tools/correction_tape/variants/robodojo_clear/v1/parameters.yaml",
+      "recipe_sha256": "4c99944ed4034ee3c87bc7d4fb795aaad02b458b6a47c38cb26108ff85fc6aa1",
+      "bundle_path": "models/tools/correction_tape/variants/robodojo_clear/v1",
+      "asset_usd_path": "models/tools/correction_tape/variants/robodojo_clear/v1/asset.usd",
+      "asset_usd_sha256": "150353872d3cbbcdb08a8ae6732173aab530543b3d5445ddc1e57ea90ae728ec",
+      "declared_local_bounds_m": [
+        [
+          -0.07207923382520676,
+          -0.030140811577439308,
+          -0.012160125188529491
+        ],
+        [
+          0.07192076742649078,
+          0.030266746878623962,
+          0.012065269984304905
+        ]
+      ],
+      "local_dimensions_cm": [
+        14.400000125169754,
+        6.040755845606327,
+        2.4225395172834396
+      ],
+      "default_pool_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "placed_envelope_dimensions_cm": [
+        14.400000125169754,
+        6.040755845606327,
+        2.4225395172834396
+      ],
+      "mass_kg": 0.065,
+      "authored_collider_count": 1,
+      "collider_shape_histogram": {
+        "Mesh:convexDecomposition": 1
+      },
+      "rigid_bodies": [
+        {
+          "path": "/Model",
+          "enabled": true,
+          "kinematic": false
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/tree/269457a3b42d8d0ae69898a601f2c1487c2f826e/Assets/Object/RoboDojo/Rigid/correction_tape/00000"
+      ],
+      "source_record": {
+        "source_path": "Rigid/correction_tape/00000",
+        "source_revision": "269457a3b42d8d0ae69898a601f2c1487c2f826e",
+        "dataset": "RoboDojo-Benchmark/RoboDojo",
+        "source_url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/tree/269457a3b42d8d0ae69898a601f2c1487c2f826e/Assets/Object/RoboDojo/Rigid/correction_tape/00000",
+        "license_reference": "assets/shared/sources/robodojo/DATASET_CARD.md"
+      },
+      "license": "Apache-2.0",
+      "license_scope": "Fixed-revision local source dataset card says license: apache-2.0.",
+      "dependency_files": [
+        "models/tools/correction_tape/variants/robodojo_clear/v1/asset.json",
+        "models/tools/correction_tape/variants/robodojo_clear/v1/asset.usd",
+        "models/tools/correction_tape/variants/robodojo_clear/v1/metadata.json",
+        "models/tools/correction_tape/variants/robodojo_clear/v1/parameters.yaml",
+        "models/tools/correction_tape/variants/robodojo_clear/v1/parts/source-metadata.json",
+        "models/tools/correction_tape/variants/robodojo_clear/v1/parts/source.usdz",
+        "shared/sources/robodojo/DATASET_CARD.md"
+      ],
+      "runtime_sdk_modules": [],
+      "used_by_tasks": [
+        "R-PICKLE-01",
+        "L-EXTRACT-01",
+        "L-CARBONATE-01",
+        "R-ELECTRORECOVERY-01",
+        "R-FOAM-01",
+        "L-TITRATE-01",
+        "D-LEAK-02",
+        "C-PICKLE-IRON-OXYGEN"
+      ],
+      "pool_placements": [
+        {
+          "task_id": "R-PICKLE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.07207923382520676,
+              -0.030140811577439308,
+              -0.012160125188529491
+            ],
+            [
+              0.07192076742649078,
+              0.030266746878623962,
+              0.012065269984304905
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-EXTRACT-01",
+          "pool": "rbench/task/config/shared/clutter_variety_separation_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.07207923382520676,
+              -0.030140811577439308,
+              -0.012160125188529491
+            ],
+            [
+              0.07192076742649078,
+              0.030266746878623962,
+              0.012065269984304905
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-CARBONATE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.07207923382520676,
+              -0.030140811577439308,
+              -0.012160125188529491
+            ],
+            [
+              0.07192076742649078,
+              0.030266746878623962,
+              0.012065269984304905
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-ELECTRORECOVERY-01",
+          "pool": "rbench/task/config/shared/clutter_variety_electrical_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.07207923382520676,
+              -0.030140811577439308,
+              -0.012160125188529491
+            ],
+            [
+              0.07192076742649078,
+              0.030266746878623962,
+              0.012065269984304905
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-FOAM-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.07207923382520676,
+              -0.030140811577439308,
+              -0.012160125188529491
+            ],
+            [
+              0.07192076742649078,
+              0.030266746878623962,
+              0.012065269984304905
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-TITRATE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_titration_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.07207923382520676,
+              -0.030140811577439308,
+              -0.012160125188529491
+            ],
+            [
+              0.07192076742649078,
+              0.030266746878623962,
+              0.012065269984304905
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "D-LEAK-02",
+          "pool": "rbench/task/config/shared/clutter_variety_parcel_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.07207923382520676,
+              -0.030140811577439308,
+              -0.012160125188529491
+            ],
+            [
+              0.07192076742649078,
+              0.030266746878623962,
+              0.012065269984304905
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-PICKLE-IRON-OXYGEN",
+          "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.07207923382520676,
+              -0.030140811577439308,
+              -0.012160125188529491
+            ],
+            [
+              0.07192076742649078,
+              0.030266746878623962,
+              0.012065269984304905
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "background_function_scope": "Existing movable background rigid body; no tool operation, cap opening, page turning, liquid handling or per-hole manipulation claimed.",
+      "native_evidence_scope": "Separate Q5 native runs only where sampled. This inventory is CPU/file evidence, not complete-task acceptance."
+    },
+    {
+      "name": "glue_stick_robodojo_blue",
+      "asset_id": "objects_glue_stick_robodojo_blue",
+      "family": "glue_stick",
+      "variant": "robodojo_blue",
+      "version": 1,
+      "recipe_path": "models/objects/glue_stick/variants/robodojo_blue/v1/parameters.yaml",
+      "recipe_sha256": "dc169b8e968a0f897108cafcf8502ebf1bc80ecfe971a13c5948a151e0ad2070",
+      "bundle_path": "models/objects/glue_stick/variants/robodojo_blue/v1",
+      "asset_usd_path": "models/objects/glue_stick/variants/robodojo_blue/v1/asset.usd",
+      "asset_usd_sha256": "150353872d3cbbcdb08a8ae6732173aab530543b3d5445ddc1e57ea90ae728ec",
+      "declared_local_bounds_m": [
+        [
+          -0.018387319520115852,
+          -0.01822027936577797,
+          -0.06005588173866272
+        ],
+        [
+          0.018270816653966904,
+          0.018376512452960014,
+          0.059944115579128265
+        ]
+      ],
+      "local_dimensions_cm": [
+        3.6658136174082756,
+        3.6596791818737984,
+        11.999999731779099
+      ],
+      "default_pool_orientation_wxyz": [
+        0.7075823714282926,
+        0.7066154069749336,
+        -0.0046748550311628105,
+        0.0
+      ],
+      "placed_envelope_dimensions_cm": [
+        3.7692198849615695,
+        12.029029518816243,
+        3.6999951631262213
+      ],
+      "mass_kg": 0.065,
+      "authored_collider_count": 1,
+      "collider_shape_histogram": {
+        "Mesh:convexDecomposition": 1
+      },
+      "rigid_bodies": [
+        {
+          "path": "/Model",
+          "enabled": true,
+          "kinematic": false
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/tree/269457a3b42d8d0ae69898a601f2c1487c2f826e/Assets/Object/RoboDojo/Rigid/glue/00000"
+      ],
+      "source_record": {
+        "source_path": "Rigid/glue/00000",
+        "source_revision": "269457a3b42d8d0ae69898a601f2c1487c2f826e",
+        "dataset": "RoboDojo-Benchmark/RoboDojo",
+        "source_url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/tree/269457a3b42d8d0ae69898a601f2c1487c2f826e/Assets/Object/RoboDojo/Rigid/glue/00000",
+        "license_reference": "assets/shared/sources/robodojo/DATASET_CARD.md"
+      },
+      "license": "Apache-2.0",
+      "license_scope": "Fixed-revision local source dataset card says license: apache-2.0.",
+      "dependency_files": [
+        "models/objects/glue_stick/variants/robodojo_blue/v1/asset.json",
+        "models/objects/glue_stick/variants/robodojo_blue/v1/asset.usd",
+        "models/objects/glue_stick/variants/robodojo_blue/v1/metadata.json",
+        "models/objects/glue_stick/variants/robodojo_blue/v1/parameters.yaml",
+        "models/objects/glue_stick/variants/robodojo_blue/v1/parts/source-metadata.json",
+        "models/objects/glue_stick/variants/robodojo_blue/v1/parts/source.usdz",
+        "shared/sources/robodojo/DATASET_CARD.md"
+      ],
+      "runtime_sdk_modules": [],
+      "used_by_tasks": [
+        "R-PICKLE-01",
+        "L-CARBONATE-01",
+        "R-IRON-OXYGEN-01",
+        "R-FOAM-01",
+        "L-TITRATE-01",
+        "L-DISTILL-01",
+        "D-LEAK-02",
+        "C-PICKLE-IRON-OXYGEN"
+      ],
+      "pool_placements": [
+        {
+          "task_id": "R-PICKLE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.018387319520115852,
+              -0.01822027936577797,
+              -0.06005588173866272
+            ],
+            [
+              0.018270816653966904,
+              0.018376512452960014,
+              0.059944115579128265
+            ]
+          ],
+          "orientation_wxyz": [
+            0.7075823714282926,
+            0.7066154069749336,
+            -0.0046748550311628105,
+            0.0
+          ]
+        },
+        {
+          "task_id": "L-CARBONATE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.018387319520115852,
+              -0.01822027936577797,
+              -0.06005588173866272
+            ],
+            [
+              0.018270816653966904,
+              0.018376512452960014,
+              0.059944115579128265
+            ]
+          ],
+          "orientation_wxyz": [
+            0.7075823714282926,
+            0.7066154069749336,
+            -0.0046748550311628105,
+            0.0
+          ]
+        },
+        {
+          "task_id": "R-IRON-OXYGEN-01",
+          "pool": "rbench/task/config/shared/clutter_variety_thermal_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.018387319520115852,
+              -0.01822027936577797,
+              -0.06005588173866272
+            ],
+            [
+              0.018270816653966904,
+              0.018376512452960014,
+              0.059944115579128265
+            ]
+          ],
+          "orientation_wxyz": [
+            0.7075823714282926,
+            0.7066154069749336,
+            -0.0046748550311628105,
+            0.0
+          ]
+        },
+        {
+          "task_id": "R-FOAM-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.018387319520115852,
+              -0.01822027936577797,
+              -0.06005588173866272
+            ],
+            [
+              0.018270816653966904,
+              0.018376512452960014,
+              0.059944115579128265
+            ]
+          ],
+          "orientation_wxyz": [
+            0.7075823714282926,
+            0.7066154069749336,
+            -0.0046748550311628105,
+            0.0
+          ]
+        },
+        {
+          "task_id": "L-TITRATE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_titration_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.018387319520115852,
+              -0.01822027936577797,
+              -0.06005588173866272
+            ],
+            [
+              0.018270816653966904,
+              0.018376512452960014,
+              0.059944115579128265
+            ]
+          ],
+          "orientation_wxyz": [
+            0.7075823714282926,
+            0.7066154069749336,
+            -0.0046748550311628105,
+            0.0
+          ]
+        },
+        {
+          "task_id": "L-DISTILL-01",
+          "pool": "rbench/task/config/shared/clutter_variety_thermal_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.018387319520115852,
+              -0.01822027936577797,
+              -0.06005588173866272
+            ],
+            [
+              0.018270816653966904,
+              0.018376512452960014,
+              0.059944115579128265
+            ]
+          ],
+          "orientation_wxyz": [
+            0.7075823714282926,
+            0.7066154069749336,
+            -0.0046748550311628105,
+            0.0
+          ]
+        },
+        {
+          "task_id": "D-LEAK-02",
+          "pool": "rbench/task/config/shared/clutter_variety_parcel_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.018387319520115852,
+              -0.01822027936577797,
+              -0.06005588173866272
+            ],
+            [
+              0.018270816653966904,
+              0.018376512452960014,
+              0.059944115579128265
+            ]
+          ],
+          "orientation_wxyz": [
+            0.7075823714282926,
+            0.7066154069749336,
+            -0.0046748550311628105,
+            0.0
+          ]
+        },
+        {
+          "task_id": "C-PICKLE-IRON-OXYGEN",
+          "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.018387319520115852,
+              -0.01822027936577797,
+              -0.06005588173866272
+            ],
+            [
+              0.018270816653966904,
+              0.018376512452960014,
+              0.059944115579128265
+            ]
+          ],
+          "orientation_wxyz": [
+            0.7075823714282926,
+            0.7066154069749336,
+            -0.0046748550311628105,
+            0.0
+          ]
+        }
+      ],
+      "background_function_scope": "Existing movable background rigid body; no tool operation, cap opening, page turning, liquid handling or per-hole manipulation claimed.",
+      "native_evidence_scope": "Separate Q5 native runs only where sampled. This inventory is CPU/file evidence, not complete-task acceptance."
+    },
+    {
+      "name": "action_camera_robodojo_00000",
+      "asset_id": "action_camera_robodojo_00000",
+      "family": "action_camera",
+      "variant": "robodojo_00000",
+      "version": 1,
+      "recipe_path": "models/objects/action_camera/variants/robodojo_00000/v1/parameters.yaml",
+      "recipe_sha256": "6b9f59ee1f03b71ab109ee82245a934cbda042936599fe9f2f841bb63ec52e95",
+      "bundle_path": "models/objects/action_camera/variants/robodojo_00000/v1",
+      "asset_usd_path": "models/objects/action_camera/variants/robodojo_00000/v1/asset.usd",
+      "asset_usd_sha256": "ddfa71f1500b4e38b79bb621e61314b625d62f0fb50710f801602b7fc795287f",
+      "declared_local_bounds_m": [
+        [
+          -0.03255461775179383,
+          -0.017707708987549784,
+          -8.211636537178157e-06
+        ],
+        [
+          0.032537357215133234,
+          0.017712950307520677,
+          0.046335430221086785
+        ]
+      ],
+      "local_dimensions_cm": [
+        6.509197496692706,
+        3.542065929507046,
+        4.634364185762396
+      ],
+      "default_pool_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "placed_envelope_dimensions_cm": [
+        6.509197496692706,
+        3.542065929507046,
+        4.634364185762396
+      ],
+      "mass_kg": 0.085,
+      "authored_collider_count": 1,
+      "collider_shape_histogram": {
+        "Mesh:convexDecomposition": 1
+      },
+      "rigid_bodies": [
+        {
+          "path": "/Model",
+          "enabled": true,
+          "kinematic": false
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/tree/269457a3b42d8d0ae69898a601f2c1487c2f826e/Assets/Object/RoboDojo/Rigid/action_camera/00000"
+      ],
+      "source_record": {
+        "repository": "RoboDojo-Benchmark/RoboDojo",
+        "revision": "269457a3b42d8d0ae69898a601f2c1487c2f826e",
+        "path": "Assets/Object/RoboDojo/Rigid/action_camera/00000",
+        "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/tree/269457a3b42d8d0ae69898a601f2c1487c2f826e/Assets/Object/RoboDojo/Rigid/action_camera/00000",
+        "license": "Apache-2.0",
+        "source_records": [
+          "../../../../../../shared/sources/robodojo/DATASET_CARD.md",
+          "../../../designs/robodojo/action_camera/metadata.json"
+        ]
+      },
+      "license": "Apache-2.0",
+      "license_scope": "Existing source declaration retained; no relicensing.",
+      "dependency_files": [
+        "models/objects/action_camera/designs/robodojo/action_camera/metadata.json",
+        "models/objects/action_camera/designs/robodojo/action_camera/object.usdz",
+        "models/objects/action_camera/variants/robodojo_00000/v1/asset.json",
+        "models/objects/action_camera/variants/robodojo_00000/v1/asset.usd",
+        "models/objects/action_camera/variants/robodojo_00000/v1/containment.npz",
+        "models/objects/action_camera/variants/robodojo_00000/v1/metadata.json",
+        "models/objects/action_camera/variants/robodojo_00000/v1/parameters.yaml",
+        "shared/sources/robodojo/DATASET_CARD.md"
+      ],
+      "runtime_sdk_modules": [],
+      "used_by_tasks": [
+        "R-PICKLE-01",
+        "L-EXTRACT-01",
+        "F-DEV-01",
+        "L-CARBONATE-01",
+        "R-IRON-OXYGEN-01",
+        "R-ELECTRORECOVERY-01",
+        "R-FOAM-01",
+        "L-DISTILL-01",
+        "C-PICKLE-IRON-OXYGEN",
+        "C-MOVING-CUP-WATER"
+      ],
+      "pool_placements": [
+        {
+          "task_id": "R-PICKLE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.03255461775179383,
+              -0.017707708987549784,
+              -8.211636537178157e-06
+            ],
+            [
+              0.032537357215133234,
+              0.017712950307520677,
+              0.046335430221086785
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-EXTRACT-01",
+          "pool": "rbench/task/config/shared/clutter_variety_separation_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.03255461775179383,
+              -0.017707708987549784,
+              -8.211636537178157e-06
+            ],
+            [
+              0.032537357215133234,
+              0.017712950307520677,
+              0.046335430221086785
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "F-DEV-01",
+          "pool": "rbench/task/config/shared/clutter_variety_water_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.03255461775179383,
+              -0.017707708987549784,
+              -8.211636537178157e-06
+            ],
+            [
+              0.032537357215133234,
+              0.017712950307520677,
+              0.046335430221086785
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-CARBONATE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.03255461775179383,
+              -0.017707708987549784,
+              -8.211636537178157e-06
+            ],
+            [
+              0.032537357215133234,
+              0.017712950307520677,
+              0.046335430221086785
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-IRON-OXYGEN-01",
+          "pool": "rbench/task/config/shared/clutter_variety_thermal_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.03255461775179383,
+              -0.017707708987549784,
+              -8.211636537178157e-06
+            ],
+            [
+              0.032537357215133234,
+              0.017712950307520677,
+              0.046335430221086785
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-ELECTRORECOVERY-01",
+          "pool": "rbench/task/config/shared/clutter_variety_electrical_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.03255461775179383,
+              -0.017707708987549784,
+              -8.211636537178157e-06
+            ],
+            [
+              0.032537357215133234,
+              0.017712950307520677,
+              0.046335430221086785
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-FOAM-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.03255461775179383,
+              -0.017707708987549784,
+              -8.211636537178157e-06
+            ],
+            [
+              0.032537357215133234,
+              0.017712950307520677,
+              0.046335430221086785
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-DISTILL-01",
+          "pool": "rbench/task/config/shared/clutter_variety_thermal_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.03255461775179383,
+              -0.017707708987549784,
+              -8.211636537178157e-06
+            ],
+            [
+              0.032537357215133234,
+              0.017712950307520677,
+              0.046335430221086785
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-PICKLE-IRON-OXYGEN",
+          "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.03255461775179383,
+              -0.017707708987549784,
+              -8.211636537178157e-06
+            ],
+            [
+              0.032537357215133234,
+              0.017712950307520677,
+              0.046335430221086785
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-MOVING-CUP-WATER",
+          "pool": "rbench/task/config/shared/clutter_variety_water_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.03255461775179383,
+              -0.017707708987549784,
+              -8.211636537178157e-06
+            ],
+            [
+              0.032537357215133234,
+              0.017712950307520677,
+              0.046335430221086785
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "background_function_scope": "Existing movable background rigid body; no tool operation, cap opening, page turning, liquid handling or per-hole manipulation claimed.",
+      "native_evidence_scope": "Separate Q5 native runs only where sampled. This inventory is CPU/file evidence, not complete-task acceptance."
+    },
+    {
+      "name": "chemlab_biorad_hardshell_pcr_plate_96",
+      "asset_id": "chemlab_biorad_hardshell_pcr_plate_96_source_original",
+      "family": "chemlab_biorad_hardshell_pcr_plate_96",
+      "variant": "source_original",
+      "version": 1,
+      "recipe_path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/parameters.yaml",
+      "recipe_sha256": "afa0a5fa1929c6a4e1dca97c5c4f95a60ade469b98974773a308275dc1c68c67",
+      "bundle_path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1",
+      "asset_usd_path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/asset.usd",
+      "asset_usd_sha256": "eb0b58c1815b9301e05ffc2d177a86c87907b844ce03be4b81b4ff87f8460906",
+      "declared_local_bounds_m": [
+        [
+          -0.06387999653816223,
+          -0.042739998549222946,
+          -1.4275312355815917e-10
+        ],
+        [
+          0.06387999653816223,
+          0.042739998549222946,
+          0.01606000028550625
+        ]
+      ],
+      "local_dimensions_cm": [
+        12.775999307632446,
+        8.54799970984459,
+        1.6060000428259371
+      ],
+      "default_pool_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "placed_envelope_dimensions_cm": [
+        12.775999307632446,
+        8.54799970984459,
+        1.6060000428259371
+      ],
+      "mass_kg": 0.0389458,
+      "authored_collider_count": 1,
+      "collider_shape_histogram": {
+        "Cube": 1
+      },
+      "rigid_bodies": [
+        {
+          "path": "/Model",
+          "enabled": true,
+          "kinematic": false
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/MBZUAI/ChemLab-Assets/tree/3b67020dcccb22e60be3235f32b39d03da5959ab/assets/labware/sbs/biorad_hardshell_pcr_plate_96"
+      ],
+      "source_record": {
+        "repository": "MBZUAI/ChemLab-Assets",
+        "revision": "3b67020dcccb22e60be3235f32b39d03da5959ab",
+        "url": "https://huggingface.co/datasets/MBZUAI/ChemLab-Assets/tree/3b67020dcccb22e60be3235f32b39d03da5959ab/assets/labware/sbs/biorad_hardshell_pcr_plate_96",
+        "license": "CC-BY-NC-4.0",
+        "manufacturer_cad_claim": false,
+        "contract": "source/asset.contract.json"
+      },
+      "license": "CC-BY-NC-4.0",
+      "license_scope": "Existing source declaration retained; no relicensing. ChemLab assets are CC-BY-NC-4.0; separate code MIT license does not cover model assets.",
+      "dependency_files": [
+        "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/LICENSE.txt",
+        "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/asset.json",
+        "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/asset.usd",
+        "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/metadata.json",
+        "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/parameters.yaml",
+        "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/ChemLab-LICENSE",
+        "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/ChemLab-LICENSE-ASSETS.txt",
+        "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/ChemLab-README.txt",
+        "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/asset.contract.json",
+        "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/collision_proxies.json",
+        "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/geometry_manifest.json",
+        "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/model.glb",
+        "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/model.urdf"
+      ],
+      "runtime_sdk_modules": [],
+      "used_by_tasks": [
+        "L-EXTRACT-01",
+        "L-CARBONATE-01",
+        "R-FOAM-01",
+        "L-TITRATE-01"
+      ],
+      "pool_placements": [
+        {
+          "task_id": "L-EXTRACT-01",
+          "pool": "rbench/task/config/shared/clutter_variety_separation_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.06387999653816223,
+              -0.042739998549222946,
+              -1.4275312355815917e-10
+            ],
+            [
+              0.06387999653816223,
+              0.042739998549222946,
+              0.01606000028550625
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-CARBONATE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.06387999653816223,
+              -0.042739998549222946,
+              -1.4275312355815917e-10
+            ],
+            [
+              0.06387999653816223,
+              0.042739998549222946,
+              0.01606000028550625
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-FOAM-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.06387999653816223,
+              -0.042739998549222946,
+              -1.4275312355815917e-10
+            ],
+            [
+              0.06387999653816223,
+              0.042739998549222946,
+              0.01606000028550625
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-TITRATE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_titration_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.06387999653816223,
+              -0.042739998549222946,
+              -1.4275312355815917e-10
+            ],
+            [
+              0.06387999653816223,
+              0.042739998549222946,
+              0.01606000028550625
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "background_function_scope": "Existing movable background rigid body; no tool operation, cap opening, page turning, liquid handling or per-hole manipulation claimed.",
+      "native_evidence_scope": "Separate Q5 native runs only where sampled. This inventory is CPU/file evidence, not complete-task acceptance."
+    },
+    {
+      "name": "computer_mouse_robodojo_00006",
+      "asset_id": "computer_mouse_robodojo_00006",
+      "family": "computer_mouse",
+      "variant": "robodojo_00006",
+      "version": 1,
+      "recipe_path": "models/objects/computer_mouse/variants/robodojo_00006/v1/parameters.yaml",
+      "recipe_sha256": "11e7e12dbb750234b7a09772a890ea05e9432b51b5b8895d6e0e22f732113b89",
+      "bundle_path": "models/objects/computer_mouse/variants/robodojo_00006/v1",
+      "asset_usd_path": "models/objects/computer_mouse/variants/robodojo_00006/v1/asset.usd",
+      "asset_usd_sha256": "6116ab537ef1ebe0008b4799e52c83ac268598936b2aa5ba4bc9800c8279ef58",
+      "declared_local_bounds_m": [
+        [
+          -0.05575298623934139,
+          -0.03074240638393649,
+          -7.662514155662437e-05
+        ],
+        [
+          0.05581412779989434,
+          0.030743876948890855,
+          0.03687937750841187
+        ]
+      ],
+      "local_dimensions_cm": [
+        11.156711403923573,
+        6.148628333282734,
+        3.6956002649968496
+      ],
+      "default_pool_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "placed_envelope_dimensions_cm": [
+        11.156711403923573,
+        6.148628333282734,
+        3.6956002649968496
+      ],
+      "mass_kg": 0.09,
+      "authored_collider_count": 1,
+      "collider_shape_histogram": {
+        "Mesh:convexDecomposition": 1
+      },
+      "rigid_bodies": [
+        {
+          "path": "/Model",
+          "enabled": true,
+          "kinematic": false
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/tree/269457a3b42d8d0ae69898a601f2c1487c2f826e/Assets/Object/RoboDojo/Rigid/mouse/00006"
+      ],
+      "source_record": {
+        "repository": "RoboDojo-Benchmark/RoboDojo",
+        "revision": "269457a3b42d8d0ae69898a601f2c1487c2f826e",
+        "path": "Assets/Object/RoboDojo/Rigid/mouse/00006",
+        "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/tree/269457a3b42d8d0ae69898a601f2c1487c2f826e/Assets/Object/RoboDojo/Rigid/mouse/00006",
+        "license": "Apache-2.0",
+        "source_records": [
+          "../../../../../../shared/sources/robodojo/DATASET_CARD.md",
+          "../../../designs/robodojo/mouse_00006/metadata.json"
+        ]
+      },
+      "license": "Apache-2.0",
+      "license_scope": "Existing source declaration retained; no relicensing.",
+      "dependency_files": [
+        "models/objects/computer_mouse/designs/robodojo/mouse_00006/metadata.json",
+        "models/objects/computer_mouse/designs/robodojo/mouse_00006/object.usdz",
+        "models/objects/computer_mouse/variants/robodojo_00006/v1/asset.json",
+        "models/objects/computer_mouse/variants/robodojo_00006/v1/asset.usd",
+        "models/objects/computer_mouse/variants/robodojo_00006/v1/containment.npz",
+        "models/objects/computer_mouse/variants/robodojo_00006/v1/metadata.json",
+        "models/objects/computer_mouse/variants/robodojo_00006/v1/parameters.yaml",
+        "shared/sources/robodojo/DATASET_CARD.md"
+      ],
+      "runtime_sdk_modules": [],
+      "used_by_tasks": [
+        "L-EXTRACT-01",
+        "F-DEV-01",
+        "L-CARBONATE-01",
+        "R-ELECTRORECOVERY-01",
+        "R-FOAM-01",
+        "C-MOVING-CUP-WATER"
+      ],
+      "pool_placements": [
+        {
+          "task_id": "L-EXTRACT-01",
+          "pool": "rbench/task/config/shared/clutter_variety_separation_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.05575298623934139,
+              -0.03074240638393649,
+              -7.662514155662437e-05
+            ],
+            [
+              0.05581412779989434,
+              0.030743876948890855,
+              0.03687937750841187
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "F-DEV-01",
+          "pool": "rbench/task/config/shared/clutter_variety_water_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.05575298623934139,
+              -0.03074240638393649,
+              -7.662514155662437e-05
+            ],
+            [
+              0.05581412779989434,
+              0.030743876948890855,
+              0.03687937750841187
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "L-CARBONATE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.05575298623934139,
+              -0.03074240638393649,
+              -7.662514155662437e-05
+            ],
+            [
+              0.05581412779989434,
+              0.030743876948890855,
+              0.03687937750841187
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-ELECTRORECOVERY-01",
+          "pool": "rbench/task/config/shared/clutter_variety_electrical_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.05575298623934139,
+              -0.03074240638393649,
+              -7.662514155662437e-05
+            ],
+            [
+              0.05581412779989434,
+              0.030743876948890855,
+              0.03687937750841187
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "R-FOAM-01",
+          "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.05575298623934139,
+              -0.03074240638393649,
+              -7.662514155662437e-05
+            ],
+            [
+              0.05581412779989434,
+              0.030743876948890855,
+              0.03687937750841187
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-MOVING-CUP-WATER",
+          "pool": "rbench/task/config/shared/clutter_variety_water_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.05575298623934139,
+              -0.03074240638393649,
+              -7.662514155662437e-05
+            ],
+            [
+              0.05581412779989434,
+              0.030743876948890855,
+              0.03687937750841187
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "background_function_scope": "Existing movable background rigid body; no tool operation, cap opening, page turning, liquid handling or per-hole manipulation claimed.",
+      "native_evidence_scope": "Separate Q5 native runs only where sampled. This inventory is CPU/file evidence, not complete-task acceptance."
+    },
+    {
+      "name": "food_can_tomato_soup",
+      "asset_id": "food_can_tomato_soup",
+      "family": "food_can",
+      "variant": "tomato_soup",
+      "version": 2,
+      "recipe_path": "models/objects/food_can/variants/tomato_soup/v2/parameters.yaml",
+      "recipe_sha256": "22f5a781e273b2ab3b6db680755b2b859ba6e7695db374a75fad325361218751",
+      "bundle_path": "models/objects/food_can/variants/tomato_soup/v2",
+      "asset_usd_path": "models/objects/food_can/variants/tomato_soup/v2/asset.usd",
+      "asset_usd_sha256": "8414ea59422d2b536dca0e77a0e51bd724bd6e356b142bc978248de1928701f1",
+      "declared_local_bounds_m": [
+        [
+          -0.03732048720121384,
+          -0.038897376507520676,
+          -0.00034394554677419364
+        ],
+        [
+          0.037540994584560394,
+          0.03889945521950722,
+          0.09302107244729996
+        ]
+      ],
+      "local_dimensions_cm": [
+        7.486148178577423,
+        7.779683172702789,
+        9.336501799407415
+      ],
+      "default_pool_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "placed_envelope_dimensions_cm": [
+        7.486148178577423,
+        7.779683172702789,
+        9.336501799407415
+      ],
+      "mass_kg": 0.349,
+      "authored_collider_count": 256,
+      "collider_shape_histogram": {
+        "Mesh:convexHull": 256
+      },
+      "rigid_bodies": [
+        {
+          "path": "/Model",
+          "enabled": true,
+          "kinematic": false
+        }
+      ],
+      "source_urls": [
+        "https://ycb-benchmarks.s3.amazonaws.com/data/berkeley/005_tomato_soup_can/005_tomato_soup_can_berkeley_meshes.tgz"
+      ],
+      "source_record": {
+        "source": "https://ycb-benchmarks.s3.amazonaws.com/data/berkeley/005_tomato_soup_can/005_tomato_soup_can_berkeley_meshes.tgz",
+        "source_sha256": "96fb9b9d43c950d1eefe92e13cc7a06c7b3be5d302bd15e2372328674d62d1aa",
+        "source_record": "RBench-pr10-assets-45-46/assets/models/open_assets_task45_46/sources/ycb_005_tomato_soup_can/source.json",
+        "license": "CC BY 4.0",
+        "attribution": "Yale-CMU-Berkeley Object and Model Set; Berk Calli et al.",
+        "scale_xyz": [
+          1,
+          1,
+          1
+        ],
+        "translation_m": [
+          -0.003914648666977882,
+          -0.00524425134062767,
+          -0.00587082002311945
+        ],
+        "collision": "CoACD convex decomposition with <=64 vertices per convex hull; settings and original source hash archived",
+        "articulation": "Rigid object; no cap or opening articulation claimed",
+        "physical_properties": "YCB nominal object mass and estimated friction 0.4; mesh-estimated inertia"
+      },
+      "license": "CC BY 4.0",
+      "license_scope": "Existing source declaration retained; no relicensing. Existing YCB CC BY4.0 provenance retained; official page timed out this audit, so not independently reverified.",
+      "dependency_files": [
+        "models/objects/food_can/variants/tomato_soup/v2/asset.json",
+        "models/objects/food_can/variants/tomato_soup/v2/asset.usd",
+        "models/objects/food_can/variants/tomato_soup/v2/metadata.json",
+        "models/objects/food_can/variants/tomato_soup/v2/parameters.yaml",
+        "models/objects/food_can/variants/tomato_soup/v2/textures/textured.png",
+        "models/objects/food_can/variants/tomato_soup/v2/visual.usdc"
+      ],
+      "runtime_sdk_modules": [],
+      "used_by_tasks": [
+        "F-DEV-01",
+        "C-MOVING-CUP-WATER",
+        "C-BOWL-SETS"
+      ],
+      "pool_placements": [
+        {
+          "task_id": "F-DEV-01",
+          "pool": "rbench/task/config/shared/clutter_variety_water_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.03732048720121384,
+              -0.038897376507520676,
+              -0.00034394554677419364
+            ],
+            [
+              0.037540994584560394,
+              0.03889945521950722,
+              0.09302107244729996
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-MOVING-CUP-WATER",
+          "pool": "rbench/task/config/shared/clutter_variety_water_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.03732048720121384,
+              -0.038897376507520676,
+              -0.00034394554677419364
+            ],
+            [
+              0.037540994584560394,
+              0.03889945521950722,
+              0.09302107244729996
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-BOWL-SETS",
+          "pool": "rbench/task/config/shared/clutter_variety_dining_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.03732048720121384,
+              -0.038897376507520676,
+              -0.00034394554677419364
+            ],
+            [
+              0.037540994584560394,
+              0.03889945521950722,
+              0.09302107244729996
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "background_function_scope": "Existing movable background rigid body; no tool operation, cap opening, page turning, liquid handling or per-hole manipulation claimed.",
+      "native_evidence_scope": "Separate Q5 native runs only where sampled. This inventory is CPU/file evidence, not complete-task acceptance."
+    },
+    {
+      "name": "food_box_pudding",
+      "asset_id": "food_box_pudding",
+      "family": "food_box",
+      "variant": "pudding",
+      "version": 1,
+      "recipe_path": "models/objects/food_box/variants/pudding/v1/parameters.yaml",
+      "recipe_sha256": "9c876f5e853606999f39222387d4ea68f48dab8121e33a4bad8abaf78ebc5623",
+      "bundle_path": "models/objects/food_box/variants/pudding/v1",
+      "asset_usd_path": "models/objects/food_box/variants/pudding/v1/asset.usd",
+      "asset_usd_sha256": "c908e09b6b0663ff54628aa0054348086bca0ef5f26e59880fa0f77fdaa1bd1b",
+      "declared_local_bounds_m": [
+        [
+          -0.04895893856883049,
+          -0.04238516837358475,
+          -0.0002172930253436789
+        ],
+        [
+          0.04930824786424637,
+          0.042458947747945786,
+          0.1064150482416153
+        ]
+      ],
+      "local_dimensions_cm": [
+        9.826718643307686,
+        8.484411612153053,
+        10.663234126695897
+      ],
+      "default_pool_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "placed_envelope_dimensions_cm": [
+        9.826718643307686,
+        8.484411612153053,
+        10.663234126695897
+      ],
+      "mass_kg": 0.187,
+      "authored_collider_count": 256,
+      "collider_shape_histogram": {
+        "Mesh:convexHull": 256
+      },
+      "rigid_bodies": [
+        {
+          "path": "/Model",
+          "enabled": true,
+          "kinematic": false
+        }
+      ],
+      "source_urls": [
+        "https://ycb-benchmarks.s3.amazonaws.com/data/berkeley/008_pudding_box/008_pudding_box_berkeley_meshes.tgz"
+      ],
+      "source_record": {
+        "source": "https://ycb-benchmarks.s3.amazonaws.com/data/berkeley/008_pudding_box/008_pudding_box_berkeley_meshes.tgz",
+        "source_sha256": "cdd985fec625cbd3cb012fb2bfa8ad0c69613e9a11409c2d9b0bfa9e68445fa4",
+        "source_record": "RBench-pr10-assets-45-46/assets/models/open_assets_task45_46/sources/ycb_008_pudding_box/source.json",
+        "license": "CC BY 4.0",
+        "attribution": "Yale-CMU-Berkeley Object and Model Set; Berk Calli et al.",
+        "scale_xyz": [
+          1,
+          1,
+          1
+        ],
+        "translation_m": [
+          0.007818099111318588,
+          -0.012720100581645966,
+          -0.005709450226277113
+        ],
+        "collision": "CoACD convex decomposition with <=64 vertices per convex hull; settings and original source hash archived",
+        "articulation": "Rigid object; no cap or opening articulation claimed",
+        "physical_properties": "YCB nominal object mass and estimated friction 0.4; mesh-estimated inertia"
+      },
+      "license": "CC BY 4.0",
+      "license_scope": "Existing source declaration retained; no relicensing. Existing YCB CC BY4.0 provenance retained; official page timed out this audit, so not independently reverified.",
+      "dependency_files": [
+        "models/objects/food_box/variants/pudding/v1/asset.json",
+        "models/objects/food_box/variants/pudding/v1/asset.usd",
+        "models/objects/food_box/variants/pudding/v1/metadata.json",
+        "models/objects/food_box/variants/pudding/v1/parameters.yaml",
+        "models/objects/food_box/variants/pudding/v1/textures/textured.png",
+        "models/objects/food_box/variants/pudding/v1/visual.usdc"
+      ],
+      "runtime_sdk_modules": [],
+      "used_by_tasks": [
+        "F-DEV-01",
+        "D-LEAK-02",
+        "C-MOVING-CUP-WATER",
+        "C-BOWL-SETS"
+      ],
+      "pool_placements": [
+        {
+          "task_id": "F-DEV-01",
+          "pool": "rbench/task/config/shared/clutter_variety_water_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.04895893856883049,
+              -0.04238516837358475,
+              -0.0002172930253436789
+            ],
+            [
+              0.04930824786424637,
+              0.042458947747945786,
+              0.1064150482416153
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "D-LEAK-02",
+          "pool": "rbench/task/config/shared/clutter_variety_parcel_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.04895893856883049,
+              -0.04238516837358475,
+              -0.0002172930253436789
+            ],
+            [
+              0.04930824786424637,
+              0.042458947747945786,
+              0.1064150482416153
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-MOVING-CUP-WATER",
+          "pool": "rbench/task/config/shared/clutter_variety_water_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.04895893856883049,
+              -0.04238516837358475,
+              -0.0002172930253436789
+            ],
+            [
+              0.04930824786424637,
+              0.042458947747945786,
+              0.1064150482416153
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-BOWL-SETS",
+          "pool": "rbench/task/config/shared/clutter_variety_dining_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.04895893856883049,
+              -0.04238516837358475,
+              -0.0002172930253436789
+            ],
+            [
+              0.04930824786424637,
+              0.042458947747945786,
+              0.1064150482416153
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "background_function_scope": "Existing movable background rigid body; no tool operation, cap opening, page turning, liquid handling or per-hole manipulation claimed.",
+      "native_evidence_scope": "Separate Q5 native runs only where sampled. This inventory is CPU/file evidence, not complete-task acceptance."
+    },
+    {
+      "name": "food_box_gelatin",
+      "asset_id": "food_box_gelatin",
+      "family": "food_box",
+      "variant": "gelatin",
+      "version": 1,
+      "recipe_path": "models/objects/food_box/variants/gelatin/v1/parameters.yaml",
+      "recipe_sha256": "baa043c1f97c27b3cacb9dc3737d070e0ea9ec9c53a024c954f70536d4cfce9c",
+      "bundle_path": "models/objects/food_box/variants/gelatin/v1",
+      "asset_usd_path": "models/objects/food_box/variants/gelatin/v1/asset.usd",
+      "asset_usd_sha256": "fa4f3ebb753979fb05827d2af553b6da221edd6c49a3901c317d9e7ebfc1012e",
+      "declared_local_bounds_m": [
+        [
+          -0.038681698963046074,
+          -0.037535931915044785,
+          -0.00033171658287756145
+        ],
+        [
+          0.03911808878183365,
+          0.037528809159994125,
+          0.08364420384168625
+        ]
+      ],
+      "local_dimensions_cm": [
+        7.779978774487972,
+        7.506474107503891,
+        8.397592042456381
+      ],
+      "default_pool_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "placed_envelope_dimensions_cm": [
+        7.779978774487972,
+        7.506474107503891,
+        8.397592042456381
+      ],
+      "mass_kg": 0.097,
+      "authored_collider_count": 256,
+      "collider_shape_histogram": {
+        "Mesh:convexHull": 256
+      },
+      "rigid_bodies": [
+        {
+          "path": "/Model",
+          "enabled": true,
+          "kinematic": false
+        }
+      ],
+      "source_urls": [
+        "https://ycb-benchmarks.s3.amazonaws.com/data/berkeley/009_gelatin_box/009_gelatin_box_berkeley_meshes.tgz"
+      ],
+      "source_record": {
+        "source": "https://ycb-benchmarks.s3.amazonaws.com/data/berkeley/009_gelatin_box/009_gelatin_box_berkeley_meshes.tgz",
+        "source_sha256": "75e0cbec38af6169f9e81bb4ea320ecb2859e3bf819f286a81a5660cad973142",
+        "source_record": "RBench-pr10-assets-45-46/assets/models/open_assets_task45_46/sources/ycb_009_gelatin_box/source.json",
+        "license": "CC BY 4.0",
+        "attribution": "Yale-CMU-Berkeley Object and Model Set; Berk Calli et al.",
+        "scale_xyz": [
+          1,
+          1,
+          1
+        ],
+        "translation_m": [
+          0.0014998000115156174,
+          -0.0019569508731365204,
+          -0.00587082002311945
+        ],
+        "collision": "CoACD convex decomposition with <=64 vertices per convex hull; settings and original source hash archived",
+        "articulation": "Rigid object; no cap or opening articulation claimed",
+        "physical_properties": "YCB nominal object mass and estimated friction 0.4; mesh-estimated inertia"
+      },
+      "license": "CC BY 4.0",
+      "license_scope": "Existing source declaration retained; no relicensing. Existing YCB CC BY4.0 provenance retained; official page timed out this audit, so not independently reverified.",
+      "dependency_files": [
+        "models/objects/food_box/variants/gelatin/v1/asset.json",
+        "models/objects/food_box/variants/gelatin/v1/asset.usd",
+        "models/objects/food_box/variants/gelatin/v1/metadata.json",
+        "models/objects/food_box/variants/gelatin/v1/parameters.yaml",
+        "models/objects/food_box/variants/gelatin/v1/textures/textured.png",
+        "models/objects/food_box/variants/gelatin/v1/visual.usdc"
+      ],
+      "runtime_sdk_modules": [],
+      "used_by_tasks": [
+        "F-DEV-01",
+        "D-LEAK-02",
+        "C-MOVING-CUP-WATER",
+        "C-BOWL-SETS"
+      ],
+      "pool_placements": [
+        {
+          "task_id": "F-DEV-01",
+          "pool": "rbench/task/config/shared/clutter_variety_water_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.038681698963046074,
+              -0.037535931915044785,
+              -0.00033171658287756145
+            ],
+            [
+              0.03911808878183365,
+              0.037528809159994125,
+              0.08364420384168625
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "D-LEAK-02",
+          "pool": "rbench/task/config/shared/clutter_variety_parcel_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.038681698963046074,
+              -0.037535931915044785,
+              -0.00033171658287756145
+            ],
+            [
+              0.03911808878183365,
+              0.037528809159994125,
+              0.08364420384168625
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-MOVING-CUP-WATER",
+          "pool": "rbench/task/config/shared/clutter_variety_water_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.038681698963046074,
+              -0.037535931915044785,
+              -0.00033171658287756145
+            ],
+            [
+              0.03911808878183365,
+              0.037528809159994125,
+              0.08364420384168625
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-BOWL-SETS",
+          "pool": "rbench/task/config/shared/clutter_variety_dining_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.038681698963046074,
+              -0.037535931915044785,
+              -0.00033171658287756145
+            ],
+            [
+              0.03911808878183365,
+              0.037528809159994125,
+              0.08364420384168625
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "background_function_scope": "Existing movable background rigid body; no tool operation, cap opening, page turning, liquid handling or per-hole manipulation claimed.",
+      "native_evidence_scope": "Separate Q5 native runs only where sampled. This inventory is CPU/file evidence, not complete-task acceptance."
+    },
+    {
+      "name": "toy_car_robodojo_00000",
+      "asset_id": "toy_car_robodojo_00000",
+      "family": "toy_car",
+      "variant": "robodojo_00000",
+      "version": 1,
+      "recipe_path": "models/objects/toy_car/variants/robodojo_00000/v1/parameters.yaml",
+      "recipe_sha256": "dd462b3c61aa306d8dcc9eacab54cd1551c362b7ee5231269d5c5a267d5c65b6",
+      "bundle_path": "models/objects/toy_car/variants/robodojo_00000/v1",
+      "asset_usd_path": "models/objects/toy_car/variants/robodojo_00000/v1/asset.usd",
+      "asset_usd_sha256": "d55dd9fec06c1a602dd225ddaa43954fd65eaf3e87f05c7eb91b8ffdff1ead8b",
+      "declared_local_bounds_m": [
+        [
+          -0.03759479668230895,
+          -0.022982432655244238,
+          0.0
+        ],
+        [
+          0.03759492592347791,
+          0.022972980607759746,
+          0.04267200082540512
+        ]
+      ],
+      "local_dimensions_cm": [
+        7.518972260578686,
+        4.595541326300398,
+        4.267200082540512
+      ],
+      "default_pool_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "placed_envelope_dimensions_cm": [
+        7.518972260578686,
+        4.595541326300398,
+        4.267200082540512
+      ],
+      "mass_kg": 0.35,
+      "authored_collider_count": 1,
+      "collider_shape_histogram": {
+        "Mesh:convexDecomposition": 1
+      },
+      "rigid_bodies": [
+        {
+          "path": "/Model",
+          "enabled": true,
+          "kinematic": false
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/tree/269457a3b42d8d0ae69898a601f2c1487c2f826e/Assets/Object/RoboDojo/Rigid/toy_car/00000"
+      ],
+      "source_record": {
+        "repository": "RoboDojo-Benchmark/RoboDojo",
+        "revision": "269457a3b42d8d0ae69898a601f2c1487c2f826e",
+        "path": "Assets/Object/RoboDojo/Rigid/toy_car/00000",
+        "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/tree/269457a3b42d8d0ae69898a601f2c1487c2f826e/Assets/Object/RoboDojo/Rigid/toy_car/00000",
+        "license": "Apache-2.0",
+        "source_records": [
+          "../../../../../../shared/sources/robodojo/DATASET_CARD.md",
+          "../../../designs/robodojo/toy_car/metadata.json"
+        ]
+      },
+      "license": "Apache-2.0",
+      "license_scope": "Existing source declaration retained; no relicensing.",
+      "dependency_files": [
+        "models/objects/toy_car/designs/robodojo/toy_car/metadata.json",
+        "models/objects/toy_car/designs/robodojo/toy_car/object.usdz",
+        "models/objects/toy_car/variants/robodojo_00000/v1/asset.json",
+        "models/objects/toy_car/variants/robodojo_00000/v1/asset.usd",
+        "models/objects/toy_car/variants/robodojo_00000/v1/containment.npz",
+        "models/objects/toy_car/variants/robodojo_00000/v1/metadata.json",
+        "models/objects/toy_car/variants/robodojo_00000/v1/parameters.yaml",
+        "shared/sources/robodojo/DATASET_CARD.md"
+      ],
+      "runtime_sdk_modules": [],
+      "used_by_tasks": [
+        "F-DEV-01",
+        "D-LEAK-02",
+        "C-MOVING-CUP-WATER",
+        "C-BOWL-SETS"
+      ],
+      "pool_placements": [
+        {
+          "task_id": "F-DEV-01",
+          "pool": "rbench/task/config/shared/clutter_variety_water_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.03759479668230895,
+              -0.022982432655244238,
+              0.0
+            ],
+            [
+              0.03759492592347791,
+              0.022972980607759746,
+              0.04267200082540512
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "D-LEAK-02",
+          "pool": "rbench/task/config/shared/clutter_variety_parcel_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.03759479668230895,
+              -0.022982432655244238,
+              0.0
+            ],
+            [
+              0.03759492592347791,
+              0.022972980607759746,
+              0.04267200082540512
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-MOVING-CUP-WATER",
+          "pool": "rbench/task/config/shared/clutter_variety_water_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.03759479668230895,
+              -0.022982432655244238,
+              0.0
+            ],
+            [
+              0.03759492592347791,
+              0.022972980607759746,
+              0.04267200082540512
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-BOWL-SETS",
+          "pool": "rbench/task/config/shared/clutter_variety_dining_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.03759479668230895,
+              -0.022982432655244238,
+              0.0
+            ],
+            [
+              0.03759492592347791,
+              0.022972980607759746,
+              0.04267200082540512
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "background_function_scope": "Existing movable background rigid body; no tool operation, cap opening, page turning, liquid handling or per-hole manipulation claimed.",
+      "native_evidence_scope": "Separate Q5 native runs only where sampled. This inventory is CPU/file evidence, not complete-task acceptance."
+    },
+    {
+      "name": "wooden_toy_robodojo_00000",
+      "asset_id": "wooden_toy_robodojo_00000",
+      "family": "wooden_toy",
+      "variant": "robodojo_00000",
+      "version": 1,
+      "recipe_path": "models/objects/wooden_toy/variants/robodojo_00000/v1/parameters.yaml",
+      "recipe_sha256": "565d7eaf109765321d94c3615a8a4baaa7f6f8fe235c25b528653f8903dd1d9b",
+      "bundle_path": "models/objects/wooden_toy/variants/robodojo_00000/v1",
+      "asset_usd_path": "models/objects/wooden_toy/variants/robodojo_00000/v1/asset.usd",
+      "asset_usd_sha256": "fb3eacff205cfbc22eb4dec0b587a24338924a0165a3bd39655a13054b6c3838",
+      "declared_local_bounds_m": [
+        [
+          -0.021442183293402195,
+          -0.037800002843141556,
+          0.0
+        ],
+        [
+          0.021442183293402195,
+          0.037800002843141556,
+          0.07108334824442863
+        ]
+      ],
+      "local_dimensions_cm": [
+        4.288436658680439,
+        7.560000568628311,
+        7.1083348244428635
+      ],
+      "default_pool_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "placed_envelope_dimensions_cm": [
+        4.288436658680439,
+        7.560000568628311,
+        7.1083348244428635
+      ],
+      "mass_kg": 0.45,
+      "authored_collider_count": 1,
+      "collider_shape_histogram": {
+        "Mesh:convexDecomposition": 1
+      },
+      "rigid_bodies": [
+        {
+          "path": "/Model",
+          "enabled": true,
+          "kinematic": false
+        }
+      ],
+      "source_urls": [
+        "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/tree/269457a3b42d8d0ae69898a601f2c1487c2f826e/Assets/Object/RoboDojo/Rigid/wooden_toy/00000"
+      ],
+      "source_record": {
+        "source": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/tree/269457a3b42d8d0ae69898a601f2c1487c2f826e/Assets/Object/RoboDojo/Rigid/wooden_toy/00000",
+        "license": "Apache-2.0",
+        "source_records": [
+          "../../../../../../shared/sources/robodojo/DATASET_CARD.md",
+          "../../../designs/robodojo/00000/metadata.json"
+        ]
+      },
+      "license": "Apache-2.0",
+      "license_scope": "Existing source declaration retained; no relicensing.",
+      "dependency_files": [
+        "models/objects/wooden_toy/designs/robodojo/00000/metadata.json",
+        "models/objects/wooden_toy/designs/robodojo/00000/object.usdz",
+        "models/objects/wooden_toy/variants/robodojo_00000/v1/asset.json",
+        "models/objects/wooden_toy/variants/robodojo_00000/v1/asset.usd",
+        "models/objects/wooden_toy/variants/robodojo_00000/v1/containment.npz",
+        "models/objects/wooden_toy/variants/robodojo_00000/v1/metadata.json",
+        "models/objects/wooden_toy/variants/robodojo_00000/v1/parameters.yaml",
+        "shared/sources/robodojo/DATASET_CARD.md"
+      ],
+      "runtime_sdk_modules": [],
+      "used_by_tasks": [
+        "F-DEV-01",
+        "D-LEAK-02",
+        "C-MOVING-CUP-WATER",
+        "C-BOWL-SETS"
+      ],
+      "pool_placements": [
+        {
+          "task_id": "F-DEV-01",
+          "pool": "rbench/task/config/shared/clutter_variety_water_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.021442183293402195,
+              -0.037800002843141556,
+              0.0
+            ],
+            [
+              0.021442183293402195,
+              0.037800002843141556,
+              0.07108334824442863
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "D-LEAK-02",
+          "pool": "rbench/task/config/shared/clutter_variety_parcel_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.021442183293402195,
+              -0.037800002843141556,
+              0.0
+            ],
+            [
+              0.021442183293402195,
+              0.037800002843141556,
+              0.07108334824442863
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-MOVING-CUP-WATER",
+          "pool": "rbench/task/config/shared/clutter_variety_water_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.021442183293402195,
+              -0.037800002843141556,
+              0.0
+            ],
+            [
+              0.021442183293402195,
+              0.037800002843141556,
+              0.07108334824442863
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "C-BOWL-SETS",
+          "pool": "rbench/task/config/shared/clutter_variety_dining_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.021442183293402195,
+              -0.037800002843141556,
+              0.0
+            ],
+            [
+              0.021442183293402195,
+              0.037800002843141556,
+              0.07108334824442863
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "background_function_scope": "Existing movable background rigid body; no tool operation, cap opening, page turning, liquid handling or per-hole manipulation claimed.",
+      "native_evidence_scope": "Separate Q5 native runs only where sampled. This inventory is CPU/file evidence, not complete-task acceptance."
+    },
+    {
+      "name": "book_polyhaven_cover_02",
+      "asset_id": "book_polyhaven_cover_02",
+      "family": "book",
+      "variant": "polyhaven_cover_02",
+      "version": 2,
+      "recipe_path": "models/objects/book/variants/polyhaven_cover_02/v2/parameters.yaml",
+      "recipe_sha256": "7718e7a1689bc66ad45a02998d1498085acc219cb5abb9b6fbb4fd41396af7b8",
+      "bundle_path": "models/objects/book/variants/polyhaven_cover_02/v2",
+      "asset_usd_path": "models/objects/book/variants/polyhaven_cover_02/v2/asset.usd",
+      "asset_usd_sha256": "ebaa336da1311684b521bdc6b1ceed0256fae556826b20d9fb6ab3f7563d431e",
+      "declared_local_bounds_m": [
+        [
+          -0.06500000000000002,
+          -0.007499999999999994,
+          -0.05499999999999997
+        ],
+        [
+          0.065,
+          0.007500000000000007,
+          0.055000000000000014
+        ]
+      ],
+      "local_dimensions_cm": [
+        13.0,
+        1.5,
+        10.999999999999998
+      ],
+      "default_pool_orientation_wxyz": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0,
+        0
+      ],
+      "placed_envelope_dimensions_cm": [
+        13.0,
+        11.000000000000002,
+        1.5000000000000027
+      ],
+      "mass_kg": 0.088,
+      "authored_collider_count": 1,
+      "collider_shape_histogram": {
+        "Mesh:convexHull": 1
+      },
+      "rigid_bodies": [
+        {
+          "path": "/Model",
+          "enabled": true,
+          "kinematic": false
+        }
+      ],
+      "source_urls": [
+        "https://polyhaven.com/a/decorative_book_set_01"
+      ],
+      "source_record": {
+        "url": "https://polyhaven.com/a/decorative_book_set_01",
+        "license": "CC0-1.0",
+        "source_prim": "/decorative_book_set_01/book_hardcover_01_cover02",
+        "conversion": "Original geometry, UVs and cover images; USD PreviewSurface material. Axis mapping X->Y, Y->-X, Z->Z. Bounds fitted to existing task book dimensions. Convex hull for the solid closed book.",
+        "target_half_size_m": [
+          0.065,
+          0.0075,
+          0.055
+        ],
+        "physics_status": "not_checked"
+      },
+      "license": "CC0-1.0",
+      "license_scope": "Existing source declaration retained; no relicensing.",
+      "dependency_files": [
+        "models/objects/book/variants/polyhaven_cover_02/v2/asset.json",
+        "models/objects/book/variants/polyhaven_cover_02/v2/asset.usd",
+        "models/objects/book/variants/polyhaven_cover_02/v2/metadata.json",
+        "models/objects/book/variants/polyhaven_cover_02/v2/parameters.yaml",
+        "models/objects/book/variants/polyhaven_cover_02/v2/textures/book_hardcover_01_cover02_1k.png",
+        "models/objects/book/variants/polyhaven_cover_02/v2/textures/book_hardcover_01_diff_1k.jpg"
+      ],
+      "runtime_sdk_modules": [],
+      "used_by_tasks": [
+        "L-TITRATE-01",
+        "D-LEAK-02"
+      ],
+      "pool_placements": [
+        {
+          "task_id": "L-TITRATE-01",
+          "pool": "rbench/task/config/shared/clutter_variety_titration_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.06500000000000002,
+              -0.007499999999999994,
+              -0.05499999999999997
+            ],
+            [
+              0.065,
+              0.007500000000000007,
+              0.055000000000000014
+            ]
+          ],
+          "orientation_wxyz": [
+            0.7071067811865476,
+            0.7071067811865476,
+            0,
+            0
+          ]
+        },
+        {
+          "task_id": "D-LEAK-02",
+          "pool": "rbench/task/config/shared/clutter_variety_parcel_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.06500000000000002,
+              -0.007499999999999994,
+              -0.05499999999999997
+            ],
+            [
+              0.065,
+              0.007500000000000007,
+              0.055000000000000014
+            ]
+          ],
+          "orientation_wxyz": [
+            0.7071067811865476,
+            0.7071067811865476,
+            0,
+            0
+          ]
+        }
+      ],
+      "background_function_scope": "Existing movable background rigid body; no tool operation, cap opening, page turning, liquid handling or per-hole manipulation claimed.",
+      "native_evidence_scope": "Separate Q5 native runs only where sampled. This inventory is CPU/file evidence, not complete-task acceptance."
+    },
+    {
+      "name": "food_can_tuna_fish",
+      "asset_id": "food_can_tuna_fish",
+      "family": "food_can",
+      "variant": "tuna_fish",
+      "version": 1,
+      "recipe_path": "models/objects/food_can/variants/tuna_fish/v1/parameters.yaml",
+      "recipe_sha256": "da9a211e5852cfbcaa9e6544368575f8ae2c5aaf132834b25a0ade6ac794a700",
+      "bundle_path": "models/objects/food_can/variants/tuna_fish/v1",
+      "asset_usd_path": "models/objects/food_can/variants/tuna_fish/v1/asset.usd",
+      "asset_usd_sha256": "e2982726543ac800243acb7c6294df025f35ec6adf7daedddabd0577dd54255a",
+      "declared_local_bounds_m": [
+        [
+          -0.046330999583005905,
+          -0.04814198240637779,
+          -0.0002192863030359149
+        ],
+        [
+          0.04619387164711952,
+          0.04834253713488579,
+          0.031411479227244854
+        ]
+      ],
+      "local_dimensions_cm": [
+        9.252487123012543,
+        9.648451954126358,
+        3.163076553028077
+      ],
+      "default_pool_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "placed_envelope_dimensions_cm": [
+        9.252487123012543,
+        9.648451954126358,
+        3.163076553028077
+      ],
+      "mass_kg": 0.171,
+      "authored_collider_count": 256,
+      "collider_shape_histogram": {
+        "Mesh:convexHull": 256
+      },
+      "rigid_bodies": [
+        {
+          "path": "/Model",
+          "enabled": true,
+          "kinematic": false
+        }
+      ],
+      "source_urls": [
+        "https://ycb-benchmarks.s3.amazonaws.com/data/berkeley/007_tuna_fish_can/007_tuna_fish_can_berkeley_meshes.tgz"
+      ],
+      "source_record": {
+        "source": "https://ycb-benchmarks.s3.amazonaws.com/data/berkeley/007_tuna_fish_can/007_tuna_fish_can_berkeley_meshes.tgz",
+        "source_sha256": "0ae779e857b5baf767ed4ccec5cca8f398f401339423432c187ef5011168cca4",
+        "source_record": "RBench-pr10-assets-45-46/assets/models/open_assets_task45_46/sources/ycb_007_tuna_fish_can/source.json",
+        "license": "CC BY 4.0",
+        "attribution": "Yale-CMU-Berkeley Object and Model Set; Berk Calli et al.",
+        "scale_xyz": [
+          1,
+          1,
+          1
+        ],
+        "translation_m": [
+          -0.0010934006422758102,
+          -0.016634000465273857,
+          -0.00587082002311945
+        ],
+        "collision": "CoACD convex decomposition with <=64 vertices per convex hull; settings and original source hash archived",
+        "articulation": "Rigid object; no cap or opening articulation claimed",
+        "physical_properties": "YCB nominal object mass and estimated friction 0.4; mesh-estimated inertia"
+      },
+      "license": "CC BY 4.0",
+      "license_scope": "Existing source declaration retained; no relicensing. Existing YCB CC BY4.0 provenance retained; official page timed out this audit, so not independently reverified.",
+      "dependency_files": [
+        "models/objects/food_can/variants/tuna_fish/v1/asset.json",
+        "models/objects/food_can/variants/tuna_fish/v1/asset.usd",
+        "models/objects/food_can/variants/tuna_fish/v1/metadata.json",
+        "models/objects/food_can/variants/tuna_fish/v1/parameters.yaml",
+        "models/objects/food_can/variants/tuna_fish/v1/textures/textured.png",
+        "models/objects/food_can/variants/tuna_fish/v1/visual.usdc"
+      ],
+      "runtime_sdk_modules": [],
+      "used_by_tasks": [
+        "D-LEAK-02"
+      ],
+      "pool_placements": [
+        {
+          "task_id": "D-LEAK-02",
+          "pool": "rbench/task/config/shared/clutter_variety_parcel_20261105.yaml",
+          "bounds_m": [
+            [
+              -0.046330999583005905,
+              -0.04814198240637779,
+              -0.0002192863030359149
+            ],
+            [
+              0.04619387164711952,
+              0.04834253713488579,
+              0.031411479227244854
+            ]
+          ],
+          "orientation_wxyz": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "background_function_scope": "Existing movable background rigid body; no tool operation, cap opening, page turning, liquid handling or per-hole manipulation claimed.",
+      "native_evidence_scope": "Separate Q5 native runs only where sampled. This inventory is CPU/file evidence, not complete-task acceptance."
+    }
+  ],
+  "selected_task_pools": [
+    {
+      "task_id": "R-PICKLE-01",
+      "config": "rbench/task/config/R-PICKLE-01/task.yaml",
+      "config_sha256": "eea51b72294e953a2bf547014d20d35d269223190d6e5eb0dfd1ec0281f0af56",
+      "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+      "pool_sha256": "b7b87d0eb47d10d8e8a85fd884316f5a5e6b2960b405b86547647985a6fd0118",
+      "count": [
+        2,
+        5
+      ],
+      "random_stream_key": null,
+      "regions": [
+        {
+          "support": "table_support",
+          "bounds_xy_m": [
+            [
+              0.27,
+              -0.55
+            ],
+            [
+              0.4,
+              0.55
+            ]
+          ],
+          "surface_z_m": 0.8
+        }
+      ]
+    },
+    {
+      "task_id": "L-EXTRACT-01",
+      "config": "rbench/task/config/L-EXTRACT-01/task.yaml",
+      "config_sha256": "1e80216ba8fe5545c8b57d1c2c94fba22b6b0ff5719d961a4d737851e59d9856",
+      "pool": "rbench/task/config/shared/clutter_variety_separation_20261105.yaml",
+      "pool_sha256": "30fead2206d28b15d6fe96d002ad8dfa60362685e47e7e8a6f5802a02175adf7",
+      "count": [
+        2,
+        5
+      ],
+      "random_stream_key": null,
+      "regions": [
+        {
+          "support": "table_support",
+          "bounds_xy_m": [
+            [
+              0.27,
+              -0.55
+            ],
+            [
+              0.4,
+              0.55
+            ]
+          ],
+          "surface_z_m": 0.8
+        }
+      ]
+    },
+    {
+      "task_id": "F-DEV-01",
+      "config": "rbench/task/config/F-DEV-01/task.yaml",
+      "config_sha256": "4aa92749d87b4e169aa30bca020a8e0c3434f05b3759b6bab05e44beef45fe54",
+      "pool": "rbench/task/config/shared/clutter_variety_water_20261105.yaml",
+      "pool_sha256": "786578c0b8b8e888a0cfd0e6e9d29cac1790497d7bfa70bd5e916b04cb069e65",
+      "count": [
+        2,
+        5
+      ],
+      "random_stream_key": null,
+      "regions": [
+        {
+          "support": "table_support",
+          "bounds_xy_m": [
+            [
+              0.27,
+              -0.55
+            ],
+            [
+              0.4,
+              0.55
+            ]
+          ],
+          "surface_z_m": 0.8
+        }
+      ]
+    },
+    {
+      "task_id": "L-CARBONATE-01",
+      "config": "rbench/task/config/L-CARBONATE-01/task.yaml",
+      "config_sha256": "5b1ca000efe33a47482710a899d8810c5b4224bf25efada83e6ac8a16580aecc",
+      "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+      "pool_sha256": "26b12a036d671621e6c2a63202fde633f6ea967b65e206f99483a5d5669a9c6e",
+      "count": [
+        2,
+        4
+      ],
+      "random_stream_key": null,
+      "regions": [
+        {
+          "support": "table_support",
+          "bounds_xy_m": [
+            [
+              0.27,
+              -0.57
+            ],
+            [
+              0.4,
+              -0.05
+            ]
+          ],
+          "surface_z_m": 0.8
+        },
+        {
+          "support": "table_support",
+          "bounds_xy_m": [
+            [
+              -0.39,
+              0.42
+            ],
+            [
+              -0.2,
+              0.62
+            ]
+          ],
+          "surface_z_m": 0.8
+        }
+      ]
+    },
+    {
+      "task_id": "R-IRON-OXYGEN-01",
+      "config": "rbench/task/config/R-IRON-OXYGEN-01/task.yaml",
+      "config_sha256": "3dd2ed409e50ba4455b4c0f748d6cf8336a5a02b37ffed8f4a3a029bcac003a1",
+      "pool": "rbench/task/config/shared/clutter_variety_thermal_20261105.yaml",
+      "pool_sha256": "2c1b2e81808b3909f7fc455bceb02cc276e7f4e14606eda39fc6b3e2faa18376",
+      "count": [
+        2,
+        4
+      ],
+      "random_stream_key": null,
+      "regions": [
+        {
+          "support": "table_support",
+          "bounds_xy_m": [
+            [
+              0.18,
+              -0.58
+            ],
+            [
+              0.4,
+              -0.24
+            ]
+          ],
+          "surface_z_m": 0.8
+        },
+        {
+          "support": "table_support",
+          "bounds_xy_m": [
+            [
+              0.1,
+              0.25
+            ],
+            [
+              0.4,
+              0.55
+            ]
+          ],
+          "surface_z_m": 0.8
+        }
+      ]
+    },
+    {
+      "task_id": "R-ELECTRORECOVERY-01",
+      "config": "rbench/task/config/R-ELECTRORECOVERY-01/task.yaml",
+      "config_sha256": "c9b11119ed8cb7dbb55b747fee41aea6f84dd3bf9eb67170895b06dad23ab2f4",
+      "pool": "rbench/task/config/shared/clutter_variety_electrical_20261105.yaml",
+      "pool_sha256": "e8e3a384f1c22fbf2254e43d3b5c4cdfcab414c13a6856dd25606a56b51eaf81",
+      "count": [
+        2,
+        4
+      ],
+      "random_stream_key": null,
+      "regions": [
+        {
+          "support": "table_support",
+          "bounds_xy_m": [
+            [
+              -0.18,
+              -0.6
+            ],
+            [
+              0.36,
+              -0.44
+            ]
+          ],
+          "surface_z_m": 0.8
+        },
+        {
+          "support": "table_support",
+          "bounds_xy_m": [
+            [
+              -0.25,
+              0.47
+            ],
+            [
+              0.25,
+              0.62
+            ]
+          ],
+          "surface_z_m": 0.8
+        }
+      ]
+    },
+    {
+      "task_id": "R-FOAM-01",
+      "config": "rbench/task/config/R-FOAM-01/task.yaml",
+      "config_sha256": "9c16b08e2927ed9ba86aaa14db3178d6c99e997ea20abe80b72ff58df645078a",
+      "pool": "rbench/task/config/shared/clutter_variety_biolab_20261105.yaml",
+      "pool_sha256": "26b12a036d671621e6c2a63202fde633f6ea967b65e206f99483a5d5669a9c6e",
+      "count": [
+        2,
+        3
+      ],
+      "random_stream_key": null,
+      "regions": [
+        {
+          "support": "table_support",
+          "bounds_xy_m": [
+            [
+              0.23,
+              -0.58
+            ],
+            [
+              0.4,
+              0.08
+            ]
+          ],
+          "surface_z_m": 0.8
+        }
+      ]
+    },
+    {
+      "task_id": "L-TITRATE-01",
+      "config": "rbench/task/config/L-TITRATE-01/task.yaml",
+      "config_sha256": "834fecad64e57bc648b5d2f8ffea6b91d590ee7191347e41558ca6db1ffef1e9",
+      "pool": "rbench/task/config/shared/clutter_variety_titration_20261105.yaml",
+      "pool_sha256": "c7cc511374d011a46b22389550c5c871d078f8d37f5658bcee7b03de219b1b64",
+      "count": [
+        2,
+        3
+      ],
+      "random_stream_key": null,
+      "regions": [
+        {
+          "support": "table_support",
+          "bounds_xy_m": [
+            [
+              0.12,
+              0.14
+            ],
+            [
+              0.4,
+              0.58
+            ]
+          ],
+          "surface_z_m": 0.8
+        }
+      ]
+    },
+    {
+      "task_id": "L-DISTILL-01",
+      "config": "rbench/task/config/L-DISTILL-01/task.yaml",
+      "config_sha256": "01a66e4a23b7d1c39e61a43063de5150eb4555df39b65a6834e707f07ac82dd2",
+      "pool": "rbench/task/config/shared/clutter_variety_thermal_20261105.yaml",
+      "pool_sha256": "2c1b2e81808b3909f7fc455bceb02cc276e7f4e14606eda39fc6b3e2faa18376",
+      "count": [
+        2,
+        4
+      ],
+      "random_stream_key": null,
+      "regions": [
+        {
+          "support": "table_support",
+          "bounds_xy_m": [
+            [
+              0.1,
+              -0.45
+            ],
+            [
+              0.33,
+              0.4
+            ]
+          ],
+          "surface_z_m": 0.8
+        }
+      ]
+    },
+    {
+      "task_id": "D-LEAK-02",
+      "config": "rbench/task/config/D-LEAK-02/task.yaml",
+      "config_sha256": "08985223f088f68f54875e73ce558da5fe0a67bda10519ed30f54b972cda1074",
+      "pool": "rbench/task/config/shared/clutter_variety_parcel_20261105.yaml",
+      "pool_sha256": "295364647cd99e8702dbd54531772753cbd286ce3f37d061a49adc408176f670",
+      "count": [
+        2,
+        4
+      ],
+      "random_stream_key": null,
+      "regions": [
+        {
+          "support": "catchsite",
+          "bounds_xy_m": [
+            [
+              -0.15,
+              0.22
+            ],
+            [
+              0.39,
+              0.58
+            ]
+          ],
+          "surface_z_m": 0.8
+        }
+      ]
+    },
+    {
+      "task_id": "C-PICKLE-IRON-OXYGEN",
+      "config": "rbench/task/config/C-PICKLE-IRON-OXYGEN/task.yaml",
+      "config_sha256": "0c4ce6b025e92eece8133dd5e58cfaac546e8ce393bc873df5ee41c39cde2cb7",
+      "pool": "rbench/task/config/shared/clutter_variety_acid_20261105.yaml",
+      "pool_sha256": "b7b87d0eb47d10d8e8a85fd884316f5a5e6b2960b405b86547647985a6fd0118",
+      "count": [
+        2,
+        4
+      ],
+      "random_stream_key": null,
+      "regions": [
+        {
+          "support": "table_support",
+          "bounds_xy_m": [
+            [
+              0.18,
+              -0.58
+            ],
+            [
+              0.4,
+              -0.24
+            ]
+          ],
+          "surface_z_m": 0.8
+        },
+        {
+          "support": "table_support",
+          "bounds_xy_m": [
+            [
+              0.1,
+              0.25
+            ],
+            [
+              0.4,
+              0.55
+            ]
+          ],
+          "surface_z_m": 0.8
+        }
+      ]
+    },
+    {
+      "task_id": "C-MOVING-CUP-WATER",
+      "config": "rbench/task/config/C-MOVING-CUP-WATER/task.yaml",
+      "config_sha256": "55bdbe7c73d7b88e21db7236ac00005a9679f45a4c39e27fcd841858318ffb96",
+      "pool": "rbench/task/config/shared/clutter_variety_water_20261105.yaml",
+      "pool_sha256": "786578c0b8b8e888a0cfd0e6e9d29cac1790497d7bfa70bd5e916b04cb069e65",
+      "count": [
+        2,
+        4
+      ],
+      "random_stream_key": null,
+      "regions": [
+        {
+          "support": "table_support",
+          "bounds_xy_m": [
+            [
+              -0.4,
+              0.08
+            ],
+            [
+              -0.27,
+              0.75
+            ]
+          ],
+          "surface_z_m": 0.8
+        }
+      ]
+    },
+    {
+      "task_id": "C-BOWL-SETS",
+      "config": "rbench/task/config/C-BOWL-SETS/task.yaml",
+      "config_sha256": "31a56092dc0fb2df47c321d7adc5cf143250fd5738ddcc19ae7e36eea868350a",
+      "pool": "rbench/task/config/shared/clutter_variety_dining_20261105.yaml",
+      "pool_sha256": "1ed05f3e9c06d24419db2b1424ce01c499af1dc3b1806e217efa913e3d26f691",
+      "count": [
+        2,
+        3
+      ],
+      "random_stream_key": null,
+      "regions": [
+        {
+          "support": "table_support",
+          "bounds_xy_m": [
+            [
+              -0.4,
+              -0.88
+            ],
+            [
+              -0.27,
+              -0.67
+            ]
+          ],
+          "surface_z_m": 0.8
+        },
+        {
+          "support": "table_support",
+          "bounds_xy_m": [
+            [
+              -0.4,
+              0.45
+            ],
+            [
+              -0.27,
+              0.82
+            ]
+          ],
+          "surface_z_m": 0.8
+        }
+      ]
+    }
+  ],
+  "dependency_file_count": 145,
+  "dependency_file_bytes": 234417112,
+  "dependency_files": [
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/parameters.yaml",
+      "bytes": 24055,
+      "sha256": "4970a621b9c0ef673814ad297d73dc6d0dc9b3b92b4f103f66479dc2d0eb7f43"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/asset.json",
+      "bytes": 1481,
+      "sha256": "1985eab882109a5d17cf1fe89aa0f6a0e73880c8b5894de129fa48a010f0ebc9"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/metadata.json",
+      "bytes": 47714,
+      "sha256": "572476d8adb46c1a1ad0ce04f48661e0094bb519195190806b7e2b58e621c7c7"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/asset.usd",
+      "bytes": 33035,
+      "sha256": "0f4d1e1bce76f82b5640f0205aafa82ad53ceeade70d928363311fb03f1b9310"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/LICENSE.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/asset.contract.json",
+      "bytes": 20303,
+      "sha256": "b22f07704844a2a3e28ea55659b90e32758332792c6bdb3b8f19b905371f2903"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/geometry_manifest.json",
+      "bytes": 34874,
+      "sha256": "7646b5b9a48c9aad3636d9c0846e7fb7aad2c6e62667f69dd771d1cdcdec8abb"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/model.urdf",
+      "bytes": 16956,
+      "sha256": "9fd58932593bdf42e5cb15196eaf61227cdad380cea1ee62afa1723655e363cc"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/model.glb",
+      "bytes": 36684,
+      "sha256": "03380618e6431f0689beb7b64192e5e56c61a5e78521f7b9487323ef99a82bdd"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/collision_proxies.json",
+      "bytes": 20389,
+      "sha256": "2e7024c9522a8c36afe30bea1adf386010d13c8a2efdc35ced7fa767bf9240ca"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/body.urdf",
+      "bytes": 12787,
+      "sha256": "873a780a9e2d45739d6552915552a97bb5d442afc8536370e35454c46a970e0c"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/model_solid.urdf",
+      "bytes": 2047,
+      "sha256": "dde250a24bc9f9f9cae89dde2eea0b9243e4f9b5f869fd737f5e06f5648f4f30"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/cap.urdf",
+      "bytes": 3792,
+      "sha256": "25e0d9ed9c8ed673761cb18874682c4bf36dee9dfcf4e41870feae909e01cb7d"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/ChemLab-README.txt",
+      "bytes": 57067,
+      "sha256": "6a000fecf0529d7ebed4f6a3f9781af8d2a8abddd3f848d86993453d9c535c4a"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/ChemLab-LICENSE",
+      "bytes": 1432,
+      "sha256": "b759a3a1deb011cfe3e2cd3d04eb85e466438f29804f042b6eacc2afb3e5c733"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/ChemLab-LICENSE-ASSETS.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/parameters.yaml",
+      "bytes": 1713,
+      "sha256": "73f2165ceb7a335b887e7af18fc15db7ac7efb555831aa8367c42950f3a57c4f"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/asset.json",
+      "bytes": 1391,
+      "sha256": "477ebb8f57b3266a383cc288e6f545ab2a80f4b049bb89806398f430b45e1e1a"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/metadata.json",
+      "bytes": 6295,
+      "sha256": "25d6a481fce92cefc8d21fcb5bb96d4deb283c907b7a64fa714c3be428ac5799"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/asset.usd",
+      "bytes": 3802,
+      "sha256": "01090b298f9951125b5784ae3f4df347c94021c2cab5c44724d394a612328b35"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/LICENSE.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/ChemLab-LICENSE",
+      "bytes": 1432,
+      "sha256": "b759a3a1deb011cfe3e2cd3d04eb85e466438f29804f042b6eacc2afb3e5c733"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/ChemLab-LICENSE-ASSETS.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/ChemLab-README.txt",
+      "bytes": 57067,
+      "sha256": "6a000fecf0529d7ebed4f6a3f9781af8d2a8abddd3f848d86993453d9c535c4a"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/asset.contract.json",
+      "bytes": 7823,
+      "sha256": "5a0c5ceea963651d0ff8b0f2e92ad6c6505f55a8ab3bd519eee5e161268552fa"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/collision_proxies.json",
+      "bytes": 1677,
+      "sha256": "60a5646f26d15dc8c6db2a20a6e49bc6a8dd92e79cc0f58f6dcee43039cec7e5"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/geometry_manifest.json",
+      "bytes": 7487,
+      "sha256": "e29eac0443e30e1c4924caa2415eb71abe29dbda1f0894cf884b81e9ddea1694"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/model.glb",
+      "bytes": 2348,
+      "sha256": "72d2ef447483ec09c61352cfae1870ec9f26dba5495ebcc7856527b2cbd184b6"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/model.urdf",
+      "bytes": 1765,
+      "sha256": "2fc322e0fb116f90046891e8861d12a278b80b6b381b07df3d97e72871ab4cc3"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/parameters.yaml",
+      "bytes": 472,
+      "sha256": "3d246d506db5c5463bc7bb8bfb32eb96fee6ca7b625ae4deaf7c3af21c38e7eb"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/asset.json",
+      "bytes": 1377,
+      "sha256": "1e116be3905b7dd4356e6f076bd6432977e2212de2b73db67cb48dd08c92ca9d"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/metadata.json",
+      "bytes": 4331,
+      "sha256": "d612f4217a066587747f5998223b2c4c39461486fc3192491234edbbdbaa5ba3"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/asset.usd",
+      "bytes": 9343,
+      "sha256": "4fe071542ddcb009d43c085c3d2aec8ede35ec89026dcaf0a2605796d4ed8418"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/LICENSE.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/asset.contract.json",
+      "bytes": 10955,
+      "sha256": "21ef562032e3de9bf934d4e75b951c9b0bfb16a81319e86dd26f73e56f1f813c"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/model.urdf",
+      "bytes": 980,
+      "sha256": "1026797073bafa5567d4a95d016703b1722278bb4078361a1647c2d23c637b25"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/collision_proxies.json",
+      "bytes": 729,
+      "sha256": "afd5602f0efda6444f8180d9d58ebb54ff8dd7f6f0828275508bacd9c144cae0"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/geometry_manifest.json",
+      "bytes": 9342,
+      "sha256": "2865828f2ee3c8a08be6780127b909776f1c13345553adca4126230d4603c247"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/model.glb",
+      "bytes": 10456,
+      "sha256": "574166ad8fc0261fae54b24752778ba48c42fe495e05266da471941e9bc24a1c"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/ChemLab-README.txt",
+      "bytes": 57067,
+      "sha256": "6a000fecf0529d7ebed4f6a3f9781af8d2a8abddd3f848d86993453d9c535c4a"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/ChemLab-LICENSE",
+      "bytes": 1432,
+      "sha256": "b759a3a1deb011cfe3e2cd3d04eb85e466438f29804f042b6eacc2afb3e5c733"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/ChemLab-LICENSE-ASSETS.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/parameters.yaml",
+      "bytes": 472,
+      "sha256": "bc66bd76ba87cc323ef9d41cd10c210ed5a330496c98f3c930f2b22ec4c2ef19"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/asset.json",
+      "bytes": 1401,
+      "sha256": "bc54b21520f4cfc18a7c4a9387a0db0db56fe23fca731e4bbaf5dcd6ed35a38a"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/metadata.json",
+      "bytes": 5258,
+      "sha256": "ae6d98d3a298d409499ed757ab4f74d4c57a98224f94839a2d2ff59b808574bf"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/asset.usd",
+      "bytes": 247481,
+      "sha256": "32d089798478184676d74a719df39f4e2f71e65b8468763389a50fed591f4fdc"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/LICENSE.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/ChemLab-LICENSE",
+      "bytes": 1432,
+      "sha256": "b759a3a1deb011cfe3e2cd3d04eb85e466438f29804f042b6eacc2afb3e5c733"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/ChemLab-LICENSE-ASSETS.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/ChemLab-README.txt",
+      "bytes": 57067,
+      "sha256": "6a000fecf0529d7ebed4f6a3f9781af8d2a8abddd3f848d86993453d9c535c4a"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/asset.contract.json",
+      "bytes": 28300,
+      "sha256": "cfe5a54e78ef4603d3a84000c167e1ec8fec349bb0c9e998d8cd5330dea86a34"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/collision_proxies.json",
+      "bytes": 734,
+      "sha256": "b0b1fde7189552c067cfd421e11892d0c4b34e1de34060990f54217e48ffed2f"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/geometry_manifest.json",
+      "bytes": 26084,
+      "sha256": "83000c3d6704c186099700038c10194e12107a61f7b2a5ec2574fa6d4f274105"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/model.glb",
+      "bytes": 359076,
+      "sha256": "e94c3e6c3308bced1b8a99720bc1eed3f0b8c61e06ff09596cc25657a6a42afa"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/model.urdf",
+      "bytes": 1374,
+      "sha256": "09a6f2b4f7a2f525eb2a6aa29a3f9dede194da67f46e0898d6ad9e8301d75c82"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parameters.yaml",
+      "bytes": 446,
+      "sha256": "4d1f2915b8070def972efe27e7db27ca4222f2836c811966d00730f8beee6f1d"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/asset.json",
+      "bytes": 1088,
+      "sha256": "996ade860d0401724493e8de80a064f2eb3f7b1a3e7483182320f28c6bb7165c"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/metadata.json",
+      "bytes": 1654,
+      "sha256": "88315ca1be50a394e1ad36469c6774a054100e24321dd7d26eff8569d7688da2"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/asset.usd",
+      "bytes": 925,
+      "sha256": "150353872d3cbbcdb08a8ae6732173aab530543b3d5445ddc1e57ea90ae728ec"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parts/source-metadata.json",
+      "bytes": 3463,
+      "sha256": "9fcf733ba3f1cbc62332e9ffe95fa6309113b9d3176d13146cb44a8ddc3e1cd9"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parts/source.usdz",
+      "bytes": 11292674,
+      "sha256": "a2409589f2cfb6bf57cecc58e56a2368310397244a3d2cf79320c2bb766aa76b"
+    },
+    {
+      "path": "shared/sources/robodojo/DATASET_CARD.md",
+      "bytes": 28,
+      "sha256": "98b45ea81164d1e1a1dd82255207053b15cd6c69d922a1c5cf3387ce604d4b74"
+    },
+    {
+      "path": "models/tools/correction_tape/variants/robodojo_clear/v1/parameters.yaml",
+      "bytes": 450,
+      "sha256": "4c99944ed4034ee3c87bc7d4fb795aaad02b458b6a47c38cb26108ff85fc6aa1"
+    },
+    {
+      "path": "models/tools/correction_tape/variants/robodojo_clear/v1/asset.json",
+      "bytes": 1036,
+      "sha256": "1af1d477aa6a2e7ec80325d94d7705a39a60a3ccb33abc94ad8cf89fd6ede4b8"
+    },
+    {
+      "path": "models/tools/correction_tape/variants/robodojo_clear/v1/metadata.json",
+      "bytes": 1684,
+      "sha256": "18256268ea3b50438524fa9cb57b51ca459dfb22bbb61052c164b6191a6e50ce"
+    },
+    {
+      "path": "models/tools/correction_tape/variants/robodojo_clear/v1/asset.usd",
+      "bytes": 925,
+      "sha256": "150353872d3cbbcdb08a8ae6732173aab530543b3d5445ddc1e57ea90ae728ec"
+    },
+    {
+      "path": "models/tools/correction_tape/variants/robodojo_clear/v1/parts/source-metadata.json",
+      "bytes": 3517,
+      "sha256": "0d36080079c8c7c063ba9454e3d02876dfae8acd920ffb4ea6a8a5f255e05bd0"
+    },
+    {
+      "path": "models/tools/correction_tape/variants/robodojo_clear/v1/parts/source.usdz",
+      "bytes": 24378754,
+      "sha256": "818aa48c5ece533c9c17c675b1212f582c54e652190707b5da610a99820138d4"
+    },
+    {
+      "path": "models/objects/glue_stick/variants/robodojo_blue/v1/parameters.yaml",
+      "bytes": 450,
+      "sha256": "dc169b8e968a0f897108cafcf8502ebf1bc80ecfe971a13c5948a151e0ad2070"
+    },
+    {
+      "path": "models/objects/glue_stick/variants/robodojo_blue/v1/asset.json",
+      "bytes": 1006,
+      "sha256": "d9d275d194b8d60c3bbd9116c5f7a443b81f28140d5e099afdcc230b5786d8d7"
+    },
+    {
+      "path": "models/objects/glue_stick/variants/robodojo_blue/v1/metadata.json",
+      "bytes": 1665,
+      "sha256": "edd4ed3754672be07fc414ca8235a255268c91c90e6f0c4a2bbef9340bad656c"
+    },
+    {
+      "path": "models/objects/glue_stick/variants/robodojo_blue/v1/asset.usd",
+      "bytes": 925,
+      "sha256": "150353872d3cbbcdb08a8ae6732173aab530543b3d5445ddc1e57ea90ae728ec"
+    },
+    {
+      "path": "models/objects/glue_stick/variants/robodojo_blue/v1/parts/source-metadata.json",
+      "bytes": 3519,
+      "sha256": "a896586a444a36e210a1fbe9caa95135955615135db30b2e87905dfd521aef08"
+    },
+    {
+      "path": "models/objects/glue_stick/variants/robodojo_blue/v1/parts/source.usdz",
+      "bytes": 10611408,
+      "sha256": "a5bb28846c8849cfa0f55c7e50434161e5b8600fc9469e6c0b5832d336c4b9f1"
+    },
+    {
+      "path": "models/objects/action_camera/variants/robodojo_00000/v1/parameters.yaml",
+      "bytes": 845,
+      "sha256": "6b9f59ee1f03b71ab109ee82245a934cbda042936599fe9f2f841bb63ec52e95"
+    },
+    {
+      "path": "models/objects/action_camera/variants/robodojo_00000/v1/asset.json",
+      "bytes": 1919,
+      "sha256": "3efd3de42a6c8188ac4b05d88aef7707337a146a0f4f84c4c20df2318636c7d0"
+    },
+    {
+      "path": "models/objects/action_camera/variants/robodojo_00000/v1/metadata.json",
+      "bytes": 3297,
+      "sha256": "15d19ffb7dd2845ab17b75349583bda6907c95a19274846ee921bf402ad50e0f"
+    },
+    {
+      "path": "models/objects/action_camera/variants/robodojo_00000/v1/asset.usd",
+      "bytes": 1846,
+      "sha256": "ddfa71f1500b4e38b79bb621e61314b625d62f0fb50710f801602b7fc795287f"
+    },
+    {
+      "path": "models/objects/action_camera/variants/robodojo_00000/v1/containment.npz",
+      "bytes": 2324433,
+      "sha256": "820f949acaadbc324e63ed319979caed1afbe6946ab6fbb2d6363db3e49b10f3"
+    },
+    {
+      "path": "models/objects/action_camera/designs/robodojo/action_camera/metadata.json",
+      "bytes": 4254,
+      "sha256": "8f315613dd982875dc6c537188231bb748a6f0dbca603214d5a6be70756ceec9"
+    },
+    {
+      "path": "models/objects/action_camera/designs/robodojo/action_camera/object.usdz",
+      "bytes": 38509423,
+      "sha256": "34b5e937b6f4a98efe9743b02853f1391c6b719cf63b5a03a4370ab8e3a2b097"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/parameters.yaml",
+      "bytes": 475,
+      "sha256": "afa0a5fa1929c6a4e1dca97c5c4f95a60ade469b98974773a308275dc1c68c67"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/asset.json",
+      "bytes": 1398,
+      "sha256": "980e23dc220cbc8c49f65b33179a57d1e22a09bf80b2cb6603dbd767bcb9419b"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/metadata.json",
+      "bytes": 4377,
+      "sha256": "1f87d6518826b42c7347af65d166edd385f782339578ac0305009f0e05cecc27"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/asset.usd",
+      "bytes": 97895,
+      "sha256": "eb0b58c1815b9301e05ffc2d177a86c87907b844ce03be4b81b4ff87f8460906"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/LICENSE.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/asset.contract.json",
+      "bytes": 29215,
+      "sha256": "b20e07bf27141676ed5c545ecb320bac2066160bf87214ea6e1470999c9cbb74"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/model.urdf",
+      "bytes": 1011,
+      "sha256": "78959340d9879853fb505fc5a2f37414c7a59236604307942f6649bdd5e18b14"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/model.glb",
+      "bytes": 140676,
+      "sha256": "7988b967cd005b42dfef9d6d686aeced9e127c24ae0cd65eae7a511d569a89e2"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/collision_proxies.json",
+      "bytes": 738,
+      "sha256": "6cc2420bd1bfc1db55d8b3912e69e418af4137d446ddffd6002caea6391dd556"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/geometry_manifest.json",
+      "bytes": 26628,
+      "sha256": "6c3e716709add326e23f76f07a417d988a2817c97995b427ca59b2f4eda11a53"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/ChemLab-README.txt",
+      "bytes": 57067,
+      "sha256": "6a000fecf0529d7ebed4f6a3f9781af8d2a8abddd3f848d86993453d9c535c4a"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/ChemLab-LICENSE",
+      "bytes": 1432,
+      "sha256": "b759a3a1deb011cfe3e2cd3d04eb85e466438f29804f042b6eacc2afb3e5c733"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/ChemLab-LICENSE-ASSETS.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/objects/computer_mouse/variants/robodojo_00006/v1/parameters.yaml",
+      "bytes": 815,
+      "sha256": "11e7e12dbb750234b7a09772a890ea05e9432b51b5b8895d6e0e22f732113b89"
+    },
+    {
+      "path": "models/objects/computer_mouse/variants/robodojo_00006/v1/asset.json",
+      "bytes": 2408,
+      "sha256": "a7c69f14a7fdcf8de519984b61fee8a05d27335135a9c4d15b8a766706d2aa6a"
+    },
+    {
+      "path": "models/objects/computer_mouse/variants/robodojo_00006/v1/metadata.json",
+      "bytes": 3943,
+      "sha256": "509edee32ed7a78260b823ebe0cabf683e5b50dd2c1cb4a3f5c9bbde891c50ad"
+    },
+    {
+      "path": "models/objects/computer_mouse/variants/robodojo_00006/v1/asset.usd",
+      "bytes": 1885,
+      "sha256": "6116ab537ef1ebe0008b4799e52c83ac268598936b2aa5ba4bc9800c8279ef58"
+    },
+    {
+      "path": "models/objects/computer_mouse/variants/robodojo_00006/v1/containment.npz",
+      "bytes": 6516391,
+      "sha256": "5f415d40d70519afc0ff2246916771d828f606af308ad38a010e0ac05e7bda90"
+    },
+    {
+      "path": "models/objects/computer_mouse/designs/robodojo/mouse_00006/metadata.json",
+      "bytes": 3537,
+      "sha256": "fe12880e521f95541060cd5d5b27834a042a87b270f880b1d7ffdafe85b2ab89"
+    },
+    {
+      "path": "models/objects/computer_mouse/designs/robodojo/mouse_00006/object.usdz",
+      "bytes": 51541263,
+      "sha256": "2d82e578e64ee75edac2f0461618976abe6d3b63fd75424de2a1cbfe2717edc7"
+    },
+    {
+      "path": "models/objects/food_can/variants/tomato_soup/v2/parameters.yaml",
+      "bytes": 71176,
+      "sha256": "22f5a781e273b2ab3b6db680755b2b859ba6e7695db374a75fad325361218751"
+    },
+    {
+      "path": "models/objects/food_can/variants/tomato_soup/v2/asset.json",
+      "bytes": 116287,
+      "sha256": "6a3fa2157dbcdcd9974bb38be13c046ae1b94748cbc560921d5dd011448016c5"
+    },
+    {
+      "path": "models/objects/food_can/variants/tomato_soup/v2/metadata.json",
+      "bytes": 10185,
+      "sha256": "90b145d975de5d59a4df3c1f2a4e58faf62c7630d33ee3328da15ad04bfe4d0e"
+    },
+    {
+      "path": "models/objects/food_can/variants/tomato_soup/v2/asset.usd",
+      "bytes": 341798,
+      "sha256": "8414ea59422d2b536dca0e77a0e51bd724bd6e356b142bc978248de1928701f1"
+    },
+    {
+      "path": "models/objects/food_can/variants/tomato_soup/v2/textures/textured.png",
+      "bytes": 1152546,
+      "sha256": "5631d6acb885af22dd27719680b9836f2102ebe2512e0b671c523ac4e9a46b89"
+    },
+    {
+      "path": "models/objects/food_can/variants/tomato_soup/v2/visual.usdc",
+      "bytes": 979044,
+      "sha256": "bdcd9db55b24772eebfcb68454ec6a24b7ac3fd53a3032f399699ed0e945190d"
+    },
+    {
+      "path": "models/objects/food_box/variants/pudding/v1/parameters.yaml",
+      "bytes": 71069,
+      "sha256": "9c876f5e853606999f39222387d4ea68f48dab8121e33a4bad8abaf78ebc5623"
+    },
+    {
+      "path": "models/objects/food_box/variants/pudding/v1/asset.json",
+      "bytes": 116161,
+      "sha256": "f92cbb876b92df75f465b47082071c998596e26d6328fb07468a823604b23ba1"
+    },
+    {
+      "path": "models/objects/food_box/variants/pudding/v1/metadata.json",
+      "bytes": 10171,
+      "sha256": "a3e14cecad4542494b035f597808ed56e39664bc65a8616e4ea4fd0cf03e76f1"
+    },
+    {
+      "path": "models/objects/food_box/variants/pudding/v1/asset.usd",
+      "bytes": 326881,
+      "sha256": "c908e09b6b0663ff54628aa0054348086bca0ef5f26e59880fa0f77fdaa1bd1b"
+    },
+    {
+      "path": "models/objects/food_box/variants/pudding/v1/textures/textured.png",
+      "bytes": 1221468,
+      "sha256": "2c5334df2f045a1b1ef9c8656c8a0da5c62250f1dbbc5efdc3f21b96abddf034"
+    },
+    {
+      "path": "models/objects/food_box/variants/pudding/v1/visual.usdc",
+      "bytes": 1230871,
+      "sha256": "dec70da11ffdd24e5ad51dc05a0b767a6a7913efceeac2b9c2d20108d92bbad0"
+    },
+    {
+      "path": "models/objects/food_box/variants/gelatin/v1/parameters.yaml",
+      "bytes": 71195,
+      "sha256": "baa043c1f97c27b3cacb9dc3737d070e0ea9ec9c53a024c954f70536d4cfce9c"
+    },
+    {
+      "path": "models/objects/food_box/variants/gelatin/v1/asset.json",
+      "bytes": 116288,
+      "sha256": "5c90fa6f550c0961c90f3752187a8cd80456e373f95b26c46a66dcd9ffdea1aa"
+    },
+    {
+      "path": "models/objects/food_box/variants/gelatin/v1/metadata.json",
+      "bytes": 10172,
+      "sha256": "584a20fee606307bcfa0ac05066b947a124383ee21072ef4e845377ad849e9a5"
+    },
+    {
+      "path": "models/objects/food_box/variants/gelatin/v1/asset.usd",
+      "bytes": 339996,
+      "sha256": "fa4f3ebb753979fb05827d2af553b6da221edd6c49a3901c317d9e7ebfc1012e"
+    },
+    {
+      "path": "models/objects/food_box/variants/gelatin/v1/textures/textured.png",
+      "bytes": 839164,
+      "sha256": "215debc9f3992f64bab5ac25bf60432cbc8c2958852b9e994e85ad737f478627"
+    },
+    {
+      "path": "models/objects/food_box/variants/gelatin/v1/visual.usdc",
+      "bytes": 817438,
+      "sha256": "5cbdc8117317fb6db5ca984e93ba1354b71cfd2056103f12b2034c4d40c48202"
+    },
+    {
+      "path": "models/objects/toy_car/variants/robodojo_00000/v1/parameters.yaml",
+      "bytes": 833,
+      "sha256": "dd462b3c61aa306d8dcc9eacab54cd1551c362b7ee5231269d5c5a267d5c65b6"
+    },
+    {
+      "path": "models/objects/toy_car/variants/robodojo_00000/v1/asset.json",
+      "bytes": 1844,
+      "sha256": "238e6f1efa0bdf73e2eee27a27e0fa58bd3148279061ffc36b5e55d64fb7ec5f"
+    },
+    {
+      "path": "models/objects/toy_car/variants/robodojo_00000/v1/metadata.json",
+      "bytes": 3247,
+      "sha256": "80f9231ac0dab735a4b66cd162ff8f94069fa59887ec917d82f9f0f0d8429abc"
+    },
+    {
+      "path": "models/objects/toy_car/variants/robodojo_00000/v1/asset.usd",
+      "bytes": 1840,
+      "sha256": "d55dd9fec06c1a602dd225ddaa43954fd65eaf3e87f05c7eb91b8ffdff1ead8b"
+    },
+    {
+      "path": "models/objects/toy_car/variants/robodojo_00000/v1/containment.npz",
+      "bytes": 4465974,
+      "sha256": "8359f136d276075a63c263baa53896cd8cb28e5f237f4a9cb2accd63655bb73b"
+    },
+    {
+      "path": "models/objects/toy_car/designs/robodojo/toy_car/metadata.json",
+      "bytes": 4228,
+      "sha256": "44868628d7ef0df14d0bfea236e6e7e831b043b7e23c9f3821e60b7b9bff16ad"
+    },
+    {
+      "path": "models/objects/toy_car/designs/robodojo/toy_car/object.usdz",
+      "bytes": 45897378,
+      "sha256": "209bb64992a45ec32cca0831f018e82a521a711fb0a555893ae3138027f9215f"
+    },
+    {
+      "path": "models/objects/wooden_toy/variants/robodojo_00000/v1/parameters.yaml",
+      "bytes": 759,
+      "sha256": "565d7eaf109765321d94c3615a8a4baaa7f6f8fe235c25b528653f8903dd1d9b"
+    },
+    {
+      "path": "models/objects/wooden_toy/variants/robodojo_00000/v1/asset.json",
+      "bytes": 1629,
+      "sha256": "9b033cde4ac3a9bc30c197ef3ee7876f0dd4581308ecb5596acb192f23cdb2cb"
+    },
+    {
+      "path": "models/objects/wooden_toy/variants/robodojo_00000/v1/metadata.json",
+      "bytes": 3617,
+      "sha256": "4813e6a6d38666b01a36f10689dc29d63ba4cb39f4ac6747f9c1f62d0b26e8e8"
+    },
+    {
+      "path": "models/objects/wooden_toy/variants/robodojo_00000/v1/asset.usd",
+      "bytes": 1124,
+      "sha256": "fb3eacff205cfbc22eb4dec0b587a24338924a0165a3bd39655a13054b6c3838"
+    },
+    {
+      "path": "models/objects/wooden_toy/variants/robodojo_00000/v1/containment.npz",
+      "bytes": 9420,
+      "sha256": "3ad4df646a80c5b3bd942047e008e636237479b1fe233ae2e8490fd9b93a6bd4"
+    },
+    {
+      "path": "models/objects/wooden_toy/designs/robodojo/00000/metadata.json",
+      "bytes": 3527,
+      "sha256": "50bfa9276846c34f0a1371e9feb0b2ef063f790a0355e073f11dd5cab7876d26"
+    },
+    {
+      "path": "models/objects/wooden_toy/designs/robodojo/00000/object.usdz",
+      "bytes": 24952652,
+      "sha256": "226fdbd0f1195e868773c827a6b1ead8fa3916ea41b8c90f8d57024a2cec42f0"
+    },
+    {
+      "path": "models/objects/book/variants/polyhaven_cover_02/v2/parameters.yaml",
+      "bytes": 234,
+      "sha256": "7718e7a1689bc66ad45a02998d1498085acc219cb5abb9b6fbb4fd41396af7b8"
+    },
+    {
+      "path": "models/objects/book/variants/polyhaven_cover_02/v2/asset.json",
+      "bytes": 1158,
+      "sha256": "4bb3b583ce98bde430ca9fae35264815a581d16142ed8932a116b9fcdd44970f"
+    },
+    {
+      "path": "models/objects/book/variants/polyhaven_cover_02/v2/metadata.json",
+      "bytes": 2198,
+      "sha256": "a133abcf0b61543317f49a12039899942373226ee00d9869525004081a80a89a"
+    },
+    {
+      "path": "models/objects/book/variants/polyhaven_cover_02/v2/asset.usd",
+      "bytes": 1668545,
+      "sha256": "ebaa336da1311684b521bdc6b1ceed0256fae556826b20d9fb6ab3f7563d431e"
+    },
+    {
+      "path": "models/objects/book/variants/polyhaven_cover_02/v2/textures/book_hardcover_01_cover02_1k.png",
+      "bytes": 667346,
+      "sha256": "29421ec31340b100d1a3d9b0ccf7496c0a42f4826480b3689a4fe717e66d289a"
+    },
+    {
+      "path": "models/objects/book/variants/polyhaven_cover_02/v2/textures/book_hardcover_01_diff_1k.jpg",
+      "bytes": 139390,
+      "sha256": "f611a85dea70d52b350dc75375a83e13dbdfb7b1ebb87b1851d60cb6629165f9"
+    },
+    {
+      "path": "models/objects/food_can/variants/tuna_fish/v1/parameters.yaml",
+      "bytes": 71362,
+      "sha256": "da9a211e5852cfbcaa9e6544368575f8ae2c5aaf132834b25a0ade6ac794a700"
+    },
+    {
+      "path": "models/objects/food_can/variants/tuna_fish/v1/asset.json",
+      "bytes": 116465,
+      "sha256": "232fb772a855d1960d53196d5be8389717909b75c1fc8d932d34d419b6192704"
+    },
+    {
+      "path": "models/objects/food_can/variants/tuna_fish/v1/metadata.json",
+      "bytes": 10181,
+      "sha256": "b48cbe7256dbe1649faad3f0727cd880a3f2df3b0166b7f5b7f6766923738284"
+    },
+    {
+      "path": "models/objects/food_can/variants/tuna_fish/v1/asset.usd",
+      "bytes": 298578,
+      "sha256": "e2982726543ac800243acb7c6294df025f35ec6adf7daedddabd0577dd54255a"
+    },
+    {
+      "path": "models/objects/food_can/variants/tuna_fish/v1/textures/textured.png",
+      "bytes": 874768,
+      "sha256": "fcd17797ae5c1edec873df901930c397793cc0f03361565a4c7a1e549e6038ac"
+    },
+    {
+      "path": "models/objects/food_can/variants/tuna_fish/v1/visual.usdc",
+      "bytes": 541968,
+      "sha256": "e5a9c5dfeabf3fa180302c2f6ef8a88cc2fe5a44e28d5f420a0dbb9f5937ce26"
+    }
+  ],
+  "missing_declared_or_usd_dependencies": [],
+  "runtime_sdk_dependencies": [],
+  "status": "LOCAL_INVENTORY_READY"
+}

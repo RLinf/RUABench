@@ -1,0 +1,17 @@
+description: >
+  The workspace contains tools and parts on a table and moving trays with shaped recesses.
+  The robot's objective is to select the tools or parts that match the recesses in shape and place
+  each one into its corresponding recess.
+
+
+instructions:
+  - Choose the tools and parts that fit the recesses and place each in its matching recess on a moving tray.
+  - Select the parts and tools that fit the slots in the moving trays and put each in its matching slot.
+  - Pick up the tools and parts on the table that match the recesses and insert each into its matching recess on a moving tray.
+  - Match the tools and parts on the table to the recesses on the passing trays and place each in its matching recess.
+  - Identify the tools and parts that fit the slots and put each into its matching slot on a moving tray.
+  - Grab the parts and tools that match the recesses in shape and set each into its matching recess on a moving tray.
+  - Find the tools and parts on the table that fit the slots in the passing trays and place each in its matching slot.
+  - Sort the matching tools and parts from the table into their corresponding recesses on the moving trays.
+  - Pick the tools and parts that match the slots in shape and fit each into its corresponding slot on a passing tray.
+  - Select the tools and parts from the table by shape and place each into its matching recess on a moving tray.

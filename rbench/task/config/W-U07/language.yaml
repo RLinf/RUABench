@@ -1,0 +1,16 @@
+description: >
+  The workspace contains a handled mug on the table and a moving rack with a peg for hanging.
+  The robot's objective is to hang the mug by its handle on the rack's peg.
+
+
+instructions:
+  - Hang the mug by its handle on the rack's peg.
+  - Hang the cup by its handle on the peg of the rack.
+  - Hang the mug from the peg on the rack by its handle.
+  - Hang the cup by its handle onto the rack's peg.
+  - Hook the mug by its handle onto the rack's peg.
+  - Hook the cup by its handle on the peg of the rack.
+  - Hook the mug onto the rack's peg using its handle.
+  - Slip the cup's handle over the peg on the rack.
+  - Slip the mug's handle onto the rack's peg.
+  - Slip the cup's handle over the rack's peg.

@@ -1,0 +1,200 @@
+{
+  "schema": "iron-oxygen-validation.v1",
+  "scope": "Archived experimental source-run evidence accompanying integration; not a native run of the destination integration worktree.",
+  "media": {
+    "full_video": {
+      "path": "iron-oxygen-full-run.mp4",
+      "sha256": "045664c3acab8141738dc768149363093d425d7131d04e93d210ceca95f39f37",
+      "original_sha256": "98d2e32a8221d87852de51c44620b86afd6b298a868565771f9ed518db21c029",
+      "duration_s": 120.5,
+      "frames": 1205,
+      "fps": 10,
+      "width": 1280,
+      "height": 960,
+      "speed": 1,
+      "full_decode_passed": true,
+      "compression": "H.264 CRF24, no resize, cuts or time remapping"
+    },
+    "overview": {
+      "path": "iron-oxygen-assets-overview.jpg",
+      "sha256": "b0088702dc162878feb4c2ba57d297aa98f2dd8e8210a90c64871bba64f30135",
+      "scope": "Labeled montage of actual PNGs, resized only; one representative design and sage color per family, not all18 shapes displayed"
+    }
+  },
+  "latest_run": {
+    "id": "spark-visibility-r1/native-run",
+    "outcome": "success",
+    "valid": true,
+    "seed": 0,
+    "sim_time_s": 120.5,
+    "current_colors": "v2 for90 visual refinements; remaining300 choices unchanged",
+    "first_saved_inside_s": 113.60000000000001,
+    "pre_insertion": {
+      "saved_samples": 2271,
+      "maximum_cumulative_birth_count": 0,
+      "maximum_active_count": 0,
+      "maximum_authored_visible_spark_count": 0,
+      "maximum_rate_g_s": 0.0007141465175009407,
+      "maximum_temperature_k": 1026.8948898798849
+    },
+    "inside_strong_reaction": {
+      "saved_samples_rate_at_least_0_01": 139,
+      "births_between_first_and_last_strong_saved_frame": 359,
+      "maximum_active_count": 10,
+      "maximum_authored_visible_spark_count": 9
+    },
+    "physical_comparison_to_previous_pair1": {
+      "saved_timestamps": 2410,
+      "entire_process_dicts_exactly_equal": true,
+      "entire_robot_dicts_exactly_equal": true,
+      "all_entities_nonappearance_fields_exactly_equal": true,
+      "all_pose_velocity_fields_exactly_equal": true,
+      "end_sim_time_identical": true
+    },
+    "scoring_metrics": {
+      "jar_conversion_fraction": 0.15003160951488337,
+      "sustained_reaction_s": 6.92199999999946,
+      "sample_temperature_k": 993.2408695854981,
+      "oxygen_fraction": 0.6475118981524159
+    },
+    "independent_conclusion_sha256": "1bf36701c1c2bc69057cc47c7c11592d9ea8ce6a23d7450f359b54c2791ecfa4"
+  },
+  "prior_representative_runs": [
+    {
+      "run": "functions-pair-1-r1",
+      "kind": "functions",
+      "pairing": 1,
+      "seed": 0,
+      "outcome": "success",
+      "independent_acceptance": "passed"
+    },
+    {
+      "run": "functions-pair-2-r2",
+      "kind": "functions",
+      "pairing": 2,
+      "seed": 0,
+      "outcome": "success",
+      "independent_acceptance": "passed"
+    },
+    {
+      "run": "functions-pair-3-r1",
+      "kind": "functions",
+      "pairing": 3,
+      "seed": 1,
+      "outcome": "success",
+      "independent_acceptance": "passed"
+    },
+    {
+      "run": "functions-pair-4-r1",
+      "kind": "functions",
+      "pairing": 4,
+      "seed": 1,
+      "outcome": "success",
+      "independent_acceptance": "passed"
+    },
+    {
+      "run": "hot-pair-1-r2",
+      "kind": "hot",
+      "pairing": 1,
+      "seed": 0,
+      "outcome": "success",
+      "independent_acceptance": "passed"
+    },
+    {
+      "run": "hot-pair-2-r1",
+      "kind": "hot",
+      "pairing": 2,
+      "seed": 0,
+      "outcome": "success",
+      "independent_acceptance": "passed"
+    },
+    {
+      "run": "hot-pair-3-r1",
+      "kind": "hot",
+      "pairing": 3,
+      "seed": 0,
+      "outcome": "success",
+      "independent_acceptance": "passed"
+    },
+    {
+      "run": "hot-pair-4-r1",
+      "kind": "hot",
+      "pairing": 4,
+      "seed": 1,
+      "outcome": "success",
+      "independent_acceptance": "passed"
+    }
+  ],
+  "assets": {
+    "current_selectable_choices": 390,
+    "shapes": 18,
+    "registered_versions_including_history": 480,
+    "representative_pairings": 4,
+    "old_native_episodes": 8,
+    "new_visibility_fix_episode": 1,
+    "color_only_v2_revisions": 90,
+    "round_disc_25_finishes": "Mechanical evidence reused after physical equivalence checks; no additional round-pad episode claimed.",
+    "all_colors_native_rerun": false,
+    "all_cross_family_combinations_verified": false
+  },
+  "cpu_validation": {
+    "source_worktree": {
+      "tests": {
+        "command": "pytest -q tests/test_iron_oxygen.py tests/test_iron_oxygen_process.py tests/test_iron_oxygen_visuals.py tests/test_runtime.py tests/test_visual_cache.py -p no:cacheprovider",
+        "result": "165 passed in4.07s",
+        "gpu": false
+      },
+      "report_sha256": "53e26c6d5b87a7972952776733a87e988ebe19150c64fcab75966d2b411370b5"
+    },
+    "integration_worktree": {
+      "status": "passed_targeted_suites",
+      "base_pr_head": "a714233a065f8f0802cd9f0aa421e949ee84a25e",
+      "suites": [
+        {
+          "scope": "Task/process/visual/shared runtime/async transport",
+          "result": "177 passed in6.27s"
+        },
+        {
+          "scope": "Task/config/numbering",
+          "result": "155 passed"
+        },
+        {
+          "scope": "Standard task camera/instruction/inventory",
+          "result": "3 passed"
+        },
+        {
+          "scope": "Asset export/install/legal/custom-catalogue behavior",
+          "result": "20 passed,2 deselected in0.92s"
+        },
+        {
+          "scope": "Generated asset index/classification/CLI",
+          "result": "4 passed in142.03s"
+        }
+      ],
+      "counts_overlap_not_summed": true,
+      "asset_verification": {
+        "registered_added_versions": 480,
+        "current_appearance_choices": 390,
+        "shapes": 18,
+        "new_versions_native_library_verified": 480,
+        "current_choices_resolved": 390,
+        "isolated_family_exports": 7,
+        "geometry_source_directories_unregistered": 15,
+        "validated_USD_parameters_bytes_preserved": true,
+        "existing_registry_entries_preserved": true
+      },
+      "native_rerun": false,
+      "native_reuse_basis": "Actual USD/parameter bytes copied; canonical nonpath config preserved; process and optical source bytes identical; task-only instruction generation preserves default score. See task-promotion-equivalence.json and assets-report.json.",
+      "full_repository_sweep_pass_claimed": false
+    }
+  },
+  "limitations": [
+    "Offline privileged reference; environment freezes during planning. Not a realtime/RGB-agent benchmark score or ranking result.",
+    "Scoring remains15% in-jar conversion plus5 seconds sustained self-heating reaction. Visual/RGB measurability of15% is not certified.",
+    "Pre-insertion zero-spark claim covers2271 saved20Hz states and authored appearance telemetry, not a physical-fragment or all-frame human RGB count.",
+    "2410 matched saved timestamps prove recorded process/robot/entities equality, not every500Hz tick or wall-clock equality.",
+    "Static green collision overlays show authored primitives/reconstructed convex hulls, not PhysX cooked buffers, collision margins or contact proof.",
+    "Current appearance is shown by new renders; historical videos are reused only for scoped physical/function evidence.",
+    "Human approval is separate. Upstream PR merge conflicts remain intentionally unresolved."
+  ]
+}

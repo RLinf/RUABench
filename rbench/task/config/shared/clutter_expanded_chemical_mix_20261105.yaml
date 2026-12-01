@@ -1,0 +1,109 @@
+# Five existing/source-derived chemical labware classes and one ordinary prop. Original scale; no added task goal.
+placement:
+  table_bounds_xy_m:
+  - - -0.4
+    - -0.6
+  - - 0.4
+    - 0.6
+  edge_clearance_m: 0.08
+  minimum_gap_m: 0.02
+table_colliders:
+- /World/Workcell/TableSupport
+- /World/Workcell/table_slab/root/slab_collision
+assets:
+- name: chemlab_opentrons_flex_tiprack_200ul
+  category: laboratory
+  asset: ../../../../assets/models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/parameters.yaml
+  bounds_m:
+  - - -0.0638749971985817
+    - -0.04287499934434891
+    - 0.0
+  - - 0.0638749971985817
+    - 0.04287499934434891
+    - 0.10000000149011612
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: chemlab_globe_weighing_boat_3620
+  category: laboratory
+  asset: ../../../../assets/models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/parameters.yaml
+  bounds_m:
+  - - -0.020500000566244125
+    - -0.020500000566244125
+    - -8.229170935826481e-09
+  - - 0.020500000566244125
+    - 0.020500000566244125
+    - 0.008636008229170933
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: chemlab_nest_12_reservoir_15ml
+  category: laboratory
+  asset: ../../../../assets/models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/parameters.yaml
+  bounds_m:
+  - - -0.06387999653816223
+    - -0.042739998549222946
+    - 0.0
+  - - 0.06387999653816223
+    - 0.042739998549222946
+    - 0.03139999940693378
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: chemlab_biorad_hardshell_pcr_plate_96
+  category: laboratory
+  asset: ../../../../assets/models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/parameters.yaml
+  bounds_m:
+  - - -0.06387999653816223
+    - -0.042739998549222946
+    - -1.4275312355815917e-10
+  - - 0.06387999653816223
+    - 0.042739998549222946
+    - 0.01606000028550625
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: chemlab_duran_gl45_100ml_amber
+  category: laboratory
+  asset: ../../../../assets/models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/parameters.yaml
+  bounds_m:
+  - - -0.029146369805121117
+    - -0.029146368255222734
+    - -9.499490256914545e-11
+  - - 0.029146369933647578
+    - 0.029146369240264675
+    - 0.10500000417232513
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: computer_mouse_robodojo_00006
+  category: office
+  asset: ../../../../assets/models/objects/computer_mouse/variants/robodojo_00006/v1/parameters.yaml
+  bounds_m:
+  - - -0.05575298623934139
+    - -0.03074240638393649
+    - -7.662514155662437e-05
+  - - 0.05581412779989434
+    - 0.030743876948890855
+    - 0.03687937750841187
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0

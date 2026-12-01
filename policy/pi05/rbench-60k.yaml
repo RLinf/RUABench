@@ -1,0 +1,35 @@
+# Inference settings from the Iron-Wph/RLinf-pi05-rbench 60k SFT recipe.
+# Pass the checkpoint and matching normalization statistics at launch.
+contract:
+  action_kind: joint_abs
+  control_hz: 20
+  state_fields: [joint_positions_rad, gripper_width_m]
+  gripper_encoding: width_m
+  execute_steps: 10
+  prompt_field: instruction
+  require_wrist: true
+  clip_gripper_width: true
+
+actor:
+  model:
+    model_type: openpi
+    pi05: true
+    # SFT keeps FP32 weights but uses BF16 parameters in the FSDP forward pass.
+    precision: bf16
+    action_dim: 8
+    num_action_chunks: 10
+    num_steps: 5
+    add_value_head: false
+    openpi:
+      task: eval
+      config_name: pi05_rbench
+      action_horizon: 10
+      action_chunk: 10
+      action_env_dim: 8
+      model_action_dim: 32
+      num_images_in_input: 2
+      discrete_state_input: true
+      embed_dtype: bf16
+      paligemma_variant: gemma_2b
+      action_expert_variant: gemma_300m
+      max_token_len: 200

@@ -1,0 +1,453 @@
+task_id: W-U14
+defaults:
+  scene: ../../../../assets/selected_user_work/assembly/assets/scenes/warehouse/configs/warehouse_process.yaml
+parameters:
+  required_dwell_s: 0.5
+  assembly_kind: revision
+  carrier_speed_m_s: 0.009
+  departure_y_m: 0.65
+  start_after_s: 0
+  order_update_s: 30
+  search_boxes:
+    container_ids:
+    - stock_box0
+    - stock_box1
+    target_ids:
+    - part0
+    - part1
+    - part2
+    distractor_ids:
+    - stock0
+    - stock1
+    - stock2
+    - stock3
+    - stock4
+    count_range:
+    - 6
+    - 8
+    slots_m:
+    - - -0.09
+      - 0
+    - - 0.09
+      - 0
+    - - 0
+      - -0.075
+    - - 0
+      - 0.075
+    jitter_m: 0.002
+  return_to_source_box: true
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: order_screen
+  role: static
+  position:
+  - -0.23
+  - 0
+  - 0.8
+  prim_path: /World/Order/laptop
+  asset: ../../../../assets/models/electronics/order_laptop/variants/produce/v4/parameters.yaml
+  parameters:
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+- entity_id: conveyor
+  role: conveyor
+  asset_id: template/cuboid
+  position:
+  - 0.1
+  - 0
+  - 0.82
+  parameters:
+    half_size:
+    - 0.14
+    - 2.05
+    - 0.02
+    reuse_prim: true
+    contact_target: true
+    speed_m_s: 0.0
+    direction:
+    - 0
+    - 1
+    - 0
+- entity_id: carrier0
+  role: movable
+  position:
+  - 0.1
+  - -0.36
+  - 0.842
+  asset: ../../../../assets/selected_user_work/assembly/assets/models/containers/order_carrier/variants/aullwen_blue/v1/parameters.yaml
+  prim_path: /World/Assembly/carrier0
+- entity_id: carrier1
+  role: movable
+  position:
+  - 0.1
+  - -0.17
+  - 0.842
+  asset: ../../../../assets/selected_user_work/assembly/assets/models/containers/order_carrier/variants/aullwen_blue/v1/parameters.yaml
+  prim_path: /World/Assembly/carrier1
+- entity_id: part0
+  role: movable
+  position:
+  - -0.315
+  - -0.435
+  - 0.8393742705762386
+  asset: ../../../../assets/models/objects/apple/variants/robocasa_1_support/v1/parameters.yaml
+  prim_path: /World/Assembly/part0
+  parameters:
+    grasp_local_offset_m:
+    - 0
+    - 0
+    - 0.035
+    grasp_offset_m: 0.035
+    support_contacts:
+    - carrier0
+    - carrier1
+    - stock_box0
+    - stock_box1
+    robot_contact: true
+- entity_id: part1
+  role: movable
+  position:
+  - -0.145
+  - -0.435
+  - 0.8323715149400972
+  asset: ../../../../assets/models/objects/chilled_food/variants/robodojo_pepper_support/v1/parameters.yaml
+  prim_path: /World/Assembly/part1
+  parameters:
+    grasp_local_offset_m:
+    - 0
+    - 0
+    - 0.053
+    grasp_offset_m: 0.053
+    placement_requires_upright: false
+    support_contacts:
+    - carrier0
+    - carrier1
+    - stock_box0
+    - stock_box1
+    robot_contact: true
+- entity_id: part2
+  role: movable
+  position:
+  - -0.315
+  - -0.305
+  - 0.8323715149400972
+  asset: ../../../../assets/models/objects/chilled_food/variants/robodojo_green_pepper_support/v1/parameters.yaml
+  prim_path: /World/Assembly/part2
+  parameters:
+    grasp_local_offset_m:
+    - 0
+    - 0
+    - 0.038
+    grasp_offset_m: 0.038
+    placement_requires_upright: false
+    support_contacts:
+    - carrier0
+    - carrier1
+    - stock_box0
+    - stock_box1
+    robot_contact: true
+    mesh_attachment_radius_m: 0.02
+    mesh_attachment_min_cells: 1
+- entity_id: stock_box0
+  role: static
+  position:
+  - -0.28
+  - -0.36
+  - 0.8
+  asset: ../../../../assets/models/containers/inspection_carton/variants/artvip_order_380_shallow_north_110/v2/parameters.yaml
+  parameters:
+    contact_target: true
+    support_contacts: []
+- entity_id: stock_box1
+  role: static
+  position:
+  - -0.28
+  - 0.36
+  - 0.8
+  asset: ../../../../assets/models/containers/inspection_carton/variants/artvip_order_380_shallow_south_110/v2/parameters.yaml
+  parameters:
+    contact_target: true
+    support_contacts: []
+- entity_id: stock0
+  role: movable
+  position:
+  - -0.145
+  - -0.305
+  - 0.8031439455467743
+  asset: ../../../../assets/models/objects/food_can/variants/tomato_soup/v2/parameters.yaml
+  parameters:
+    support_contacts:
+    - carrier0
+    - carrier1
+    - stock_box0
+    - stock_box1
+    robot_contact: true
+- entity_id: stock1
+  role: movable
+  position:
+  - -0.315
+  - 0.305
+  - 0.803019286303036
+  asset: ../../../../assets/models/objects/food_can/variants/tuna_fish/v1/parameters.yaml
+  parameters:
+    support_contacts:
+    - carrier0
+    - carrier1
+    - stock_box0
+    - stock_box1
+    robot_contact: true
+- entity_id: stock2
+  role: movable
+  position:
+  - -0.145
+  - 0.305
+  - 0.8031317165828776
+  asset: ../../../../assets/models/objects/food_box/variants/gelatin/v1/parameters.yaml
+  parameters:
+    support_contacts:
+    - carrier0
+    - carrier1
+    - stock_box0
+    - stock_box1
+    robot_contact: true
+- entity_id: stock3
+  role: movable
+  position:
+  - -0.315
+  - 0.435
+  - 0.8030172930253437
+  asset: ../../../../assets/models/objects/food_box/variants/pudding/v1/parameters.yaml
+  parameters:
+    support_contacts:
+    - carrier0
+    - carrier1
+    - stock_box0
+    - stock_box1
+    robot_contact: true
+- entity_id: stock4
+  role: movable
+  position:
+  - -0.145
+  - 0.435
+  - 0.8582999995231629
+  asset: ../../../../assets/models/containers/soda_bottle/variants/recovery_juice/v2/parameters.yaml
+  parameters:
+    support_contacts:
+    - carrier0
+    - carrier1
+    - stock_box0
+    - stock_box1
+    robot_contact: true
+- asset_id: template/compound
+  entity_id: order_board
+  parameters:
+    half_size:
+    - 0.075
+    - 0.15
+    - 0.008
+    usd_path: ../../../../assets/selected_user_work/assembly/assets/models/electronics/order_laptop/variants/artvip_s4/v1/order_board_internal.usd
+  position:
+  - 0.37
+  - -0.1
+  - 0.81
+  prim_path: /World/Order/board
+  role: static
+- asset_id: template/slider
+  entity_id: order_cover
+  kind: slider
+  parameters:
+    axis:
+    - 1
+    - 0
+    - 0
+    effort_limit_n: 4
+    half_size:
+    - 0.04
+    - 0.04
+    inertia_diagonal_kg_m2:
+    - 2.1453333333333333e-05
+    - 2.1453333333333333e-05
+    - 4.266666666666667e-05
+    joint_damping: 2
+    joint_stiffness: 60
+    mass_kg: 0.04
+    travel_m: 0.22
+    usd_path: ../../../../assets/selected_user_work/assembly/assets/models/electronics/order_laptop/variants/artvip_s4/v1/order_cover_internal.usd
+  position:
+  - 0.37
+  - -0.01
+  - 0.822
+  prim_path: /World/Order/cover
+  role: mechanism
+expert:
+  steps:
+  - repeat:
+      selector: initial_orders
+      steps: &order_item_steps
+      - skill: grasp
+        object_id: $object_id
+        contacts:
+        - - table_support
+          - - held_object
+        settings:
+          gripper_yaw_rad: 0
+          grasp_clearance_m: 0.012
+          pickup_prediction_limit_s: 0.12
+          transport_height_m: 1.09
+          retreat_height_m: 1.04
+          approach_clearance_m: 0.1
+          align_held_object: true
+          keep_object_upright: true
+          hold_release_pose: true
+          release_duration_s: 0.25
+          placement_tolerance_m: 0.007
+          placement_root_height_m: 0.028
+          placement_contact_tolerance_m: 0.006
+          placement_yaw_rad: 0
+          retreat_offset_xy_m: &id001
+          - -0.08
+          - 0.04
+          placement_clearance_m: 0.035
+          pre_grasp_width_m: 0.08
+          release_width_m: 0.08
+          descent_linear_axis: z
+          lift_linear_axis: z
+          lift_contact_completion: true
+        settings_by_object:
+          part0:
+            placement_root_height_m: 0.03657427057623863
+          part1:
+            placement_root_height_m: 0.02957151494009721
+            grasp_clearance_m: 0.01
+          part2:
+            placement_root_height_m: 0.02957151494009721
+            grasp_clearance_m: 0.01
+      - skill: place
+        object_id: $object_id
+        contacts:
+        - - table_support
+          - - held_object
+        target_id: $target_id
+        settings:
+          gripper_yaw_rad: 0
+          grasp_clearance_m: 0.012
+          pickup_prediction_limit_s: 0.12
+          transport_height_m: 1.09
+          retreat_height_m: 1.04
+          approach_clearance_m: 0.1
+          align_held_object: true
+          keep_object_upright: true
+          hold_release_pose: true
+          release_duration_s: 0.25
+          placement_tolerance_m: 0.007
+          placement_root_height_m: 0.028
+          placement_contact_tolerance_m: 0.006
+          placement_yaw_rad: 0
+          delivery_bounds_xy_m:
+          - -0.3
+          - 0.3
+          - -0.4
+          - 0.45
+          retreat_offset_xy_m: *id001
+          placement_clearance_m: 0.035
+          pre_grasp_width_m: 0.08
+          release_width_m: 0.08
+          descent_linear_axis: z
+          lift_linear_axis: z
+        until:
+          name: assembly_seated
+          i: $i
+          j: $j
+        settings_by_object:
+          part0:
+            placement_root_height_m: 0.03657427057623863
+          part1:
+            placement_root_height_m: 0.02957151494009721
+          part2:
+            placement_root_height_m: 0.02957151494009721
+  - skill: wait
+    condition:
+      name: initial_order_complete
+  - skill: move
+    target_query: initial_wait_pose
+    goal:
+      joint_names:
+      - panda_joint1
+      - panda_joint2
+      - panda_joint3
+      - panda_joint4
+      - panda_joint5
+      - panda_joint6
+      - panda_joint7
+  - skill: wait
+    condition:
+      name: order_updated
+  - repeat:
+      selector: revised_orders
+      steps: *order_item_steps
+overrides:
+  scene:
+    kind: warehouse
+  rendering:
+    settings:
+      antialiasing_mode: FXAA
+  runtime:
+    max_env_steps: 22000
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+  robot:
+    motion:
+      attachment_spheres: 1024
+      goal_timeout_s: 60
+      startup_timeout_s: 300
+randomization:
+  pickup_jitter_m:
+  - 0.0
+  - 0.0
+variants:
+  random: {}
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../shared/clutter_pool.yaml
+  count:
+  - 4
+  - 6
+  regions:
+  - support: table_support
+    bounds_xy_m:
+    - - -0.36
+      - -1.05
+    - - -0.08
+      - -0.62
+    surface_z_m: 0.8
+  - support: table_support
+    bounds_xy_m:
+    - - -0.36
+      - 0.62
+    - - -0.08
+      - 1.05
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - - - -0.7
+      - -0.2
+    - - -0.4
+      - 0.2

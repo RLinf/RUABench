@@ -1,0 +1,17 @@
+description: >
+  The workspace contains boxes, moving trays, and a screen that displays and updates an order.
+  The robot's objective is to keep the trays matched to the order on the screen and return cancelled
+  items to their original boxes.
+
+
+instructions:
+  - Keep the trays matched to the order on the screen and return cancelled items to their original boxes.
+  - Stock the moving trays to match the screen order and put cancelled goods back into their original boxes.
+  - Adjust the items in the trays to match the displayed order, returning any cancelled ones to their boxes.
+  - Load the trays according to the screen order and return cancelled items to their source boxes.
+  - Keep the contents of the moving trays matched to the order on the screen and place cancelled goods back in their original boxes.
+  - Match the contents of the trays to the displayed order and return cancelled items to their original boxes.
+  - Pack the trays to follow the order on the screen, putting cancelled items back into their boxes.
+  - Update the items in the moving trays to match the screen order and return cancelled goods to their original boxes.
+  - Stock the trays according to the displayed order and place any cancelled items back in their source boxes.
+  - Keep the tray contents matched to the screen order, returning cancelled goods to their original boxes.

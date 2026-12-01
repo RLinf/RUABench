@@ -1,0 +1,395 @@
+task_id: L-TITRATE-01
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+parameters:
+  required_dwell_s: 0.5
+  visual_hz: 100
+  process_config:
+    acid_concentration_mol_l: 0.003
+    base_concentration_mol_l: 0.1
+    head_offset_m: 0.12
+    initial_burette_ml: 10
+    column_inner_radius_m: 0.005
+    max_flow_ml_s: 0.4
+    drop_volume_ml: 0.025
+    nozzle_drain_delay_s: 0.12
+  max_closed_speed_rad_s: 0.05
+  release_contact_n: 0.1
+  release_distance_m: 0.08
+  valve_friction_nm: 0.008
+  valve_inertia_kg_m2: 4.0e-06
+randomization:
+  # Translate and yaw the stand, stopcock and receiving beaker as one assembly.
+  assembly_offsets_m:
+  - entities: [burette, valve, receiver]
+    placement: tabletop
+    support: table_support
+    clearance_m: 0.04
+    # Measured union of stand, valve and receiver across all five styles.
+    footprint_xy_m: [[-0.111, -0.171], [0.041, 0.116]]
+    # Keep the complete tall fixture inside the shared main-camera frustum.
+    # Nominal centre (0.07, -0.02) with ±5 cm XY proposals.
+    x_m: [0.02, 0.12]
+    y_m: [-0.07, 0.03]
+    yaw_deg: [-15, 15]
+    # Panda home collision-sphere envelope at fixture height, plus 10 mm.
+    reserved_xy_m: [[[-0.37, -0.112], [-0.075, 0.142]]]
+  receiver_initial_ml_range:
+  - 75
+  - 125
+entities:
+- &table_support
+  entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    support_height_m: 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: burette
+  role: static
+  position:
+  - 0.225
+  - -0.23
+  - 0.8
+  asset: ../../../../assets/models/containers/burette_fixture/variants/slab_foot_smooth_satin_ivory/v7/parameters.yaml
+- entity_id: valve
+  kind: hinge
+  role: mechanism
+  position:
+  - 0.225
+  - -0.23
+  - 1.0
+  asset: ../../../../assets/models/mechanisms/burette_stopcock/variants/round_body_smooth_satin_navy/v2/parameters.yaml
+- entity_id: receiver
+  role: movable
+  position:
+  - 0.225
+  - -0.23
+  - 0.801
+  asset: ../../../../assets/models/containers/pipetting_beaker/variants/200ml_low_spout_clear_white/v4/parameters.yaml
+  parameters:
+    mass_kg: 0.2
+    rigid_properties:
+      create_body: true
+      enable_ccd: true
+expert:
+  steps:
+  - skill: turn_handle
+    target_id: valve
+    angle_rad: 0.45
+    timeout_s: 90
+    settings: &id001
+      grasp_frame: initial
+      confirm_turn_step_contact: true
+      angular_step_rad: 0.08
+      turn_orientation_path_tolerance_rad: 0.08
+      approach_height_m: 1.18
+      grasp_height_offset_m: 0.035
+      grasp_offset_xy_m:
+      - 0
+      - -0.014
+      gripper_open_width_m: 0.08
+      grasp_orientation_wxyz:
+      - 0.0
+      - 0.7071067811865476
+      - 0.7071067811865476
+      - 0.0
+      close_duration_s: 0.7
+      release_duration_s: 0.6
+      retreat_height_m: 1.22
+      retreat_xy_m:
+      - -0.2
+      - 0.14
+      world_approach_offset_m:
+      - 0
+      - 0
+      - 0.12
+      descent_linear_axis: z
+    keep_grasp: true
+  - skill: wait
+    condition:
+      name: burette_dose_fraction
+      fraction: 0.35
+    grip: -1
+  - skill: turn_handle
+    target_id: valve
+    angle_rad: 0
+    timeout_s: 90
+    settings: *id001
+    keep_grasp: true
+    continue_grasp: true
+  - skill: wait
+    condition:
+      name: burette_settled
+    grip: -1
+  - skill: turn_handle
+    target_id: valve
+    angle_rad: 0.4
+    timeout_s: 90
+    settings: *id001
+    keep_grasp: true
+    continue_grasp: true
+  - skill: wait
+    condition:
+      name: burette_indicator
+      fraction: 0.3
+    grip: -1
+  - skill: turn_handle
+    target_id: valve
+    angle_rad: 0
+    timeout_s: 90
+    settings: *id001
+    keep_grasp: false
+    continue_grasp: true
+  - skill: wait
+    condition:
+      elapsed_s: 10
+    grip: 1
+overrides:
+  scene:
+    kind: laboratory
+  runtime:
+    max_env_steps: 48000
+  simulation:
+    physx:
+      enable_ccd: true
+    contact_sensor: true
+    profile_timing: true
+  robot:
+    gripper_mode: binary
+    motion:
+      expert_velocity_feedforward: true
+      interpolation_dt_s: 0.02
+      ik_seeds: 12
+      trajectory_seeds: 2
+      trajectory_iterations: 25
+      max_attempts: 2
+      startup_timeout_s: 600
+      goal_timeout_s: 180
+      attachment_spheres: 1024
+      trajectory_time_scale: 2.0
+  rendering:
+    settings:
+      carb_settings:
+        /rtx/translucency/worldEps: 0.0001
+variants:
+  design_heavy_wall:
+    entities:
+    - *table_support
+    - entity_id: burette
+      role: static
+      position:
+      - 0.225
+      - -0.23
+      - 0.8
+      asset: ../../../../assets/models/containers/burette_fixture/variants/braced_foot_crosshatch_forest/v7/parameters.yaml
+    - entity_id: valve
+      kind: hinge
+      role: mechanism
+      position:
+      - 0.225
+      - -0.23
+      - 1.0
+      asset: ../../../../assets/models/mechanisms/burette_stopcock/variants/flanged_body_crosshatch_forest/v2/parameters.yaml
+    - entity_id: receiver
+      role: movable
+      position:
+      - 0.225
+      - -0.23
+      - 0.801
+      asset: ../../../../assets/models/containers/pipetting_beaker/variants/200ml_heavy_wall_clear_orange/v4/parameters.yaml
+      parameters:
+        mass_kg: 0.2
+        rigid_properties:
+          create_body: true
+          enable_ccd: true
+  design_low_plain:
+    entities:
+    - *table_support
+    - entity_id: burette
+      role: static
+      position:
+      - 0.225
+      - -0.23
+      - 0.8
+      asset: ../../../../assets/models/containers/burette_fixture/variants/rounded_foot_fine_grain_slate/v7/parameters.yaml
+    - entity_id: valve
+      kind: hinge
+      role: mechanism
+      position:
+      - 0.225
+      - -0.23
+      - 1.0
+      asset: ../../../../assets/models/mechanisms/burette_stopcock/variants/flat_body_fine_grain_slate/v2/parameters.yaml
+    - entity_id: receiver
+      role: movable
+      position:
+      - 0.225
+      - -0.23
+      - 0.801
+      asset: ../../../../assets/models/containers/pipetting_beaker/variants/200ml_low_plain_clear_graphite/v4/parameters.yaml
+      parameters:
+        mass_kg: 0.2
+        rigid_properties:
+          create_body: true
+          enable_ccd: true
+  design_low_spout: {}
+  design_tall_plain:
+    entities:
+    - *table_support
+    - entity_id: burette
+      role: static
+      position:
+      - 0.225
+      - -0.23
+      - 0.8
+      asset: ../../../../assets/models/containers/burette_fixture/variants/twin_rail_linear_mold_navy/v7/parameters.yaml
+    - entity_id: valve
+      kind: hinge
+      role: mechanism
+      position:
+      - 0.225
+      - -0.23
+      - 1.0
+      asset: ../../../../assets/models/mechanisms/burette_stopcock/variants/collared_body_linear_mold_navy/v2/parameters.yaml
+    - entity_id: receiver
+      role: movable
+      position:
+      - 0.225
+      - -0.23
+      - 0.801
+      asset: ../../../../assets/models/containers/pipetting_beaker/variants/200ml_tall_plain_clear_green/v4/parameters.yaml
+      parameters:
+        mass_kg: 0.2
+        rigid_properties:
+          create_body: true
+          enable_ccd: true
+  design_tall_spout:
+    entities:
+    - *table_support
+    - entity_id: burette
+      role: static
+      position:
+      - 0.225
+      - -0.23
+      - 0.8
+      asset: ../../../../assets/models/containers/burette_fixture/variants/stepped_foot_stipple_black/v7/parameters.yaml
+    - entity_id: valve
+      kind: hinge
+      role: mechanism
+      position:
+      - 0.225
+      - -0.23
+      - 1.0
+      asset: ../../../../assets/models/mechanisms/burette_stopcock/variants/octagonal_body_stipple_black/v2/parameters.yaml
+    - entity_id: receiver
+      role: movable
+      position:
+      - 0.225
+      - -0.23
+      - 0.801
+      asset: ../../../../assets/models/containers/pipetting_beaker/variants/200ml_tall_spout_clear_blue/v4/parameters.yaml
+      parameters:
+        mass_kg: 0.2
+        rigid_properties:
+          create_body: true
+          enable_ccd: true
+  one_pass:
+    expert:
+      steps:
+      - skill: turn_handle
+        target_id: valve
+        angle_rad: 0.4
+        timeout_s: 90
+        settings:
+          grasp_frame: initial
+          confirm_turn_step_contact: true
+          angular_step_rad: 0.08
+          turn_orientation_path_tolerance_rad: 0.08
+          approach_height_m: 1.18
+          grasp_height_offset_m: 0.035
+          grasp_offset_xy_m:
+          - 0
+          - -0.014
+          gripper_open_width_m: 0.08
+          grasp_orientation_wxyz:
+          - 0.0
+          - 0.7071067811865476
+          - 0.7071067811865476
+          - 0.0
+          close_duration_s: 0.7
+          release_duration_s: 0.6
+          retreat_height_m: 1.22
+          retreat_xy_m:
+          - -0.2
+          - 0.14
+          world_approach_offset_m:
+          - 0
+          - 0
+          - 0.12
+          descent_linear_axis: z
+        keep_grasp: true
+      - skill: wait
+        condition:
+          name: burette_indicator
+          fraction: 0.3
+        grip: -1
+      - skill: turn_handle
+        target_id: valve
+        angle_rad: 0
+        timeout_s: 90
+        settings:
+          grasp_frame: initial
+          confirm_turn_step_contact: true
+          angular_step_rad: 0.08
+          turn_orientation_path_tolerance_rad: 0.08
+          approach_height_m: 1.18
+          grasp_height_offset_m: 0.035
+          grasp_offset_xy_m:
+          - 0
+          - -0.014
+          gripper_open_width_m: 0.08
+          grasp_orientation_wxyz:
+          - 0.0
+          - 0.7071067811865476
+          - 0.7071067811865476
+          - 0.0
+          close_duration_s: 0.7
+          release_duration_s: 0.6
+          retreat_height_m: 1.22
+          retreat_xy_m:
+          - -0.2
+          - 0.14
+          world_approach_offset_m:
+          - 0
+          - 0
+          - 0.12
+          descent_linear_axis: z
+        keep_grasp: false
+        continue_grasp: true
+      - skill: wait
+        condition:
+          elapsed_s: 10
+        grip: 1
+  random: {}
+# Sample props over the table; the task reserves the sampled apparatus and approach.
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../shared/laboratory_clutter_pool.yaml
+  count: [4, 6]
+  regions:
+  - support: table_support
+    bounds_xy_m: [[-0.36, -1.71], [0.36, 1.71]]
+    surface_z_m: 0.8
+  reserved_xy_m: []

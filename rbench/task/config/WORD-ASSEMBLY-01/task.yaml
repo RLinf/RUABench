@@ -1,0 +1,1103 @@
+# clean：已有资产款式、位置与任务内容随机；rand自动继承此文件。
+task_id: WORD-ASSEMBLY-01
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/word_assembly.yaml
+parameters:
+  required_dwell_s: 0.7
+  feed_speed_m_s: 0.006
+  symbols:
+    token_r0_A: A
+    token_r0_B: B
+    token_r0_C: C
+    token_r0_D: D
+    token_r0_E: E
+    token_r0_F: F
+    token_r0_G: G
+    token_r0_H: H
+    token_r0_I: I
+    token_r0_J: J
+    token_r0_K: K
+    token_r0_L: L
+    token_r0_M: M
+    token_r0_N: N
+    token_r0_O: O
+    token_r0_P: P
+    token_r0_Q: Q
+    token_r0_R: R
+    token_r0_S: S
+    token_r0_T: T
+    token_r0_U: U
+    token_r0_V: V
+    token_r0_W: W
+    token_r0_X: X
+    token_r0_Y: Y
+    token_r0_Z: Z
+    token_r0_O2: O
+    token_r1_R: R
+    token_r1_O: O
+    token_r1_N: N
+    token_r1_D: D
+    token_r1_O2: O
+    token_r2_R: R
+    token_r2_O: O
+    token_r2_N: N
+    token_r2_D: D
+    token_r2_O2: O
+  pickup_y_range_m:
+  - -0.34
+  - 0.34
+  lost_is_failure: false
+  distractor_count: 4
+  letter_yaw_rad: 1.5707963267948966
+  target_word: RONDO
+  assembly_origin_m:
+  - -0.28
+  - -0.2
+  - 0.8
+  letter_spacing_m: 0.08
+  alignment_tolerance_m: 0.018
+  gap_range_m:
+  - 0.004
+  - 0.08
+asset_pool:
+  token_r0_A:
+    letter_a_v2:
+      status: configuration_validated
+      entities:
+        token_r0_A:
+          asset: ../../../../assets/models/objects/letter/variants/a/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_B:
+    letter_square_b_v2:
+      status: configuration_validated
+      entities:
+        token_r0_B:
+          asset: ../../../../assets/models/objects/letter/variants/square_b/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_C:
+    letter_c_v2:
+      status: configuration_validated
+      entities:
+        token_r0_C:
+          asset: ../../../../assets/models/objects/letter/variants/c/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_D:
+    letter_square_d_v2:
+      status: configuration_validated
+      entities:
+        token_r0_D:
+          asset: ../../../../assets/models/objects/letter/variants/square_d/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+            grasp_local_offset_m:
+            - 0.0
+            - 0.0
+            - 0.035
+  token_r0_E:
+    letter_e_v2:
+      status: configuration_validated
+      entities:
+        token_r0_E:
+          asset: ../../../../assets/models/objects/letter/variants/e/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_F:
+    letter_f_v2:
+      status: configuration_validated
+      entities:
+        token_r0_F:
+          asset: ../../../../assets/models/objects/letter/variants/f/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_G:
+    letter_g_v2:
+      status: configuration_validated
+      entities:
+        token_r0_G:
+          asset: ../../../../assets/models/objects/letter/variants/g/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_H:
+    letter_h_v2:
+      status: configuration_validated
+      entities:
+        token_r0_H:
+          asset: ../../../../assets/models/objects/letter/variants/h/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_I:
+    letter_i_v2:
+      status: configuration_validated
+      entities:
+        token_r0_I:
+          asset: ../../../../assets/models/objects/letter/variants/i/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_J:
+    letter_square_j_v2:
+      status: configuration_validated
+      entities:
+        token_r0_J:
+          asset: ../../../../assets/models/objects/letter/variants/square_j/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_K:
+    letter_k_v2:
+      status: configuration_validated
+      entities:
+        token_r0_K:
+          asset: ../../../../assets/models/objects/letter/variants/k/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_L:
+    letter_l_v2:
+      status: configuration_validated
+      entities:
+        token_r0_L:
+          asset: ../../../../assets/models/objects/letter/variants/l/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_M:
+    letter_m_v2:
+      status: configuration_validated
+      entities:
+        token_r0_M:
+          asset: ../../../../assets/models/objects/letter/variants/m/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_N:
+    letter_n_v2:
+      status: configuration_validated
+      entities:
+        token_r0_N:
+          asset: ../../../../assets/models/objects/letter/variants/n/v3/parameters.yaml
+          parameters:
+            grasp_local_offset_m:
+            - 0
+            - 0
+            - 0.035
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_O:
+    letter_square_o_v2:
+      status: configuration_validated
+      entities:
+        token_r0_O:
+          asset: ../../../../assets/models/objects/letter/variants/square_o/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_P:
+    letter_p_v2:
+      status: configuration_validated
+      entities:
+        token_r0_P:
+          asset: ../../../../assets/models/objects/letter/variants/p/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_Q:
+    letter_q_v2:
+      status: configuration_validated
+      entities:
+        token_r0_Q:
+          asset: ../../../../assets/models/objects/letter/variants/q/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_R:
+    letter_square_r_v2:
+      status: configuration_validated
+      entities:
+        token_r0_R:
+          asset: ../../../../assets/models/objects/letter/variants/square_r/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_S:
+    letter_s_v2:
+      status: configuration_validated
+      entities:
+        token_r0_S:
+          asset: ../../../../assets/models/objects/letter/variants/s/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_T:
+    letter_square_t_v2:
+      status: configuration_validated
+      entities:
+        token_r0_T:
+          asset: ../../../../assets/models/objects/letter/variants/square_t/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_U:
+    letter_u_v2:
+      status: configuration_validated
+      entities:
+        token_r0_U:
+          asset: ../../../../assets/models/objects/letter/variants/u/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_V:
+    letter_v_v2:
+      status: configuration_validated
+      entities:
+        token_r0_V:
+          asset: ../../../../assets/models/objects/letter/variants/v/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_W:
+    letter_w_v2:
+      status: configuration_validated
+      entities:
+        token_r0_W:
+          asset: ../../../../assets/models/objects/letter/variants/w/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_X:
+    letter_x_v2:
+      status: configuration_validated
+      entities:
+        token_r0_X:
+          asset: ../../../../assets/models/objects/letter/variants/x/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_Y:
+    letter_y_v2:
+      status: configuration_validated
+      entities:
+        token_r0_Y:
+          asset: ../../../../assets/models/objects/letter/variants/y/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_Z:
+    letter_z_v2:
+      status: configuration_validated
+      entities:
+        token_r0_Z:
+          asset: ../../../../assets/models/objects/letter/variants/z/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r0_O2:
+    letter_square_o_v2:
+      status: configuration_validated
+      entities:
+        token_r0_O2:
+          asset: ../../../../assets/models/objects/letter/variants/square_o/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r1_R:
+    letter_square_r_v2:
+      status: configuration_validated
+      entities:
+        token_r1_R:
+          asset: ../../../../assets/models/objects/letter/variants/square_r/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r1_O:
+    letter_square_o_v2:
+      status: configuration_validated
+      entities:
+        token_r1_O:
+          asset: ../../../../assets/models/objects/letter/variants/square_o/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r1_N:
+    letter_n_v2:
+      status: configuration_validated
+      entities:
+        token_r1_N:
+          asset: ../../../../assets/models/objects/letter/variants/n/v3/parameters.yaml
+          parameters:
+            grasp_local_offset_m:
+            - 0
+            - 0
+            - 0.035
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r1_D:
+    letter_square_d_v2:
+      status: configuration_validated
+      entities:
+        token_r1_D:
+          asset: ../../../../assets/models/objects/letter/variants/square_d/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+            grasp_local_offset_m:
+            - 0.0
+            - 0.0
+            - 0.035
+  token_r1_O2:
+    letter_square_o_v2:
+      status: configuration_validated
+      entities:
+        token_r1_O2:
+          asset: ../../../../assets/models/objects/letter/variants/square_o/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r2_R:
+    letter_square_r_v2:
+      status: configuration_validated
+      entities:
+        token_r2_R:
+          asset: ../../../../assets/models/objects/letter/variants/square_r/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r2_O:
+    letter_square_o_v2:
+      status: configuration_validated
+      entities:
+        token_r2_O:
+          asset: ../../../../assets/models/objects/letter/variants/square_o/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r2_N:
+    letter_n_v2:
+      status: configuration_validated
+      entities:
+        token_r2_N:
+          asset: ../../../../assets/models/objects/letter/variants/n/v3/parameters.yaml
+          parameters:
+            grasp_local_offset_m:
+            - 0
+            - 0
+            - 0.035
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+  token_r2_D:
+    letter_square_d_v2:
+      status: configuration_validated
+      entities:
+        token_r2_D:
+          asset: ../../../../assets/models/objects/letter/variants/square_d/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+            grasp_local_offset_m:
+            - 0.0
+            - 0.0
+            - 0.035
+  token_r2_O2:
+    letter_square_o_v2:
+      status: configuration_validated
+      entities:
+        token_r2_O2:
+          asset: ../../../../assets/models/objects/letter/variants/square_o/v3/parameters.yaml
+          parameters:
+            support_contacts:
+            - conveyor
+            - table_support
+            robot_contact: true
+            collider_contacts: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - 0.7071067811865476
+entities:
+- entity_id: token_r0_A
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_B
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_C
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_D
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_E
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_F
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_G
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_H
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_I
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_J
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_K
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_L
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_M
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_N
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_O
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_P
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_Q
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_R
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_S
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_T
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_U
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_V
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_W
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_X
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_Y
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_Z
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r0_O2
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r1_R
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r1_O
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r1_N
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r1_D
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r1_O2
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r2_R
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r2_O
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r2_N
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r2_D
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: token_r2_O2
+  role: movable
+  position:
+  - 0.1
+  - 0
+  - 0.847
+- entity_id: table_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.75
+  asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_table_support.yaml
+  prim_path: /World/Workcell/table_slab/root
+  parameters:
+    support_height_m: 0.05
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: false
+  reason: 保留任务原有干扰物；额外干扰区域尚未适配
+expert:
+  steps:
+  - repeat:
+      selector: incoming_letters
+      steps:
+      - skill: grasp
+        object_id: $object_id
+        settings:
+          align_held_object: true
+          held_offset_follows_rotation: true
+          keep_object_upright: true
+          pre_grasp_width_m: 0.08
+          release_width_m: 0.08
+          approach_clearance_m: 0.14
+          transport_height_m: 1.10
+          lifted_height_m: 0.9
+          retreat_height_m: 1.10
+          release_duration_s: 0.6
+          placement_tolerance_m: 0.009
+          pickup_bounds_xy_m:
+          - -0.03
+          - 0.23
+          - -0.35
+          - 0.36
+          pickup_prediction_limit_s: 1.5
+          gripper_yaw_rad: 1.5707963267948966
+          grasp_clearance_m: 0.014
+          grasp_tolerance_m: 0.008
+          descent_linear_axis: z
+        timeout_s: 75
+        support_id: conveyor
+        settings_by_object:
+          token_r0_N:
+            gripper_yaw_rad: 0.0
+          token_r1_N:
+            gripper_yaw_rad: 0.0
+          token_r2_N:
+            gripper_yaw_rad: 0.0
+          token_r0_D:
+            gripper_yaw_rad: 0.0
+          token_r1_D:
+            gripper_yaw_rad: 0.0
+          token_r2_D:
+            gripper_yaw_rad: 0.0
+      - skill: place
+        object_id: $object_id
+        target_id: $target_id
+        settings:
+          align_held_object: true
+          held_offset_follows_rotation: true
+          held_orientation_path_tolerance_rad: 0.4
+          keep_object_upright: true
+          pre_grasp_width_m: 0.08
+          release_width_m: 0.08
+          approach_clearance_m: 0.14
+          transport_height_m: 1.10
+          lifted_height_m: 0.9
+          retreat_height_m: 1.10
+          release_duration_s: 0.6
+          placement_tolerance_m: 0.009
+          placement_clearance_m: 0.002
+          placement_yaw_rad: 1.5707963267948966
+          gripper_yaw_rad: 1.5707963267948966
+          placement_root_height_m: 0.009
+        timeout_s: 75
+        until:
+          name: letter_placed
+          object_id: $object_id
+          target_id: $target_id
+        contacts:
+        - - table_support
+          - - held_object
+        - - fixture:table_support
+          - - held_object
+        target_query: letter_site
+        settings_by_object:
+          token_r0_N:
+            gripper_yaw_rad: 0.0
+            placement_root_height_m: 0.007
+            placement_clearance_m: 0.0
+            placement_contact_tolerance_m: 0.002
+            release_on_support: true
+            withdraw_on_support: true
+            release_retract_m: 0.035
+            release_width_m: 0.06
+          token_r1_N:
+            gripper_yaw_rad: 0.0
+            placement_root_height_m: 0.007
+            placement_clearance_m: 0.0
+            placement_contact_tolerance_m: 0.002
+            release_on_support: true
+            withdraw_on_support: true
+            release_retract_m: 0.035
+            release_width_m: 0.06
+          token_r2_N:
+            gripper_yaw_rad: 0.0
+            placement_root_height_m: 0.007
+            placement_clearance_m: 0.0
+            placement_contact_tolerance_m: 0.002
+            release_on_support: true
+            withdraw_on_support: true
+            release_retract_m: 0.035
+            release_width_m: 0.06
+          token_r0_D:
+            gripper_yaw_rad: 0.0
+            placement_root_height_m: 0.007
+            placement_clearance_m: 0.0
+            placement_contact_tolerance_m: 0.002
+            release_on_support: true
+            withdraw_on_support: true
+            release_retract_m: 0.035
+            release_width_m: 0.06
+          token_r1_D:
+            gripper_yaw_rad: 0.0
+            placement_root_height_m: 0.007
+            placement_clearance_m: 0.0
+            placement_contact_tolerance_m: 0.002
+            release_on_support: true
+            withdraw_on_support: true
+            release_retract_m: 0.035
+            release_width_m: 0.06
+          token_r2_D:
+            gripper_yaw_rad: 0.0
+            placement_root_height_m: 0.007
+            placement_clearance_m: 0.0
+            placement_contact_tolerance_m: 0.002
+            release_on_support: true
+            withdraw_on_support: true
+            release_retract_m: 0.035
+            release_width_m: 0.06
+overrides:
+  scene:
+    kind: home
+  runtime:
+    max_env_steps: 130000
+  simulation:
+    contact_sensor: true
+  robot:
+    motion:
+      startup_timeout_s: 300
+      goal_timeout_s: 120
+      settle_error_rad: 0.02
+      trajectory_iterations: 25
+      trajectory_time_scale: 1.5
+      attachment_spheres: 1024
+
+variants:
+  random: {}

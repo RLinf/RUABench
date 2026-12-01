@@ -1,0 +1,125 @@
+# Install at rbench/task/config/shared; relative recipes target that location. Existing assets only; no physical override.
+placement:
+  table_bounds_xy_m:
+  - - -0.4
+    - -0.6
+  - - 0.4
+    - 0.6
+  edge_clearance_m: 0.08
+  minimum_gap_m: 0.02
+table_colliders:
+- /World/Workcell/TableSupport
+- /World/Workcell/table_slab/root/slab_collision
+assets:
+- name: computer_mouse_robodojo_00006
+  category: office
+  asset: ../../../../assets/models/objects/computer_mouse/variants/robodojo_00006/v1/parameters.yaml
+  bounds_m:
+  - - -0.05575298623934139
+    - -0.03074240638393649
+    - -7.662514155662437e-05
+  - - 0.05581412779989434
+    - 0.030743876948890855
+    - 0.03687937750841187
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: action_camera_robodojo_00000
+  category: office
+  asset: ../../../../assets/models/objects/action_camera/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.03255461775179383
+    - -0.017707708987549784
+    - -8.211636537178157e-06
+  - - 0.032537357215133234
+    - 0.017712950307520677
+    - 0.046335430221086785
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: correction_tape_robodojo_clear
+  category: office
+  asset: ../../../../assets/models/tools/correction_tape/variants/robodojo_clear/v1/parameters.yaml
+  bounds_m:
+  - - -0.07207923382520676
+    - -0.030140811577439308
+    - -0.012160125188529491
+  - - 0.07192076742649078
+    - 0.030266746878623962
+    - 0.012065269984304905
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: tape_measure_robodojo_yellow_5m
+  category: office
+  asset: ../../../../assets/models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parameters.yaml
+  bounds_m:
+  - - -0.021482648327946663
+    - -0.032079730182886124
+    - -0.03938571736216545
+  - - 0.016963958740234375
+    - 0.06488923728466034
+    - 0.03170418739318848
+  functional: false
+  orientation_wxyz:
+  - 0.7067944997394011
+  - -0.00029123504404169205
+  - 0.707418864832059
+  - 0.0
+- name: toy_car_robodojo_00000
+  category: toy
+  asset: ../../../../assets/models/objects/toy_car/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.03759479668230895
+    - -0.022982432655244238
+    - 0.0
+  - - 0.03759492592347791
+    - 0.022972980607759746
+    - 0.04267200082540512
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: food_box_gelatin
+  category: food_package
+  asset: ../../../../assets/models/objects/food_box/variants/gelatin/v1/parameters.yaml
+  bounds_m:
+  - - -0.038681698963046074
+    - -0.03718185052275658
+    - 0.0
+  - - 0.038681698963046074
+    - 0.03718185052275658
+    - 0.08319178130477667
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: incubation_vial_round_molded_polymer_graphite
+  category: laboratory
+  asset: ../../../../assets/models/containers/incubation_vial/variants/round_molded_polymer_graphite/v1/parameters.yaml
+  bounds_m:
+  - - -0.01899999938905239
+    - -0.01899999938905239
+    - -0.02999999971687794
+  - - 0.020100000023748725
+    - 0.01899999938905239
+    - 0.03600000005215406
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0

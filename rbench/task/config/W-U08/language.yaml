@@ -1,0 +1,16 @@
+description: >
+  The workspace contains a stamp and a conveyor carrying sheets with marked stamping boxes.
+  The robot's objective is to stamp each unstamped sheet inside its marked box.
+
+
+instructions:
+  - Stamp each unstamped sheet inside its marked box.
+  - Mark only the unstamped sheets within their target boxes.
+  - Stamp each sheet without a stamp mark inside its marked area.
+  - Press the stamp inside the marked box of each unstamped sheet.
+  - Stamp only the unstamped sheets within their target boxes.
+  - Mark each passing unstamped sheet inside its marked box.
+  - Stamp every unstamped sheet inside its designated box.
+  - Use the stamp to mark each unstamped sheet in its target area.
+  - Stamp each sheet without a stamp inside its marked box.
+  - Mark every unstamped sheet within its target region.

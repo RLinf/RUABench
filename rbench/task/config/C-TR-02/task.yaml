@@ -1,0 +1,1539 @@
+defaults:
+  scene: ../../../../assets/selected_user_work/transport/assets/scenes/warehouse/configs/carton_scene.yaml
+entities:
+- entity_id: red
+  role: movable
+  asset: ../../../../assets/selected_user_work/transport/assets/models/objects/shipping_carton/variants/polyprops_kraft_red_flat_large/v1/parameters.yaml
+  position:
+  - 0.18
+  - -0.04999999999999999
+  - 0.8693
+  parameters:
+    grasp_local_offset_m:
+    - 0
+    - 0
+    - 0.0375
+- entity_id: blue
+  role: movable
+  asset: ../../../../assets/selected_user_work/transport/assets/models/objects/mailing_tube/variants/kraft_blue_horizontal_long/v1/parameters.yaml
+  position:
+  - 0.18
+  - -0.55
+  - 0.871865
+  parameters:
+    grasp_local_offset_m:
+    - -0.07
+    - 0
+    - 0.040065
+- entity_id: red2
+  role: movable
+  asset: ../../../../assets/selected_user_work/transport/assets/models/objects/shipping_carton/variants/polyprops_kraft_red_flat_large/v1/parameters.yaml
+  position:
+  - 0.18
+  - -1.05
+  - 0.8693
+  parameters:
+    grasp_local_offset_m:
+    - 0
+    - 0
+    - 0.0375
+- entity_id: blue2
+  role: movable
+  asset: ../../../../assets/selected_user_work/transport/assets/models/objects/mailing_tube/variants/kraft_blue_horizontal_long/v1/parameters.yaml
+  position:
+  - 0.18
+  - -1.55
+  - 0.871865
+  parameters:
+    grasp_local_offset_m:
+    - -0.07
+    - 0
+    - 0.040065
+- entity_id: box_a
+  role: movable_container
+  asset: ../../../../assets/models/containers/reception_basket/variants/task1_mint_horizontal_large/v1/parameters.yaml
+  position:
+  - -0.295
+  - 0.4
+  - 0.8
+  parameters: {}
+- entity_id: box_b
+  role: movable_container
+  asset: ../../../../assets/models/containers/reception_basket/variants/task1_mint_horizontal_large/v1/parameters.yaml
+  position:
+  - -0.295
+  - -0.4
+  - 0.8
+  parameters: {}
+- entity_id: table_support
+  role: static
+  position:
+  - -0.02
+  - 0
+  - 0.775
+  asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_table_support.yaml
+  parameters:
+    reuse_prim: true
+    contact_target: true
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+- entity_id: outer0
+  role: movable_container
+  position:
+  - 0.18
+  - -0.13
+  - 0.844
+  asset: ../../../../assets/models/containers/inspection_carton/variants/task1_access_open/v1/parameters.yaml
+- entity_id: outer1
+  role: movable_container
+  position:
+  - 0.18
+  - -0.56
+  - 0.844
+  asset: ../../../../assets/models/containers/inspection_carton/variants/task1_access_open/v1/parameters.yaml
+- entity_id: outer2
+  role: movable_container
+  position:
+  - 0.18
+  - -0.99
+  - 0.844
+  asset: ../../../../assets/models/containers/inspection_carton/variants/task1_access_open/v1/parameters.yaml
+- entity_id: outer3
+  role: movable_container
+  position:
+  - 0.18
+  - -1.42
+  - 0.844
+  asset: ../../../../assets/models/containers/inspection_carton/variants/task1_access_open/v1/parameters.yaml
+- entity_id: outer4
+  role: movable_container
+  position:
+  - 0.18
+  - -1.85
+  - 0.844
+  asset: ../../../../assets/models/containers/inspection_carton/variants/task1_access_half_open/v1/parameters.yaml
+expert:
+  steps:
+  - repeat:
+      selector: carton_parcels
+      steps:
+      - skill: grasp
+        object_id: $object_id
+        support_id: $support_id
+        settings:
+          align_held_object: true
+          transport_height_m: 1.10
+          retreat_height_m: 1.10
+          lifted_height_m: 1.0
+          approach_clearance_m: 0.12
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 0.0
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+        settings_by_object:
+          red:
+            grasp_clearance_m: 0.024
+          red2:
+            grasp_clearance_m: 0.024
+          blue:
+            grasp_anchor_upright: true
+            approach_clearance_m: 0.14
+            pre_grasp_width_m: 0.065
+          blue2:
+            grasp_anchor_upright: true
+            approach_clearance_m: 0.14
+            pre_grasp_width_m: 0.065
+      - skill: place
+        timeout_s: 25.0
+        object_id: $object_id
+        target_id: $target_id
+        settings:
+          align_held_object: true
+          transport_height_m: 1.10
+          retreat_height_m: 1.10
+          lifted_height_m: 1.0
+          approach_clearance_m: 0.12
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 1.5707963267948966
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          placement_yaw_rad: 1.5707963267948966
+          placement_root_height_m: 0.19
+          placement_clearance_m: 0.003
+          descent_linear_axis: z
+        placement_goal:
+          name: sorted_parcel
+          kind: place
+          item: $object_id
+          target: $target_id
+          offset:
+          - $place_x
+          - 0
+        settings_by_object:
+          blue:
+            grasp_anchor_upright: true
+            placement_yaw_rad: 1.5707963267948966
+            placement_root_height_m: 0.15
+            release_width_m: 0.06
+            release_duration_s: 1.5
+            placement_orientation_wxyz: [0, -0.7071067811865476, 0, 0.7071067811865476]
+            held_offset_follows_rotation: true
+            transfer_alignment_tolerance_m: 0.006
+            hold_release_pose: true
+            retreat_with_release_orientation: true
+          blue2:
+            grasp_anchor_upright: true
+            placement_yaw_rad: 1.5707963267948966
+            placement_root_height_m: 0.15
+            release_width_m: 0.06
+            release_duration_s: 1.5
+            placement_orientation_wxyz: [0.7071067811865476, 0, 0.7071067811865476, 0]
+            held_offset_follows_rotation: true
+            transfer_alignment_tolerance_m: 0.006
+            hold_release_pose: true
+            retreat_with_release_orientation: true
+overrides:
+  runtime:
+    max_env_steps: 32000
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+  scene:
+    kind: warehouse
+    bindings:
+      table_support: table_support
+parameters:
+  belt_speed_m_s: 0.022
+  required_dwell_s: 0.3
+  # Source wall rim, excluding the taller open flaps. Flap contacts still count.
+  source_rim_height_m: 0.102
+  timed_carton_intercept: true
+  sort_goals:
+  - - red
+    - box_a
+  - - blue
+    - box_b
+  - - red2
+    - box_a
+  - - blue2
+    - box_b
+  carton_distribution:
+    carton_ids:
+    - outer0
+    - outer1
+    - outer2
+    - outer3
+    - outer4
+    max_per_carton: 3
+    slot_spacing_m: 0.085
+    position_jitter_m:
+    - 0.003
+    - 0.002
+randomization:
+  pickup_jitter_m:
+  - 0
+  - 0
+task_id: C-TR-02
+variants:
+  expert_seed6_review:
+    expert:
+      steps:
+      - repeat:
+          selector: carton_parcels
+          steps:
+          - skill: grasp
+            object_id: $object_id
+            support_id: $support_id
+            settings:
+              align_held_object: true
+              transport_height_m: 1.25
+              retreat_height_m: 1.25
+              lifted_height_m: 1.1
+              approach_clearance_m: 0.18
+              pre_grasp_width_m: 0.08
+              gripper_yaw_rad: 0.0
+              release_width_m: 0.08
+              release_duration_s: 0.8
+              lift_linear_axis: z
+              route_intercept: true
+              pickup_prediction_limit_s: 0.1
+            settings_by_object:
+              blue:
+                grasp_anchor_upright: true
+                approach_clearance_m: 0.14
+                pre_grasp_width_m: 0.065
+              blue2:
+                grasp_anchor_upright: true
+                approach_clearance_m: 0.14
+                pre_grasp_width_m: 0.065
+                world_grasp_offset_m:
+                - 0
+                - 0.014
+                - 0
+                intercept_settle_s: 0.2
+                grasp_orientation_wxyz:
+                - 0.10452846326765347
+                - 0.9945218953682733
+                - 0
+                - 0
+                hold_grasp_orientation: true
+          - skill: place
+            timeout_s: 25.0
+            object_id: $object_id
+            target_id: $target_id
+            settings:
+              align_held_object: true
+              transport_height_m: 1.25
+              retreat_height_m: 1.25
+              lifted_height_m: 1.1
+              approach_clearance_m: 0.12
+              pre_grasp_width_m: 0.08
+              gripper_yaw_rad: 1.5707963267948966
+              release_width_m: 0.08
+              release_duration_s: 0.8
+              lift_linear_axis: z
+              route_intercept: true
+              pickup_prediction_limit_s: 0.1
+              placement_yaw_rad: 1.5707963267948966
+              placement_root_height_m: 0.19
+              placement_clearance_m: 0.003
+              descent_linear_axis: z
+            placement_goal:
+              name: sorted_parcel
+              kind: place
+              item: $object_id
+              target: $target_id
+              offset:
+              - $place_x
+              - 0
+            settings_by_object:
+              blue:
+                grasp_anchor_upright: true
+                placement_yaw_rad: 1.5707963267948966
+                placement_root_height_m: 0.11
+                release_width_m: 0.06
+                release_duration_s: 1.5
+                placement_orientation_wxyz:
+                - 0.7071067811865476
+                - 0
+                - 0.7071067811865476
+                - 0
+                hold_release_pose: true
+                retreat_with_release_orientation: true
+              blue2:
+                grasp_anchor_upright: true
+                placement_yaw_rad: 1.5707963267948966
+                placement_root_height_m: 0.16
+                release_width_m: 0.06
+                release_duration_s: 1.5
+                placement_orientation_wxyz:
+                - 0.7071067811865476
+                - 0
+                - 0.7071067811865476
+                - 0
+                hold_release_pose: true
+                retreat_with_release_orientation: true
+  basket_fit_probe:
+    distractors:
+      enabled: false
+      reason: Historical diagnostic layout; background regions are adapted to the
+        default workcell.
+    entities:
+    - entity_id: red
+      role: movable
+      asset: ../../../../assets/selected_user_work/transport/assets/models/objects/shipping_carton/variants/polyprops_kraft_red_flat_large/v1/parameters.yaml
+      position:
+      - -0.325
+      - 0.4
+      - 0.864125
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.0375
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: blue
+      role: movable
+      asset: ../../../../assets/selected_user_work/transport/assets/models/objects/mailing_tube/variants/kraft_blue_horizontal_long/v1/parameters.yaml
+      position:
+      - -0.325
+      - -0.4
+      - 0.8666900000000001
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.040065
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: red2
+      role: movable
+      asset: ../../../../assets/selected_user_work/transport/assets/models/objects/shipping_carton/variants/polyprops_kraft_red_flat_large/v1/parameters.yaml
+      position:
+      - -0.255
+      - 0.4
+      - 0.864125
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.0375
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: blue2
+      role: movable
+      asset: ../../../../assets/selected_user_work/transport/assets/models/objects/mailing_tube/variants/kraft_blue_horizontal_long/v1/parameters.yaml
+      position:
+      - -0.255
+      - -0.4
+      - 0.8666900000000001
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.040065
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: box_a
+      role: movable_container
+      asset: ../../../../assets/models/containers/reception_basket/variants/task1_mint_horizontal/v1/parameters.yaml
+      position:
+      - -0.29
+      - 0.4
+      - 0.8
+      parameters: {}
+    - entity_id: box_b
+      role: movable_container
+      asset: ../../../../assets/models/containers/reception_basket/variants/task1_mint_horizontal/v1/parameters.yaml
+      position:
+      - -0.29
+      - -0.4
+      - 0.8
+      parameters: {}
+    - entity_id: table_support
+      role: static
+      position:
+      - 0
+      - 0
+      - 0.775
+      asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_table_support.yaml
+      parameters:
+        reuse_prim: true
+        contact_target: true
+    expert:
+      steps:
+      - skill: grasp
+        object_id: red
+    overrides:
+      policy:
+        kind: none
+    parameters:
+      timed_carton_intercept: false
+      carton_distribution: null
+  carton_diagnostic:
+    distractors:
+      enabled: false
+      reason: Historical diagnostic layout; background regions are adapted to the
+        default workcell.
+    entities:
+    - asset: ../../../../assets/models/objects/inspection_cube/variants/polyprops_kraft_65/v1/parameters.yaml
+      entity_id: red
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.05
+      position:
+      - 0.1
+      - 0.15000000000000002
+      - 0.88
+      role: movable
+    - asset: ../../../../assets/models/objects/inspection_cube/variants/polyprops_kraft_65/v1/parameters.yaml
+      entity_id: blue
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.05
+      position:
+      - 0.1
+      - -0.5
+      - 0.88
+      role: movable
+    - asset: ../../../../assets/selected_user_work/transport/assets/models/containers/reception_basket/variants/mint_280/v1/parameters.yaml
+      entity_id: box_a
+      parameters: {}
+      position:
+      - -0.43
+      - 0.33
+      - 0.8
+      prim_path: /World/Task_box_a
+      role: container
+    - asset: ../../../../assets/selected_user_work/transport/assets/models/containers/reception_basket/variants/mint_280/v1/parameters.yaml
+      entity_id: box_b
+      parameters: {}
+      position:
+      - -0.43
+      - -0.33
+      - 0.8
+      prim_path: /World/Task_box_b
+      role: container
+    - entity_id: outer0
+      role: movable_container
+      position:
+      - 0.1
+      - 0.15000000000000002
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_low_open/v1/parameters.yaml
+    - entity_id: outer1
+      role: movable_container
+      position:
+      - 0.1
+      - -0.5
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_low_half_open/v1/parameters.yaml
+    - entity_id: outer2
+      role: movable_container
+      position:
+      - 0.1
+      - -1.15
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_low_open/v1/parameters.yaml
+    expert:
+      steps:
+      - skill: grasp
+        object_id: red
+        support_id: outer0
+        settings:
+          align_held_object: true
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          lifted_height_m: 1.12
+          approach_clearance_m: 0.08
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 0.0
+          release_width_m: 0.08
+          release_duration_s: 0.7
+          placement_root_height_m: 0.19
+          placement_clearance_m: 0.003
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+      - skill: place
+        object_id: red
+        target_id: box_a
+        settings:
+          align_held_object: true
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          lifted_height_m: 1.12
+          approach_clearance_m: 0.12
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 0.0
+          release_width_m: 0.08
+          release_duration_s: 0.7
+          placement_root_height_m: 0.19
+          placement_clearance_m: 0.003
+          lift_linear_axis: z
+          descent_linear_axis: z
+          pickup_prediction_limit_s: 0.1
+      - skill: grasp
+        object_id: blue
+        support_id: outer1
+        settings:
+          align_held_object: true
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          lifted_height_m: 1.12
+          approach_clearance_m: 0.18
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 0.0
+          release_width_m: 0.08
+          release_duration_s: 0.7
+          placement_root_height_m: 0.19
+          placement_clearance_m: 0.003
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+      - skill: place
+        object_id: blue
+        target_id: box_b
+        settings:
+          align_held_object: true
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          lifted_height_m: 1.12
+          approach_clearance_m: 0.12
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 0.0
+          release_width_m: 0.08
+          release_duration_s: 0.7
+          placement_root_height_m: 0.19
+          placement_clearance_m: 0.003
+          lift_linear_axis: z
+          descent_linear_axis: z
+          pickup_prediction_limit_s: 0.1
+    overrides:
+      runtime:
+        max_env_steps: 24000
+    parameters:
+      sort_goals:
+      - - red
+        - box_a
+      - - blue
+        - box_b
+      carton_distribution: null
+  multibox_inner_slot:
+    distractors:
+      enabled: false
+      reason: Historical diagnostic layout; background regions are adapted to the
+        default workcell.
+    entities:
+    - entity_id: red
+      role: movable
+      asset: ../../../../assets/selected_user_work/transport/assets/models/objects/shipping_carton/variants/polyprops_kraft_red_flat_large/v1/parameters.yaml
+      position:
+      - 0.18
+      - -0.04999999999999999
+      - 0.8693
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.0375
+    - entity_id: blue
+      role: movable
+      asset: ../../../../assets/selected_user_work/transport/assets/models/objects/mailing_tube/variants/kraft_blue_horizontal_long/v1/parameters.yaml
+      position:
+      - 0.18
+      - -0.55
+      - 0.871865
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.040065
+    - entity_id: red2
+      role: movable
+      asset: ../../../../assets/selected_user_work/transport/assets/models/objects/shipping_carton/variants/polyprops_kraft_red_flat_large/v1/parameters.yaml
+      position:
+      - 0.18
+      - -1.05
+      - 0.8693
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.0375
+    - entity_id: blue2
+      role: movable
+      asset: ../../../../assets/selected_user_work/transport/assets/models/objects/mailing_tube/variants/kraft_blue_horizontal_long/v1/parameters.yaml
+      position:
+      - 0.18
+      - -1.55
+      - 0.871865
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.040065
+    - entity_id: box_a
+      role: movable_container
+      asset: ../../../../assets/models/containers/reception_basket/variants/task1_mint_horizontal/v1/parameters.yaml
+      position:
+      - -0.29
+      - 0.4
+      - 0.8
+      parameters: {}
+    - entity_id: box_b
+      role: movable_container
+      asset: ../../../../assets/models/containers/reception_basket/variants/task1_mint_horizontal/v1/parameters.yaml
+      position:
+      - -0.29
+      - -0.4
+      - 0.8
+      parameters: {}
+    - entity_id: table_support
+      role: static
+      position:
+      - 0
+      - 0
+      - 0.775
+      asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_table_support.yaml
+      parameters:
+        reuse_prim: true
+        contact_target: true
+    - entity_id: outer0
+      role: movable_container
+      position:
+      - 0.18
+      - -0.04999999999999999
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_compact_open/v1/parameters.yaml
+    - entity_id: outer1
+      role: movable_container
+      position:
+      - 0.18
+      - -0.55
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_compact_open/v1/parameters.yaml
+    - entity_id: outer2
+      role: movable_container
+      position:
+      - 0.18
+      - -1.05
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_compact_open/v1/parameters.yaml
+    - entity_id: outer3
+      role: movable_container
+      position:
+      - 0.18
+      - -1.55
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_compact_open/v1/parameters.yaml
+    - entity_id: outer4
+      role: movable_container
+      position:
+      - 0.18
+      - 0.44999999999999996
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_compact_half_open/v1/parameters.yaml
+    expert:
+      steps:
+      - skill: grasp
+        object_id: red
+        support_id: outer0
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.1
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 0.0
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+      - skill: place
+        object_id: red
+        target_id: box_a
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.12
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 1.5707963267948966
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          placement_yaw_rad: 1.5707963267948966
+          placement_root_height_m: 0.19
+          placement_clearance_m: 0.003
+          descent_linear_axis: z
+        placement_goal:
+          name: red_slot
+          kind: place
+          item: red
+          target: box_a
+          offset:
+          - -0.035
+          - 0
+      - skill: grasp
+        object_id: blue
+        support_id: outer1
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.2
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 0.0
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          grasp_anchor_upright: true
+      - skill: place
+        object_id: blue
+        target_id: box_b
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.12
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 1.5707963267948966
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          placement_yaw_rad: 1.5707963267948966
+          placement_root_height_m: 0.19
+          placement_clearance_m: 0.003
+          descent_linear_axis: z
+          grasp_anchor_upright: true
+        placement_goal:
+          name: blue_slot
+          kind: place
+          item: blue
+          target: box_b
+          offset:
+          - -0.035
+          - 0
+      - skill: grasp
+        object_id: red2
+        support_id: outer2
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.1
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 0.0
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+      - skill: place
+        object_id: red2
+        target_id: box_a
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.12
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 1.5707963267948966
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          placement_yaw_rad: 1.5707963267948966
+          placement_root_height_m: 0.19
+          placement_clearance_m: 0.003
+          descent_linear_axis: z
+        placement_goal:
+          name: red2_slot
+          kind: place
+          item: red2
+          target: box_a
+          offset:
+          - 0.035
+          - 0
+      - skill: grasp
+        object_id: blue2
+        support_id: outer3
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.2
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 0.0
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          grasp_anchor_upright: true
+      - skill: place
+        object_id: blue2
+        target_id: box_b
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.12
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 1.5707963267948966
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          placement_yaw_rad: 1.5707963267948966
+          placement_root_height_m: 0.19
+          placement_clearance_m: 0.003
+          descent_linear_axis: z
+          grasp_anchor_upright: true
+        placement_goal:
+          name: blue2_slot
+          kind: place
+          item: blue2
+          target: box_b
+          offset:
+          - 0.015
+          - 0
+    parameters:
+      carton_distribution: null
+  multibox_lower_release:
+    distractors:
+      enabled: false
+      reason: Historical diagnostic layout; background regions are adapted to the
+        default workcell.
+    entities:
+    - entity_id: red
+      role: movable
+      asset: ../../../../assets/selected_user_work/transport/assets/models/objects/shipping_carton/variants/polyprops_kraft_red_flat_large/v1/parameters.yaml
+      position:
+      - 0.18
+      - -0.04999999999999999
+      - 0.8693
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.0375
+    - entity_id: blue
+      role: movable
+      asset: ../../../../assets/selected_user_work/transport/assets/models/objects/mailing_tube/variants/kraft_blue_horizontal_long/v1/parameters.yaml
+      position:
+      - 0.18
+      - -0.55
+      - 0.871865
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.040065
+    - entity_id: red2
+      role: movable
+      asset: ../../../../assets/selected_user_work/transport/assets/models/objects/shipping_carton/variants/polyprops_kraft_red_flat_large/v1/parameters.yaml
+      position:
+      - 0.18
+      - -1.05
+      - 0.8693
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.0375
+    - entity_id: blue2
+      role: movable
+      asset: ../../../../assets/selected_user_work/transport/assets/models/objects/mailing_tube/variants/kraft_blue_horizontal_long/v1/parameters.yaml
+      position:
+      - 0.18
+      - -1.55
+      - 0.871865
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.040065
+    - entity_id: box_a
+      role: movable_container
+      asset: ../../../../assets/models/containers/reception_basket/variants/task1_mint_horizontal/v1/parameters.yaml
+      position:
+      - -0.29
+      - 0.4
+      - 0.8
+      parameters: {}
+    - entity_id: box_b
+      role: movable_container
+      asset: ../../../../assets/models/containers/reception_basket/variants/task1_mint_horizontal/v1/parameters.yaml
+      position:
+      - -0.29
+      - -0.4
+      - 0.8
+      parameters: {}
+    - entity_id: table_support
+      role: static
+      position:
+      - 0
+      - 0
+      - 0.775
+      asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_table_support.yaml
+      parameters:
+        reuse_prim: true
+        contact_target: true
+    - entity_id: outer0
+      role: movable_container
+      position:
+      - 0.18
+      - -0.04999999999999999
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_compact_open/v1/parameters.yaml
+    - entity_id: outer1
+      role: movable_container
+      position:
+      - 0.18
+      - -0.55
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_compact_open/v1/parameters.yaml
+    - entity_id: outer2
+      role: movable_container
+      position:
+      - 0.18
+      - -1.05
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_compact_open/v1/parameters.yaml
+    - entity_id: outer3
+      role: movable_container
+      position:
+      - 0.18
+      - -1.55
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_compact_open/v1/parameters.yaml
+    - entity_id: outer4
+      role: movable_container
+      position:
+      - 0.18
+      - 0.44999999999999996
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_compact_half_open/v1/parameters.yaml
+    expert:
+      steps:
+      - skill: grasp
+        object_id: red
+        support_id: outer0
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.1
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 0.0
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+      - skill: place
+        object_id: red
+        target_id: box_a
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.12
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 1.5707963267948966
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          placement_yaw_rad: 1.5707963267948966
+          placement_root_height_m: 0.19
+          placement_clearance_m: 0.003
+          descent_linear_axis: z
+        placement_goal:
+          name: red_slot
+          kind: place
+          item: red
+          target: box_a
+          offset:
+          - -0.035
+          - 0
+      - skill: grasp
+        object_id: blue
+        support_id: outer1
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.2
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 0.0
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          grasp_anchor_upright: true
+      - skill: place
+        object_id: blue
+        target_id: box_b
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.12
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 1.5707963267948966
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          placement_yaw_rad: 1.5707963267948966
+          placement_root_height_m: 0.16
+          placement_clearance_m: 0.003
+          descent_linear_axis: z
+          grasp_anchor_upright: true
+        placement_goal:
+          name: blue_slot
+          kind: place
+          item: blue
+          target: box_b
+          offset:
+          - -0.025
+          - 0
+      - skill: grasp
+        object_id: red2
+        support_id: outer2
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.1
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 0.0
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+      - skill: place
+        object_id: red2
+        target_id: box_a
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.12
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 1.5707963267948966
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          placement_yaw_rad: 1.5707963267948966
+          placement_root_height_m: 0.19
+          placement_clearance_m: 0.003
+          descent_linear_axis: z
+        placement_goal:
+          name: red2_slot
+          kind: place
+          item: red2
+          target: box_a
+          offset:
+          - 0.035
+          - 0
+      - skill: grasp
+        object_id: blue2
+        support_id: outer3
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.2
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 0.0
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          grasp_anchor_upright: true
+      - skill: place
+        object_id: blue2
+        target_id: box_b
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.12
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 1.5707963267948966
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          placement_yaw_rad: 1.5707963267948966
+          placement_root_height_m: 0.16
+          placement_clearance_m: 0.003
+          descent_linear_axis: z
+          grasp_anchor_upright: true
+        placement_goal:
+          name: blue2_slot
+          kind: place
+          item: blue2
+          target: box_b
+          offset:
+          - 0.025
+          - 0
+    parameters:
+      carton_distribution: null
+  multibox_probe:
+    distractors:
+      enabled: false
+      reason: Historical diagnostic layout; background regions are adapted to the
+        default workcell.
+    entities:
+    - entity_id: red
+      role: movable
+      asset: ../../../../assets/selected_user_work/transport/assets/models/objects/shipping_carton/variants/polyprops_kraft_red_flat_large/v1/parameters.yaml
+      position:
+      - 0.18
+      - -0.04999999999999999
+      - 0.8693
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.0375
+    - entity_id: blue
+      role: movable
+      asset: ../../../../assets/selected_user_work/transport/assets/models/objects/mailing_tube/variants/kraft_blue_horizontal_long/v1/parameters.yaml
+      position:
+      - 0.18
+      - -0.55
+      - 0.871865
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.040065
+    - entity_id: red2
+      role: movable
+      asset: ../../../../assets/selected_user_work/transport/assets/models/objects/shipping_carton/variants/polyprops_kraft_red_flat_large/v1/parameters.yaml
+      position:
+      - 0.18
+      - -1.05
+      - 0.8693
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.0375
+    - entity_id: blue2
+      role: movable
+      asset: ../../../../assets/selected_user_work/transport/assets/models/objects/mailing_tube/variants/kraft_blue_horizontal_long/v1/parameters.yaml
+      position:
+      - 0.18
+      - -1.55
+      - 0.871865
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.040065
+    - entity_id: box_a
+      role: movable_container
+      asset: ../../../../assets/models/containers/reception_basket/variants/task1_mint_horizontal/v1/parameters.yaml
+      position:
+      - -0.29
+      - 0.4
+      - 0.8
+      parameters: {}
+    - entity_id: box_b
+      role: movable_container
+      asset: ../../../../assets/models/containers/reception_basket/variants/task1_mint_horizontal/v1/parameters.yaml
+      position:
+      - -0.29
+      - -0.4
+      - 0.8
+      parameters: {}
+    - entity_id: table_support
+      role: static
+      position:
+      - 0
+      - 0
+      - 0.775
+      asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_table_support.yaml
+      parameters:
+        reuse_prim: true
+        contact_target: true
+    - entity_id: outer0
+      role: movable_container
+      position:
+      - 0.18
+      - -0.04999999999999999
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_compact_open/v1/parameters.yaml
+    - entity_id: outer1
+      role: movable_container
+      position:
+      - 0.18
+      - -0.55
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_compact_open/v1/parameters.yaml
+    - entity_id: outer2
+      role: movable_container
+      position:
+      - 0.18
+      - -1.05
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_compact_open/v1/parameters.yaml
+    - entity_id: outer3
+      role: movable_container
+      position:
+      - 0.18
+      - -1.55
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_compact_open/v1/parameters.yaml
+    - entity_id: outer4
+      role: movable_container
+      position:
+      - 0.18
+      - 0.44999999999999996
+      - 0.844
+      asset: ../../../../assets/models/containers/inspection_carton/variants/task1_compact_half_open/v1/parameters.yaml
+    parameters:
+      carton_distribution: null
+    expert: &id001
+      steps:
+      - skill: grasp
+        object_id: red
+        support_id: outer0
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.1
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 0.0
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+      - skill: place
+        object_id: red
+        target_id: box_a
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.12
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 1.5707963267948966
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          placement_yaw_rad: 1.5707963267948966
+          placement_root_height_m: 0.19
+          placement_clearance_m: 0.003
+          descent_linear_axis: z
+        placement_goal:
+          name: red_slot
+          kind: place
+          item: red
+          target: box_a
+          offset:
+          - -0.035
+          - 0
+      - skill: grasp
+        object_id: blue
+        support_id: outer1
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.2
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 0.0
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          grasp_anchor_upright: true
+      - skill: place
+        object_id: blue
+        target_id: box_b
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.12
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 1.5707963267948966
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          placement_yaw_rad: 1.5707963267948966
+          placement_root_height_m: 0.19
+          placement_clearance_m: 0.003
+          descent_linear_axis: z
+          grasp_anchor_upright: true
+        placement_goal:
+          name: blue_slot
+          kind: place
+          item: blue
+          target: box_b
+          offset:
+          - -0.035
+          - 0
+      - skill: grasp
+        object_id: red2
+        support_id: outer2
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.1
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 0.0
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+      - skill: place
+        object_id: red2
+        target_id: box_a
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.12
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 1.5707963267948966
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          placement_yaw_rad: 1.5707963267948966
+          placement_root_height_m: 0.19
+          placement_clearance_m: 0.003
+          descent_linear_axis: z
+        placement_goal:
+          name: red2_slot
+          kind: place
+          item: red2
+          target: box_a
+          offset:
+          - 0.035
+          - 0
+      - skill: grasp
+        object_id: blue2
+        support_id: outer3
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.2
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 0.0
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          grasp_anchor_upright: true
+      - skill: place
+        object_id: blue2
+        target_id: box_b
+        settings:
+          align_held_object: true
+          transport_height_m: 1.25
+          retreat_height_m: 1.25
+          lifted_height_m: 1.1
+          approach_clearance_m: 0.12
+          pre_grasp_width_m: 0.08
+          gripper_yaw_rad: 1.5707963267948966
+          release_width_m: 0.08
+          release_duration_s: 0.8
+          lift_linear_axis: z
+          route_intercept: true
+          pickup_prediction_limit_s: 0.1
+          placement_yaw_rad: 1.5707963267948966
+          placement_root_height_m: 0.19
+          placement_clearance_m: 0.003
+          descent_linear_axis: z
+          grasp_anchor_upright: true
+        placement_goal:
+          name: blue2_slot
+          kind: place
+          item: blue2
+          target: box_b
+          offset:
+          - 0.035
+          - 0
+  multibox_wide_receivers:
+    parameters:
+      carton_distribution: null
+    expert: *id001
+  random:
+    randomization:
+      pickup_jitter_m:
+      - 0.006
+      - 0.015
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../shared/clutter_pool.yaml
+  count:
+  - 4
+  - 6
+  regions:
+  - support: table_support
+    bounds_xy_m:
+    - - -0.38
+      - -1.65
+    - - -0.06
+      - -0.70
+    surface_z_m: 0.8
+  - support: table_support
+    bounds_xy_m:
+    - - -0.38
+      - 0.70
+    - - -0.06
+      - 1.65
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - - - -0.7
+      - -0.2
+    - - -0.4
+      - 0.2

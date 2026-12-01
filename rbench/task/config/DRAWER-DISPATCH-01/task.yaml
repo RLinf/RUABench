@@ -1,0 +1,567 @@
+task_id: DRAWER-DISPATCH-01
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/drawer_dispatch.yaml
+parameters:
+  required_dwell_s: 0.6
+  require_retrieval_history: true
+  belt_speed_m_s: 0.004
+  belt_start_s: 0
+  departure_y_m: 0.65
+  tray_inner_half_size_m:
+  - 0.108
+  - 0.138
+  tray_wall_height_m: 0.054
+  lost_height_m: 0.6
+  stock:
+  - entity_id: parcel_00
+    shape: carton
+    number: 1
+    drawer_id: drawer_bottom
+  - entity_id: parcel_01
+    shape: carton
+    number: 2
+    drawer_id: drawer_bottom
+  - entity_id: parcel_02
+    shape: carton
+    number: 3
+    drawer_id: drawer_middle
+  - entity_id: parcel_04
+    shape: carton
+    number: 5
+    drawer_id: drawer_middle
+  - entity_id: parcel_06
+    shape: tube
+    number: 2
+    drawer_id: drawer_top
+  - entity_id: parcel_09
+    shape: tube
+    number: 6
+    drawer_id: drawer_top
+  position_jitter_m:
+    parcel_00:
+    - 0.008
+    - 0.008
+    - 0.0
+    parcel_01:
+    - 0.008
+    - 0.008
+    - 0.0
+    parcel_02:
+    - 0.008
+    - 0.008
+    - 0.0
+    parcel_04:
+    - 0.008
+    - 0.008
+    - 0.0
+    parcel_06:
+    - 0.008
+    - 0.008
+    - 0.0
+    parcel_09:
+    - 0.008
+    - 0.008
+    - 0.0
+  expert_drawer_open_m: 0.27
+  expert_withdraw_offset_y_m: 0.46
+entities:
+- entity_id: cabinet
+  role: static
+  asset: ../../../../assets/models/furniture/three_drawer_cabinet/variants/artvip_passive_sliders/v3/housing.yaml
+  position:
+  - -0.3
+  - 0.75
+  - 0.8
+  parameters:
+    replace_sdf_approximation: convexHull
+    collider_contacts: false
+    initial_orientation_wxyz: &id001
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+- entity_id: drawer_bottom
+  role: mechanism
+  asset: ../../../../assets/models/furniture/three_drawer_cabinet/variants/artvip_passive_sliders/v3/bottom.yaml
+  position:
+  - -0.3
+  - 0.76
+  - 0.8935423
+  parameters:
+    replace_sdf_approximation: convexDecomposition
+    collider_contacts: false
+    initial_orientation_wxyz: *id001
+- entity_id: drawer_middle
+  role: mechanism
+  asset: ../../../../assets/models/furniture/three_drawer_cabinet/variants/artvip_passive_sliders/v3/middle.yaml
+  position:
+  - -0.3
+  - 0.76
+  - 1.0780423
+  parameters:
+    replace_sdf_approximation: convexDecomposition
+    collider_contacts: false
+    initial_orientation_wxyz: *id001
+- entity_id: drawer_top
+  role: mechanism
+  asset: ../../../../assets/models/furniture/three_drawer_cabinet/variants/artvip_passive_sliders/v3/top.yaml
+  position:
+  - -0.3
+  - 0.76
+  - 1.2635423
+  parameters:
+    replace_sdf_approximation: convexDecomposition
+    collider_contacts: false
+    initial_orientation_wxyz: *id001
+- entity_id: conveyor
+  role: conveyor
+  asset_id: template/cuboid
+  position:
+  - 0.17
+  - 0
+  - 0.82
+  parameters:
+    half_size:
+    - 0.14
+    - 2.05
+    - 0.02
+    reuse_prim: true
+    contact_target: true
+    collider_contacts: false
+    speed_m_s: 0
+    direction:
+    - 0
+    - 1
+    - 0
+- entity_id: tray
+  role: movable
+  position:
+  - 0.17
+  - -0.15
+  - 0.843
+  asset: ../../../../assets/models/containers/dispatch_tray/variants/blue_two_parcels/v1/parameters.yaml
+  parameters:
+    robot_contact: true
+    collider_contacts: false
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+- entity_id: table_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.75
+  asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_table_support.yaml
+  prim_path: /World/Workcell/table_slab/root
+  parameters:
+    support_height_m: 0.05
+    collider_contacts: false
+- entity_id: parcel_00
+  role: movable
+  asset: ../../../../assets/models/objects/numbered_parcel/variants/carton_1_front/v1/parameters.yaml
+  position:
+  - -0.43
+  - 0.66
+  - 0.9190423
+  parameters:
+    support_contacts:
+    - tray
+    - drawer_bottom
+    - drawer_middle
+    - drawer_top
+    - table_support
+    robot_contact: true
+    collider_contacts: false
+    allow_sleep: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+- entity_id: parcel_01
+  role: movable
+  asset: ../../../../assets/models/objects/numbered_parcel/variants/carton_2_front/v1/parameters.yaml
+  position:
+  - -0.17
+  - 0.66
+  - 0.9190423
+  parameters:
+    support_contacts:
+    - tray
+    - drawer_bottom
+    - drawer_middle
+    - drawer_top
+    - table_support
+    robot_contact: true
+    collider_contacts: false
+    allow_sleep: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+- entity_id: parcel_02
+  role: movable
+  asset: ../../../../assets/models/objects/numbered_parcel/variants/carton_3_front/v1/parameters.yaml
+  position:
+  - -0.43
+  - 0.66
+  - 1.1035422999999998
+  parameters:
+    support_contacts:
+    - tray
+    - drawer_bottom
+    - drawer_middle
+    - drawer_top
+    - table_support
+    robot_contact: true
+    collider_contacts: false
+    allow_sleep: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+- entity_id: parcel_04
+  role: movable
+  asset: ../../../../assets/models/objects/numbered_parcel/variants/carton_5_front/v1/parameters.yaml
+  position:
+  - -0.17
+  - 0.66
+  - 1.1035422999999998
+  parameters:
+    support_contacts:
+    - tray
+    - drawer_bottom
+    - drawer_middle
+    - drawer_top
+    - table_support
+    robot_contact: true
+    collider_contacts: false
+    allow_sleep: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+- entity_id: parcel_06
+  role: movable
+  asset: ../../../../assets/models/objects/numbered_parcel/variants/tube_2_front/v1/parameters.yaml
+  position:
+  - -0.43
+  - 0.66
+  - 1.2916072999999997
+  parameters:
+    support_contacts:
+    - tray
+    - drawer_bottom
+    - drawer_middle
+    - drawer_top
+    - table_support
+    robot_contact: true
+    collider_contacts: false
+    allow_sleep: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    containment_geometry:
+      type: cylinder
+      axis: 0
+      radius_m: 0.025065
+      half_length_m: 0.09
+- entity_id: parcel_09
+  role: movable
+  asset: ../../../../assets/models/objects/numbered_parcel/variants/tube_6_front/v1/parameters.yaml
+  position:
+  - -0.17
+  - 0.66
+  - 1.2916072999999997
+  parameters:
+    support_contacts:
+    - tray
+    - drawer_bottom
+    - drawer_middle
+    - drawer_top
+    - table_support
+    robot_contact: true
+    collider_contacts: false
+    allow_sleep: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    containment_geometry:
+      type: cylinder
+      axis: 0
+      radius_m: 0.025065
+      half_length_m: 0.09
+- entity_id: clutter_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.775
+  asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_table_support.yaml
+  prim_path: /World/Workcell/table_slab/root/slab_collision
+  parameters:
+    reuse_prim: true
+    contact_target: false
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    support_height_m: 0.025
+expert:
+  steps:
+  - repeat:
+      selector: dispatch_stock
+      steps:
+      - repeat:
+          selector: $prepare_selector
+          steps:
+          - repeat:
+              selector: $clear_selector
+              steps:
+              - skill: handle
+                target_id: $close_drawer_id
+                operation: close
+                threshold_m: 0.015
+                timeout_s: 45
+                settings:
+                  approach_height_m: 1.48
+                  retreat_height_m: 1.45
+                  grasp_offset_xy_m:
+                  - 0
+                  - -0.05
+                  grasp_orientation_wxyz:
+                  - 0
+                  - 0
+                  - 0.7071067811865476
+                  - 0.7071067811865476
+                  gripper_open_width_m: 0.08
+                  world_approach_offset_m:
+                  - 0
+                  - -0.025
+                  - 0
+                  travel_margin_m: 0.004
+                  slide_step_m: 0.02
+                  close_duration_s: 0.4
+                  release_duration_s: 0.3
+                  stable_duration_s: 0.2
+                  grasp_height_offset_m: 0
+                  linear_axis: y
+          - skill: handle
+            target_id: $drawer_id
+            operation: open
+            threshold_m: $open_threshold_m
+            timeout_s: 45
+            settings:
+              approach_height_m: 1.48
+              retreat_height_m: 1.45
+              grasp_offset_xy_m:
+              - 0
+              - -0.05
+              grasp_orientation_wxyz:
+              - 0
+              - 0
+              - 0.7071067811865476
+              - 0.7071067811865476
+              gripper_open_width_m: 0.08
+              world_approach_offset_m:
+              - 0
+              - -0.025
+              - 0
+              travel_margin_m: 0.025
+              slide_step_m: 0.04
+              close_duration_s: 0.4
+              release_duration_s: 0.3
+              stable_duration_s: 0.2
+              grasp_height_offset_m: 0
+              linear_axis: y
+      - skill: grasp
+        object_id: $object_id
+        support_id: $drawer_id
+        settings:
+          align_held_object: true
+          grasp_clearance_m: 0
+          transport_height_m: 1.3
+          retreat_height_m: 1.3
+          pre_grasp_width_m: 0.08
+          release_width_m: 0.08
+          gripper_yaw_rad: 0
+          placement_clearance_m: 0.003
+          placement_support_id: tray
+          withdraw_on_support: true
+          pickup_prediction_limit_s: 1.0
+          placement_root_height_m: 0.025
+          release_duration_s: 0.5
+          approach_clearance_m: 0.22
+          descent_linear_axis: z
+          lift_linear_axis: z
+          held_orientation_path_tolerance_rad: 0.12
+        timeout_s: 40
+      - skill: move
+        position_m: $withdraw_position
+        object_id: $object_id
+        keep_orientation: true
+        linear_axis: y
+        grip: -1
+        timeout_s: 30
+      - skill: place
+        object_id: $object_id
+        target_id: tray
+        settings:
+          align_held_object: true
+          grasp_clearance_m: 0
+          transport_height_m: 1.06
+          retreat_height_m: 1.06
+          pre_grasp_width_m: 0.08
+          release_width_m: 0.075
+          gripper_yaw_rad: 0
+          placement_clearance_m: 0.003
+          placement_support_id: tray
+          withdraw_on_support: true
+          pickup_prediction_limit_s: 1.0
+          placement_root_height_m: 0.025
+          release_duration_s: 0.5
+          held_orientation_path_tolerance_rad: 0.12
+        placement_goal:
+          name: dispatch_slot
+          kind: place
+          item: $object_id
+          target: tray
+          offset:
+          - 0
+          - $place_y
+        until:
+          name: parcel_on_tray
+          object_id: $object_id
+          dwell_s: 0.3
+        timeout_s: 45
+        settings_by_object:
+          parcel_06:
+            placement_clearance_m: 0.021
+            placement_tolerance_m: 0.006
+          parcel_09:
+            placement_clearance_m: 0.021
+            placement_tolerance_m: 0.006
+  - skill: move
+    position_m:
+    - -0.4
+    - -0.25
+    - 1.4
+    grip: 1
+    timeout_s: 20
+  - skill: wait
+    condition:
+      name: dispatch_loaded
+    timeout_s: 240
+overrides:
+  rendering:
+    settings:
+      enable_ambient_occlusion: false
+      dlss_mode: 0
+      antialiasing_mode: DLSS
+    appearance:
+      independent_rng: true
+  scene:
+    kind: warehouse
+  runtime:
+    max_env_steps: 48000
+  simulation:
+    contact_sensor: true
+  robot:
+    motion:
+      trajectory_seeds: 4
+      trajectory_iterations: 75
+      goal_timeout_s: 120
+      startup_timeout_s: 360
+      settle_error_rad: 0.015
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool:
+    placement:
+      table_bounds_xy_m:
+      - - -0.4
+        - -0.6
+      - - 0.4
+        - 0.6
+      edge_clearance_m: 0.08
+      minimum_gap_m: 0.02
+    assets:
+    - name: computer_mouse_robodojo_00006
+      category: office
+      asset: ../../../../assets/models/objects/computer_mouse/variants/robodojo_00006/v1/parameters.yaml
+      bounds_m:
+      - - -0.05575298623934139
+        - -0.03074240638393649
+        - -7.662514155662437e-05
+      - - 0.05581412779989434
+        - 0.030743876948890855
+        - 0.03687937750841187
+      functional: true
+      orientation_wxyz:
+      - 1
+      - 0
+      - 0
+      - 0
+    - name: action_camera_robodojo_00000
+      category: office
+      asset: ../../../../assets/models/objects/action_camera/variants/robodojo_00000/v1/parameters.yaml
+      bounds_m:
+      - - -0.03255461775179383
+        - -0.017707708987549784
+        - -8.211636537178157e-06
+      - - 0.032537357215133234
+        - 0.017712950307520677
+        - 0.046335430221086785
+      functional: true
+      orientation_wxyz:
+      - 1
+      - 0
+      - 0
+      - 0
+    table_colliders:
+    - /World/Workcell/TableSupport
+    - /World/Workcell/table_slab/root/slab_collision
+  count:
+  - 2
+  - 2
+  minimum_categories: 1
+  regions:
+  - support: clutter_support
+    bounds_xy_m:
+    - - -0.39
+      - -0.65
+    - - -0.18
+      - -0.38
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - - - -0.73
+      - -0.34
+    - - 0.4
+      - 1.16
+  - - - -0.02
+      - -2.1
+    - - 0.36
+      - 2.1
+  - - - -0.8
+      - -0.34
+    - - -0.4
+      - 0.34

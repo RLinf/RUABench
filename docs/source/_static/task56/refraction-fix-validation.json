@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-27",
+  "status": "authorized_for_publication",
+  "root_cause": "Glass-dependent RTX image-based refraction incorrectly erases nearby opaque gripper pixels. Lowering worldEps restores them; increased refraction bounces and disabling reflection do not.",
+  "task_render_setting": {
+    "/rtx/translucency/worldEps": 0.0
+  },
+  "scope": "Current Task56 only.7 current configurations plus generator;3 historical configurations explicitly preserve prior rendering. No robot/asset/physics/task/expert changes.",
+  "configuration_entries_checked": 19,
+  "targeted_tests_passed": 95,
+  "source_episode": "full-r4-pear",
+  "source_sim_time_s": 122.476,
+  "rerendered_frames": 613,
+  "physics_steps_during_rerender": 0,
+  "actual_worldEps": 0.0,
+  "camera_alignment": {
+    "static_regions": 6,
+    "best_pixel_shift": [
+      0,
+      0
+    ],
+    "median_feature_displacement_px": 0.093
+  },
+  "visual_metric": {
+    "patch_rgb_error_reduction_percent": 95.27,
+    "metric_scope": "145pixels inside five preselected geometry-defined hand-patch probes; comparison to hidden-cup reference, not a whole-video perceptual score."
+  },
+  "references": [
+    {
+      "title": "NVIDIA RTX translucency World Epsilon Threshold",
+      "url": "https://docs.omniverse.nvidia.com/materials-and-rendering/latest/rtx-renderer_rt_legacy.html#translucency"
+    }
+  ],
+  "videos": [
+    {
+      "file": "task56-full-agent-4x.mp4",
+      "frames": 613,
+      "fps": 20.0,
+      "duration_s": 30.65,
+      "sha256": "4709ad663251d87fad9162d9d38a467e9fdb608cb0d02f75e6218a23c3014931"
+    },
+    {
+      "file": "task56-full-detail-4x.mp4",
+      "frames": 613,
+      "fps": 20.0,
+      "duration_s": 30.65,
+      "sha256": "49d2913ab44dcba350570d0310c3d4ef63a5ab3d3caeeff87ef86343b8aa379a"
+    }
+  ],
+  "limitations": [
+    "Only the saved A1 native trajectory has been continuously rerendered; no new realtime or native physics evaluation.",
+    "Separate T-key detail clip and original galleries are historical optical evidence."
+  ],
+  "publication_authorization": {
+    "date": "2026-10-27",
+    "instruction": "\u90a3\u4f60\u5c31\u66f4\u65b0PR\u548c\u98de\u4e66\u89c6\u9891",
+    "scope": "Task56 rendering fix in PR61 and replacement Feishu video"
+  }
+}

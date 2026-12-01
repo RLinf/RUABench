@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "scope": "Browser decode/play/end-seek of derived previews only; not a new native episode or human acceptance.",
+  "videos": [
+    {
+      "file": "default-main-5x.mp4",
+      "duration_s": 12.15,
+      "width": 1280,
+      "height": 800,
+      "error": null,
+      "seek_time_s": 12.04,
+      "played": true,
+      "end_seek_passed": true
+    },
+    {
+      "file": "overdose-main-5x.mp4",
+      "duration_s": 9.05,
+      "width": 1280,
+      "height": 800,
+      "error": null,
+      "seek_time_s": 8.94,
+      "played": true,
+      "end_seek_passed": true
+    },
+    {
+      "file": "onepass-main-5x.mp4",
+      "duration_s": 12.6,
+      "width": 1280,
+      "height": 800,
+      "error": null,
+      "seek_time_s": 12.49,
+      "played": true,
+      "end_seek_passed": true
+    },
+    {
+      "file": "default-detail-5x.mp4",
+      "duration_s": 12.15,
+      "width": 1000,
+      "height": 800,
+      "error": null,
+      "seek_time_s": 12.04,
+      "played": true,
+      "end_seek_passed": true
+    },
+    {
+      "file": "default-main-collision-5x.mp4",
+      "duration_s": 12.15,
+      "width": 1280,
+      "height": 800,
+      "error": null,
+      "seek_time_s": 12.04,
+      "played": true,
+      "end_seek_passed": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+description: >
+  The workspace contains rods of different lengths and moving boxes with lids, some containing channels.
+  The robot's objective is to open the lids on the moving boxes to find the slots and fit each rod into a channel of matching length.
+
+instructions:
+  - Open the lids on the moving boxes to find the slots, and fit each rod into the channel of matching length.
+  - Lift the lids on the moving boxes to reveal the slots, and insert each bar into a channel of the same length.
+  - Open the lids on the moving containers to locate the slots, and place each rod in a channel of matching length.
+  - Uncover the moving containers to find the slots, and fit each bar into a channel of the same length.
+  - Lift the lids on the moving boxes to expose the slots, and insert each rod into a channel of matching length.
+  - Open the lids on the moving boxes to reveal the slots, and place each bar in a channel of the same length.
+  - Open the lids on the moving containers to find the slots, and fit each rod into a channel of the same length.
+  - Uncover the moving containers to reveal the slots, and insert each bar into a channel of matching length.
+  - Open the lids on the moving containers to reveal the slots, and place each rod in a channel of matching length.
+  - Uncover the moving boxes to find the slots, and fit each bar into a channel of the same length.

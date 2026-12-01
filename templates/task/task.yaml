@@ -1,0 +1,37 @@
+# 任务专用的尺寸、质量在 entities.parameters 中覆盖；共享资产文件不随任务修改。
+task_id: EXAMPLE-PICK-01
+defaults:
+  camera: ../../../../assets/scenes/warehouse/configs/cameras/agent_warehouse.yaml
+  scene: ../../../../assets/scenes/warehouse/configs/warehouse_conveyor.yaml
+parameters:
+  item_id: item
+  target_id: bin
+  lost_height_m: 0.3
+  required_dwell_s: 0.3
+randomization:
+  pickup_jitter_m: [0.0, 0.0]
+entities:
+- entity_id: item
+  role: movable
+  position: [0.1, -0.3, 0.861]
+  asset: ../../../../assets/models/objects/red_cube/parameters/red_cube_target_cube.yaml
+  parameters:
+    usd_path: ../../../../assets/models/objects/red_cube/variants/target_cube_0000/v1/asset.usd
+    half_size: 0.02
+    mass_kg: 0.065
+- entity_id: bin
+  role: container
+  position: [-0.22, -0.04, 0.81]
+  asset: ../../../../assets/models/containers/green_box/parameters/green_box_receiver.yaml
+  parameters:
+    usd_path: ../../../../assets/models/containers/green_box/variants/receiver_0001/v1/asset.usd
+    half_width: 0.067
+expert:
+  steps:
+  - {skill: grasp, object_id: item, support_id: conveyor}
+  - {skill: place, object_id: item, target_id: bin}
+overrides:
+  simulation:
+    contact_sensor: true
+  runtime:
+    max_sim_time_s: 30.0

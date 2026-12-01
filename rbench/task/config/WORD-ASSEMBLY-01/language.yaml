@@ -1,0 +1,16 @@
+# Task 24
+description: >
+  The workspace contains a conveyor carrying uppercase letter blocks and a tabletop for
+  assembling a word. The robot's objective is to collect the required letters from the
+  conveyor and stand them upright in a row on the table to spell RONDO from left to right.
+instructions:
+  - Collect the letter blocks from the conveyor and stand them upright in a row on the table to spell RONDO from left to right.
+  - Retrieve the required letters from the belt and arrange them upright on the table to spell RONDO from left to right.
+  - Pick up the letters for RONDO from the conveyor and stand them upright on the table to spell RONDO from left to right.
+  - Take the required letter blocks off the belt and place them upright in a row on the table to spell RONDO from left to right.
+  - Gather the letters for RONDO from the conveyor and set them upright on the table to spell RONDO from left to right.
+  - Fetch the required letters from the moving belt and stand them upright in a row on the table to spell RONDO from left to right.
+  - Pick up the required letter blocks from the conveyor and arrange them upright in a row on the table to spell RONDO from left to right.
+  - Collect the required letters from the belt and place them upright on the table to spell RONDO from left to right.
+  - Take the letters for RONDO from the conveyor and line them up upright on the table to spell RONDO from left to right.
+  - Remove the required letter blocks from the belt and set them upright in a row on the table to spell RONDO from left to right.

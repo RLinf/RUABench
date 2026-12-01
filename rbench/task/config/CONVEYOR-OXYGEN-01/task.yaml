@@ -1,0 +1,1223 @@
+task_id: CONVEYOR-OXYGEN-01
+defaults:
+  scene: ../../../../assets/scenes/composed/configs/uniform_conveyor_090_sides_v2.yaml
+parameters:
+  required_dwell_s: 0.5
+  supply_speed_m_s: 0.009
+  supply_departure_y_m: 0.65
+  supply_kind: lamp
+  lamp_station_xy_m:
+  - -0.28
+  - -0.26
+entities:
+- entity_id: table_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.775
+  parameters:
+    usd_path: ../../../../assets/scenes/composed/uniform_conveyor_090_sides/v2/asset.usd
+    reuse_prim: true
+    half_size:
+    - 0.8
+    - 0.8
+    - 0.025
+    support_height_m: 0.025
+    contact_target: true
+    parts:
+    - name: main
+      half_size:
+      - 0.4
+      - 1.75
+      - 0.025
+      position:
+      - 0
+      - 0
+      - 0
+      collision: true
+      visible: false
+    - name: side0
+      half_size:
+      - 0.2
+      - 0.35
+      - 0.025
+      position:
+      - -0.62
+      - -0.55
+      - 0
+      collision: true
+      visible: false
+    - name: side1
+      half_size:
+      - 0.2
+      - 0.35
+      - 0.025
+      position:
+      - -0.62
+      - 0.55
+      - 0
+      collision: true
+      visible: false
+    surface_exclusion_xy_m:
+    - -0.82
+    - -0.4
+    - -0.2
+    - 0.2
+    collider_contacts: false
+  prim_path: /World/Workcell/TableSupport
+  asset_id: template/compound
+- entity_id: chemistry__jar
+  role: static
+  parameters:
+    collider_contacts: false
+  position:
+  - -0.27
+  - -0.55
+  - 0.8
+  asset: ../../../../assets/models/containers/iron_oxygen_jar/variants/baseline_plain_ivory/v2/parameters.yaml
+- entity_id: chemistry__lamp
+  role: movable
+  position:
+  - 0.21
+  - -0.22
+  - 0.846
+  asset: ../../../../assets/models/containers/iron_oxygen_lamp/variants/baseline_plain_ivory_transport/v1/parameters.yaml
+  parameters:
+    robot_contact: true
+    collider_contacts: false
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    support_contacts:
+    - conveyor
+    - table_support
+overrides:
+  rendering:
+    settings:
+      dlss_mode: 0
+      antialiasing_mode: DLSS
+      carb_settings:
+        /app/useFabricSceneDelegate: false
+        /rtx/translucency/worldEps: 0.001
+  scene:
+    kind: laboratory
+  runtime:
+    max_env_steps: 90000
+  policy:
+    kind: none
+  simulation:
+    contact_sensor: true
+  robot:
+    motion:
+      attachment_spheres: 1024
+      compact_attachment_cover: true
+      goal_timeout_s: 180
+      startup_timeout_s: 900
+      ik_seeds: 32
+      trajectory_seeds: 2
+      settle_error_rad: 0.01
+expert:
+  steps:
+  - skill: grasp
+    object_id: chemistry__lamp
+    support_id: conveyor
+    settings:
+      align_held_object: true
+      held_offset_follows_rotation: true
+      keep_object_upright: true
+      pre_grasp_width_m: 0.065
+      closed_grasp_width_m: 0.024
+      gripper_yaw_rad: 1.5707963267948966
+      follow_object_yaw: false
+      symmetric_grasp_yaw: true
+      gripper_closing_effort_n: 5
+      approach_clearance_m: 0.05
+      grasp_tolerance_m: 0.004
+      grasp_position_bias_limit_m: 0.004
+      transport_height_m: 1.14
+      retreat_height_m: 1.14
+      lifted_height_m: 0.9
+      pickup_prediction_limit_s: 0.6
+      close_ramp_s: 0.25
+      close_duration_s: 0.4
+      lift_contact_completion: true
+      held_time_scale: 2
+    contacts:
+    - &id001
+      - chemistry__lamp
+      - - panda_hand
+        - panda_leftfinger
+        - panda_rightfinger
+    timeout_s: 35
+  - skill: place
+    object_id: chemistry__lamp
+    target_id: table_support
+    target_query: lamp_parking
+    settings:
+      align_held_object: true
+      held_offset_follows_rotation: true
+      keep_object_upright: true
+      pre_grasp_width_m: 0.065
+      closed_grasp_width_m: 0.024
+      gripper_closing_effort_n: 5
+      approach_clearance_m: 0.05
+      grasp_tolerance_m: 0.004
+      grasp_position_bias_limit_m: 0.004
+      transport_height_m: 1.14
+      retreat_height_m: 1.14
+      lifted_height_m: 0.9
+      close_ramp_s: 0.25
+      close_duration_s: 0.4
+      lift_contact_completion: true
+      held_time_scale: 2
+      placement_root_height_m: 0
+      placement_clearance_m: 0
+      release_on_support: true
+      stop_on_support: true
+      allow_free_contact_placement: true
+      placement_contact_tolerance_m: 0.005
+      require_precise_placement: true
+      placement_tolerance_m: 0.006
+      transfer_alignment_tolerance_m: 0.004
+      release_width_m: 0.08
+      release_duration_s: 0.6
+      withdraw_on_support: true
+      release_retract_m: 0.06
+      hold_grasp_orientation: true
+    contacts:
+    - *id001
+    - - table_support
+      - - held_object
+    until:
+      name: lamp_staged
+    timeout_s: 40
+  - skill: wait
+    condition:
+      name: lamp_staged
+    timeout_s: 3
+  - skill: turn_handle
+    target_id: toolbox__lid
+    angle_rad: 1.28
+    settings:
+      approach_height_m: 1.15
+      retreat_height_m: 1.26
+      grasp_height_offset_m: 0
+      grasp_orientation_wxyz:
+      - 0
+      - -0.7071067811865476
+      - 0.7071067811865476
+      - 0
+      grasp_offset_xy_m: &id004
+      - 0
+      - 0
+      retreat_xy_m: &id005
+      - -0.29500000000000004
+      - 0.52
+      gripper_open_width_m: 0.028
+      grasp_frame: world
+      track_hinge_during_grip: true
+      grasp_local_offset_m:
+      - 0
+      - 0
+      - -0.035
+    timeout_s: 90
+  - skill: grasp
+    object_id: toolbox__long_prop
+    settings:
+      gripper_closing_effort_n: 20
+      pre_grasp_width_m: 0.06
+      grasp_orientation_wxyz:
+      - 0
+      - 0.7071067811865476
+      - 0.7071067811865476
+      - 0
+      grasp_clearance_m: 0.044
+      lift_after_grasp: true
+      lifted_height_m: 1.04
+      transport_height_m: 1.2
+      grasp_tolerance_m: 0.002
+      grasp_stable_dwell_s: 0.2
+      grasp_stability_requires_upright: false
+      grasp_tool_offset_m:
+      - 0.04
+      - 0
+      - 0
+      close_duration_s: 0.6
+      held_time_scale: 2
+      held_orientation_path_tolerance_rad: 0.2
+      monitor_held_object: true
+      held_rotation_limit_rad: 0.2
+      hold_grasp_orientation: true
+      grasp_position_bias_limit_m: 0.004
+    timeout_s: 90
+  - skill: move_object
+    object_id: toolbox__long_prop
+    target_id: toolbox__long_prop
+    height_m: 1.23
+    predict_target: false
+    linear_axis: z
+    tolerance_m: 0.004
+    contacts:
+    - - toolbox__lid
+      - - held_object
+    - - toolbox__box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    timeout_s: 60
+    time_scale: 2.0
+    measured_pose_feedback: true
+  - skill: move_object
+    object_id: toolbox__long_prop
+    position_m:
+    - -0.075
+    - 0.26999999999999996
+    - 1.23
+    orientation_wxyz:
+    - 0.7071067811865476
+    - -0.7071067811865476
+    - 0
+    - 0
+    contacts:
+    - - toolbox__lid
+      - - held_object
+    - - toolbox__box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    timeout_s: 90
+    tolerance_m: 0.004
+    time_scale: 2.0
+    measured_pose_feedback: true
+  - skill: move_object
+    object_id: toolbox__long_prop
+    position_m:
+    - -0.115
+    - 0.12999999999999998
+    - 1.15
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    contacts:
+    - - toolbox__lid
+      - - held_object
+    - - toolbox__box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    timeout_s: 90
+    tolerance_m: 0.004
+    time_scale: 2.0
+    measured_pose_feedback: true
+  - skill: move_object
+    object_id: toolbox__long_prop
+    position_m:
+    - -0.2434
+    - 0.12999999999999998
+    - 1.2
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    contacts:
+    - - toolbox__lid
+      - - held_object
+    - - toolbox__box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    timeout_s: 90
+    tolerance_m: 0.004
+    time_scale: 2.0
+    measured_pose_feedback: true
+  - skill: move_object
+    object_id: toolbox__long_prop
+    position_m:
+    - -0.2434
+    - 0.285
+    - 1.2
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    contacts:
+    - - toolbox__lid
+      - - held_object
+    - - toolbox__box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    timeout_s: 90
+    tolerance_m: 0.004
+    time_scale: 2.0
+    measured_pose_feedback: true
+  - skill: move_object
+    object_id: toolbox__long_prop
+    position_m:
+    - -0.2434
+    - 0.285
+    - 1.2
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    contacts:
+    - - toolbox__lid
+      - - held_object
+    - - toolbox__box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    timeout_s: 90
+    tolerance_m: 0.004
+    time_scale: 2.0
+    measured_pose_feedback: true
+    object_pose_recovery: true
+    settle_recovery:
+      wait_s: 0.25
+      max_retries: 3
+  - skill: move_object
+    object_id: toolbox__long_prop
+    position_m:
+    - -0.2434
+    - 0.285
+    - 1.2
+    orientation_wxyz:
+    - 0.9238795325112867
+    - 0
+    - 0
+    - 0.3826834323650898
+    orientation_path_tolerance_rad: 1.0
+    time_scale: 2.0
+    tolerance_m: 0.004
+    orientation_tolerance_rad: 0.035
+    timeout_s: 30
+    measured_pose_feedback: true
+    contacts:
+    - - toolbox__lid
+      - - held_object
+    - - toolbox__box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+  - skill: move_object
+    object_id: toolbox__long_prop
+    position_m:
+    - -0.2434
+    - 0.285
+    - 1.2
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - 0.7071067811865476
+    orientation_path_tolerance_rad: 1.0
+    time_scale: 2.0
+    tolerance_m: 0.004
+    orientation_tolerance_rad: 0.035
+    timeout_s: 30
+    measured_pose_feedback: true
+    contacts:
+    - - toolbox__lid
+      - - held_object
+    - - toolbox__box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+  - skill: move_object
+    object_id: toolbox__long_prop
+    position_m:
+    - -0.3234
+    - 0.285
+    - 1.2
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0.0
+    - 0.0
+    - 0.7071067811865476
+    contacts:
+    - - toolbox__lid
+      - - held_object
+    - - toolbox__box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    timeout_s: 90
+    tolerance_m: 0.003
+    time_scale: 3.0
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.2
+  - skill: move_object
+    object_id: toolbox__long_prop
+    position_m:
+    - -0.3234
+    - 0.285
+    - 0.9845
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0.0
+    - 0.0
+    - 0.7071067811865476
+    contacts:
+    - - toolbox__lid
+      - - held_object
+    - - toolbox__box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    timeout_s: 90
+    tolerance_m: 0.003
+    time_scale: 3.0
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.2
+    linear_axis: z
+  - skill: move_object
+    object_id: toolbox__long_prop
+    position_m:
+    - -0.34037168082996083
+    - 0.285
+    - 0.9836507080972644
+    orientation_wxyz:
+    - 0.7062230818371108
+    - -0.03534060950936697
+    - -0.03534060950936697
+    - 0.7062230818371108
+    contacts:
+    - - toolbox__lid
+      - - held_object
+    - - toolbox__box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    timeout_s: 90
+    tolerance_m: 0.003
+    time_scale: 3.0
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.2
+  - skill: move_object
+    object_id: toolbox__long_prop
+    position_m:
+    - -0.35717378623516044
+    - 0.285
+    - 0.9811113182330111
+    orientation_wxyz:
+    - 0.7035741925769524
+    - -0.07059288589999416
+    - -0.07059288589999416
+    - 0.7035741925769524
+    contacts:
+    - - toolbox__lid
+      - - held_object
+    - - toolbox__box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    timeout_s: 90
+    tolerance_m: 0.003
+    time_scale: 3.0
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.2
+  - skill: move_object
+    object_id: toolbox__long_prop
+    position_m:
+    - -0.3736384351324277
+    - 0.285
+    - 0.976907203151353
+    orientation_wxyz:
+    - 0.6991667342497078
+    - -0.10566871683993563
+    - -0.10566871683993563
+    - 0.6991667342497078
+    contacts:
+    - - toolbox__lid
+      - - held_object
+    - - toolbox__box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    timeout_s: 90
+    tolerance_m: 0.003
+    time_scale: 3.0
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.2
+  - skill: move_object
+    object_id: toolbox__long_prop
+    position_m:
+    - -0.3896011181924706
+    - 0.285
+    - 0.9710803689804905
+    orientation_wxyz:
+    - 0.6930117232058354
+    - -0.1404804310189812
+    - -0.1404804310189812
+    - 0.6930117232058354
+    contacts:
+    - - toolbox__lid
+      - - held_object
+    - - toolbox__box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    timeout_s: 90
+    tolerance_m: 0.003
+    time_scale: 3.0
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.2
+  - skill: place
+    object_id: toolbox__long_prop
+    target_id: toolbox__box
+    target_query: toolbox__prop_site
+    contacts:
+    - - toolbox__lid
+      - - held_object
+    - - toolbox__box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    settings:
+      align_held_object: true
+      held_offset_follows_rotation: true
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      release_duration_s: 0.5
+      placement_settle_s: 0.25
+      require_precise_placement: true
+      transport_height_m: 1.015
+      placement_root_height_m: 0.1585803689804905
+      retreat_height_m: 1.25
+      placement_tolerance_m: 0.004
+      descent_linear_axis: z
+      gripper_yaw_rad: 0
+      keep_object_upright: false
+      placement_contact_tolerance_m: 0.006
+      release_on_support: true
+      release_retract_m: 0.06
+      placement_support_id: toolbox__lid
+      hold_grasp_orientation: true
+      retreat_keep_orientation: true
+      placement_contact_overshoot_m: 0.003
+      retreat_offset_xy_m:
+      - 0.1
+      - -0.07
+      held_orientation_path_tolerance_rad: 0.2
+      held_time_scale: 2
+      stop_on_support: true
+      withdraw_on_support: true
+      gripper_closing_effort_n: 20
+    release_when:
+      all:
+      - field: entities.toolbox__long_prop.support_contact_n.toolbox__box
+        min: 0.1
+      - field: entities.toolbox__long_prop.support_contact_n.toolbox__lid
+        min: 0.03
+    until:
+      name: toolbox__lid_propped
+      dwell_s: 2
+    timeout_s: 90
+  - skill: grasp
+    object_id: fixture
+    settings:
+      align_held_object: true
+      keep_object_upright: false
+      transport_height_m: 1.2
+      retreat_height_m: 1.3
+      lifted_height_m: 1.04
+      approach_clearance_m: 0.2
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      close_duration_s: 0.35
+      release_duration_s: 0.3
+      follow_object_yaw: false
+      lift_after_grasp: true
+      gripper_yaw_rad: 1.5533430342749532
+      pre_grasp_waypoints_m:
+      - - -0.245
+        - 0.37
+        - 1.31
+      approach_tolerance_m: 0.004
+      grasp_tolerance_m: 0.002
+      grasp_position_bias_limit_m: 0.004
+      descent_linear_axis: z
+      grasp_clearance_m: 0.006
+      hold_grasp_orientation: true
+      lift_linear_axis: z
+      grasp_stable_dwell_s: 0.4
+      grasp_stability_requires_upright: false
+      lift_contact_completion: true
+    timeout_s: 60
+    before_lift:
+      name: toolbox__lid_propped
+    contacts:
+    - - toolbox__box
+      - - held_object
+  - skill: move_object
+    object_id: fixture
+    tolerance_m: 0.008
+    timeout_s: 60
+    target_query: oxygen_lamp_high
+    measured_pose_feedback: true
+  - skill: move_object
+    object_id: fixture
+    tolerance_m: 0.014
+    timeout_s: 60
+    orientation_wxyz:
+    - 0.9228938776679649
+    - -0.038296473989587604
+    - 0.06499132316261495
+    - 0.3775929005642514
+    target_query: oxygen_lamp_high
+    orientation_path_tolerance_rad: 0.6
+    time_scale: 2
+    measured_pose_feedback: true
+    object_pose_recovery: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    orientation_tolerance_rad: 0.14
+    trajectory_completion_dwell_s: 0.25
+  - skill: move_object
+    object_id: fixture
+    tolerance_m: 0.014
+    timeout_s: 60
+    orientation_wxyz:
+    - 0.8576887994945579
+    - -0.07673673805817194
+    - 0.1306851435552322
+    - 0.4913275786150455
+    target_query: oxygen_lamp_high
+    orientation_path_tolerance_rad: 0.6
+    time_scale: 2
+    measured_pose_feedback: true
+    object_pose_recovery: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    orientation_tolerance_rad: 0.14
+    trajectory_completion_dwell_s: 0.25
+  - skill: move_object
+    object_id: fixture
+    tolerance_m: 0.014
+    timeout_s: 60
+    orientation_wxyz:
+    - 0.8660254037844387
+    - 0
+    - 0
+    - 0.49999999999999994
+    target_query: oxygen_lamp_high
+    orientation_path_tolerance_rad: 0.6
+    time_scale: 2
+    measured_pose_feedback: true
+    object_pose_recovery: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    orientation_tolerance_rad: 0.14
+    trajectory_completion_dwell_s: 0.25
+  - skill: move_object
+    object_id: fixture
+    tolerance_m: 0.014
+    timeout_s: 60
+    orientation_wxyz:
+    - 0.9659258262890683
+    - 0
+    - 0
+    - 0.25881904510252074
+    target_query: oxygen_lamp_high
+    orientation_path_tolerance_rad: 0.6
+    time_scale: 2
+    measured_pose_feedback: true
+    object_pose_recovery: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    orientation_tolerance_rad: 0.14
+    trajectory_completion_dwell_s: 0.25
+  - skill: move_object
+    object_id: fixture
+    tolerance_m: 0.014
+    timeout_s: 60
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    target_query: oxygen_lamp_high
+    orientation_path_tolerance_rad: 0.6
+    time_scale: 2
+    measured_pose_feedback: true
+    object_pose_recovery: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    orientation_tolerance_rad: 0.14
+    trajectory_completion_dwell_s: 0.25
+  - skill: move_object
+    object_id: fixture
+    tolerance_m: 0.005
+    timeout_s: 60
+    orientation_wxyz: &id002
+    - 1
+    - 0
+    - 0
+    - 0
+    target_query: oxygen_lamp_preheat
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.12
+    time_scale: 2
+    object_pose_recovery: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    trajectory_completion_dwell_s: 0.25
+  - skill: move_object
+    object_id: fixture
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz: *id002
+    target_query: oxygen_lamp_heat
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.42
+    time_scale: 2
+    object_pose_recovery: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    trajectory_completion_dwell_s: 0.25
+  - skill: wait
+    condition:
+      name: chemistry__iron_hot
+      temperature_k: 1025
+    timeout_s: 120
+  - skill: move_object
+    object_id: fixture
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    target_query: oxygen_lamp_high
+    measured_pose_feedback: true
+    object_pose_recovery: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    orientation_path_tolerance_rad: 0.42
+    time_scale: 2
+    trajectory_completion_dwell_s: 0.25
+  - skill: place
+    object_id: fixture
+    target_id: chemistry__stand
+    settings:
+      align_held_object: true
+      keep_object_upright: true
+      transport_height_m: 1.3
+      retreat_height_m: 1.3
+      lifted_height_m: 1.15
+      approach_clearance_m: 0.12
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      close_duration_s: 0.35
+      release_duration_s: 0.3
+      descent_linear_axis: z
+      lift_linear_axis: z
+      placement_root_height_m: 0.001
+      placement_clearance_m: 0.001
+      placement_tolerance_m: 0.012
+      release_retract_m: 0.04
+    timeout_s: 60
+    until:
+      name: chemistry__iron_supported
+      object_id: fixture
+      target_id: chemistry__stand
+      dwell_s: 0.3
+  - skill: grasp
+    object_id: chemistry__lid
+    support_id: chemistry__jar
+    settings:
+      align_held_object: true
+      keep_object_upright: true
+      transport_height_m: 1.3
+      retreat_height_m: 1.3
+      lifted_height_m: 1.15
+      approach_clearance_m: 0.12
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      close_duration_s: 0.35
+      release_duration_s: 0.3
+      descent_linear_axis: z
+      lift_linear_axis: z
+    timeout_s: 60
+  - skill: move
+    object_id: chemistry__lid
+    target_query: cap_release_high
+    keep_orientation: true
+    grip: -1
+    time_scale: 2
+    tolerance_m: 0.004
+    contacts: &id003
+    - - chemistry__lid_pad
+      - - held_object
+    timeout_s: 35
+  - skill: move
+    object_id: chemistry__lid
+    target_query: cap_release_low
+    keep_orientation: true
+    grip: -1
+    time_scale: 2
+    tolerance_m: 0.004
+    contacts: *id003
+    timeout_s: 35
+  - skill: place
+    object_id: chemistry__lid
+    target_id: chemistry__lid_pad
+    settings:
+      align_held_object: true
+      keep_object_upright: false
+      transport_height_m: 1.16
+      retreat_height_m: 1.16
+      lifted_height_m: 1.15
+      approach_clearance_m: 0.12
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      close_duration_s: 0.35
+      release_duration_s: 0.3
+      descent_linear_axis: z
+      lift_linear_axis: z
+      placement_root_height_m: 0.001
+      placement_clearance_m: 0
+      placement_tolerance_m: 0.012
+      release_retract_m: 0.04
+      hold_grasp_orientation: true
+      hold_release_pose: true
+      retreat_keep_orientation: true
+    timeout_s: 60
+    until:
+      name: chemistry__iron_supported
+      object_id: chemistry__lid
+      target_id: chemistry__lid_pad
+      dwell_s: 0.3
+    target_query: cap_release_place
+    release_when:
+      name: cap_release_ready
+  - skill: grasp
+    object_id: fixture
+    support_id: chemistry__stand
+    settings:
+      align_held_object: true
+      keep_object_upright: true
+      transport_height_m: 1.3
+      retreat_height_m: 1.3
+      lifted_height_m: 1.15
+      approach_clearance_m: 0.12
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      close_duration_s: 0.35
+      release_duration_s: 0.3
+      descent_linear_axis: z
+      lift_linear_axis: z
+      follow_object_yaw: true
+      grasp_clearance_m: 0.003
+    timeout_s: 60
+  - skill: move_object
+    object_id: fixture
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    target_query: oxygen_jar_high
+    measured_pose_feedback: true
+  - skill: move_object
+    object_id: fixture
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0.7071067811865476
+    - 0
+    target_query: oxygen_jar_high
+    measured_pose_feedback: true
+  - skill: move_object
+    object_id: fixture
+    tolerance_m: 0.003
+    timeout_s: 60
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0.7071067811865476
+    - 0
+    linear_axis: z
+    target_query: oxygen_jar_insert
+    measured_pose_feedback: true
+  - skill: wait
+    condition:
+      name: chemistry__iron_success
+    timeout_s: 90
+  - skill: move_object
+    object_id: fixture
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0.7071067811865476
+    - 0
+    target_query: oxygen_jar_high
+    linear_axis: z
+    measured_pose_feedback: true
+  - skill: move_object
+    object_id: fixture
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    target_query: oxygen_jar_high
+    measured_pose_feedback: true
+  - skill: place
+    object_id: fixture
+    target_id: chemistry__stand
+    settings:
+      align_held_object: true
+      keep_object_upright: true
+      transport_height_m: 1.3
+      retreat_height_m: 1.3
+      lifted_height_m: 1.15
+      approach_clearance_m: 0.12
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      close_duration_s: 0.35
+      release_duration_s: 0.3
+      descent_linear_axis: z
+      lift_linear_axis: z
+      placement_root_height_m: 0.001
+      placement_clearance_m: 0.001
+      placement_tolerance_m: 0.012
+      release_retract_m: 0.04
+    timeout_s: 60
+    until:
+      name: chemistry__iron_supported
+      object_id: fixture
+      target_id: chemistry__stand
+      dwell_s: 0.3
+  - skill: grasp
+    object_id: toolbox__long_prop
+    contacts:
+    - - toolbox__lid
+      - - held_object
+    - - toolbox__box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    settings:
+      pre_grasp_width_m: 0.06
+      lift_after_grasp: false
+      grasp_orientation_wxyz:
+      - -0.5525280403049175
+      - 0.0
+      - 0.8334943099246733
+      - 0.0
+      pre_grasp_waypoints_m:
+      - - -0.065
+        - 0.285
+        - 1.12
+      grasp_clearance_m: 0
+      grasp_tolerance_m: 0.003
+      grasp_stable_dwell_s: 0.2
+      grasp_tool_offset_m:
+      - 0.1
+      - 0
+      - -0.035
+      approach_clearance_m: 0.035
+      grasp_stability_requires_upright: false
+    timeout_s: 90
+  - skill: wait
+    condition:
+      all:
+      - field: entities.toolbox__long_prop.contact_force_n.left_finger_n
+        min: 10
+        dwell_s: 0.25
+      - field: entities.toolbox__long_prop.contact_force_n.right_finger_n
+        min: 10
+        dwell_s: 0.25
+    timeout_s: 5
+  - skill: move_object
+    object_id: toolbox__long_prop
+    position_m:
+    - -0.2434
+    - 0.285
+    - 0.99
+    contacts:
+    - - toolbox__lid
+      - - held_object
+    - - toolbox__box
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    timeout_s: 90
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    time_scale: 2.0
+    measured_pose_feedback: true
+  - skill: place
+    object_id: toolbox__long_prop
+    target_id: table_support
+    settings:
+      align_held_object: true
+      held_offset_follows_rotation: true
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      release_duration_s: 0.5
+      transport_height_m: 1.15
+      retreat_height_m: 1.15
+      placement_root_height_m: 0.014
+      descent_linear_axis: z
+      gripper_yaw_rad: 0
+      keep_object_upright: false
+      placement_tolerance_m: 0.006
+      placement_contact_tolerance_m: 0.006
+      release_on_support: false
+      release_retract_m: 0.06
+      hold_grasp_orientation: true
+      retreat_keep_orientation: true
+      placement_contact_overshoot_m: 0.001
+      placement_yaw_rad: 0
+      transfer_alignment_tolerance_m: 0.006
+      support_tilt_tolerance_rad: 0.02
+      require_precise_placement: true
+      placement_orientation_tolerance_rad: 0.02
+      placement_clearance_m: 0.03
+      stop_on_support: false
+    until:
+      name: toolbox__prop_recovered
+    timeout_s: 90
+    contacts:
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+    target_query: rod_recovery_place
+  - skill: turn_handle
+    target_id: toolbox__lid
+    angle_rad: 0
+    settings:
+      approach_height_m: 1.15
+      retreat_height_m: 1.26
+      grasp_height_offset_m: 0
+      grasp_orientation_wxyz:
+      - 0
+      - 0.7071067811865476
+      - 0.7071067811865476
+      - 0
+      grasp_offset_xy_m: *id004
+      retreat_xy_m: *id005
+      gripper_open_width_m: 0.028
+      grasp_frame: hinge
+      track_hinge_during_grip: true
+      grasp_local_offset_m:
+      - 0
+      - 0
+      - -0.04
+      approach_offset_m:
+      - 0
+      - 0
+      - 0.12
+      angular_step_rad: 0.04
+      confirm_turn_step_contact: true
+      close_duration_s: 0.6
+    timeout_s: 90
+  - skill: wait
+    condition:
+      all:
+      - field: entities.toolbox__lid.angle_rad
+        min: -0.04
+        max: 0.04
+      - field: entities.toolbox__lid.angular_velocity_rad_s
+        min: -0.03
+        max: 0.03
+    timeout_s: 180

@@ -1,0 +1,16 @@
+# Task 34
+description: >
+  The workspace contains an iron-wire assembly in a drawer, an alcohol lamp, and a
+  covered oxygen jar. The robot's objective is to retrieve the coil, heat it with the
+  lamp, then promptly open the oxygen jar and place the coil inside to react.
+instructions:
+  - Retrieve the coil, heat it with the lamp, then open the oxygen jar and place it inside to react.
+  - Remove the coil from the drawer, heat it with the lamp, then uncover the oxygen jar and drop it in to react.
+  - Take out the coil, heat it with the lamp, then open the oxygen jar and transfer it into the jar to react.
+  - Get the coil from the drawer, heat it with the lamp, then uncover the oxygen jar and place it in the jar to react.
+  - Take the coil out of the drawer, heat it with the lamp, then uncover the oxygen jar and transfer the coil into the jar to react.
+  - Retrieve the coil, heat it with the lamp, then promptly uncover the oxygen jar and move it into the jar to react.
+  - Remove the coil, heat it with the lamp, then open the oxygen jar and put the coil into the jar to react.
+  - Remove the coil from the drawer, heat it with the lamp, then uncover the oxygen jar and move it into the jar to react.
+  - Take out the coil, heat it with the lamp, then open the oxygen jar and drop it into the jar to react.
+  - Retrieve the coil from the drawer, heat it with the lamp, then open the oxygen jar and finally place it into the jar to react.

@@ -1,0 +1,15 @@
+description: >
+  The workspace contains four face-down number tiles and three trays arranged in a row.
+  The robot's objective is to reveal all four tiles, select three, and place one in each tray to form the largest three-digit number from left to right.
+
+instructions:
+  - Reveal all four number tiles, choose three, and place one in each tray to form the largest three-digit number from left to right.
+  - Turn over all four digit tiles, select three, and put one in each tray to build the greatest three-digit number from left to right.
+  - Flip over all four number tiles, pick three, and set one in each tray to make the highest three-digit number from left to right.
+  - Expose all four digit tiles, choose three, and place one in each tray to display the largest three-digit number from left to right.
+  - Turn over all four number tiles, select three, and position one in each tray to form the greatest three-digit number from left to right.
+  - Flip over all four digit tiles, choose three, and set one in each tray to build the highest three-digit number from left to right.
+  - Turn over all four digit tiles, pick out three, and put one in each tray to display the largest three-digit number from left to right.
+  - Reveal all four number tiles, select three, and place one in each tray to make the greatest three-digit number from left to right.
+  - Flip over all four number tiles, choose three, and put one in each tray to form the highest three-digit number from left to right.
+  - Uncover all four digit tiles, pick three, and position one in each tray to build the largest three-digit number from left to right.

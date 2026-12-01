@@ -1,0 +1,266 @@
+{
+  "schema": "rbench.electrorecovery.integration-validation.v1",
+  "task_id": "R-ELECTRORECOVERY-01",
+  "public_number": 82,
+  "base_commit": "931dd732f604bb0160737a75dcc45cf85c8dc5ad",
+  "task_scope": "Panda physically opens/releases a passive knife switch to interrupt modeled Cu/Ni deposition.",
+  "native": {
+    "outcome": "success",
+    "valid": true,
+    "task_result": {
+      "status": "success",
+      "reason": "recovered_and_released_open",
+      "metrics": {
+        "cu_g": 0.011603343185663336,
+        "ni_g": 0.0001178925957895735,
+        "ni_mass_fraction": 0.010058034663556616,
+        "stable_open_s": 2.0000000000095497,
+        "circuit_off_s": 14.068000000067173,
+        "max_crossing_time_uncertainty_s": 0.002
+      }
+    },
+    "physics_steps": 185593,
+    "sim_time_s": 371.18600000000004,
+    "wall_time_s": 508.03899276070297,
+    "seed": 0,
+    "mode": "offline",
+    "expert_mode": "privileged_offline",
+    "freeze_during_planning": true,
+    "ranking_eligible": false
+  },
+  "native_configuration": {
+    "physics_hz": 500,
+    "control_hz": 20,
+    "camera_hz": 2,
+    "camera_size": [
+      1600,
+      1000
+    ],
+    "preset": "design_05",
+    "cell_version": 2,
+    "other_asset_version": 1,
+    "max_sim_time_s": 420
+  },
+  "actual_cutoff_sim_time_s": 357.1180000009771,
+  "final_switch": {
+    "angle_rad": 1.3571061194402672,
+    "angular_velocity_rad_s": -0.00674913224225412,
+    "contact_force_n": {
+      "left_finger_n": 0.0,
+      "right_finger_n": 0.0,
+      "net_contact_n": 0.0
+    }
+  },
+  "final_process": {
+    "time_s": 371.18600000104425,
+    "enabled": false,
+    "current_a": 0.0,
+    "cu_g": 0.011603343185663336,
+    "ni_g": 0.0001178925957895735,
+    "deposit_g": 0.01172123578145291,
+    "ni_mass_fraction": 0.010058034663556616,
+    "surface_ni_mass_fraction": 0.5477526051026869,
+    "cu_local_mol": 1.7591318381651082e-06,
+    "cu_bulk_mol": 0.03181564332959976,
+    "ni_solution_mol": 1.1999979913823922,
+    "h2_mol": 4.5720640415369374e-07,
+    "charge_c": 35.71179999994345,
+    "physical_thickness_um": 0.1542329843879382,
+    "diagnostics": {
+      "equivalent_potential_v": null,
+      "cu_current_a": 0.0,
+      "ni_current_a": 0.0,
+      "h2_current_a": 0.0,
+      "current_balance_a": 0.0,
+      "cu_balance_mol": 3.1086244689504383e-15,
+      "ni_balance_mol": -1.554312234475219e-14,
+      "charge_balance_c": 5.653788548443117e-11
+    },
+    "circuit_closed": false,
+    "off_since_s": 357.1180000009771,
+    "stable_since_s": 369.1860000010347,
+    "switch_events": [
+      {
+        "sample_time_s": 357.1180000009771,
+        "angle_rad": 0.2001970846775674,
+        "closed": false,
+        "crossing_time_uncertainty_s": 0.002
+      }
+    ],
+    "max_crossing_time_uncertainty_s": 0.002,
+    "hinge_friction": {
+      "gravity_torque_nm": -0.020802413815017386,
+      "friction_torque_nm": 0.02449935085061385,
+      "angular_velocity_rad_s": -0.006721703701084483,
+      "power_w": -0.0001646773772867384,
+      "positive_work_j": 1.7848356246399303e-08,
+      "static_speed_epsilon_rad_s": 0.0001,
+      "limit_nm": 0.12,
+      "physics_dt_s": 0.002
+    }
+  },
+  "assets": {
+    "families": 4,
+    "designs_per_family": 5,
+    "textures_per_family": 5,
+    "colors_per_family": 5,
+    "current_family_combinations": 500,
+    "retained_historical_cell_versions": 125,
+    "fixed_lead_accessories": 1,
+    "registered_versions": 626,
+    "existing_registry_records_preserved": 12543,
+    "existing_manufactured_records_preserved": 12361,
+    "existing_families_preserved": 50,
+    "production_usd_and_parameter_files_identical_to_source": 1252,
+    "authoring_usd_and_parameter_files_identical_to_source": 10,
+    "source_reference_license_paths_corrected": 5,
+    "fixed_leads_metadata_contract_completed": true
+  },
+  "tests": {
+    "model_and_task": {
+      "passed": 43
+    },
+    "entry_runtime_motion": {
+      "passed": 256,
+      "skipped": 2
+    },
+    "asset_scope": {
+      "passed": 22
+    },
+    "index_package_historical_registry": {
+      "passed": 19
+    },
+    "camera_instruction_inventory": {
+      "passed": 3
+    },
+    "counting": "Some checks overlap; these counts are not summed. No full-repository suite pass is claimed.",
+    "ruff": "15 changed/new Python files pass lint and format checks."
+  },
+  "source_native_coverage": {
+    "full_geometry_pairings": 5,
+    "open_reclose_reopen_probes": 5,
+    "cell_v2_full_runs": 1,
+    "coverage_note": "Source evidence and unchanged physical inputs are distinct from the single new standard-runner integration run. Not all cross-family Cartesian products were run."
+  },
+  "video": {
+    "status": "passed",
+    "original": {
+      "fully_decoded": true,
+      "frames": 743,
+      "fps": 2.0,
+      "size": [
+        1600,
+        1000
+      ],
+      "sha256": "b4f21ee2dad67bf2642f7c4010365a69a19dbd5b36854a5f8cb0e7ff00572f1d"
+    },
+    "preview": {
+      "fully_decoded": true,
+      "frames": 743,
+      "fps": 10.0,
+      "size": [
+        1280,
+        800
+      ],
+      "playback_speed": 5,
+      "scope": "Entire source timeline, scaled to 1280 pixels; 5x playback, constant-rate encoding. No process-truth overlays added.",
+      "sha256": "3d5ad92902a3f44981916577aac61bbbf95b557b1302de53fbd3ab827a21e534"
+    },
+    "source_cycle": {
+      "fully_decoded": true,
+      "frames": 782,
+      "fps": 10.0,
+      "sha256": "29616217df6ee7ef22e78b6535b69e3f4fc2ac6bdbd0f624e8226ce3261e1ba5"
+    },
+    "keyframes": [
+      {
+        "frame": 0,
+        "sim_time_s": 0.5,
+        "image": "native-frame-0000.png"
+      },
+      {
+        "frame": 29,
+        "sim_time_s": 15.0,
+        "image": "native-frame-0029.png"
+      },
+      {
+        "frame": 59,
+        "sim_time_s": 30.0,
+        "image": "native-frame-0059.png"
+      },
+      {
+        "frame": 99,
+        "sim_time_s": 50.0,
+        "image": "native-frame-0099.png"
+      },
+      {
+        "frame": 499,
+        "sim_time_s": 250.0,
+        "image": "native-frame-0499.png"
+      },
+      {
+        "frame": 679,
+        "sim_time_s": 340.0,
+        "image": "native-frame-0679.png"
+      },
+      {
+        "frame": 708,
+        "sim_time_s": 354.5,
+        "image": "native-frame-0708.png"
+      },
+      {
+        "frame": 711,
+        "sim_time_s": 356.0,
+        "image": "native-frame-0711.png"
+      },
+      {
+        "frame": 714,
+        "sim_time_s": 357.5,
+        "image": "native-frame-0714.png"
+      },
+      {
+        "frame": 729,
+        "sim_time_s": 365.0,
+        "image": "native-frame-0729.png"
+      },
+      {
+        "frame": 742,
+        "sim_time_s": 371.18600000000004,
+        "image": "native-frame-0742.png"
+      }
+    ]
+  },
+  "model_format_only_after_native": {
+    "before_sha256": "6c9ad333c69c1de9f5e366b0cff2f8ff4e7033b0cb51de7222137faa8ca548a3",
+    "after_sha256": "2461a8c7ef9eaf7db9f6bd3fd4d38d7c8c988451d52c9120e0156d0330913ee7",
+    "ast_exactly_equal": true,
+    "scope": "Formatting after native run only; executable AST exactly unchanged."
+  },
+  "evidence": {
+    "preview": "electrorecovery-preview.mp4",
+    "preview_speed": 5,
+    "designs": "electrorecovery-assets.jpg",
+    "collision_views": "electrorecovery-collisions.jpg",
+    "source_collision_cycle": "electrorecovery-collision-cycle.mp4"
+  },
+  "limits": [
+    "Reduced effective electrochemical model, not a validated plating recipe.",
+    "Growth and silver patches are illustrative surface signals; scoring uses cumulative model mass.",
+    "Fixed maximum 42 mm rod collision envelope; no growth of the collider.",
+    "Fixed noncollision leads; static mounted electrodes; decorative PSU knobs.",
+    "No fluid, free-body support, cable flexibility or electrode extraction claim.",
+    "Offline privileged planning freezes physics; no inference-latency, realtime-ranking or VLA result.",
+    "Static and moving collision projections alone do not establish contact forces."
+  ],
+  "human_review": "The user explicitly requested incorporation into PR61. Detailed review checkbox states were not automatically marked as approved.",
+  "independent_final_review": {
+    "status": "passed",
+    "unresolved_blockers": [],
+    "recorded_states_audited": 7424,
+    "bilateral_contact_samples_above_0_1n": 256,
+    "off_circuit_samples_with_exactly_zero_cu_ni_h2_charge_growth": 282,
+    "final_finger_to_handle_distance_m": 0.18608130420826557,
+    "new_native_matches_source_final_task_result_exactly": true,
+    "visual_scope": "11 actual keyframes plus four source-resolution frames reviewed; normal grey/copper/silver progression and grip/open/release/retreat. Hand temporarily masks part of handle/current display in main view; unchanged source synchronized close-up provides contact detail."
+  }
+}

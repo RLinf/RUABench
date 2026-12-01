@@ -1,0 +1,464 @@
+task_id: W-U17
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/warehouse_letter_trays.yaml
+parameters:
+  required_dwell_s: 0.5
+  inspection_dwell_s: 0.25
+  lid_root_height_m: 0.052
+  lid_parking_position_m:
+  - -0.26
+  - 0.45
+  - 0.8
+  lid_overflow_position_m:
+  - -0.26
+  - -0.4
+  - 0.8
+  lid_stack_pitch_m: 0.055
+  lid_parking_positions_m:
+  - - -0.26
+    - 0.13
+    - 0.8
+  - - -0.26
+    - -0.312
+    - 0.8
+  - - -0.26
+    - 0.312
+    - 0.8
+  - - -0.26
+    - -0.505
+    - 0.8
+  - - -0.26
+    - 0.505
+    - 0.8
+  rule_kind: length
+  carrier_speed_m_s: 0.009
+  departure_y_m: 0.65
+  start_after_s: 0
+  layout:
+    object_x_m: -0.25
+    alternate_x_offset_m: 0.0
+    object_y_spacing_m: 0.14
+    object_z_m: 0.818
+    slot_x_m: 0.13
+    slot_first_y_m: -1.11
+    slot_spacing_y_m: 0.22
+    slot_z_m: 0.858
+    row_first_y_m: 0.08
+    row_spacing_y_m: -0.19
+    grid_x_m: 0.24
+    grid_y_m: -0.12
+    grid_spacing_m: 0.13
+  lid_pre_grasp_width_m: 0.05
+  lid_pickup_prediction_limit_s: 0.15
+asset_pool:
+  piece_160:
+    length_piece_160_v2:
+      status: configuration_validated
+      entities:
+        piece_160:
+          asset: ../../../../assets/models/objects/length_piece/variants/blue_160/v2/parameters.yaml
+          asset_choices:
+          - ../../../../assets/models/objects/length_piece/variants/blue_160/v2/parameters.yaml
+          - ../../../../assets/models/objects/length_piece/variants/orange_160/v2/parameters.yaml
+          - ../../../../assets/models/objects/length_piece/variants/green_160/v2/parameters.yaml
+          - ../../../../assets/models/objects/length_piece/variants/graphite_160/v2/parameters.yaml
+          parameters:
+            robot_contact: true
+            support_contacts:
+            - carrier0
+            - carrier1
+            - carrier2
+            - belt_support
+            - table_support
+  channel_160:
+    length_channel_carrier_160_v2:
+      status: configuration_validated
+      entities:
+        channel_160:
+          asset: ../../../../assets/models/containers/sorting_carrier/variants/length_160/v2/parameters.yaml
+          asset_choices:
+          - ../../../../assets/models/containers/sorting_carrier/variants/length_160/v2/parameters.yaml
+          - ../../../../assets/models/containers/sorting_carrier/variants/length_160_slate_blue/v2/parameters.yaml
+          - ../../../../assets/models/containers/sorting_carrier/variants/length_160_sage/v2/parameters.yaml
+          - ../../../../assets/models/containers/sorting_carrier/variants/length_160_warm_gray/v2/parameters.yaml
+          - ../../../../assets/models/containers/sorting_carrier/variants/length_160_terracotta/v1/parameters.yaml
+          parameters:
+            robot_contact: true
+            support_contacts:
+            - belt_support
+  piece_110:
+    length_piece_110_v2:
+      status: configuration_validated
+      entities:
+        piece_110:
+          asset: ../../../../assets/models/objects/length_piece/variants/blue_110/v2/parameters.yaml
+          asset_choices:
+          - ../../../../assets/models/objects/length_piece/variants/blue_110/v2/parameters.yaml
+          - ../../../../assets/models/objects/length_piece/variants/orange_110/v2/parameters.yaml
+          - ../../../../assets/models/objects/length_piece/variants/green_110/v2/parameters.yaml
+          - ../../../../assets/models/objects/length_piece/variants/graphite_110/v2/parameters.yaml
+          parameters:
+            robot_contact: true
+            support_contacts:
+            - carrier0
+            - carrier1
+            - carrier2
+            - belt_support
+            - table_support
+  channel_110:
+    length_channel_carrier_110_v2:
+      status: configuration_validated
+      entities:
+        channel_110:
+          asset: ../../../../assets/models/containers/sorting_carrier/variants/length_110/v2/parameters.yaml
+          asset_choices:
+          - ../../../../assets/models/containers/sorting_carrier/variants/length_110/v2/parameters.yaml
+          - ../../../../assets/models/containers/sorting_carrier/variants/length_110_slate_blue/v2/parameters.yaml
+          - ../../../../assets/models/containers/sorting_carrier/variants/length_110_sage/v2/parameters.yaml
+          - ../../../../assets/models/containers/sorting_carrier/variants/length_110_warm_gray/v2/parameters.yaml
+          - ../../../../assets/models/containers/sorting_carrier/variants/length_110_terracotta/v1/parameters.yaml
+          parameters:
+            robot_contact: true
+            support_contacts:
+            - belt_support
+  piece_65:
+    length_piece_65_v2:
+      status: configuration_validated
+      entities:
+        piece_65:
+          asset: ../../../../assets/models/objects/length_piece/variants/blue_65/v2/parameters.yaml
+          asset_choices:
+          - ../../../../assets/models/objects/length_piece/variants/blue_65/v2/parameters.yaml
+          - ../../../../assets/models/objects/length_piece/variants/orange_65/v2/parameters.yaml
+          - ../../../../assets/models/objects/length_piece/variants/green_65/v2/parameters.yaml
+          - ../../../../assets/models/objects/length_piece/variants/graphite_65/v2/parameters.yaml
+          parameters:
+            robot_contact: true
+            support_contacts:
+            - carrier0
+            - carrier1
+            - carrier2
+            - belt_support
+            - table_support
+  channel_65:
+    length_channel_carrier_65_v2:
+      status: configuration_validated
+      entities:
+        channel_65:
+          asset: ../../../../assets/models/containers/sorting_carrier/variants/length_65/v2/parameters.yaml
+          asset_choices:
+          - ../../../../assets/models/containers/sorting_carrier/variants/length_65/v2/parameters.yaml
+          - ../../../../assets/models/containers/sorting_carrier/variants/length_65_slate_blue/v2/parameters.yaml
+          - ../../../../assets/models/containers/sorting_carrier/variants/length_65_sage/v2/parameters.yaml
+          - ../../../../assets/models/containers/sorting_carrier/variants/length_65_warm_gray/v2/parameters.yaml
+          - ../../../../assets/models/containers/sorting_carrier/variants/length_65_terracotta/v1/parameters.yaml
+          parameters:
+            robot_contact: true
+            support_contacts:
+            - belt_support
+  lid_prototype:
+    oval_handle:
+      status: configuration_validated
+      entities:
+        lid_prototype:
+          asset: ../../../../assets/models/objects/box_lid/variants/oval_handle/v1/parameters.yaml
+          asset_choices:
+          - ../../../../assets/models/objects/box_lid/variants/oval_handle/v1/parameters.yaml
+          - ../../../../assets/models/objects/box_lid/variants/oval_handle_slate_blue/v1/parameters.yaml
+          - ../../../../assets/models/objects/box_lid/variants/oval_handle_sage/v1/parameters.yaml
+          - ../../../../assets/models/objects/box_lid/variants/oval_handle_warm_gray/v1/parameters.yaml
+          - ../../../../assets/models/objects/box_lid/variants/oval_handle_terracotta/v1/parameters.yaml
+      parameters:
+        lid_pre_grasp_width_m: 0.03
+        lid_pickup_prediction_limit_s: 0.25
+    fin_handle:
+      status: configuration_validated
+      entities:
+        lid_prototype:
+          asset: ../../../../assets/models/objects/box_lid/variants/fin_handle/v1/parameters.yaml
+          asset_choices:
+          - ../../../../assets/models/objects/box_lid/variants/fin_handle/v1/parameters.yaml
+          - ../../../../assets/models/objects/box_lid/variants/fin_handle_slate_blue/v1/parameters.yaml
+          - ../../../../assets/models/objects/box_lid/variants/fin_handle_sage/v1/parameters.yaml
+          - ../../../../assets/models/objects/box_lid/variants/fin_handle_warm_gray/v1/parameters.yaml
+          - ../../../../assets/models/objects/box_lid/variants/fin_handle_terracotta/v1/parameters.yaml
+      parameters:
+        lid_pre_grasp_width_m: 0.05
+        lid_pickup_prediction_limit_s: 0.15
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    reuse_prim: true
+    contact_target: true
+    half_size:
+    - 0.4
+    - 0.6
+    - 0.025
+    support_height_m: 0.025
+- entity_id: belt_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0.13
+  - 0
+  - 0.83
+  prim_path: /World/Workcell/conveyor/root/transport_surface
+  parameters:
+    reuse_prim: true
+    contact_target: true
+    half_size:
+    - 0.14
+    - 2.05
+    - 0.02
+    support_height_m: 0.02
+- entity_id: piece_160
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0
+- entity_id: channel_160
+  role: movable_container
+  position:
+  - 0
+  - 0
+  - 0
+- entity_id: piece_110
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0
+- entity_id: channel_110
+  role: movable_container
+  position:
+  - 0
+  - 0
+  - 0
+- entity_id: piece_65
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0
+- entity_id: channel_65
+  role: movable_container
+  position:
+  - 0
+  - 0
+  - 0
+- entity_id: lid_prototype
+  role: movable
+  asset: ../../../../assets/models/objects/box_lid/variants/oval_handle/v1/parameters.yaml
+  position:
+  - 0
+  - 0
+  - 0
+  parameters: {}
+- entity_id: empty_prototype
+  role: movable_container
+  asset: ../../../../assets/models/containers/sorting_carrier/variants/empty/v1/parameters.yaml
+  position:
+  - 0
+  - 0
+  - 0
+  parameters:
+    robot_contact: true
+    support_contacts:
+    - belt_support
+  asset_choices:
+  - ../../../../assets/models/containers/sorting_carrier/variants/empty/v1/parameters.yaml
+  - ../../../../assets/models/containers/sorting_carrier/variants/empty_slate_blue/v1/parameters.yaml
+  - ../../../../assets/models/containers/sorting_carrier/variants/empty_sage/v1/parameters.yaml
+  - ../../../../assets/models/containers/sorting_carrier/variants/empty_warm_gray/v1/parameters.yaml
+  - ../../../../assets/models/containers/sorting_carrier/variants/empty_terracotta/v1/parameters.yaml
+- entity_id: solid_prototype
+  role: movable_container
+  asset: ../../../../assets/models/containers/sorting_carrier/variants/solid/v1/parameters.yaml
+  position:
+  - 0
+  - 0
+  - 0
+  parameters:
+    robot_contact: true
+    support_contacts:
+    - belt_support
+  asset_choices:
+  - ../../../../assets/models/containers/sorting_carrier/variants/solid/v1/parameters.yaml
+  - ../../../../assets/models/containers/sorting_carrier/variants/solid_slate_blue/v1/parameters.yaml
+  - ../../../../assets/models/containers/sorting_carrier/variants/solid_sage/v1/parameters.yaml
+  - ../../../../assets/models/containers/sorting_carrier/variants/solid_warm_gray/v1/parameters.yaml
+  - ../../../../assets/models/containers/sorting_carrier/variants/solid_terracotta/v1/parameters.yaml
+layout:
+  pickup:
+    offset_m:
+      x:
+      - -0.03
+      - 0.03
+      y:
+      - -0.02
+      - 0.02
+  native:
+    randomization:
+      pickup_yaw_deg: 20
+      carrier_x_jitter_m: 0.01
+      carrier_y_jitter_m: 0.005
+      carrier_group_jitter_m: 0.02
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: false
+  reason: 保留任务原有干扰物；额外干扰区域尚未适配
+expert:
+  steps:
+  - repeat:
+      selector: inspect_boxes
+      steps:
+      - skill: wait
+        condition:
+          name: carrier_in_work_area
+          carrier_id: $carrier_id
+          min_y_m: -0.35
+        timeout_s: 100
+      - skill: grasp
+        object_id: $object_id
+        support_id: $carrier_id
+        settings:
+          align_held_object: true
+          held_offset_follows_rotation: true
+          keep_object_upright: true
+          pre_grasp_width_m: 0.05
+          release_width_m: 0.08
+          transport_height_m: 1.12
+          retreat_height_m: 1.12
+          lifted_height_m: 1.04
+          approach_clearance_m: 0.14
+          descent_linear_axis: z
+          grasp_clearance_m: 0.0
+          gripper_yaw_rad: 0.0
+          grasp_tolerance_m: 0.003
+          pickup_prediction_limit_s: 0.15
+          grasp_position_bias_limit_m: 0.005
+      - skill: place
+        object_id: $object_id
+        target_id: table_support
+        target_query: lid_parking
+        until:
+          name: lid_parked
+          object_id: $object_id
+        settings:
+          align_held_object: true
+          held_offset_follows_rotation: true
+          keep_object_upright: true
+          pre_grasp_width_m: 0.05
+          release_width_m: 0.08
+          transport_height_m: 1.12
+          retreat_height_m: 1.12
+          lifted_height_m: 1.04
+          approach_clearance_m: 0.14
+          descent_linear_axis: z
+          grasp_clearance_m: 0.0
+          placement_root_height_m: 0.0
+          placement_clearance_m: 0.045
+          placement_yaw_rad: 0.0
+          placement_support_ids:
+          - table_support
+          - lid0
+          - lid1
+          - lid2
+          - lid3
+          - lid4
+          gripper_yaw_rad: 0.0
+          grasp_tolerance_m: 0.003
+          pickup_prediction_limit_s: 0.15
+          grasp_position_bias_limit_m: 0.005
+      - skill: wait
+        condition:
+          name: box_revealed
+          carrier_id: $carrier_id
+      - repeat:
+          selector: revealed_rules
+          steps:
+          - skill: grasp
+            object_id: $object_id
+            support_id: table_support
+            settings:
+              align_held_object: true
+              held_offset_follows_rotation: true
+              keep_object_upright: true
+              pre_grasp_width_m: 0.08
+              release_width_m: 0.08
+              approach_clearance_m: 0.14
+              transport_height_m: 1.1
+              lifted_height_m: 0.96
+              retreat_height_m: 1.1
+              release_duration_s: 0.6
+              gripper_yaw_rad: 0.0
+              grasp_clearance_m: 0.02
+              follow_object_yaw: true
+              grasp_tolerance_m: 0.008
+              descent_linear_axis: z
+          - skill: place
+            object_id: $object_id
+            target_id: $target_id
+            settings:
+              align_held_object: true
+              held_offset_follows_rotation: true
+              keep_object_upright: true
+              pre_grasp_width_m: 0.08
+              release_width_m: 0.07
+              approach_clearance_m: 0.14
+              transport_height_m: 1.1
+              lifted_height_m: 0.96
+              retreat_height_m: 1.1
+              release_duration_s: 0.6
+              gripper_yaw_rad: 0.0
+              grasp_clearance_m: 0.02
+              grasp_tolerance_m: 0.008
+              descent_linear_axis: z
+              placement_tolerance_m: 0.005
+              placement_clearance_m: 0.001
+              placement_yaw_rad: 0.0
+              placement_root_height_m: 0.018
+              placement_prediction_limit_s: 1.3
+            until:
+              name: rule_seated
+              object_id: $object_id
+              j: $j
+            contacts:
+            - - $target_id
+              - - held_object
+            - - belt_support
+              - - held_object
+            - - fixture:conveyor
+              - - held_object
+            - - conveyor
+              - - held_object
+overrides:
+  scene:
+    kind: warehouse
+  runtime:
+    max_env_steps: 30000
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+  robot:
+    motion:
+      startup_timeout_s: 300
+      goal_timeout_s: 35
+      trajectory_iterations: 25
+      trajectory_time_scale: 1.5
+      settle_error_rad: 0.02
+      attachment_spheres: 2048
+
+variants:
+  random: {}

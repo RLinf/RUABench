@@ -1,0 +1,361 @@
+{
+  "scope": "Landing geometry/support/velocity subpredicate only. Ball rotation set to identity because collision is spherical; explicit released robot state supplied since fixtures have no robot. No loading, gate, anti-manipulation or whole-task success claim.",
+  "asset_revision": "d43960a776a48b266b98a3d58697270401374c98",
+  "cases": [
+    {
+      "case": "robodojo_baseball_rebound_center",
+      "final_local_position": [
+        0.0,
+        0.0,
+        0.02199996709823604
+      ],
+      "final_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_support_force": [
+        0.0,
+        0.0,
+        0.34334999322891235
+      ],
+      "landing_predicate": true,
+      "samples_passing_last_0_6_s": 120,
+      "total_last_samples": 120
+    },
+    {
+      "case": "robodojo_baseball_rebound_near_positive_x",
+      "final_local_position": [
+        0.07899999618530273,
+        0.0,
+        0.02199996709823604
+      ],
+      "final_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_support_force": [
+        0.0,
+        0.0,
+        0.34334999322891235
+      ],
+      "landing_predicate": true,
+      "samples_passing_last_0_6_s": 120,
+      "total_last_samples": 120
+    },
+    {
+      "case": "robodojo_baseball_rebound_near_y",
+      "final_local_position": [
+        0.0,
+        0.07900000363588333,
+        0.02199996709823604
+      ],
+      "final_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_support_force": [
+        0.0,
+        0.0,
+        0.34334999322891235
+      ],
+      "landing_predicate": true,
+      "samples_passing_last_0_6_s": 120,
+      "total_last_samples": 120
+    },
+    {
+      "case": "robodojo_baseball_rebound_negative_x_lip",
+      "final_local_position": [
+        -0.0820000171661377,
+        0.0,
+        0.02199996709823604
+      ],
+      "final_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_support_force": [
+        0.0,
+        0.0,
+        0.34334999322891235
+      ],
+      "landing_predicate": true,
+      "samples_passing_last_0_6_s": 120,
+      "total_last_samples": 120
+    },
+    {
+      "case": "robodojo_baseball_rebound_negative_x_outer",
+      "final_local_position": [
+        -0.10299992561340332,
+        0.0,
+        0.024000000953674272
+      ],
+      "final_velocity": [
+        0.0,
+        0.0,
+        -2.220446049250313e-16
+      ],
+      "final_support_force": [
+        0.0,
+        0.0,
+        0.34334999322891235
+      ],
+      "landing_predicate": false,
+      "samples_passing_last_0_6_s": 0,
+      "total_last_samples": 120
+    },
+    {
+      "case": "robodojo_baseball_rebound_corner",
+      "final_local_position": [
+        0.07800006866455078,
+        0.07799981534481049,
+        0.02199996709823604
+      ],
+      "final_velocity": [
+        -1.3416807632893324e-05,
+        -1.2767182852257974e-05,
+        9.240466170012951e-10
+      ],
+      "final_support_force": [
+        0.0,
+        0.0,
+        0.3425922393798828
+      ],
+      "landing_predicate": true,
+      "samples_passing_last_0_6_s": 120,
+      "total_last_samples": 120
+    },
+    {
+      "case": "robodojo_baseball_rebound_flyover",
+      "final_local_position": [
+        0.814389705657959,
+        0.06750507652759552,
+        0.02199996709823604
+      ],
+      "final_velocity": [
+        -0.01258391048759222,
+        0.03693613409996033,
+        0.0
+      ],
+      "final_support_force": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "landing_predicate": false,
+      "samples_passing_last_0_6_s": 0,
+      "total_last_samples": 120
+    },
+    {
+      "case": "robodojo_baseball_rebound_entry_roll",
+      "final_local_position": [
+        0.06470394134521484,
+        -0.07994135469198227,
+        0.02199996709823604
+      ],
+      "final_velocity": [
+        -0.003722905181348324,
+        0.0013918847544118762,
+        0.0
+      ],
+      "final_support_force": [
+        0.0,
+        0.0,
+        0.34334999322891235
+      ],
+      "landing_predicate": true,
+      "samples_passing_last_0_6_s": 120,
+      "total_last_samples": 120
+    },
+    {
+      "case": "robodojo_sphere_rebound_center",
+      "final_local_position": [
+        0.0,
+        0.0,
+        0.02199996709823604
+      ],
+      "final_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_support_force": [
+        0.0,
+        0.0,
+        0.34334999322891235
+      ],
+      "landing_predicate": true,
+      "samples_passing_last_0_6_s": 120,
+      "total_last_samples": 120
+    },
+    {
+      "case": "robodojo_sphere_rebound_near_positive_x",
+      "final_local_position": [
+        0.07899999618530273,
+        0.0,
+        0.02199996709823604
+      ],
+      "final_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_support_force": [
+        0.0,
+        0.0,
+        0.34334999322891235
+      ],
+      "landing_predicate": true,
+      "samples_passing_last_0_6_s": 120,
+      "total_last_samples": 120
+    },
+    {
+      "case": "robodojo_sphere_rebound_near_y",
+      "final_local_position": [
+        0.0,
+        0.07900000363588333,
+        0.02199996709823604
+      ],
+      "final_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_support_force": [
+        0.0,
+        0.0,
+        0.34334999322891235
+      ],
+      "landing_predicate": true,
+      "samples_passing_last_0_6_s": 120,
+      "total_last_samples": 120
+    },
+    {
+      "case": "robodojo_sphere_rebound_negative_x_lip",
+      "final_local_position": [
+        -0.0819997787475586,
+        0.0,
+        0.02199996709823604
+      ],
+      "final_velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_support_force": [
+        0.0,
+        0.0,
+        0.34334999322891235
+      ],
+      "landing_predicate": true,
+      "samples_passing_last_0_6_s": 120,
+      "total_last_samples": 120
+    },
+    {
+      "case": "robodojo_sphere_rebound_negative_x_outer",
+      "final_local_position": [
+        -0.10299968719482422,
+        0.0,
+        0.024000000953674272
+      ],
+      "final_velocity": [
+        0.0,
+        0.0,
+        -2.220446049250313e-16
+      ],
+      "final_support_force": [
+        0.0,
+        0.0,
+        0.34334999322891235
+      ],
+      "landing_predicate": false,
+      "samples_passing_last_0_6_s": 0,
+      "total_last_samples": 120
+    },
+    {
+      "case": "robodojo_sphere_rebound_corner",
+      "final_local_position": [
+        0.07800006866455078,
+        0.07799991220235825,
+        0.02199996709823604
+      ],
+      "final_velocity": [
+        2.5166432351397816e-06,
+        1.85281010089966e-07,
+        -1.0638814273988828e-09
+      ],
+      "final_support_force": [
+        0.0,
+        0.0,
+        0.3431408405303955
+      ],
+      "landing_predicate": true,
+      "samples_passing_last_0_6_s": 120,
+      "total_last_samples": 120
+    },
+    {
+      "case": "robodojo_sphere_rebound_flyover",
+      "final_local_position": [
+        0.7804346084594727,
+        -0.005534375086426735,
+        0.02199996709823604
+      ],
+      "final_velocity": [
+        -0.008496091701090336,
+        -0.003180518513545394,
+        0.0
+      ],
+      "final_support_force": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "landing_predicate": false,
+      "samples_passing_last_0_6_s": 0,
+      "total_last_samples": 120
+    },
+    {
+      "case": "robodojo_sphere_rebound_entry_roll",
+      "final_local_position": [
+        0.0663461685180664,
+        -0.02917168103158474,
+        0.02199996709823604
+      ],
+      "final_velocity": [
+        -0.008657139725983143,
+        -0.01689678058028221,
+        0.0
+      ],
+      "final_support_force": [
+        0.0,
+        0.0,
+        0.34334999322891235
+      ],
+      "landing_predicate": true,
+      "samples_passing_last_0_6_s": 120,
+      "total_last_samples": 120
+    }
+  ],
+  "physics": {
+    "device": "cpu",
+    "dt_s": 0.005,
+    "duration_s": 3,
+    "no_robot": true
+  },
+  "collector_bounds_xy_m": [
+    [
+      -0.101,
+      0.0978
+    ],
+    [
+      -0.0978,
+      0.0978
+    ]
+  ],
+  "contact_tolerance_m": 0.001,
+  "ball_radius_m": 0.018,
+  "collector_floor_height_m": 0.004
+}

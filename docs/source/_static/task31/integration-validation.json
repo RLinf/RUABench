@@ -1,0 +1,54 @@
+{
+  "schema": "task31.integration-validation.v1",
+  "integration_base_commit": "85b50405cf9444aa86002f5f437398d1ba826eec",
+  "approved_source_base_commit": "02a4ddfaeb36d07b065da5a81bcbbc3dc712b080",
+  "source_delivery_sha256": "852da25edff272a3e945937785eb0a3fdfa434fcae9ab11477ec36d61b3e6223",
+  "scope": "CPU/content integration checks; no new native simulation, realtime or VLA result. Appended to PR61; target-branch merge is outside this integration.",
+  "related_tests": {
+    "tests": 481,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "asset_index_package_tests": {
+    "tests": 25,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "post_format_focused_tests_passed": 122,
+  "test_counts_overlap": true,
+  "full_package_verification": {
+    "assets": 13944,
+    "unique_resources": 43769
+  },
+  "new_asset_versions": 175,
+  "previous_registry_entries_preserved": 13769,
+  "source_asset_files_sha_matched": 1077,
+  "source_configurations_identical": 18,
+  "resolved_configurations_equivalent": 18,
+  "representative_export_and_rebuilds": [
+    "d4_side dispenser v4",
+    "low_spout cup v4",
+    "oval_basin receiver v2"
+  ],
+  "shared_compatibility": "Original PR Handle/Hinge AST retained; source Press changes merged; other 12 Python ASTs equal source. Formatting changes preserve AST.",
+  "storage_migration": "Original source delivery and relative USD dependencies verified after relocation; old compatibility path resolves to persistent storage.",
+  "independent_reports": {
+    "asset-source-review.json": {
+      "sha256": "5917a5bc15b02195b439c062ca0413a865036a190c894df51dbee2bfc56bc358"
+    },
+    "integrated-assets-review.json": {
+      "sha256": "e10c92c9b7165820548e778301599e82211d2ac68b8f6e481d52075ac09807e8"
+    },
+    "code-source-review.json": {
+      "sha256": "8542a63c4f6b1f48b4dd29b65bb6d6516a0ec0220c9c93b8cd4744888eb42bdc"
+    },
+    "integrated-code-review.json": {
+      "sha256": "29220cfca442ddbdeab44d3e92c88ff926580227211c7d3c6da7e067371eb492"
+    },
+    "format-ast-equivalence.json": {
+      "sha256": "537a3383fc348edc624c98de4d271e1aa585b2e27cee5c618cf28f9f15e55e95"
+    }
+  }
+}

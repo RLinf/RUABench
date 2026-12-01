@@ -1,0 +1,852 @@
+task_id: R-IRON-OXYGEN-01
+defaults:
+  scene: ../../../../assets/scenes/rust_pickling/configs/scene-v3.yaml
+parameters:
+  # USD projections for the default assets, including visual and collision geometry.
+  # Y bands describe the left cabinet layout. The right layout negates the bands,
+  # turns the cabinet, and reverses its full-open sweep.
+  apparatus_layout:
+    cabinet:
+      entities: [lower, upper, fixture]
+      anchor: lower
+      x_m: [-0.22, -0.18]
+      y_m: [-0.50, -0.41]
+      bounds_xy_m: [[-0.3351, -0.6063], [-0.0649, -0.2184]]
+      sweep_xy_m: [0, 0.24]
+    reaction:
+      entities: [lamp, stand, lid_pad]
+      x_m: [-0.06, 0]
+      y_m: [0.35, 0.42]
+      bounds_xy_m: [[-0.3291, -0.0041], [0.2641, 0.4071]]
+      parts_xy_m:
+      - [[0.1359, -0.0041], [0.2641, 0.1041]]
+      - [[-0.1271, 0.1929], [0.1271, 0.4071]]
+      - [[-0.3291, 0.1209], [-0.1709, 0.2791]]
+    oxygen:
+      entities: [jar, lid]
+      x_m: [-0.27, -0.25]
+      y_m: [0.60, 0.66]
+      bounds_xy_m: [[-0.3441, 0.4059], [-0.1959, 0.5541]]
+  drawer_ids:
+  - lower
+  - upper
+  fixture_slots_m:
+  - - -0.2
+    - -0.385
+    - 0.86788
+  - - -0.2
+    - -0.385
+    - 1.07788
+  visual_hz: 10
+  required_dwell_s: 0.3
+  model:
+    jar_volume_l: 2.53
+  spark_density: dense
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    support_height_m: 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: lower
+  kind: slider
+  role: mechanism
+  position:
+  - -0.2
+  - -0.45
+  - 0.815
+  asset: ../../../../assets/models/containers/iron_oxygen_drawer/variants/raised_frame_block_smooth_satin_ivory/v1/parameters.yaml
+  parameters:
+    collider_contacts: false
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+  prim_path: /World/Task_lower
+- entity_id: upper
+  kind: slider
+  role: mechanism
+  position:
+  - -0.2
+  - -0.45
+  - 1.025
+  asset: ../../../../assets/models/containers/iron_oxygen_drawer/variants/raised_frame_block_smooth_satin_ivory/v1/parameters.yaml
+  parameters:
+    collider_contacts: false
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+  prim_path: /World/Task_upper
+- entity_id: lamp
+  role: static
+  position:
+  - 0.2
+  - 0.05
+  - 0.8
+  asset: ../../../../assets/models/containers/iron_oxygen_lamp/variants/baseline_plain_ivory/v2/parameters.yaml
+  prim_path: /World/Task_lamp
+- entity_id: stand
+  role: static
+  position:
+  - 0
+  - 0.3
+  - 0.8
+  asset: ../../../../assets/models/containers/iron_oxygen_stand/variants/twin_runner_feet_smooth_satin_ivory/v1/parameters.yaml
+  prim_path: /World/Task_stand
+  parameters:
+    placement_offset_m:
+    - -0.06
+    - 0
+- entity_id: jar
+  role: static
+  position:
+  - -0.27
+  - 0.48
+  - 0.8
+  asset: ../../../../assets/models/containers/iron_oxygen_jar/variants/baseline_plain_ivory/v2/parameters.yaml
+  prim_path: /World/Task_jar
+- entity_id: lid
+  role: movable
+  position:
+  - -0.27
+  - 0.48
+  - 1.04
+  asset: ../../../../assets/models/objects/iron_oxygen_lid/variants/baseline_plain_ivory/v2/parameters.yaml
+  prim_path: /World/Task_lid
+  parameters:
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    support_contacts:
+    - jar
+    - lid_pad
+    robot_contact: true
+- entity_id: lid_pad
+  role: static
+  position:
+  - -0.25
+  - 0.2
+  - 0.8
+  asset: ../../../../assets/models/containers/iron_oxygen_lid_pad/variants/rounded_square_smooth_satin_ivory/v1/parameters.yaml
+  prim_path: /World/Task_lid_pad
+- entity_id: fixture
+  role: movable
+  position:
+  - -0.2
+  - -0.385
+  - 0.86788
+  asset: ../../../../assets/models/objects/iron_oxygen_fixture/variants/chamfered_ends_smooth_satin_ivory/v2/parameters.yaml
+  prim_path: /World/Task_fixture
+  parameters:
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+    support_contacts:
+    - lower
+    - upper
+    - stand
+    - jar
+    robot_contact: true
+expert:
+  steps:
+  - repeat:
+      selector: find_iron_lower
+      steps:
+      - skill: set_gripper
+        width_m: 0.08
+        timeout_s: 5
+      - skill: move
+        goal: $prealign_hand_goal
+        timeout_s: 60
+      - skill: move
+        position_m: $insert_finger_position
+        keep_orientation: true
+        linear_axis: y
+        grip: 1
+        tolerance_m: 0.005
+        timeout_s: 60
+      - skill: handle
+        target_id: $drawer_id
+        operation: open
+        threshold_m: 0.23
+        settings:
+          gripper_yaw_rad: 0.0
+          grasp_height_offset_m: 0.001
+          approach_height_m: 0.9560799999999999
+          retreat_height_m: 1.29
+          linear_axis: null
+          descent_linear_axis: null
+          slide_step_m: 0.04
+          travel_margin_m: 0.01
+          grasp_orientation_wxyz:
+          - 0.5
+          - 0.5
+          - 0.5
+          - -0.5
+          grasp_offset_xy_m:
+          - 0
+          - 0.045
+          gripper_open_width_m: 0.08
+        timeout_s: 90
+      - skill: wait
+        condition:
+          name: iron_inspected
+          drawer_id: $drawer_id
+        timeout_s: 2
+  - repeat:
+      selector: find_iron_upper
+      steps:
+      - skill: set_gripper
+        width_m: 0.08
+        timeout_s: 5
+      - skill: move
+        goal: $prealign_hand_goal
+        timeout_s: 60
+      - skill: move
+        position_m: $insert_finger_position
+        keep_orientation: true
+        linear_axis: y
+        grip: 1
+        tolerance_m: 0.005
+        timeout_s: 60
+      - skill: handle
+        target_id: $drawer_id
+        operation: open
+        threshold_m: 0.23
+        settings:
+          gripper_yaw_rad: 0.0
+          grasp_height_offset_m: 0.001
+          approach_height_m: 1.16608
+          retreat_height_m: 1.29
+          linear_axis: null
+          descent_linear_axis: null
+          slide_step_m: 0.04
+          travel_margin_m: 0.01
+          grasp_orientation_wxyz:
+          - 0.5
+          - 0.5
+          - 0.5
+          - -0.5
+          grasp_offset_xy_m:
+          - 0
+          - 0.045
+          gripper_open_width_m: 0.08
+        timeout_s: 90
+      - skill: wait
+        condition:
+          name: iron_inspected
+          drawer_id: $drawer_id
+        timeout_s: 2
+  - skill: grasp
+    object_id: fixture
+    settings:
+      align_held_object: true
+      keep_object_upright: true
+      transport_height_m: 1.3
+      retreat_height_m: 1.3
+      lifted_height_m: 1.15
+      approach_clearance_m: 0.04
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      close_duration_s: 0.35
+      release_duration_s: 0.3
+      descent_linear_axis: z
+      follow_object_yaw: true
+      # Keep the fingertip collision spheres clear of the drawer floor during extraction.
+      grasp_clearance_m: 0.003
+      lift_after_grasp: false
+    timeout_s: 60
+  - repeat:
+      selector: extract_iron
+      steps:
+      - skill: move_object
+        object_id: fixture
+        position_m: $lift_position
+        orientation_wxyz: $orientation_wxyz
+        linear_axis: z
+        tolerance_m: 0.005
+        timeout_s: 60
+      - skill: move_object
+        object_id: fixture
+        position_m: $out_position
+        orientation_wxyz: $orientation_wxyz
+        linear_axis: null
+        tolerance_m: 0.005
+        timeout_s: 60
+      - skill: move_object
+        object_id: fixture
+        position_m: $high_position
+        orientation_wxyz: $orientation_wxyz
+        linear_axis: z
+        tolerance_m: 0.005
+        timeout_s: 60
+  - skill: move_object
+    object_id: fixture
+    target_id: lamp
+    offset_m: [-0.122, 0.0, 0.0]
+    height_m: 1.25
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+  - skill: move_object
+    object_id: fixture
+    target_id: lamp
+    offset_m: [-0.122, 0.0, 0.0]
+    height_m: 1.25
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+  - skill: move_object
+    object_id: fixture
+    target_id: lamp
+    offset_m: [-0.122, 0.0, 0.0]
+    height_m: 0.919
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    linear_axis: z
+  - skill: wait
+    condition:
+      name: iron_hot
+      temperature_k: 1025
+    timeout_s: 120
+  - skill: move_object
+    object_id: fixture
+    target_id: lamp
+    offset_m: [-0.122, 0.0, 0.0]
+    height_m: 1.25
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    linear_axis: z
+  - skill: place
+    object_id: fixture
+    target_id: stand
+    settings:
+      align_held_object: true
+      keep_object_upright: true
+      transport_height_m: 1.3
+      retreat_height_m: 1.3
+      lifted_height_m: 1.15
+      approach_clearance_m: 0.12
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      close_duration_s: 0.35
+      release_duration_s: 0.3
+      descent_linear_axis: z
+      lift_linear_axis: z
+      placement_root_height_m: 0.001
+      placement_clearance_m: 0.001
+      placement_tolerance_m: 0.012
+      release_retract_m: 0.04
+    timeout_s: 60
+    until:
+      name: iron_supported
+      object_id: fixture
+      target_id: stand
+      dwell_s: 0.3
+  - skill: grasp
+    object_id: lid
+    support_id: jar
+    settings:
+      align_held_object: true
+      keep_object_upright: true
+      transport_height_m: 1.3
+      retreat_height_m: 1.3
+      lifted_height_m: 1.15
+      approach_clearance_m: 0.12
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      close_duration_s: 0.35
+      release_duration_s: 0.3
+      descent_linear_axis: z
+      lift_linear_axis: z
+    timeout_s: 60
+  - skill: place
+    object_id: lid
+    target_id: lid_pad
+    settings:
+      align_held_object: true
+      keep_object_upright: true
+      transport_height_m: 1.16
+      retreat_height_m: 1.16
+      lifted_height_m: 1.15
+      approach_clearance_m: 0.12
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      close_duration_s: 0.35
+      release_duration_s: 0.3
+      descent_linear_axis: z
+      lift_linear_axis: z
+      placement_root_height_m: 0.001
+      placement_clearance_m: 0.001
+      placement_tolerance_m: 0.012
+      release_retract_m: 0.04
+    timeout_s: 60
+    until:
+      name: iron_supported
+      object_id: lid
+      target_id: lid_pad
+      dwell_s: 0.3
+  - skill: grasp
+    object_id: fixture
+    support_id: stand
+    settings:
+      align_held_object: true
+      keep_object_upright: true
+      transport_height_m: 1.3
+      retreat_height_m: 1.3
+      lifted_height_m: 1.15
+      approach_clearance_m: 0.12
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      close_duration_s: 0.35
+      release_duration_s: 0.3
+      descent_linear_axis: z
+      lift_linear_axis: z
+      follow_object_yaw: true
+      grasp_clearance_m: 0.003
+    timeout_s: 60
+  # Turn above the stand while keeping the wrist on the robot side of the coil.
+  - skill: move_object
+    object_id: fixture
+    target_id: stand
+    offset_m: [-0.06, 0.0, 0.0]
+    height_m: 1.3
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz: [0, 0.7071067811865476, 0, -0.7071067811865476]
+  # With this grip the vertical coil is 14 mm inward from the fixture root.
+  - skill: move_object
+    object_id: fixture
+    target_id: jar
+    offset_m: [0.014, 0.0, 0.0]
+    height_m: 1.3
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz: [0, 0.7071067811865476, 0, -0.7071067811865476]
+  - skill: move_object
+    object_id: fixture
+    target_id: jar
+    offset_m: [0.014, 0.0, 0.0]
+    height_m: 1.075
+    tolerance_m: 0.003
+    timeout_s: 60
+    orientation_wxyz: [0, 0.7071067811865476, 0, -0.7071067811865476]
+    linear_axis: z
+  - skill: wait
+    condition:
+      name: iron_success
+    timeout_s: 90
+overrides:
+  rendering:
+    settings:
+      dlss_mode: 0
+      antialiasing_mode: DLSS
+      carb_settings:
+        /app/useFabricSceneDelegate: false
+        /rtx/translucency/worldEps: 0.001
+        /rtx/translucency/maxRefractionBounces: 8
+  scene:
+    kind: laboratory
+  runtime:
+    max_env_steps: 60000
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+  robot:
+    arm_stiffness: 4000.0
+    arm_damping: 200.0
+    motion:
+      goal_timeout_s: 120
+      startup_timeout_s: 180
+      attachment_spheres: 1024
+      trajectory_time_scale: 1.5
+variants:
+  design_01: {}
+  design_02:
+    parameters:
+      apparatus_layout: null
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: lower
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.45
+      - 0.815
+      asset: ../../../../assets/models/containers/iron_oxygen_drawer/variants/beadboard_block_smooth_satin_ivory/v1/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - -0.7071067811865476
+      prim_path: /World/Task_lower
+    - entity_id: upper
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.45
+      - 1.025
+      asset: ../../../../assets/models/containers/iron_oxygen_drawer/variants/beadboard_block_smooth_satin_ivory/v1/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - -0.7071067811865476
+      prim_path: /World/Task_upper
+    - entity_id: lamp
+      role: static
+      position:
+      - 0.2
+      - 0.05
+      - 0.8
+      asset: ../../../../assets/models/containers/iron_oxygen_lamp/variants/baseline_plain_ivory/v2/parameters.yaml
+      prim_path: /World/Task_lamp
+    - entity_id: stand
+      role: static
+      position:
+      - 0
+      - 0.3
+      - 0.8
+      asset: ../../../../assets/models/containers/iron_oxygen_stand/variants/cross_braced_four_post_smooth_satin_ivory/v1/parameters.yaml
+      prim_path: /World/Task_stand
+      parameters:
+        placement_offset_m:
+        - -0.06
+        - 0
+    - entity_id: jar
+      role: static
+      position:
+      - -0.27
+      - 0.48
+      - 0.8
+      asset: ../../../../assets/models/containers/iron_oxygen_jar/variants/baseline_plain_ivory/v2/parameters.yaml
+      prim_path: /World/Task_jar
+    - entity_id: lid
+      role: movable
+      position:
+      - -0.27
+      - 0.48
+      - 1.04
+      asset: ../../../../assets/models/objects/iron_oxygen_lid/variants/baseline_plain_ivory/v2/parameters.yaml
+      prim_path: /World/Task_lid
+      parameters:
+        initial_orientation_wxyz:
+        - 1
+        - 0
+        - 0
+        - 0
+        support_contacts:
+        - jar
+        - lid_pad
+        robot_contact: true
+    - entity_id: lid_pad
+      role: static
+      position:
+      - -0.25
+      - 0.2
+      - 0.8
+      asset: ../../../../assets/models/containers/iron_oxygen_lid_pad/variants/octagonal_plate_smooth_satin_ivory/v1/parameters.yaml
+      prim_path: /World/Task_lid_pad
+    - entity_id: fixture
+      role: movable
+      position:
+      - -0.2
+      - -0.385
+      - 0.86788
+      asset: ../../../../assets/models/objects/iron_oxygen_fixture/variants/stepped_ends_smooth_satin_ivory/v2/parameters.yaml
+      prim_path: /World/Task_fixture
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - -0.7071067811865476
+        support_contacts:
+        - lower
+        - upper
+        - stand
+        - jar
+        robot_contact: true
+  design_03:
+    parameters:
+      apparatus_layout: null
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: lower
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.45
+      - 0.815
+      asset: ../../../../assets/models/containers/iron_oxygen_drawer/variants/slab_block_smooth_satin_ivory/v1/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - -0.7071067811865476
+      prim_path: /World/Task_lower
+    - entity_id: upper
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.45
+      - 1.025
+      asset: ../../../../assets/models/containers/iron_oxygen_drawer/variants/slab_block_smooth_satin_ivory/v1/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - -0.7071067811865476
+      prim_path: /World/Task_upper
+    - entity_id: lamp
+      role: static
+      position:
+      - 0.2
+      - 0.05
+      - 0.8
+      asset: ../../../../assets/models/containers/iron_oxygen_lamp/variants/baseline_plain_ivory/v2/parameters.yaml
+      prim_path: /World/Task_lamp
+    - entity_id: stand
+      role: static
+      position:
+      - 0
+      - 0.3
+      - 0.8
+      asset: ../../../../assets/models/containers/iron_oxygen_stand/variants/square_post_frame_smooth_satin_ivory/v1/parameters.yaml
+      prim_path: /World/Task_stand
+      parameters:
+        placement_offset_m:
+        - -0.06
+        - 0
+    - entity_id: jar
+      role: static
+      position:
+      - -0.27
+      - 0.48
+      - 0.8
+      asset: ../../../../assets/models/containers/iron_oxygen_jar/variants/baseline_plain_ivory/v2/parameters.yaml
+      prim_path: /World/Task_jar
+    - entity_id: lid
+      role: movable
+      position:
+      - -0.27
+      - 0.48
+      - 1.04
+      asset: ../../../../assets/models/objects/iron_oxygen_lid/variants/baseline_plain_ivory/v2/parameters.yaml
+      prim_path: /World/Task_lid
+      parameters:
+        initial_orientation_wxyz:
+        - 1
+        - 0
+        - 0
+        - 0
+        support_contacts:
+        - jar
+        - lid_pad
+        robot_contact: true
+    - entity_id: lid_pad
+      role: static
+      position:
+      - -0.25
+      - 0.2
+      - 0.8
+      asset: ../../../../assets/models/containers/iron_oxygen_lid_pad/variants/large_corner_square_smooth_satin_ivory/v1/parameters.yaml
+      prim_path: /World/Task_lid_pad
+    - entity_id: fixture
+      role: movable
+      position:
+      - -0.2
+      - -0.385
+      - 0.86788
+      asset: ../../../../assets/models/objects/iron_oxygen_fixture/variants/rounded_block_smooth_satin_ivory/v2/parameters.yaml
+      prim_path: /World/Task_fixture
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - -0.7071067811865476
+        support_contacts:
+        - lower
+        - upper
+        - stand
+        - jar
+        robot_contact: true
+  design_04:
+    parameters:
+      apparatus_layout: null
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: lower
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.45
+      - 0.815
+      asset: ../../../../assets/models/containers/iron_oxygen_drawer/variants/raised_frame_block_smooth_satin_ivory/v1/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - -0.7071067811865476
+      prim_path: /World/Task_lower
+    - entity_id: upper
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.45
+      - 1.025
+      asset: ../../../../assets/models/containers/iron_oxygen_drawer/variants/raised_frame_block_smooth_satin_ivory/v1/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - -0.7071067811865476
+      prim_path: /World/Task_upper
+    - entity_id: lamp
+      role: static
+      position:
+      - 0.2
+      - 0.05
+      - 0.8
+      asset: ../../../../assets/models/containers/iron_oxygen_lamp/variants/baseline_plain_ivory/v2/parameters.yaml
+      prim_path: /World/Task_lamp
+    - entity_id: stand
+      role: static
+      position:
+      - 0
+      - 0.3
+      - 0.8
+      asset: ../../../../assets/models/containers/iron_oxygen_stand/variants/straight_four_post_smooth_satin_ivory/v1/parameters.yaml
+      prim_path: /World/Task_stand
+      parameters:
+        placement_offset_m:
+        - -0.06
+        - 0
+    - entity_id: jar
+      role: static
+      position:
+      - -0.27
+      - 0.48
+      - 0.8
+      asset: ../../../../assets/models/containers/iron_oxygen_jar/variants/baseline_plain_ivory/v2/parameters.yaml
+      prim_path: /World/Task_jar
+    - entity_id: lid
+      role: movable
+      position:
+      - -0.27
+      - 0.48
+      - 1.04
+      asset: ../../../../assets/models/objects/iron_oxygen_lid/variants/baseline_plain_ivory/v2/parameters.yaml
+      prim_path: /World/Task_lid
+      parameters:
+        initial_orientation_wxyz:
+        - 1
+        - 0
+        - 0
+        - 0
+        support_contacts:
+        - jar
+        - lid_pad
+        robot_contact: true
+    - entity_id: lid_pad
+      role: static
+      position:
+      - -0.25
+      - 0.2
+      - 0.8
+      asset: ../../../../assets/models/containers/iron_oxygen_lid_pad/variants/footed_disc_smooth_satin_ivory/v1/parameters.yaml
+      prim_path: /World/Task_lid_pad
+    - entity_id: fixture
+      role: movable
+      position:
+      - -0.2
+      - -0.385
+      - 0.86788
+      asset: ../../../../assets/models/objects/iron_oxygen_fixture/variants/chamfered_ends_smooth_satin_ivory/v2/parameters.yaml
+      prim_path: /World/Task_fixture
+      parameters:
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - -0.7071067811865476
+        support_contacts:
+        - lower
+        - upper
+        - stand
+        - jar
+        robot_contact: true
+
+# Seeded ordinary clutter; core manipulation and process cues are reserved.
+
+# Seeded mixed background props. Original task process and reserved workspace are unchanged.
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool:
+  - ../shared/clutter_variety_thermal_20261105.yaml
+  - ../shared/laboratory_clutter_pool.yaml
+  exclude_assets: [laboratory_beaker_tall_spout_clear_blue]
+  count: [4, 6]
+  minimum_categories: 3
+  main_view:
+    minimum_depth_span_m: 0.12
+    max_device_distance_m: 0.27
+  regions:
+  - {support: table_support, bounds_xy_m: [[-0.29, -0.66], [0.33, 0.66]], surface_z_m: 0.8, near: true}
+  reserved_xy_m: []

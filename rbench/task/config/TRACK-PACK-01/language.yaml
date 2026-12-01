@@ -1,0 +1,22 @@
+description: >
+  The workspace contains a moving train, a circular track with tall and low
+  obstacles, a carton, and a moving tray. The robot's objective is to clear the
+  tall obstacles from the track and pack those same objects into the carton,
+  close its flaps, and release the carton securely on the tray before the tray
+  crosses the shipping line. Let the train complete a collision-free lap on its
+  own; clearing, packing, and the lap may overlap. Low obstacles may remain on
+  the track, be packed into the carton, or be safely released on the table,
+  provided they do not interfere with the train. Keep the cargo inside and the
+  carton closed and securely supported until both delivery and the train's lap
+  are complete.
+instructions:
+  - Clear the tall obstacles from the track into the carton, close its flaps, and release it securely on the moving tray before the tray crosses the shipping line while letting the train complete a collision-free lap.
+  - Pack the tall obstacles blocking the train into the carton, shut its flaps, and leave it securely on the moving tray before the tray crosses the shipping line as the train completes a collision-free lap.
+  - Remove the tall track obstacles and pack those same objects into the carton, close it, and release it securely on the moving tray before the tray crosses the shipping line while allowing a collision-free train lap.
+  - Put the tall obstacles from the track into the carton, close its flaps, and release the carton securely on the moving tray before the tray crosses the shipping line while the train completes a collision-free lap on its own.
+  - Clear the tall obstacles into the carton, close the flaps, and deliver and release the carton securely on the moving tray before the tray crosses the shipping line while letting the train finish a collision-free lap.
+  - Collect the tall track obstacles in the carton, shut its flaps, and leave the carton securely supported on the moving tray before the tray crosses the shipping line while the train completes a collision-free lap.
+  - Move the tall obstacles off the track and into the carton, close it, and release it securely on the moving tray before the tray crosses the shipping line while allowing the train to complete a collision-free lap.
+  - Load the tall obstacles from the track into the carton, close the flaps, and release the carton securely on the moving tray before the tray crosses the shipping line as the train finishes a collision-free lap.
+  - Pack the same tall objects you clear from the track into the carton, close it, and leave it securely on the moving tray before the tray crosses the shipping line while the train completes a collision-free lap.
+  - Clear the train's path by packing the tall obstacles into the carton, close its flaps, and release it securely on the moving tray before the tray crosses the shipping line while letting the train finish a collision-free lap on its own.

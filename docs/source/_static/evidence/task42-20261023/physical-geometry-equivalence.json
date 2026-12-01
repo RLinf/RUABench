@@ -1,0 +1,5 @@
+{
+  "unchanged": true,
+  "collision_prims": 65,
+  "comparison": "Actual collision geometry/transforms/physics attributes against prior successful contact review; visual-only grain parts carry no CollisionAPI."
+}

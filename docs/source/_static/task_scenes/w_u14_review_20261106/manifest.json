@@ -1,0 +1,173 @@
+{
+  "task_id": "W-U14",
+  "seed": 0,
+  "run_code_sha": "3d912c110b7e97760ae64f140bd662fc29d94dc0",
+  "candidate_hf_revision": "d004328ff575654138c4a1d69a2422c6807ee3b6",
+  "run_asset_revision": "9ff3276020d5936b611534019cc28b95aafabdec",
+  "local_run_overlay": "Remove the two superseded shallow carton v1 packages from the new-run asset root",
+  "caveat": "Independent actual runs, not same-state rerenders. Recorded appearance/render settings match; full SDK autoexposure/tonemap not captured. Scope: asset loading and the executed manipulation stages, not full-task acceptance.",
+  "snapshots": [
+    {
+      "file": "before-main-sim-0.55s.png",
+      "kind": "before",
+      "camera": "main",
+      "frame_index_zero_based": 10,
+      "video_time_s": 0.5,
+      "sim_time_s": 0.55,
+      "source_video": "/share/zhuweiwen-local/projects/RBench-Isaac/outputs/wu14-v2-no-v1-20261106/runs/original-v1-control-seed0/episode/review.mp4",
+      "source_video_sha256": "f2dae1afee3bd7fc4a37382455f6b95c8f8bcae2772bdd8f32d4ce4a1beb2795",
+      "sha256": "ac5c65672f48854a903dd8c49ca582067649b1a21f9b1125d81ade2b1abd6ed5",
+      "bytes": 388567,
+      "camera_pose": {
+        "position_m": [
+          1.35,
+          0.0,
+          1.55
+        ],
+        "orientation_wxyz": [
+          0.573634850322232,
+          0.4134526073152648,
+          0.4134526073152648,
+          0.573634850322232
+        ],
+        "convention": "opengl",
+        "vertical_fov_degrees": 42.0
+      },
+      "actual_physics_rerun": true,
+      "processing": "Decode original MP4 frame to lossless PNG; no crop, resize, recoloring, or scene changes"
+    },
+    {
+      "file": "after-main-sim-0.55s.png",
+      "kind": "after",
+      "camera": "main",
+      "frame_index_zero_based": 10,
+      "video_time_s": 0.5,
+      "sim_time_s": 0.55,
+      "source_video": "/share/zhuweiwen-local/projects/RBench-Isaac/outputs/wu14-v2-no-v1-20261106/runs/new-v2-no-v1-seed0/episode/review.mp4",
+      "source_video_sha256": "14e8b590aee3965dd1a517404ac5259202e505f298a38750a66177dcf60468da",
+      "sha256": "6263f195664a775031a384fa51ef350430085c3ff05135f2e03ad61451dbb4c8",
+      "bytes": 388802,
+      "camera_pose": {
+        "position_m": [
+          1.35,
+          0.0,
+          1.55
+        ],
+        "orientation_wxyz": [
+          0.573634850322232,
+          0.4134526073152648,
+          0.4134526073152648,
+          0.573634850322232
+        ],
+        "convention": "opengl",
+        "vertical_fov_degrees": 42.0
+      },
+      "actual_physics_rerun": true,
+      "processing": "Decode original MP4 frame to lossless PNG; no crop, resize, recoloring, or scene changes"
+    },
+    {
+      "file": "before-wrist-sim-0.55s.png",
+      "kind": "before",
+      "camera": "wrist",
+      "frame_index_zero_based": 10,
+      "video_time_s": 0.5,
+      "sim_time_s": 0.55,
+      "source_video": "/share/zhuweiwen-local/projects/RBench-Isaac/outputs/wu14-v2-no-v1-20261106/runs/original-v1-control-seed0/episode/wrist.mp4",
+      "source_video_sha256": "e7b901a6ad9e8a772aa8f39f6e90a068233e668a46d2711502b8aa110dc9ca04",
+      "sha256": "8fabc6369384ff89269ab95e5d77a623d08eb4689fa40a946387045659f4c88b",
+      "bytes": 327868,
+      "camera_pose": [
+        -0.057205467495852945,
+        -0.15100113519319486,
+        1.218033363278027,
+        -0.7030191395835841,
+        -0.09024849296446577,
+        0.2054924429653546,
+        0.6748275000182866
+      ],
+      "actual_physics_rerun": true,
+      "processing": "Decode original MP4 frame to lossless PNG; no crop, resize, recoloring, or scene changes"
+    },
+    {
+      "file": "after-wrist-sim-0.55s.png",
+      "kind": "after",
+      "camera": "wrist",
+      "frame_index_zero_based": 10,
+      "video_time_s": 0.5,
+      "sim_time_s": 0.55,
+      "source_video": "/share/zhuweiwen-local/projects/RBench-Isaac/outputs/wu14-v2-no-v1-20261106/runs/new-v2-no-v1-seed0/episode/wrist.mp4",
+      "source_video_sha256": "b029700130b1f9140cdd711763e7df537d734008236b9ae040aac504eca34334",
+      "sha256": "4d4b76c7969e41a09d45045193d99fde5df40ba113234d048a966f2b800b25b5",
+      "bytes": 328545,
+      "camera_pose": [
+        -0.057205467495852945,
+        -0.15100113519319486,
+        1.218033363278027,
+        -0.7030191395835841,
+        -0.09024849296446577,
+        0.2054924429653546,
+        0.6748275000182866
+      ],
+      "actual_physics_rerun": true,
+      "processing": "Decode original MP4 frame to lossless PNG; no crop, resize, recoloring, or scene changes"
+    },
+    {
+      "file": "before-main-sim-6.05s.png",
+      "kind": "before",
+      "camera": "main",
+      "frame_index_zero_based": 120,
+      "video_time_s": 6.0,
+      "sim_time_s": 6.05,
+      "source_video": "/share/zhuweiwen-local/projects/RBench-Isaac/outputs/wu14-v2-no-v1-20261106/runs/original-v1-control-seed0/episode/review.mp4",
+      "source_video_sha256": "f2dae1afee3bd7fc4a37382455f6b95c8f8bcae2772bdd8f32d4ce4a1beb2795",
+      "sha256": "7869170ecb3443789a3d2323c9fa8f51987be3a36428713ef31b6c9e8c8c6697",
+      "bytes": 382008,
+      "camera_pose": {
+        "position_m": [
+          1.35,
+          0.0,
+          1.55
+        ],
+        "orientation_wxyz": [
+          0.573634850322232,
+          0.4134526073152648,
+          0.4134526073152648,
+          0.573634850322232
+        ],
+        "convention": "opengl",
+        "vertical_fov_degrees": 42.0
+      },
+      "actual_physics_rerun": true,
+      "processing": "Decode original MP4 frame to lossless PNG; no crop, resize, recoloring, or scene changes"
+    },
+    {
+      "file": "after-main-sim-6.05s.png",
+      "kind": "after",
+      "camera": "main",
+      "frame_index_zero_based": 120,
+      "video_time_s": 6.0,
+      "sim_time_s": 6.05,
+      "source_video": "/share/zhuweiwen-local/projects/RBench-Isaac/outputs/wu14-v2-no-v1-20261106/runs/new-v2-no-v1-seed0/episode/review.mp4",
+      "source_video_sha256": "14e8b590aee3965dd1a517404ac5259202e505f298a38750a66177dcf60468da",
+      "sha256": "41d17c83f8e1356faab56cbd276bade7713c13c0cf206624d666ce9b921b3185",
+      "bytes": 381769,
+      "camera_pose": {
+        "position_m": [
+          1.35,
+          0.0,
+          1.55
+        ],
+        "orientation_wxyz": [
+          0.573634850322232,
+          0.4134526073152648,
+          0.4134526073152648,
+          0.573634850322232
+        ],
+        "convention": "opengl",
+        "vertical_fov_degrees": 42.0
+      },
+      "actual_physics_rerun": true,
+      "processing": "Decode original MP4 frame to lossless PNG; no crop, resize, recoloring, or scene changes"
+    }
+  ]
+}

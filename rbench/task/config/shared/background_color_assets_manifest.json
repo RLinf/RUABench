@@ -1,0 +1,1940 @@
+{
+  "scope": "Prior17backgroundsourceassets plus24color-onlyUSDreference derivatives; sourceassetsunchanged",
+  "source_models": 17,
+  "colorable_models": 6,
+  "additional_color_variants": 24,
+  "dependency_files": [
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/parameters.yaml",
+      "bytes": 24055,
+      "sha256": "4970a621b9c0ef673814ad297d73dc6d0dc9b3b92b4f103f66479dc2d0eb7f43"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/asset.json",
+      "bytes": 1481,
+      "sha256": "1985eab882109a5d17cf1fe89aa0f6a0e73880c8b5894de129fa48a010f0ebc9"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/metadata.json",
+      "bytes": 47714,
+      "sha256": "572476d8adb46c1a1ad0ce04f48661e0094bb519195190806b7e2b58e621c7c7"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/asset.usd",
+      "bytes": 33035,
+      "sha256": "0f4d1e1bce76f82b5640f0205aafa82ad53ceeade70d928363311fb03f1b9310"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/LICENSE.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/asset.contract.json",
+      "bytes": 20303,
+      "sha256": "b22f07704844a2a3e28ea55659b90e32758332792c6bdb3b8f19b905371f2903"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/geometry_manifest.json",
+      "bytes": 34874,
+      "sha256": "7646b5b9a48c9aad3636d9c0846e7fb7aad2c6e62667f69dd771d1cdcdec8abb"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/model.urdf",
+      "bytes": 16956,
+      "sha256": "9fd58932593bdf42e5cb15196eaf61227cdad380cea1ee62afa1723655e363cc"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/model.glb",
+      "bytes": 36684,
+      "sha256": "03380618e6431f0689beb7b64192e5e56c61a5e78521f7b9487323ef99a82bdd"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/collision_proxies.json",
+      "bytes": 20389,
+      "sha256": "2e7024c9522a8c36afe30bea1adf386010d13c8a2efdc35ced7fa767bf9240ca"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/body.urdf",
+      "bytes": 12787,
+      "sha256": "873a780a9e2d45739d6552915552a97bb5d442afc8536370e35454c46a970e0c"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/model_solid.urdf",
+      "bytes": 2047,
+      "sha256": "dde250a24bc9f9f9cae89dde2eea0b9243e4f9b5f869fd737f5e06f5648f4f30"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/cap.urdf",
+      "bytes": 3792,
+      "sha256": "25e0d9ed9c8ed673761cb18874682c4bf36dee9dfcf4e41870feae909e01cb7d"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/ChemLab-README.txt",
+      "bytes": 57067,
+      "sha256": "6a000fecf0529d7ebed4f6a3f9781af8d2a8abddd3f848d86993453d9c535c4a"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/ChemLab-LICENSE",
+      "bytes": 1432,
+      "sha256": "b759a3a1deb011cfe3e2cd3d04eb85e466438f29804f042b6eacc2afb3e5c733"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/source/ChemLab-LICENSE-ASSETS.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/parameters.yaml",
+      "bytes": 1713,
+      "sha256": "73f2165ceb7a335b887e7af18fc15db7ac7efb555831aa8367c42950f3a57c4f"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/asset.json",
+      "bytes": 1391,
+      "sha256": "477ebb8f57b3266a383cc288e6f545ab2a80f4b049bb89806398f430b45e1e1a"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/metadata.json",
+      "bytes": 6295,
+      "sha256": "25d6a481fce92cefc8d21fcb5bb96d4deb283c907b7a64fa714c3be428ac5799"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/asset.usd",
+      "bytes": 3802,
+      "sha256": "01090b298f9951125b5784ae3f4df347c94021c2cab5c44724d394a612328b35"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/LICENSE.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/ChemLab-LICENSE",
+      "bytes": 1432,
+      "sha256": "b759a3a1deb011cfe3e2cd3d04eb85e466438f29804f042b6eacc2afb3e5c733"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/ChemLab-LICENSE-ASSETS.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/ChemLab-README.txt",
+      "bytes": 57067,
+      "sha256": "6a000fecf0529d7ebed4f6a3f9781af8d2a8abddd3f848d86993453d9c535c4a"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/asset.contract.json",
+      "bytes": 7823,
+      "sha256": "5a0c5ceea963651d0ff8b0f2e92ad6c6505f55a8ab3bd519eee5e161268552fa"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/collision_proxies.json",
+      "bytes": 1677,
+      "sha256": "60a5646f26d15dc8c6db2a20a6e49bc6a8dd92e79cc0f58f6dcee43039cec7e5"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/geometry_manifest.json",
+      "bytes": 7487,
+      "sha256": "e29eac0443e30e1c4924caa2415eb71abe29dbda1f0894cf884b81e9ddea1694"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/model.glb",
+      "bytes": 2348,
+      "sha256": "72d2ef447483ec09c61352cfae1870ec9f26dba5495ebcc7856527b2cbd184b6"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/source/model.urdf",
+      "bytes": 1765,
+      "sha256": "2fc322e0fb116f90046891e8861d12a278b80b6b381b07df3d97e72871ab4cc3"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/parameters.yaml",
+      "bytes": 472,
+      "sha256": "3d246d506db5c5463bc7bb8bfb32eb96fee6ca7b625ae4deaf7c3af21c38e7eb"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/asset.json",
+      "bytes": 1377,
+      "sha256": "1e116be3905b7dd4356e6f076bd6432977e2212de2b73db67cb48dd08c92ca9d"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/metadata.json",
+      "bytes": 4331,
+      "sha256": "d612f4217a066587747f5998223b2c4c39461486fc3192491234edbbdbaa5ba3"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/asset.usd",
+      "bytes": 9343,
+      "sha256": "4fe071542ddcb009d43c085c3d2aec8ede35ec89026dcaf0a2605796d4ed8418"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/LICENSE.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/asset.contract.json",
+      "bytes": 10955,
+      "sha256": "21ef562032e3de9bf934d4e75b951c9b0bfb16a81319e86dd26f73e56f1f813c"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/model.urdf",
+      "bytes": 980,
+      "sha256": "1026797073bafa5567d4a95d016703b1722278bb4078361a1647c2d23c637b25"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/collision_proxies.json",
+      "bytes": 729,
+      "sha256": "afd5602f0efda6444f8180d9d58ebb54ff8dd7f6f0828275508bacd9c144cae0"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/geometry_manifest.json",
+      "bytes": 9342,
+      "sha256": "2865828f2ee3c8a08be6780127b909776f1c13345553adca4126230d4603c247"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/model.glb",
+      "bytes": 10456,
+      "sha256": "574166ad8fc0261fae54b24752778ba48c42fe495e05266da471941e9bc24a1c"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/ChemLab-README.txt",
+      "bytes": 57067,
+      "sha256": "6a000fecf0529d7ebed4f6a3f9781af8d2a8abddd3f848d86993453d9c535c4a"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/ChemLab-LICENSE",
+      "bytes": 1432,
+      "sha256": "b759a3a1deb011cfe3e2cd3d04eb85e466438f29804f042b6eacc2afb3e5c733"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/source/ChemLab-LICENSE-ASSETS.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/parameters.yaml",
+      "bytes": 472,
+      "sha256": "bc66bd76ba87cc323ef9d41cd10c210ed5a330496c98f3c930f2b22ec4c2ef19"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/asset.json",
+      "bytes": 1401,
+      "sha256": "bc54b21520f4cfc18a7c4a9387a0db0db56fe23fca731e4bbaf5dcd6ed35a38a"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/metadata.json",
+      "bytes": 5258,
+      "sha256": "ae6d98d3a298d409499ed757ab4f74d4c57a98224f94839a2d2ff59b808574bf"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/asset.usd",
+      "bytes": 247481,
+      "sha256": "32d089798478184676d74a719df39f4e2f71e65b8468763389a50fed591f4fdc"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/LICENSE.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/ChemLab-LICENSE",
+      "bytes": 1432,
+      "sha256": "b759a3a1deb011cfe3e2cd3d04eb85e466438f29804f042b6eacc2afb3e5c733"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/ChemLab-LICENSE-ASSETS.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/ChemLab-README.txt",
+      "bytes": 57067,
+      "sha256": "6a000fecf0529d7ebed4f6a3f9781af8d2a8abddd3f848d86993453d9c535c4a"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/asset.contract.json",
+      "bytes": 28300,
+      "sha256": "cfe5a54e78ef4603d3a84000c167e1ec8fec349bb0c9e998d8cd5330dea86a34"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/collision_proxies.json",
+      "bytes": 734,
+      "sha256": "b0b1fde7189552c067cfd421e11892d0c4b34e1de34060990f54217e48ffed2f"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/geometry_manifest.json",
+      "bytes": 26084,
+      "sha256": "83000c3d6704c186099700038c10194e12107a61f7b2a5ec2574fa6d4f274105"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/model.glb",
+      "bytes": 359076,
+      "sha256": "e94c3e6c3308bced1b8a99720bc1eed3f0b8c61e06ff09596cc25657a6a42afa"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/source/model.urdf",
+      "bytes": 1374,
+      "sha256": "09a6f2b4f7a2f525eb2a6aa29a3f9dede194da67f46e0898d6ad9e8301d75c82"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parameters.yaml",
+      "bytes": 446,
+      "sha256": "4d1f2915b8070def972efe27e7db27ca4222f2836c811966d00730f8beee6f1d"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/asset.json",
+      "bytes": 1088,
+      "sha256": "996ade860d0401724493e8de80a064f2eb3f7b1a3e7483182320f28c6bb7165c"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/metadata.json",
+      "bytes": 1654,
+      "sha256": "88315ca1be50a394e1ad36469c6774a054100e24321dd7d26eff8569d7688da2"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/asset.usd",
+      "bytes": 925,
+      "sha256": "150353872d3cbbcdb08a8ae6732173aab530543b3d5445ddc1e57ea90ae728ec"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parts/source-metadata.json",
+      "bytes": 3463,
+      "sha256": "9fcf733ba3f1cbc62332e9ffe95fa6309113b9d3176d13146cb44a8ddc3e1cd9"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parts/source.usdz",
+      "bytes": 11292674,
+      "sha256": "a2409589f2cfb6bf57cecc58e56a2368310397244a3d2cf79320c2bb766aa76b"
+    },
+    {
+      "path": "shared/sources/robodojo/DATASET_CARD.md",
+      "bytes": 28,
+      "sha256": "98b45ea81164d1e1a1dd82255207053b15cd6c69d922a1c5cf3387ce604d4b74"
+    },
+    {
+      "path": "models/tools/correction_tape/variants/robodojo_clear/v1/parameters.yaml",
+      "bytes": 450,
+      "sha256": "4c99944ed4034ee3c87bc7d4fb795aaad02b458b6a47c38cb26108ff85fc6aa1"
+    },
+    {
+      "path": "models/tools/correction_tape/variants/robodojo_clear/v1/asset.json",
+      "bytes": 1036,
+      "sha256": "1af1d477aa6a2e7ec80325d94d7705a39a60a3ccb33abc94ad8cf89fd6ede4b8"
+    },
+    {
+      "path": "models/tools/correction_tape/variants/robodojo_clear/v1/metadata.json",
+      "bytes": 1684,
+      "sha256": "18256268ea3b50438524fa9cb57b51ca459dfb22bbb61052c164b6191a6e50ce"
+    },
+    {
+      "path": "models/tools/correction_tape/variants/robodojo_clear/v1/asset.usd",
+      "bytes": 925,
+      "sha256": "150353872d3cbbcdb08a8ae6732173aab530543b3d5445ddc1e57ea90ae728ec"
+    },
+    {
+      "path": "models/tools/correction_tape/variants/robodojo_clear/v1/parts/source-metadata.json",
+      "bytes": 3517,
+      "sha256": "0d36080079c8c7c063ba9454e3d02876dfae8acd920ffb4ea6a8a5f255e05bd0"
+    },
+    {
+      "path": "models/tools/correction_tape/variants/robodojo_clear/v1/parts/source.usdz",
+      "bytes": 24378754,
+      "sha256": "818aa48c5ece533c9c17c675b1212f582c54e652190707b5da610a99820138d4"
+    },
+    {
+      "path": "models/objects/glue_stick/variants/robodojo_blue/v1/parameters.yaml",
+      "bytes": 450,
+      "sha256": "dc169b8e968a0f897108cafcf8502ebf1bc80ecfe971a13c5948a151e0ad2070"
+    },
+    {
+      "path": "models/objects/glue_stick/variants/robodojo_blue/v1/asset.json",
+      "bytes": 1006,
+      "sha256": "d9d275d194b8d60c3bbd9116c5f7a443b81f28140d5e099afdcc230b5786d8d7"
+    },
+    {
+      "path": "models/objects/glue_stick/variants/robodojo_blue/v1/metadata.json",
+      "bytes": 1665,
+      "sha256": "edd4ed3754672be07fc414ca8235a255268c91c90e6f0c4a2bbef9340bad656c"
+    },
+    {
+      "path": "models/objects/glue_stick/variants/robodojo_blue/v1/asset.usd",
+      "bytes": 925,
+      "sha256": "150353872d3cbbcdb08a8ae6732173aab530543b3d5445ddc1e57ea90ae728ec"
+    },
+    {
+      "path": "models/objects/glue_stick/variants/robodojo_blue/v1/parts/source-metadata.json",
+      "bytes": 3519,
+      "sha256": "a896586a444a36e210a1fbe9caa95135955615135db30b2e87905dfd521aef08"
+    },
+    {
+      "path": "models/objects/glue_stick/variants/robodojo_blue/v1/parts/source.usdz",
+      "bytes": 10611408,
+      "sha256": "a5bb28846c8849cfa0f55c7e50434161e5b8600fc9469e6c0b5832d336c4b9f1"
+    },
+    {
+      "path": "models/objects/action_camera/variants/robodojo_00000/v1/parameters.yaml",
+      "bytes": 845,
+      "sha256": "6b9f59ee1f03b71ab109ee82245a934cbda042936599fe9f2f841bb63ec52e95"
+    },
+    {
+      "path": "models/objects/action_camera/variants/robodojo_00000/v1/asset.json",
+      "bytes": 1919,
+      "sha256": "3efd3de42a6c8188ac4b05d88aef7707337a146a0f4f84c4c20df2318636c7d0"
+    },
+    {
+      "path": "models/objects/action_camera/variants/robodojo_00000/v1/metadata.json",
+      "bytes": 3297,
+      "sha256": "15d19ffb7dd2845ab17b75349583bda6907c95a19274846ee921bf402ad50e0f"
+    },
+    {
+      "path": "models/objects/action_camera/variants/robodojo_00000/v1/asset.usd",
+      "bytes": 1846,
+      "sha256": "ddfa71f1500b4e38b79bb621e61314b625d62f0fb50710f801602b7fc795287f"
+    },
+    {
+      "path": "models/objects/action_camera/variants/robodojo_00000/v1/containment.npz",
+      "bytes": 2324433,
+      "sha256": "820f949acaadbc324e63ed319979caed1afbe6946ab6fbb2d6363db3e49b10f3"
+    },
+    {
+      "path": "models/objects/action_camera/designs/robodojo/action_camera/metadata.json",
+      "bytes": 4254,
+      "sha256": "8f315613dd982875dc6c537188231bb748a6f0dbca603214d5a6be70756ceec9"
+    },
+    {
+      "path": "models/objects/action_camera/designs/robodojo/action_camera/object.usdz",
+      "bytes": 38509423,
+      "sha256": "34b5e937b6f4a98efe9743b02853f1391c6b719cf63b5a03a4370ab8e3a2b097"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/parameters.yaml",
+      "bytes": 475,
+      "sha256": "afa0a5fa1929c6a4e1dca97c5c4f95a60ade469b98974773a308275dc1c68c67"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/asset.json",
+      "bytes": 1398,
+      "sha256": "980e23dc220cbc8c49f65b33179a57d1e22a09bf80b2cb6603dbd767bcb9419b"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/metadata.json",
+      "bytes": 4377,
+      "sha256": "1f87d6518826b42c7347af65d166edd385f782339578ac0305009f0e05cecc27"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/asset.usd",
+      "bytes": 97895,
+      "sha256": "eb0b58c1815b9301e05ffc2d177a86c87907b844ce03be4b81b4ff87f8460906"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/LICENSE.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/asset.contract.json",
+      "bytes": 29215,
+      "sha256": "b20e07bf27141676ed5c545ecb320bac2066160bf87214ea6e1470999c9cbb74"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/model.urdf",
+      "bytes": 1011,
+      "sha256": "78959340d9879853fb505fc5a2f37414c7a59236604307942f6649bdd5e18b14"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/model.glb",
+      "bytes": 140676,
+      "sha256": "7988b967cd005b42dfef9d6d686aeced9e127c24ae0cd65eae7a511d569a89e2"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/collision_proxies.json",
+      "bytes": 738,
+      "sha256": "6cc2420bd1bfc1db55d8b3912e69e418af4137d446ddffd6002caea6391dd556"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/geometry_manifest.json",
+      "bytes": 26628,
+      "sha256": "6c3e716709add326e23f76f07a417d988a2817c97995b427ca59b2f4eda11a53"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/ChemLab-README.txt",
+      "bytes": 57067,
+      "sha256": "6a000fecf0529d7ebed4f6a3f9781af8d2a8abddd3f848d86993453d9c535c4a"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/ChemLab-LICENSE",
+      "bytes": 1432,
+      "sha256": "b759a3a1deb011cfe3e2cd3d04eb85e466438f29804f042b6eacc2afb3e5c733"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/source/ChemLab-LICENSE-ASSETS.txt",
+      "bytes": 1157,
+      "sha256": "b9c2481ed61d7d2694d52978d7477db2362a33b6485248bcffdbe1993d5c9fa5"
+    },
+    {
+      "path": "models/objects/computer_mouse/variants/robodojo_00006/v1/parameters.yaml",
+      "bytes": 815,
+      "sha256": "11e7e12dbb750234b7a09772a890ea05e9432b51b5b8895d6e0e22f732113b89"
+    },
+    {
+      "path": "models/objects/computer_mouse/variants/robodojo_00006/v1/asset.json",
+      "bytes": 2408,
+      "sha256": "a7c69f14a7fdcf8de519984b61fee8a05d27335135a9c4d15b8a766706d2aa6a"
+    },
+    {
+      "path": "models/objects/computer_mouse/variants/robodojo_00006/v1/metadata.json",
+      "bytes": 3943,
+      "sha256": "509edee32ed7a78260b823ebe0cabf683e5b50dd2c1cb4a3f5c9bbde891c50ad"
+    },
+    {
+      "path": "models/objects/computer_mouse/variants/robodojo_00006/v1/asset.usd",
+      "bytes": 1885,
+      "sha256": "6116ab537ef1ebe0008b4799e52c83ac268598936b2aa5ba4bc9800c8279ef58"
+    },
+    {
+      "path": "models/objects/computer_mouse/variants/robodojo_00006/v1/containment.npz",
+      "bytes": 6516391,
+      "sha256": "5f415d40d70519afc0ff2246916771d828f606af308ad38a010e0ac05e7bda90"
+    },
+    {
+      "path": "models/objects/computer_mouse/designs/robodojo/mouse_00006/metadata.json",
+      "bytes": 3537,
+      "sha256": "fe12880e521f95541060cd5d5b27834a042a87b270f880b1d7ffdafe85b2ab89"
+    },
+    {
+      "path": "models/objects/computer_mouse/designs/robodojo/mouse_00006/object.usdz",
+      "bytes": 51541263,
+      "sha256": "2d82e578e64ee75edac2f0461618976abe6d3b63fd75424de2a1cbfe2717edc7"
+    },
+    {
+      "path": "models/objects/food_can/variants/tomato_soup/v2/parameters.yaml",
+      "bytes": 71176,
+      "sha256": "22f5a781e273b2ab3b6db680755b2b859ba6e7695db374a75fad325361218751"
+    },
+    {
+      "path": "models/objects/food_can/variants/tomato_soup/v2/asset.json",
+      "bytes": 116287,
+      "sha256": "6a3fa2157dbcdcd9974bb38be13c046ae1b94748cbc560921d5dd011448016c5"
+    },
+    {
+      "path": "models/objects/food_can/variants/tomato_soup/v2/metadata.json",
+      "bytes": 10185,
+      "sha256": "90b145d975de5d59a4df3c1f2a4e58faf62c7630d33ee3328da15ad04bfe4d0e"
+    },
+    {
+      "path": "models/objects/food_can/variants/tomato_soup/v2/asset.usd",
+      "bytes": 341798,
+      "sha256": "8414ea59422d2b536dca0e77a0e51bd724bd6e356b142bc978248de1928701f1"
+    },
+    {
+      "path": "models/objects/food_can/variants/tomato_soup/v2/textures/textured.png",
+      "bytes": 1152546,
+      "sha256": "5631d6acb885af22dd27719680b9836f2102ebe2512e0b671c523ac4e9a46b89"
+    },
+    {
+      "path": "models/objects/food_can/variants/tomato_soup/v2/visual.usdc",
+      "bytes": 979044,
+      "sha256": "bdcd9db55b24772eebfcb68454ec6a24b7ac3fd53a3032f399699ed0e945190d"
+    },
+    {
+      "path": "models/objects/food_box/variants/pudding/v1/parameters.yaml",
+      "bytes": 71069,
+      "sha256": "9c876f5e853606999f39222387d4ea68f48dab8121e33a4bad8abaf78ebc5623"
+    },
+    {
+      "path": "models/objects/food_box/variants/pudding/v1/asset.json",
+      "bytes": 116161,
+      "sha256": "f92cbb876b92df75f465b47082071c998596e26d6328fb07468a823604b23ba1"
+    },
+    {
+      "path": "models/objects/food_box/variants/pudding/v1/metadata.json",
+      "bytes": 10171,
+      "sha256": "a3e14cecad4542494b035f597808ed56e39664bc65a8616e4ea4fd0cf03e76f1"
+    },
+    {
+      "path": "models/objects/food_box/variants/pudding/v1/asset.usd",
+      "bytes": 326881,
+      "sha256": "c908e09b6b0663ff54628aa0054348086bca0ef5f26e59880fa0f77fdaa1bd1b"
+    },
+    {
+      "path": "models/objects/food_box/variants/pudding/v1/textures/textured.png",
+      "bytes": 1221468,
+      "sha256": "2c5334df2f045a1b1ef9c8656c8a0da5c62250f1dbbc5efdc3f21b96abddf034"
+    },
+    {
+      "path": "models/objects/food_box/variants/pudding/v1/visual.usdc",
+      "bytes": 1230871,
+      "sha256": "dec70da11ffdd24e5ad51dc05a0b767a6a7913efceeac2b9c2d20108d92bbad0"
+    },
+    {
+      "path": "models/objects/food_box/variants/gelatin/v1/parameters.yaml",
+      "bytes": 71195,
+      "sha256": "baa043c1f97c27b3cacb9dc3737d070e0ea9ec9c53a024c954f70536d4cfce9c"
+    },
+    {
+      "path": "models/objects/food_box/variants/gelatin/v1/asset.json",
+      "bytes": 116288,
+      "sha256": "5c90fa6f550c0961c90f3752187a8cd80456e373f95b26c46a66dcd9ffdea1aa"
+    },
+    {
+      "path": "models/objects/food_box/variants/gelatin/v1/metadata.json",
+      "bytes": 10172,
+      "sha256": "584a20fee606307bcfa0ac05066b947a124383ee21072ef4e845377ad849e9a5"
+    },
+    {
+      "path": "models/objects/food_box/variants/gelatin/v1/asset.usd",
+      "bytes": 339996,
+      "sha256": "fa4f3ebb753979fb05827d2af553b6da221edd6c49a3901c317d9e7ebfc1012e"
+    },
+    {
+      "path": "models/objects/food_box/variants/gelatin/v1/textures/textured.png",
+      "bytes": 839164,
+      "sha256": "215debc9f3992f64bab5ac25bf60432cbc8c2958852b9e994e85ad737f478627"
+    },
+    {
+      "path": "models/objects/food_box/variants/gelatin/v1/visual.usdc",
+      "bytes": 817438,
+      "sha256": "5cbdc8117317fb6db5ca984e93ba1354b71cfd2056103f12b2034c4d40c48202"
+    },
+    {
+      "path": "models/objects/toy_car/variants/robodojo_00000/v1/parameters.yaml",
+      "bytes": 833,
+      "sha256": "dd462b3c61aa306d8dcc9eacab54cd1551c362b7ee5231269d5c5a267d5c65b6"
+    },
+    {
+      "path": "models/objects/toy_car/variants/robodojo_00000/v1/asset.json",
+      "bytes": 1844,
+      "sha256": "238e6f1efa0bdf73e2eee27a27e0fa58bd3148279061ffc36b5e55d64fb7ec5f"
+    },
+    {
+      "path": "models/objects/toy_car/variants/robodojo_00000/v1/metadata.json",
+      "bytes": 3247,
+      "sha256": "80f9231ac0dab735a4b66cd162ff8f94069fa59887ec917d82f9f0f0d8429abc"
+    },
+    {
+      "path": "models/objects/toy_car/variants/robodojo_00000/v1/asset.usd",
+      "bytes": 1840,
+      "sha256": "d55dd9fec06c1a602dd225ddaa43954fd65eaf3e87f05c7eb91b8ffdff1ead8b"
+    },
+    {
+      "path": "models/objects/toy_car/variants/robodojo_00000/v1/containment.npz",
+      "bytes": 4465974,
+      "sha256": "8359f136d276075a63c263baa53896cd8cb28e5f237f4a9cb2accd63655bb73b"
+    },
+    {
+      "path": "models/objects/toy_car/designs/robodojo/toy_car/metadata.json",
+      "bytes": 4228,
+      "sha256": "44868628d7ef0df14d0bfea236e6e7e831b043b7e23c9f3821e60b7b9bff16ad"
+    },
+    {
+      "path": "models/objects/toy_car/designs/robodojo/toy_car/object.usdz",
+      "bytes": 45897378,
+      "sha256": "209bb64992a45ec32cca0831f018e82a521a711fb0a555893ae3138027f9215f"
+    },
+    {
+      "path": "models/objects/wooden_toy/variants/robodojo_00000/v1/parameters.yaml",
+      "bytes": 759,
+      "sha256": "565d7eaf109765321d94c3615a8a4baaa7f6f8fe235c25b528653f8903dd1d9b"
+    },
+    {
+      "path": "models/objects/wooden_toy/variants/robodojo_00000/v1/asset.json",
+      "bytes": 1629,
+      "sha256": "9b033cde4ac3a9bc30c197ef3ee7876f0dd4581308ecb5596acb192f23cdb2cb"
+    },
+    {
+      "path": "models/objects/wooden_toy/variants/robodojo_00000/v1/metadata.json",
+      "bytes": 3617,
+      "sha256": "4813e6a6d38666b01a36f10689dc29d63ba4cb39f4ac6747f9c1f62d0b26e8e8"
+    },
+    {
+      "path": "models/objects/wooden_toy/variants/robodojo_00000/v1/asset.usd",
+      "bytes": 1124,
+      "sha256": "fb3eacff205cfbc22eb4dec0b587a24338924a0165a3bd39655a13054b6c3838"
+    },
+    {
+      "path": "models/objects/wooden_toy/variants/robodojo_00000/v1/containment.npz",
+      "bytes": 9420,
+      "sha256": "3ad4df646a80c5b3bd942047e008e636237479b1fe233ae2e8490fd9b93a6bd4"
+    },
+    {
+      "path": "models/objects/wooden_toy/designs/robodojo/00000/metadata.json",
+      "bytes": 3527,
+      "sha256": "50bfa9276846c34f0a1371e9feb0b2ef063f790a0355e073f11dd5cab7876d26"
+    },
+    {
+      "path": "models/objects/wooden_toy/designs/robodojo/00000/object.usdz",
+      "bytes": 24952652,
+      "sha256": "226fdbd0f1195e868773c827a6b1ead8fa3916ea41b8c90f8d57024a2cec42f0"
+    },
+    {
+      "path": "models/objects/book/variants/polyhaven_cover_02/v2/parameters.yaml",
+      "bytes": 234,
+      "sha256": "7718e7a1689bc66ad45a02998d1498085acc219cb5abb9b6fbb4fd41396af7b8"
+    },
+    {
+      "path": "models/objects/book/variants/polyhaven_cover_02/v2/asset.json",
+      "bytes": 1158,
+      "sha256": "4bb3b583ce98bde430ca9fae35264815a581d16142ed8932a116b9fcdd44970f"
+    },
+    {
+      "path": "models/objects/book/variants/polyhaven_cover_02/v2/metadata.json",
+      "bytes": 2198,
+      "sha256": "a133abcf0b61543317f49a12039899942373226ee00d9869525004081a80a89a"
+    },
+    {
+      "path": "models/objects/book/variants/polyhaven_cover_02/v2/asset.usd",
+      "bytes": 1668545,
+      "sha256": "ebaa336da1311684b521bdc6b1ceed0256fae556826b20d9fb6ab3f7563d431e"
+    },
+    {
+      "path": "models/objects/book/variants/polyhaven_cover_02/v2/textures/book_hardcover_01_cover02_1k.png",
+      "bytes": 667346,
+      "sha256": "29421ec31340b100d1a3d9b0ccf7496c0a42f4826480b3689a4fe717e66d289a"
+    },
+    {
+      "path": "models/objects/book/variants/polyhaven_cover_02/v2/textures/book_hardcover_01_diff_1k.jpg",
+      "bytes": 139390,
+      "sha256": "f611a85dea70d52b350dc75375a83e13dbdfb7b1ebb87b1851d60cb6629165f9"
+    },
+    {
+      "path": "models/objects/food_can/variants/tuna_fish/v1/parameters.yaml",
+      "bytes": 71362,
+      "sha256": "da9a211e5852cfbcaa9e6544368575f8ae2c5aaf132834b25a0ade6ac794a700"
+    },
+    {
+      "path": "models/objects/food_can/variants/tuna_fish/v1/asset.json",
+      "bytes": 116465,
+      "sha256": "232fb772a855d1960d53196d5be8389717909b75c1fc8d932d34d419b6192704"
+    },
+    {
+      "path": "models/objects/food_can/variants/tuna_fish/v1/metadata.json",
+      "bytes": 10181,
+      "sha256": "b48cbe7256dbe1649faad3f0727cd880a3f2df3b0166b7f5b7f6766923738284"
+    },
+    {
+      "path": "models/objects/food_can/variants/tuna_fish/v1/asset.usd",
+      "bytes": 298578,
+      "sha256": "e2982726543ac800243acb7c6294df025f35ec6adf7daedddabd0577dd54255a"
+    },
+    {
+      "path": "models/objects/food_can/variants/tuna_fish/v1/textures/textured.png",
+      "bytes": 874768,
+      "sha256": "fcd17797ae5c1edec873df901930c397793cc0f03361565a4c7a1e549e6038ac"
+    },
+    {
+      "path": "models/objects/food_can/variants/tuna_fish/v1/visual.usdc",
+      "bytes": 541968,
+      "sha256": "e5a9c5dfeabf3fa180302c2f6ef8a88cc2fe5a44e28d5f420a0dbb9f5937ce26"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_blue/v1/asset.usd",
+      "bytes": 973,
+      "sha256": "5d9f4f19184c1de29b2550770395f5595a5a35f712bfe01d8703e38a540b8f3f"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_blue/v1/parameters.yaml",
+      "bytes": 472,
+      "sha256": "bc66bd76ba87cc323ef9d41cd10c210ed5a330496c98f3c930f2b22ec4c2ef19"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_blue/v1/metadata.json",
+      "bytes": 5950,
+      "sha256": "be39ed290cfa7fb202b932b96d469214bc7746cd8a4331c4e0d01d0c24b8dc46"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_blue/v1/asset.json",
+      "bytes": 1526,
+      "sha256": "33d211087b91cbe348e315c848ccc8173aef8c0876ea407e026466133a3c3367"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_green/v1/asset.usd",
+      "bytes": 973,
+      "sha256": "5cd29eed7a167e19f6c462c0894a2be7c8b0ca58c788b7f86a316da5795abd39"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_green/v1/parameters.yaml",
+      "bytes": 472,
+      "sha256": "bc66bd76ba87cc323ef9d41cd10c210ed5a330496c98f3c930f2b22ec4c2ef19"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_green/v1/metadata.json",
+      "bytes": 5951,
+      "sha256": "1ffbe8e377417501964667cd3aa25f51fd0acd6d8c565c6e6ffaf63042187300"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_green/v1/asset.json",
+      "bytes": 1528,
+      "sha256": "eef767c4054420ec6a00555d2212f6b84e9e97000e2b390f04b92489c29e0394"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_orange/v1/asset.usd",
+      "bytes": 973,
+      "sha256": "2475b55bea2ec92b26f445248fab5ac9402e36d339d55ccdcc78597e441f9492"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_orange/v1/parameters.yaml",
+      "bytes": 472,
+      "sha256": "bc66bd76ba87cc323ef9d41cd10c210ed5a330496c98f3c930f2b22ec4c2ef19"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_orange/v1/metadata.json",
+      "bytes": 5953,
+      "sha256": "95ea419aa45eb08bad1b9e055f838db83292e98a73a26a85dd1f429973c56417"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_orange/v1/asset.json",
+      "bytes": 1530,
+      "sha256": "055e2883563cd38c6c9ac9a119519d9c292b49070b036c90fb912d0d4f13780d"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_ivory/v1/asset.usd",
+      "bytes": 973,
+      "sha256": "a3ac6407e5e1a88a92d98db45011294d3cea59ed792d36c8faf810f7c27e70dd"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_ivory/v1/parameters.yaml",
+      "bytes": 472,
+      "sha256": "bc66bd76ba87cc323ef9d41cd10c210ed5a330496c98f3c930f2b22ec4c2ef19"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_ivory/v1/metadata.json",
+      "bytes": 5951,
+      "sha256": "d686f39f58532b4acf0b56767e0ac63804f1e5d86ad0dd728635eee9fce2e499"
+    },
+    {
+      "path": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_ivory/v1/asset.json",
+      "bytes": 1528,
+      "sha256": "8d6ea4d1ff30148f1a086f327136d3f34463c1e8a5d90126766bdecee610d720"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_blue/v1/asset.usd",
+      "bytes": 969,
+      "sha256": "c1a296091af9c90dc9f51c43d1075bf3bb6564a562641cb1b1faaf3b0222f692"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_blue/v1/parameters.yaml",
+      "bytes": 1713,
+      "sha256": "73f2165ceb7a335b887e7af18fc15db7ac7efb555831aa8367c42950f3a57c4f"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_blue/v1/metadata.json",
+      "bytes": 6974,
+      "sha256": "f1607ba730ae64234a9664bea447ec94c539033feb997190b15e8bbd498b4540"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_blue/v1/asset.json",
+      "bytes": 1508,
+      "sha256": "6db4d55e8beb9c83c2361a8997ec22927f2adb1ec001a4db6e8e2e69d4afd3b2"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_green/v1/asset.usd",
+      "bytes": 969,
+      "sha256": "16bb791d2c2e67aa423671b4ac8d390d33d2836c229650cbcd769fb7bf4a7565"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_green/v1/parameters.yaml",
+      "bytes": 1713,
+      "sha256": "73f2165ceb7a335b887e7af18fc15db7ac7efb555831aa8367c42950f3a57c4f"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_green/v1/metadata.json",
+      "bytes": 6975,
+      "sha256": "5470d6e09d52999dac181bd94ea2a8fae59ab814eb469efc81cec68db8beaf32"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_green/v1/asset.json",
+      "bytes": 1510,
+      "sha256": "41c389064b19c3a88be06f2543b73c2982fd9a0ac3816d12645004fc5f7c8ddc"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_orange/v1/asset.usd",
+      "bytes": 969,
+      "sha256": "c782c8589b176c8a6c46258571863cc2ab8a5641739823f93f7d8e7abf803639"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_orange/v1/parameters.yaml",
+      "bytes": 1713,
+      "sha256": "73f2165ceb7a335b887e7af18fc15db7ac7efb555831aa8367c42950f3a57c4f"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_orange/v1/metadata.json",
+      "bytes": 6977,
+      "sha256": "fab7630583d60cf036069dcdf7012a6614c66ad4caf152480cb0c456c6c0a0f9"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_orange/v1/asset.json",
+      "bytes": 1512,
+      "sha256": "bad006fdc260af52270d31a42f0c9b7c7d32226c762e48f537e3228e9d8889e3"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_charcoal/v1/asset.usd",
+      "bytes": 969,
+      "sha256": "e78e0583f952e8a6b710c7bf44b9e3c980b8187a9ccf03f55ac53c053bc8bcce"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_charcoal/v1/parameters.yaml",
+      "bytes": 1713,
+      "sha256": "73f2165ceb7a335b887e7af18fc15db7ac7efb555831aa8367c42950f3a57c4f"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_charcoal/v1/metadata.json",
+      "bytes": 6978,
+      "sha256": "8403f1b76549031d7e2fa466cd9762a5781af5412542b4ac1c36218a59c1808e"
+    },
+    {
+      "path": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_charcoal/v1/asset.json",
+      "bytes": 1516,
+      "sha256": "7bb339685ecf4ab4bee3f1a309692fde9e2379d09d1858c896a45337f5140004"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_blue/v1/asset.usd",
+      "bytes": 967,
+      "sha256": "7a391cecb603a6d777edc511b8a109c9ec3c9e83f817803652c7c2e302fd8f9b"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_blue/v1/parameters.yaml",
+      "bytes": 472,
+      "sha256": "3d246d506db5c5463bc7bb8bfb32eb96fee6ca7b625ae4deaf7c3af21c38e7eb"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_blue/v1/metadata.json",
+      "bytes": 5036,
+      "sha256": "153b961322a4b9ac0ec7db7d8338939c33bd9cfc3b990342cb0140c1f1ab3287"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_blue/v1/asset.json",
+      "bytes": 1528,
+      "sha256": "6993c300b45ddcc90b73f2644f122f727cabf28b1b95967b2a667c89fecf1d04"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_green/v1/asset.usd",
+      "bytes": 967,
+      "sha256": "ab0f5b5097a75ea1d7e308bd72f7131dd2f3f471795856488ff28049a2411d36"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_green/v1/parameters.yaml",
+      "bytes": 472,
+      "sha256": "3d246d506db5c5463bc7bb8bfb32eb96fee6ca7b625ae4deaf7c3af21c38e7eb"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_green/v1/metadata.json",
+      "bytes": 5037,
+      "sha256": "0e42378561e04662e1abe148708e85ad395bdef6cf8ca5f5a80b4825eb3d0e71"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_green/v1/asset.json",
+      "bytes": 1530,
+      "sha256": "99a0f866372d94cb92dece75b72a4246522ee5b9c48181319bbfece2b79c648a"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_orange/v1/asset.usd",
+      "bytes": 967,
+      "sha256": "96fc9831351cb348554392472fbd0d33a87abda8c9dfc6704ead991d05a55331"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_orange/v1/parameters.yaml",
+      "bytes": 472,
+      "sha256": "3d246d506db5c5463bc7bb8bfb32eb96fee6ca7b625ae4deaf7c3af21c38e7eb"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_orange/v1/metadata.json",
+      "bytes": 5039,
+      "sha256": "b2f6293b8cee63d364ceb5c66df23e7a47fac7235cb4ff357cacab2a8873c9de"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_orange/v1/asset.json",
+      "bytes": 1532,
+      "sha256": "56a828194c107b2e458e9b042f0cfbbb4a682a73823619f511d9f4d2cb794474"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_charcoal/v1/asset.usd",
+      "bytes": 967,
+      "sha256": "4d76f5b35012e8792b763eb29ac6264f1ea4e25463df5e4aef61c871d264c667"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_charcoal/v1/parameters.yaml",
+      "bytes": 472,
+      "sha256": "3d246d506db5c5463bc7bb8bfb32eb96fee6ca7b625ae4deaf7c3af21c38e7eb"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_charcoal/v1/metadata.json",
+      "bytes": 5040,
+      "sha256": "6470d5370e8f3c5e27f53d553b7e2f96dd1ed124a9f339c8093e8ab45b58d887"
+    },
+    {
+      "path": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_charcoal/v1/asset.json",
+      "bytes": 1536,
+      "sha256": "27124a645e594ceabbccc33622b05e6d6eba021b5941e7363114c589f46154aa"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_blue/v1/asset.usd",
+      "bytes": 974,
+      "sha256": "a686d5c1a448194cfb822557b922a0209f8076295c7e60fcb270ebb8a92ba2c5"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_blue/v1/parameters.yaml",
+      "bytes": 475,
+      "sha256": "afa0a5fa1929c6a4e1dca97c5c4f95a60ade469b98974773a308275dc1c68c67"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_blue/v1/metadata.json",
+      "bytes": 5087,
+      "sha256": "be4b5f8f234fc7670c2cb1e029308cd53257dfc942f5a63f6cdcd06762195e2c"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_blue/v1/asset.json",
+      "bytes": 1547,
+      "sha256": "4e53d5d30c7890c826dee806584e18f2b8100a7f9520ee578d099abd61dbc066"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_green/v1/asset.usd",
+      "bytes": 974,
+      "sha256": "e8549a8ad7dcae5d0a55ff412a562d6c215a7d82f24cc35219dc71e0639e7822"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_green/v1/parameters.yaml",
+      "bytes": 475,
+      "sha256": "afa0a5fa1929c6a4e1dca97c5c4f95a60ade469b98974773a308275dc1c68c67"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_green/v1/metadata.json",
+      "bytes": 5088,
+      "sha256": "b382324629a4402b349306a84ee584c64a8acae90bc4fd8299d4992c052007fd"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_green/v1/asset.json",
+      "bytes": 1549,
+      "sha256": "77f8f8a61f07857f1c458f9fb667fa0a8bbe4e34ff8bbbd7c1f9d1bf97430887"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_orange/v1/asset.usd",
+      "bytes": 974,
+      "sha256": "6844af58c7fa2c856a2bfc2fdde00ba801427d1c870afeb7c4a4629720981597"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_orange/v1/parameters.yaml",
+      "bytes": 475,
+      "sha256": "afa0a5fa1929c6a4e1dca97c5c4f95a60ade469b98974773a308275dc1c68c67"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_orange/v1/metadata.json",
+      "bytes": 5090,
+      "sha256": "a35782cc08dd45e053f23086c318f4e908ee3d920c9b414b37b4d4c338d58ed5"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_orange/v1/asset.json",
+      "bytes": 1551,
+      "sha256": "a39600f70860ca5c48e4fe2c5357ae5748556e06aa53747a81e172ebea549361"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_charcoal/v1/asset.usd",
+      "bytes": 974,
+      "sha256": "15acef5e5b47f85552c3a7bdc6bbce1db6744f164c1af4e55af9ab62fae1ad53"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_charcoal/v1/parameters.yaml",
+      "bytes": 475,
+      "sha256": "afa0a5fa1929c6a4e1dca97c5c4f95a60ade469b98974773a308275dc1c68c67"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_charcoal/v1/metadata.json",
+      "bytes": 5091,
+      "sha256": "fc5f08c9a9391fb845c7c0a1ed82b0a2b9c7f9f01db26c8f4e07c2b8e85f5b82"
+    },
+    {
+      "path": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_charcoal/v1/asset.json",
+      "bytes": 1555,
+      "sha256": "603b1ec9b010338400429c562065e7024916465f1cd0ea76f621f879f54c49be"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_green/v1/asset.usd",
+      "bytes": 978,
+      "sha256": "1588eeaad5a23628b38db25000c6c5576151776826a62305f470266619714e24"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_green/v1/parameters.yaml",
+      "bytes": 24055,
+      "sha256": "4970a621b9c0ef673814ad297d73dc6d0dc9b3b92b4f103f66479dc2d0eb7f43"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_green/v1/metadata.json",
+      "bytes": 48447,
+      "sha256": "d6558def2fa64b5f13bdc90e420f79af7efc33cebc83ee360a868b6203321279"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_green/v1/asset.json",
+      "bytes": 1648,
+      "sha256": "d39c3fd56fb40f5b9a30be1f2a55229f54b36bc5094fcc174edd2155116fc7e4"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_orange/v1/asset.usd",
+      "bytes": 978,
+      "sha256": "4d56bd629ee6ee2b48e7604445eccbecfb9468915ea21df3c80a49406aa3ee8f"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_orange/v1/parameters.yaml",
+      "bytes": 24055,
+      "sha256": "4970a621b9c0ef673814ad297d73dc6d0dc9b3b92b4f103f66479dc2d0eb7f43"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_orange/v1/metadata.json",
+      "bytes": 48449,
+      "sha256": "537bc4b8d0d11ecdb5a0b49ba1448bcc4c48093b20e13c5492dbb096427d5246"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_orange/v1/asset.json",
+      "bytes": 1650,
+      "sha256": "bdab59182ea6431e40717b419c72ba9d89adc3bf64f4d1f4b21630ce236331fa"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_charcoal/v1/asset.usd",
+      "bytes": 978,
+      "sha256": "2bd458a9014a5a18f30acf33ad4551033cba8ba771ba844e10cafc19d752c8a1"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_charcoal/v1/parameters.yaml",
+      "bytes": 24055,
+      "sha256": "4970a621b9c0ef673814ad297d73dc6d0dc9b3b92b4f103f66479dc2d0eb7f43"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_charcoal/v1/metadata.json",
+      "bytes": 48450,
+      "sha256": "d37fd13a2c9cff1c465b6731c398c88902d33acf908cec274cf019ed7ff73dd4"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_charcoal/v1/asset.json",
+      "bytes": 1654,
+      "sha256": "fedf327126c0a3237e2832287f014a318a7646d8b428646d2d258ee94f6923ae"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_ivory/v1/asset.usd",
+      "bytes": 978,
+      "sha256": "8fe79bec822201d8222983a1f2d6c39f52f9ba4922fc054a196c81e350c5f271"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_ivory/v1/parameters.yaml",
+      "bytes": 24055,
+      "sha256": "4970a621b9c0ef673814ad297d73dc6d0dc9b3b92b4f103f66479dc2d0eb7f43"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_ivory/v1/metadata.json",
+      "bytes": 48447,
+      "sha256": "78bbfb35f4e8a95ccf669dd603934c031851e2f65ab944fe12cf48b1b801b9de"
+    },
+    {
+      "path": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_ivory/v1/asset.json",
+      "bytes": 1648,
+      "sha256": "ffc2ab003ca2c28fcc8a329e778f848c3f65e9b8251067c862e1467981507487"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_blue/v1/asset.usd",
+      "bytes": 1021,
+      "sha256": "113c8ef5a0b4a3c043020262cedcf84897ed045a4d32236672bb05d8632021a5"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_blue/v1/parameters.yaml",
+      "bytes": 446,
+      "sha256": "4d1f2915b8070def972efe27e7db27ca4222f2836c811966d00730f8beee6f1d"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_blue/v1/metadata.json",
+      "bytes": 2825,
+      "sha256": "f0cd6ca238a86b3644cfaa57945eac68de09f6a9e5c957a129116651a21e670e"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_blue/v1/asset.json",
+      "bytes": 1529,
+      "sha256": "dd8744112ff8706a7ac2d6a891d66f2ec725c365904861b5b0eab83a3243b9b2"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_green/v1/asset.usd",
+      "bytes": 1021,
+      "sha256": "e5077252cf6a2050419768e651ed3a27ed5e436076f4c327cdbd95c9aa8ad828"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_green/v1/parameters.yaml",
+      "bytes": 446,
+      "sha256": "4d1f2915b8070def972efe27e7db27ca4222f2836c811966d00730f8beee6f1d"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_green/v1/metadata.json",
+      "bytes": 2826,
+      "sha256": "b4aee2dbe869d45fa8fba8fb4b14cc8b6e83db376a1249c7877709ab5c6fb75a"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_green/v1/asset.json",
+      "bytes": 1531,
+      "sha256": "b30040f5db80f0e722633b1121110d0f5defa2fa607c314da3c643ef8d23dbbf"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_charcoal/v1/asset.usd",
+      "bytes": 1021,
+      "sha256": "ff12f82580d0811113047aff36fc1e343f63990bece2d6baa80ce94617fbf077"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_charcoal/v1/parameters.yaml",
+      "bytes": 446,
+      "sha256": "4d1f2915b8070def972efe27e7db27ca4222f2836c811966d00730f8beee6f1d"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_charcoal/v1/metadata.json",
+      "bytes": 2829,
+      "sha256": "e74b45b877b532818b2f9c913dea7e3db70b86fe7654404d3f2091f297e9a63a"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_charcoal/v1/asset.json",
+      "bytes": 1537,
+      "sha256": "00c4471f21c1a8f637e254fd2d445755271dfa6f1e27fe8d365059cee146f318"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_ivory/v1/asset.usd",
+      "bytes": 1021,
+      "sha256": "d02d9d0427f25c4e9dfc08ca17a01071fe1a81a2c62c456f972ba4be54da97b9"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_ivory/v1/parameters.yaml",
+      "bytes": 446,
+      "sha256": "4d1f2915b8070def972efe27e7db27ca4222f2836c811966d00730f8beee6f1d"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_ivory/v1/metadata.json",
+      "bytes": 2826,
+      "sha256": "31e10bee93247bbacea3d1a4d671f1fd9eee9a88352b4a27696ea92d4ac7d0a2"
+    },
+    {
+      "path": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_ivory/v1/asset.json",
+      "bytes": 1531,
+      "sha256": "0ffa601f30cc794f423f736a425a5c19321204b523d07525f6870d0342fd5278"
+    }
+  ],
+  "color_variants": {
+    "chemlab_opentrons_flex_tiprack_200ul": [
+      {
+        "name": "source",
+        "label_zh": "原色",
+        "asset": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/parameters.yaml",
+        "linear_rgb": [
+          0.0117647061124444,
+          0.0117647061124444,
+          0.01568627543747425
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/opentrons_flex_tiprack_200ul__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.0117647061124444,
+              0.0117647061124444,
+              0.01568627543747425
+            ]
+          }
+        ],
+        "scope": "rack body only; source tips keep their color and opacity"
+      },
+      {
+        "name": "blue",
+        "label_zh": "蓝色",
+        "asset": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_blue/v1/parameters.yaml",
+        "linear_rgb": [
+          0.035,
+          0.18,
+          0.6
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/opentrons_flex_tiprack_200ul__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.0117647061124444,
+              0.0117647061124444,
+              0.01568627543747425
+            ]
+          }
+        ],
+        "scope": "rack body only; source tips keep their color and opacity"
+      },
+      {
+        "name": "green",
+        "label_zh": "绿色",
+        "asset": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_green/v1/parameters.yaml",
+        "linear_rgb": [
+          0.035,
+          0.3,
+          0.12
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/opentrons_flex_tiprack_200ul__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.0117647061124444,
+              0.0117647061124444,
+              0.01568627543747425
+            ]
+          }
+        ],
+        "scope": "rack body only; source tips keep their color and opacity"
+      },
+      {
+        "name": "orange",
+        "label_zh": "橙色",
+        "asset": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_orange/v1/parameters.yaml",
+        "linear_rgb": [
+          0.65,
+          0.16,
+          0.025
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/opentrons_flex_tiprack_200ul__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.0117647061124444,
+              0.0117647061124444,
+              0.01568627543747425
+            ]
+          }
+        ],
+        "scope": "rack body only; source tips keep their color and opacity"
+      },
+      {
+        "name": "ivory",
+        "label_zh": "米白色",
+        "asset": "models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_ivory/v1/parameters.yaml",
+        "linear_rgb": [
+          0.72,
+          0.68,
+          0.54
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/opentrons_flex_tiprack_200ul__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.0117647061124444,
+              0.0117647061124444,
+              0.01568627543747425
+            ]
+          }
+        ],
+        "scope": "rack body only; source tips keep their color and opacity"
+      }
+    ],
+    "chemlab_globe_weighing_boat_3620": [
+      {
+        "name": "source",
+        "label_zh": "原色",
+        "asset": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/parameters.yaml",
+        "linear_rgb": [
+          0.9333333373069763,
+          0.9333333373069763,
+          0.9333333373069763
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/globe_weighing_boat_3620__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.9333333373069763,
+              0.9333333373069763,
+              0.9333333373069763
+            ]
+          }
+        ],
+        "scope": "empty plastic boat body only; no liquid is added"
+      },
+      {
+        "name": "blue",
+        "label_zh": "蓝色",
+        "asset": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_blue/v1/parameters.yaml",
+        "linear_rgb": [
+          0.035,
+          0.18,
+          0.6
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/globe_weighing_boat_3620__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.9333333373069763,
+              0.9333333373069763,
+              0.9333333373069763
+            ]
+          }
+        ],
+        "scope": "empty plastic boat body only; no liquid is added"
+      },
+      {
+        "name": "green",
+        "label_zh": "绿色",
+        "asset": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_green/v1/parameters.yaml",
+        "linear_rgb": [
+          0.035,
+          0.3,
+          0.12
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/globe_weighing_boat_3620__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.9333333373069763,
+              0.9333333373069763,
+              0.9333333373069763
+            ]
+          }
+        ],
+        "scope": "empty plastic boat body only; no liquid is added"
+      },
+      {
+        "name": "orange",
+        "label_zh": "橙色",
+        "asset": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_orange/v1/parameters.yaml",
+        "linear_rgb": [
+          0.65,
+          0.16,
+          0.025
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/globe_weighing_boat_3620__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.9333333373069763,
+              0.9333333373069763,
+              0.9333333373069763
+            ]
+          }
+        ],
+        "scope": "empty plastic boat body only; no liquid is added"
+      },
+      {
+        "name": "charcoal",
+        "label_zh": "深灰色",
+        "asset": "models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_charcoal/v1/parameters.yaml",
+        "linear_rgb": [
+          0.11,
+          0.13,
+          0.16
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/globe_weighing_boat_3620__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.9333333373069763,
+              0.9333333373069763,
+              0.9333333373069763
+            ]
+          }
+        ],
+        "scope": "empty plastic boat body only; no liquid is added"
+      }
+    ],
+    "chemlab_nest_12_reservoir_15ml": [
+      {
+        "name": "source",
+        "label_zh": "原色",
+        "asset": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/parameters.yaml",
+        "linear_rgb": [
+          0.8470588326454163,
+          0.8470588326454163,
+          0.7882353067398071
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/nest_12_reservoir_15ml__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.8470588326454163,
+              0.8470588326454163,
+              0.7882353067398071
+            ]
+          }
+        ],
+        "scope": "empty reservoir plastic body; original translucent opacity remains unchanged"
+      },
+      {
+        "name": "blue",
+        "label_zh": "蓝色",
+        "asset": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_blue/v1/parameters.yaml",
+        "linear_rgb": [
+          0.035,
+          0.18,
+          0.6
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/nest_12_reservoir_15ml__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.8470588326454163,
+              0.8470588326454163,
+              0.7882353067398071
+            ]
+          }
+        ],
+        "scope": "empty reservoir plastic body; original translucent opacity remains unchanged"
+      },
+      {
+        "name": "green",
+        "label_zh": "绿色",
+        "asset": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_green/v1/parameters.yaml",
+        "linear_rgb": [
+          0.035,
+          0.3,
+          0.12
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/nest_12_reservoir_15ml__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.8470588326454163,
+              0.8470588326454163,
+              0.7882353067398071
+            ]
+          }
+        ],
+        "scope": "empty reservoir plastic body; original translucent opacity remains unchanged"
+      },
+      {
+        "name": "orange",
+        "label_zh": "橙色",
+        "asset": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_orange/v1/parameters.yaml",
+        "linear_rgb": [
+          0.65,
+          0.16,
+          0.025
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/nest_12_reservoir_15ml__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.8470588326454163,
+              0.8470588326454163,
+              0.7882353067398071
+            ]
+          }
+        ],
+        "scope": "empty reservoir plastic body; original translucent opacity remains unchanged"
+      },
+      {
+        "name": "charcoal",
+        "label_zh": "深灰色",
+        "asset": "models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_charcoal/v1/parameters.yaml",
+        "linear_rgb": [
+          0.11,
+          0.13,
+          0.16
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/nest_12_reservoir_15ml__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.8470588326454163,
+              0.8470588326454163,
+              0.7882353067398071
+            ]
+          }
+        ],
+        "scope": "empty reservoir plastic body; original translucent opacity remains unchanged"
+      }
+    ],
+    "chemlab_biorad_hardshell_pcr_plate_96": [
+      {
+        "name": "source",
+        "label_zh": "原色",
+        "asset": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/parameters.yaml",
+        "linear_rgb": [
+          0.8901960849761963,
+          0.8901960849761963,
+          0.8901960849761963
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/biorad_hardshell_pcr_plate_96__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.8901960849761963,
+              0.8901960849761963,
+              0.8901960849761963
+            ]
+          }
+        ],
+        "scope": "plate plastic body only; no contents or well-operation capability is added"
+      },
+      {
+        "name": "blue",
+        "label_zh": "蓝色",
+        "asset": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_blue/v1/parameters.yaml",
+        "linear_rgb": [
+          0.035,
+          0.18,
+          0.6
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/biorad_hardshell_pcr_plate_96__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.8901960849761963,
+              0.8901960849761963,
+              0.8901960849761963
+            ]
+          }
+        ],
+        "scope": "plate plastic body only; no contents or well-operation capability is added"
+      },
+      {
+        "name": "green",
+        "label_zh": "绿色",
+        "asset": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_green/v1/parameters.yaml",
+        "linear_rgb": [
+          0.035,
+          0.3,
+          0.12
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/biorad_hardshell_pcr_plate_96__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.8901960849761963,
+              0.8901960849761963,
+              0.8901960849761963
+            ]
+          }
+        ],
+        "scope": "plate plastic body only; no contents or well-operation capability is added"
+      },
+      {
+        "name": "orange",
+        "label_zh": "橙色",
+        "asset": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_orange/v1/parameters.yaml",
+        "linear_rgb": [
+          0.65,
+          0.16,
+          0.025
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/biorad_hardshell_pcr_plate_96__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.8901960849761963,
+              0.8901960849761963,
+              0.8901960849761963
+            ]
+          }
+        ],
+        "scope": "plate plastic body only; no contents or well-operation capability is added"
+      },
+      {
+        "name": "charcoal",
+        "label_zh": "深灰色",
+        "asset": "models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_charcoal/v1/parameters.yaml",
+        "linear_rgb": [
+          0.11,
+          0.13,
+          0.16
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/biorad_hardshell_pcr_plate_96__body_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.8901960849761963,
+              0.8901960849761963,
+              0.8901960849761963
+            ]
+          }
+        ],
+        "scope": "plate plastic body only; no contents or well-operation capability is added"
+      }
+    ],
+    "chemlab_duran_gl45_100ml_amber": [
+      {
+        "name": "source",
+        "label_zh": "原色",
+        "asset": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/parameters.yaml",
+        "linear_rgb": [
+          0.0117647061124444,
+          0.08235294371843338,
+          0.5686274766921997
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/duran_gl45_100ml_amber__cap_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.0117647061124444,
+              0.08235294371843338,
+              0.5686274766921997
+            ]
+          }
+        ],
+        "scope": "closed plastic cap only; amber body and rigid-background approximation retained"
+      },
+      {
+        "name": "green",
+        "label_zh": "绿色",
+        "asset": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_green/v1/parameters.yaml",
+        "linear_rgb": [
+          0.035,
+          0.3,
+          0.12
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/duran_gl45_100ml_amber__cap_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.0117647061124444,
+              0.08235294371843338,
+              0.5686274766921997
+            ]
+          }
+        ],
+        "scope": "closed plastic cap only; amber body and rigid-background approximation retained"
+      },
+      {
+        "name": "orange",
+        "label_zh": "橙色",
+        "asset": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_orange/v1/parameters.yaml",
+        "linear_rgb": [
+          0.65,
+          0.16,
+          0.025
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/duran_gl45_100ml_amber__cap_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.0117647061124444,
+              0.08235294371843338,
+              0.5686274766921997
+            ]
+          }
+        ],
+        "scope": "closed plastic cap only; amber body and rigid-background approximation retained"
+      },
+      {
+        "name": "charcoal",
+        "label_zh": "深灰色",
+        "asset": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_charcoal/v1/parameters.yaml",
+        "linear_rgb": [
+          0.11,
+          0.13,
+          0.16
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/duran_gl45_100ml_amber__cap_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.0117647061124444,
+              0.08235294371843338,
+              0.5686274766921997
+            ]
+          }
+        ],
+        "scope": "closed plastic cap only; amber body and rigid-background approximation retained"
+      },
+      {
+        "name": "ivory",
+        "label_zh": "米白色",
+        "asset": "models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_ivory/v1/parameters.yaml",
+        "linear_rgb": [
+          0.72,
+          0.68,
+          0.54
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Visuals/duran_gl45_100ml_amber__cap_Material/Shader",
+            "input": "diffuseColor",
+            "source_linear_rgb": [
+              0.0117647061124444,
+              0.08235294371843338,
+              0.5686274766921997
+            ]
+          }
+        ],
+        "scope": "closed plastic cap only; amber body and rigid-background approximation retained"
+      }
+    ],
+    "tape_measure_robodojo_yellow_5m": [
+      {
+        "name": "source",
+        "label_zh": "原色",
+        "asset": "models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parameters.yaml",
+        "linear_rgb": [
+          0.9646859765052795,
+          0.3623189926147461,
+          0.0
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Source/Looks/plastik_002/plastik_002",
+            "input": "base_color_factor",
+            "source_linear_rgb": [
+              0.9646859765052795,
+              0.3623189926147461,
+              0.0
+            ]
+          },
+          {
+            "shader_path": "/Model/Source/Looks/plastik_gładki_002/plastik_gładki_002",
+            "input": "base_color_factor",
+            "source_linear_rgb": [
+              0.9646859765052795,
+              0.3623189926147461,
+              0.0
+            ]
+          }
+        ],
+        "scope": "two colored plastic shell materials only; paper label, black plastic and metal retained"
+      },
+      {
+        "name": "blue",
+        "label_zh": "蓝色",
+        "asset": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_blue/v1/parameters.yaml",
+        "linear_rgb": [
+          0.035,
+          0.18,
+          0.6
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Source/Looks/plastik_002/plastik_002",
+            "input": "base_color_factor",
+            "source_linear_rgb": [
+              0.9646859765052795,
+              0.3623189926147461,
+              0.0
+            ]
+          },
+          {
+            "shader_path": "/Model/Source/Looks/plastik_gładki_002/plastik_gładki_002",
+            "input": "base_color_factor",
+            "source_linear_rgb": [
+              0.9646859765052795,
+              0.3623189926147461,
+              0.0
+            ]
+          }
+        ],
+        "scope": "two colored plastic shell materials only; paper label, black plastic and metal retained"
+      },
+      {
+        "name": "green",
+        "label_zh": "绿色",
+        "asset": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_green/v1/parameters.yaml",
+        "linear_rgb": [
+          0.035,
+          0.3,
+          0.12
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Source/Looks/plastik_002/plastik_002",
+            "input": "base_color_factor",
+            "source_linear_rgb": [
+              0.9646859765052795,
+              0.3623189926147461,
+              0.0
+            ]
+          },
+          {
+            "shader_path": "/Model/Source/Looks/plastik_gładki_002/plastik_gładki_002",
+            "input": "base_color_factor",
+            "source_linear_rgb": [
+              0.9646859765052795,
+              0.3623189926147461,
+              0.0
+            ]
+          }
+        ],
+        "scope": "two colored plastic shell materials only; paper label, black plastic and metal retained"
+      },
+      {
+        "name": "charcoal",
+        "label_zh": "深灰色",
+        "asset": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_charcoal/v1/parameters.yaml",
+        "linear_rgb": [
+          0.11,
+          0.13,
+          0.16
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Source/Looks/plastik_002/plastik_002",
+            "input": "base_color_factor",
+            "source_linear_rgb": [
+              0.9646859765052795,
+              0.3623189926147461,
+              0.0
+            ]
+          },
+          {
+            "shader_path": "/Model/Source/Looks/plastik_gładki_002/plastik_gładki_002",
+            "input": "base_color_factor",
+            "source_linear_rgb": [
+              0.9646859765052795,
+              0.3623189926147461,
+              0.0
+            ]
+          }
+        ],
+        "scope": "two colored plastic shell materials only; paper label, black plastic and metal retained"
+      },
+      {
+        "name": "ivory",
+        "label_zh": "米白色",
+        "asset": "models/tools/tape_measure/variants/robodojo_yellow_5m_color_ivory/v1/parameters.yaml",
+        "linear_rgb": [
+          0.72,
+          0.68,
+          0.54
+        ],
+        "target_materials": [
+          {
+            "shader_path": "/Model/Source/Looks/plastik_002/plastik_002",
+            "input": "base_color_factor",
+            "source_linear_rgb": [
+              0.9646859765052795,
+              0.3623189926147461,
+              0.0
+            ]
+          },
+          {
+            "shader_path": "/Model/Source/Looks/plastik_gładki_002/plastik_gładki_002",
+            "input": "base_color_factor",
+            "source_linear_rgb": [
+              0.9646859765052795,
+              0.3623189926147461,
+              0.0
+            ]
+          }
+        ],
+        "scope": "two colored plastic shell materials only; paper label, black plastic and metal retained"
+      }
+    ]
+  },
+  "physical_equivalence_audit": {
+    "result": "PASS_COMPOSED_COLOR_ONLY_CPU_AUDIT",
+    "method": "Compare complete composed prim metadata, attributes, relationships and connections; permit only listed target shader RGB inputs. Source recipe parameters unchanged.",
+    "audit_sha256": "53319c0ed2d913794930b56d3f2d00aaf80ff2c886df087ddda5ab6c162d68ae",
+    "independent_audit_sha256": "3da63750531492b96b5b0504e8bc68ba9770ce2586692ae18536e0fbaca65369",
+    "runtime_selection": "Color choices sampled after complete placement from independent clone; logical source model selection and all placements retained."
+  },
+  "all_original_source_bytes_unchanged": true
+}

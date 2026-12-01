@@ -1,0 +1,4 @@
+kind: expert
+delay_s: 0.0
+# For kind: vla, module:function builds one callable adapter per environment.
+factory: null

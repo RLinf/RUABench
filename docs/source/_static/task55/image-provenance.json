@@ -1,0 +1,937 @@
+{
+  "schema": "rbench.task55.pr-image-provenance.v1",
+  "sheets": [
+    {
+      "file": "burette-designs-collisions.jpg",
+      "source_images": [
+        {
+          "source_file": "burette-slab_foot-smooth_satin-ivory-design-front.png",
+          "source_sha256": "8ded8d4188bf6fec6c8d7a9f0657f7c1a8c0397c225fadbc5e624e4072e59391"
+        },
+        {
+          "source_file": "burette-rounded_foot-smooth_satin-ivory-design-front.png",
+          "source_sha256": "9d8b4d9bf74670213563f2eee0028cbba759adc1fea0b69cd985f08130537d07"
+        },
+        {
+          "source_file": "burette-stepped_foot-smooth_satin-ivory-design-front.png",
+          "source_sha256": "5cf5224291b0fdbf847f5de3c1407627fe1997a855559cf15eef06ba7465e827"
+        },
+        {
+          "source_file": "burette-twin_rail-smooth_satin-ivory-design-front.png",
+          "source_sha256": "c768b260e16a9889c4990967d97793d2705038c6cc5181183b1b911e7365ee4a"
+        },
+        {
+          "source_file": "burette-braced_foot-smooth_satin-ivory-design-front.png",
+          "source_sha256": "9ce1d8a570c978ed82bc3d89d049c35f86fd2e89d998ca8bcd8f6d6476faf0aa"
+        },
+        {
+          "source_file": "burette-slab_foot-smooth_satin-ivory-design-front-collision.png",
+          "source_sha256": "10222aab8f4ebd2662fdaec1561c694236e92da64e79850ea7407d060947f3f1"
+        },
+        {
+          "source_file": "burette-rounded_foot-smooth_satin-ivory-design-front-collision.png",
+          "source_sha256": "835c6447bdbf85176962f38f3c9f42ecbba5709a45b33d8a93472673bbbf2972"
+        },
+        {
+          "source_file": "burette-stepped_foot-smooth_satin-ivory-design-front-collision.png",
+          "source_sha256": "f514e56c137e4ad6ca341d4519fff1cd998037385c7b30f8a0ceedf620aa3b04"
+        },
+        {
+          "source_file": "burette-twin_rail-smooth_satin-ivory-design-front-collision.png",
+          "source_sha256": "dbb7e306ecdbdcff0a0f296807f79e13e9d8037d101beb4c7d810b994baeb234"
+        },
+        {
+          "source_file": "burette-braced_foot-smooth_satin-ivory-design-front-collision.png",
+          "source_sha256": "1eb4edb0a41cba26dda87d4a8d078a4d08009f1be9c45597a17d96d581dacf3c"
+        },
+        {
+          "source_file": "burette-slab_foot-smooth_satin-ivory-design-side.png",
+          "source_sha256": "ee414f7fc8fc278197d30b29b875341c349b14badffe82bcee2a10a7dc65a42c"
+        },
+        {
+          "source_file": "burette-rounded_foot-smooth_satin-ivory-design-side.png",
+          "source_sha256": "18b36f1cb582a92c1802fde0698af7bcd1b6f137d3c23eb26719b3a9512f9418"
+        },
+        {
+          "source_file": "burette-stepped_foot-smooth_satin-ivory-design-side.png",
+          "source_sha256": "1969f7781efdfe4747d771ff3d7dd223a467163d50e7eef2544aa0987715e926"
+        },
+        {
+          "source_file": "burette-twin_rail-smooth_satin-ivory-design-side.png",
+          "source_sha256": "08eb9e05df81d5a2b20f4dd31b2fc5b3af5623e253fb57dec9f28325c46b0e98"
+        },
+        {
+          "source_file": "burette-braced_foot-smooth_satin-ivory-design-side.png",
+          "source_sha256": "041e63c944f45851a84442c5859f71d53744a3783a143cc0a7b5c0bfa200a598"
+        },
+        {
+          "source_file": "burette-slab_foot-smooth_satin-ivory-design-side-collision.png",
+          "source_sha256": "106e64142d80946c633d72036dabf1831c6e5c2d6b0d827f89ca1bd053294a6c"
+        },
+        {
+          "source_file": "burette-rounded_foot-smooth_satin-ivory-design-side-collision.png",
+          "source_sha256": "5e557eed24f55627a87e8a561cd1fe8662fccccde803a4ebf0b8c285a738fb3b"
+        },
+        {
+          "source_file": "burette-stepped_foot-smooth_satin-ivory-design-side-collision.png",
+          "source_sha256": "e417509c49081663c911d0041b4944780a497747fb77fd86b1b506a7fe6b8d7f"
+        },
+        {
+          "source_file": "burette-twin_rail-smooth_satin-ivory-design-side-collision.png",
+          "source_sha256": "9a5989f0dfce5440399cd5ee43f17d3ab61bf8feb4b3d4fa3c4167ffac8e38a8"
+        },
+        {
+          "source_file": "burette-braced_foot-smooth_satin-ivory-design-side-collision.png",
+          "source_sha256": "df9e9132faf62f7524f4d8e974d344dee61086acf8b1ef0429c10dd96150d54a"
+        },
+        {
+          "source_file": "burette-slab_foot-smooth_satin-ivory-design-back.png",
+          "source_sha256": "ca718e88cd8c137d202be363c5a31603698221d5773f5bea14522fbaa4cf4bf4"
+        },
+        {
+          "source_file": "burette-rounded_foot-smooth_satin-ivory-design-back.png",
+          "source_sha256": "fae9110c348706cc64303c1b2e6ca47bb5f0caf9a576c924fc4da0db842f1c3f"
+        },
+        {
+          "source_file": "burette-stepped_foot-smooth_satin-ivory-design-back.png",
+          "source_sha256": "bc18e8895c4d258e010c7235270fad508469977f095b300eeb65fcb17b016a4d"
+        },
+        {
+          "source_file": "burette-twin_rail-smooth_satin-ivory-design-back.png",
+          "source_sha256": "9c62d82a5929de505dc3657daf79f18508f3fa3cce893968d63a064a7f1f8a88"
+        },
+        {
+          "source_file": "burette-braced_foot-smooth_satin-ivory-design-back.png",
+          "source_sha256": "e6c36d8be6a3eb704a6d76ba65201dc177d593866de202dc7f8ed5320a6abef7"
+        },
+        {
+          "source_file": "burette-slab_foot-smooth_satin-ivory-design-back-collision.png",
+          "source_sha256": "ae68c894b843a3f159ceb37dc6330ba7dd02046a0032c7b6cb1455db8b411bd7"
+        },
+        {
+          "source_file": "burette-rounded_foot-smooth_satin-ivory-design-back-collision.png",
+          "source_sha256": "da84610bc3a16f14c257274efd04a9937e26e8f695063e63a57ba73432f10b6d"
+        },
+        {
+          "source_file": "burette-stepped_foot-smooth_satin-ivory-design-back-collision.png",
+          "source_sha256": "81d55aad6fcb8bf6fa4123db398d0a7a82db1850d7447c6ad633bae6a70282dc"
+        },
+        {
+          "source_file": "burette-twin_rail-smooth_satin-ivory-design-back-collision.png",
+          "source_sha256": "574d67f5bafdff75305f1f216c6c7f414432d8d1c8db9a2c6600d64022f689cc"
+        },
+        {
+          "source_file": "burette-braced_foot-smooth_satin-ivory-design-back-collision.png",
+          "source_sha256": "72f2c7001c9df03f96edeecf8436472274d5534cd34b12a7d1fe623a598f284e"
+        }
+      ],
+      "scope": "Actual full image resized to cells, uncropped. Three views per design, RGB and enabled-collider projection. Not robot contact validation."
+    },
+    {
+      "file": "burette-materials.jpg",
+      "source_images": [
+        {
+          "source_file": "burette-slab_foot-smooth_satin-ivory-appearance-front.png",
+          "source_sha256": "4dcd1907df038055cd8afbabc845587af68bfcfb9261dcb387d612c89288ff94"
+        },
+        {
+          "source_file": "burette-slab_foot-smooth_satin-slate-appearance-front.png",
+          "source_sha256": "5208b6865ea3e6aba927fc15e5a47d4d18856998871d3d1e094567cb6e2ed525"
+        },
+        {
+          "source_file": "burette-slab_foot-smooth_satin-black-appearance-front.png",
+          "source_sha256": "e5ae43af00606a6415b3beb7c04c0da3743a6dbb1bc29621eb3a03bb91033702"
+        },
+        {
+          "source_file": "burette-slab_foot-smooth_satin-navy-appearance-front.png",
+          "source_sha256": "eda76df10cf47f3aa825e43d5a9bc033c51712ad8f83aeb49372dfa9b8721f5b"
+        },
+        {
+          "source_file": "burette-slab_foot-smooth_satin-forest-appearance-front.png",
+          "source_sha256": "1384f83e8856e14253a5786eda9293818e4fc8b0eacc78cc6b20b387f087f534"
+        },
+        {
+          "source_file": "burette-slab_foot-fine_grain-ivory-appearance-front.png",
+          "source_sha256": "5c952c6227acd66a08e83bd727c28c3508a84f4b9dad013b36b82c2c67e4986d"
+        },
+        {
+          "source_file": "burette-slab_foot-fine_grain-slate-appearance-front.png",
+          "source_sha256": "f0db2d050a40647c9809d07ebc14dba4da0cadecc9386b0b7e3d1933b0eb420b"
+        },
+        {
+          "source_file": "burette-slab_foot-fine_grain-black-appearance-front.png",
+          "source_sha256": "575df1e26c2cafe2143abca54ce961cec4f90f6f6d54124ce65d998101e014ae"
+        },
+        {
+          "source_file": "burette-slab_foot-fine_grain-navy-appearance-front.png",
+          "source_sha256": "02cbd850d0fb00e6eb882c540cb60c43391e307398abab0ca3e1f28bc1a2608d"
+        },
+        {
+          "source_file": "burette-slab_foot-fine_grain-forest-appearance-front.png",
+          "source_sha256": "fb254b24496253a5000349f4241b0a30161ae6fe6d18e60cc82378c05c8bc8ef"
+        },
+        {
+          "source_file": "burette-slab_foot-stipple-ivory-appearance-front.png",
+          "source_sha256": "25321a057350404483d99f208366effc9ae878d6cc04e76fe0c1d3da7cef1473"
+        },
+        {
+          "source_file": "burette-slab_foot-stipple-slate-appearance-front.png",
+          "source_sha256": "a9d3b01645f8ee6ceeffc0b5ab42b3ade386a1cb02cc6411f71596a69af4c07b"
+        },
+        {
+          "source_file": "burette-slab_foot-stipple-black-appearance-front.png",
+          "source_sha256": "993e28fdf39f1cad8d83e4cd266c17cb4d7b27a2885981b0c85c634ab584ac58"
+        },
+        {
+          "source_file": "burette-slab_foot-stipple-navy-appearance-front.png",
+          "source_sha256": "581c3fa63f5fe6d53907cc5fd5c92a4281580251c25876e307303170fc226844"
+        },
+        {
+          "source_file": "burette-slab_foot-stipple-forest-appearance-front.png",
+          "source_sha256": "3e02a8976c0d0cbe143ee420bdfc9af3c4c029657ad70fd3ef41ea8f2c4e12a8"
+        },
+        {
+          "source_file": "burette-slab_foot-linear_mold-ivory-appearance-front.png",
+          "source_sha256": "d9a100caa45317ada0c4c7d6709d29293c9309c206420a77a830dce3eef681aa"
+        },
+        {
+          "source_file": "burette-slab_foot-linear_mold-slate-appearance-front.png",
+          "source_sha256": "c0522840f1d145568373ac5f3efaa501ab8a1ab2b576ed988d3da6ea332877a6"
+        },
+        {
+          "source_file": "burette-slab_foot-linear_mold-black-appearance-front.png",
+          "source_sha256": "9fcc94cb7c08e03b2afd2427fc65babc91682b9a3a6d4592c23155286ee7f44a"
+        },
+        {
+          "source_file": "burette-slab_foot-linear_mold-navy-appearance-front.png",
+          "source_sha256": "10a4e1dbcb2d32e446fd1b501b411f9aa54962fbe9e3122fe27463786b06bfe0"
+        },
+        {
+          "source_file": "burette-slab_foot-linear_mold-forest-appearance-front.png",
+          "source_sha256": "966dacd02e6b0ffa31ad03d618221e6ca31a7f10cc7fcf4f55793813347a6c0f"
+        },
+        {
+          "source_file": "burette-slab_foot-crosshatch-ivory-appearance-front.png",
+          "source_sha256": "92ac54bd838b03dfa42f4873c1a473b701c93f5b6210e71615e576a591e71381"
+        },
+        {
+          "source_file": "burette-slab_foot-crosshatch-slate-appearance-front.png",
+          "source_sha256": "e75ddb08412dea503282474b46447fdfafdffb87ec0caa6bdb6068af5db685b6"
+        },
+        {
+          "source_file": "burette-slab_foot-crosshatch-black-appearance-front.png",
+          "source_sha256": "6145aeceb5186b476ce21c00cf9bb0fff9abb068bac8d3e0705a1f44964147c3"
+        },
+        {
+          "source_file": "burette-slab_foot-crosshatch-navy-appearance-front.png",
+          "source_sha256": "0c79740d2d6349407812111b9abd424667e5356b0df8da51db878d2fddaf1f17"
+        },
+        {
+          "source_file": "burette-slab_foot-crosshatch-forest-appearance-front.png",
+          "source_sha256": "0dde2bb099106734c5030207663123d28ed3bd9343f1b2c1eb598f5b6f32509e"
+        }
+      ],
+      "scope": "One fixed design; 25 texture/color cells for fixture and valve, five graduation-color cells for receiver. This is not an image of all275 combinations."
+    },
+    {
+      "file": "valve-designs-collisions.jpg",
+      "source_images": [
+        {
+          "source_file": "valve-round_body-smooth_satin-navy-design-front.png",
+          "source_sha256": "91c70ae1128e7921a8ec8afd706dc2961c053129f17810ac086e9715221750b1"
+        },
+        {
+          "source_file": "valve-flat_body-smooth_satin-navy-design-front.png",
+          "source_sha256": "2d3dee55b012799a10c13d852e6cec317d57ab2b484820defb093f8af805914b"
+        },
+        {
+          "source_file": "valve-octagonal_body-smooth_satin-navy-design-front.png",
+          "source_sha256": "d309cd8d7ad41e6cbea9847d8c0d9831eb986333912d1a92523527fe83648508"
+        },
+        {
+          "source_file": "valve-collared_body-smooth_satin-navy-design-front.png",
+          "source_sha256": "9f48590a66494a587aa8d37c56d06ecfb37f9e0516364af224574f6e4a61c5ff"
+        },
+        {
+          "source_file": "valve-flanged_body-smooth_satin-navy-design-front.png",
+          "source_sha256": "74a93f1d292380f29de09f45f4202462c5a39fbaac0a69d7855686a9b54a7d6d"
+        },
+        {
+          "source_file": "valve-round_body-smooth_satin-navy-design-front-collision.png",
+          "source_sha256": "497c5ddcb9bf05c3366d3f077606ccd8d67fb5ee792a598d3b74b876f9b74f14"
+        },
+        {
+          "source_file": "valve-flat_body-smooth_satin-navy-design-front-collision.png",
+          "source_sha256": "5fad9a103747306a46d9897419c4c25394586f468ad728f44a7ab5f53682cc64"
+        },
+        {
+          "source_file": "valve-octagonal_body-smooth_satin-navy-design-front-collision.png",
+          "source_sha256": "b237e816b04ba959bf066aa579d3e8101fe6fcd3c5637b1348d3645381174795"
+        },
+        {
+          "source_file": "valve-collared_body-smooth_satin-navy-design-front-collision.png",
+          "source_sha256": "b30bbcfb0d8c4dcef85a23e8a977ad668780558b3969c5c0b6144443494e4122"
+        },
+        {
+          "source_file": "valve-flanged_body-smooth_satin-navy-design-front-collision.png",
+          "source_sha256": "d83450d8f6669fc9e5216161c4774aa4c5f7c457c5bf25c82977d80408083f43"
+        },
+        {
+          "source_file": "valve-round_body-smooth_satin-navy-design-side.png",
+          "source_sha256": "8cfd6a235b2b0fb1dc9889a2aa15b9dffcc56e2fd2d30ee10c9176abf0296124"
+        },
+        {
+          "source_file": "valve-flat_body-smooth_satin-navy-design-side.png",
+          "source_sha256": "1817960a08ad9b25c529c9d0174d5866fae15323d71322a1a059faf71ab73a07"
+        },
+        {
+          "source_file": "valve-octagonal_body-smooth_satin-navy-design-side.png",
+          "source_sha256": "e2a1280700bab58142b9b53bb0767fdc197edf1b7013d2f5f5e5d61f115a6395"
+        },
+        {
+          "source_file": "valve-collared_body-smooth_satin-navy-design-side.png",
+          "source_sha256": "2c515b01a9f9915e5ad2e894c274de29f0e659e610de1190ffb31c481d564321"
+        },
+        {
+          "source_file": "valve-flanged_body-smooth_satin-navy-design-side.png",
+          "source_sha256": "7055b2428e6fb444f37bc852457634ef56c4424d4da1a0d13ece91b2fe7a9594"
+        },
+        {
+          "source_file": "valve-round_body-smooth_satin-navy-design-side-collision.png",
+          "source_sha256": "559f0d809d761af9bf7ff3b60547ca0d9beb91f26a9a6fbbd559eeebc0814f5a"
+        },
+        {
+          "source_file": "valve-flat_body-smooth_satin-navy-design-side-collision.png",
+          "source_sha256": "ebfd28e08db2a1215376dc36375b7a575ec535f583b37263a21d8669ea0bac55"
+        },
+        {
+          "source_file": "valve-octagonal_body-smooth_satin-navy-design-side-collision.png",
+          "source_sha256": "8b9aa9aa5125234327b0f894670e0ec7e06053980e079334ef4a42aaf7ab54c1"
+        },
+        {
+          "source_file": "valve-collared_body-smooth_satin-navy-design-side-collision.png",
+          "source_sha256": "90f8502d1c03528c93562bff0618e952f6e257840941366163e30c2799f90b21"
+        },
+        {
+          "source_file": "valve-flanged_body-smooth_satin-navy-design-side-collision.png",
+          "source_sha256": "4d32ed59c8b9df9c09b569e142ada66679fc4caa14469fb2c31aedf87ea8421b"
+        },
+        {
+          "source_file": "valve-round_body-smooth_satin-navy-design-back.png",
+          "source_sha256": "0090251806cfbcfa7ec68fcbfd752a39e2ef8ca524360ed46144de9ff99b2b83"
+        },
+        {
+          "source_file": "valve-flat_body-smooth_satin-navy-design-back.png",
+          "source_sha256": "4a41cf0c56c04d5d514945e2468c4f01553bb81bb3cac1de615bd39592952d66"
+        },
+        {
+          "source_file": "valve-octagonal_body-smooth_satin-navy-design-back.png",
+          "source_sha256": "7346c8a8aecdf12e6d8f2c9e6e11108168d2ce284cc6c027871587792608617a"
+        },
+        {
+          "source_file": "valve-collared_body-smooth_satin-navy-design-back.png",
+          "source_sha256": "bdd5f650a64997759554848dda5c3c45fd3d1a0cd0f562b8ffb5d95bba6f477f"
+        },
+        {
+          "source_file": "valve-flanged_body-smooth_satin-navy-design-back.png",
+          "source_sha256": "cf9b62cb043ee9c6fba06a64b63bb5247c226a2ee12644cb8bee78e3879c0bfa"
+        },
+        {
+          "source_file": "valve-round_body-smooth_satin-navy-design-back-collision.png",
+          "source_sha256": "a805a2f9f44becc3aaf62df675a3aadcfffe981cf8c4bbeb537235ac0b5f6762"
+        },
+        {
+          "source_file": "valve-flat_body-smooth_satin-navy-design-back-collision.png",
+          "source_sha256": "71122b93ddbd847760c7b410183eab3a8110ab3cc56339d58206b451d853d512"
+        },
+        {
+          "source_file": "valve-octagonal_body-smooth_satin-navy-design-back-collision.png",
+          "source_sha256": "b61d22bb4cbdc2dface38c8053b956f21200c397915a550a4934c6790b550a5d"
+        },
+        {
+          "source_file": "valve-collared_body-smooth_satin-navy-design-back-collision.png",
+          "source_sha256": "617ccabb6a67b5ffa9f4fb5ff37a7b2c35c4332d52216d2a7663177efe373074"
+        },
+        {
+          "source_file": "valve-flanged_body-smooth_satin-navy-design-back-collision.png",
+          "source_sha256": "f2aff76b0b270623154d15eca3cdc317d0e5e77506710cce5d652f761b5202c2"
+        }
+      ],
+      "scope": "Actual full image resized to cells, uncropped. Three views per design, RGB and enabled-collider projection. Not robot contact validation."
+    },
+    {
+      "file": "valve-materials.jpg",
+      "source_images": [
+        {
+          "source_file": "valve-round_body-smooth_satin-ivory-appearance-front.png",
+          "source_sha256": "4b7887e493eaa769fc73f58909a69b1673b4f0957802278836cf7ddee411c241"
+        },
+        {
+          "source_file": "valve-round_body-smooth_satin-slate-appearance-front.png",
+          "source_sha256": "dfa2a62e737463e784e05ef8898e852ca10ae686e69e07769d9b2d6aeea4c06a"
+        },
+        {
+          "source_file": "valve-round_body-smooth_satin-black-appearance-front.png",
+          "source_sha256": "c61d01897fa139b57a1ae61a612cd214f585d9351595d68d7d636065e5035e85"
+        },
+        {
+          "source_file": "valve-round_body-smooth_satin-navy-appearance-front.png",
+          "source_sha256": "35eb5a59534620020e255f41284441f11a7c133b7c1fedfd87dd982c820a52bf"
+        },
+        {
+          "source_file": "valve-round_body-smooth_satin-forest-appearance-front.png",
+          "source_sha256": "26477fc66b9dbdee00cbef10ab459a19c13d76073c2d9c3755ba50c5517fb1a3"
+        },
+        {
+          "source_file": "valve-round_body-fine_grain-ivory-appearance-front.png",
+          "source_sha256": "2d730732cef1a768e942462404f748619a7a404a40741d1db2c9932eae63dc08"
+        },
+        {
+          "source_file": "valve-round_body-fine_grain-slate-appearance-front.png",
+          "source_sha256": "dad457855bad8aae47ffa5c5d0eb31a176b75cfecb254f4ba2d2bdac13241a8d"
+        },
+        {
+          "source_file": "valve-round_body-fine_grain-black-appearance-front.png",
+          "source_sha256": "cfa8da15b1d2f6310c6065b4fe45e5bfe790d076749789799fa2abdf36c216a2"
+        },
+        {
+          "source_file": "valve-round_body-fine_grain-navy-appearance-front.png",
+          "source_sha256": "7d60fc4498224eac39ad3ae2b680cf11a079161d6b4ae145f3a2d1e8d5ae1d4b"
+        },
+        {
+          "source_file": "valve-round_body-fine_grain-forest-appearance-front.png",
+          "source_sha256": "84319c981f8ee4953f447045a2be4e1f253312ebffe1b1b8c02e403c331f9ba8"
+        },
+        {
+          "source_file": "valve-round_body-stipple-ivory-appearance-front.png",
+          "source_sha256": "ad9fa20f10c3386dd1cb4e7bd6815eaee432f069b1084326f3e380cd9d0e5c6d"
+        },
+        {
+          "source_file": "valve-round_body-stipple-slate-appearance-front.png",
+          "source_sha256": "787ee104cf521be8bd4944e43e621315eaec7478853c0e7b968f499cb44f02f9"
+        },
+        {
+          "source_file": "valve-round_body-stipple-black-appearance-front.png",
+          "source_sha256": "be4dae89ae8e432e755dba9e61c57000d35d49be8b7bad66d39c87a389a1f032"
+        },
+        {
+          "source_file": "valve-round_body-stipple-navy-appearance-front.png",
+          "source_sha256": "6da95bec9270d0d4977b76f4b5cfe3c80dc645e1f45fbc555a4021336b821b65"
+        },
+        {
+          "source_file": "valve-round_body-stipple-forest-appearance-front.png",
+          "source_sha256": "66350ec0524a4b739d48efbfe0b50ea3e70c23765133620d3e6b890850566f7a"
+        },
+        {
+          "source_file": "valve-round_body-linear_mold-ivory-appearance-front.png",
+          "source_sha256": "e160ed1d6affa483cfd887533ca04e2f56083e337b298c3951d7fb0aa6923ab2"
+        },
+        {
+          "source_file": "valve-round_body-linear_mold-slate-appearance-front.png",
+          "source_sha256": "494b4380c6717dffc10815146d805ec8420797cca0d3f56c9b8dab923dc6f910"
+        },
+        {
+          "source_file": "valve-round_body-linear_mold-black-appearance-front.png",
+          "source_sha256": "9d867849e6afbbbfda3c943d240de1fde239de48463046df291cd324b7d205c7"
+        },
+        {
+          "source_file": "valve-round_body-linear_mold-navy-appearance-front.png",
+          "source_sha256": "17d56d146b0528302165977ae6dff4ebf30d71eff0065e0ab41b4d5b3c3f5f03"
+        },
+        {
+          "source_file": "valve-round_body-linear_mold-forest-appearance-front.png",
+          "source_sha256": "59a080e5c1b7a5ff35b7b1a5a426b59f40099369c81c1d17365f3d2019fa59f5"
+        },
+        {
+          "source_file": "valve-round_body-crosshatch-ivory-appearance-front.png",
+          "source_sha256": "d967e6f99549ec38aa8973575593ffd108c0279f3e6536a06ae3cadccfa67249"
+        },
+        {
+          "source_file": "valve-round_body-crosshatch-slate-appearance-front.png",
+          "source_sha256": "249f1f94d173ebafd054f0f3d3f6add13ad9e0c1e78f082c9f43f235c77fc428"
+        },
+        {
+          "source_file": "valve-round_body-crosshatch-black-appearance-front.png",
+          "source_sha256": "af4f8fd29793f22dc8758bae4c72eb83388f6726d4a5af6aad92cb18957cda78"
+        },
+        {
+          "source_file": "valve-round_body-crosshatch-navy-appearance-front.png",
+          "source_sha256": "06621d695625214c850a7e88780ab0f6e653821d3474304256c0f3c83e6b1eb4"
+        },
+        {
+          "source_file": "valve-round_body-crosshatch-forest-appearance-front.png",
+          "source_sha256": "19198f397e0b1a15a2afe6ca06a6f0f71d5db76b94fe491836283de5164da2f9"
+        }
+      ],
+      "scope": "One fixed design; 25 texture/color cells for fixture and valve, five graduation-color cells for receiver. This is not an image of all275 combinations."
+    },
+    {
+      "file": "receiver-designs-collisions.jpg",
+      "source_images": [
+        {
+          "source_file": "receiver-low_spout-clear-white-design-front.png",
+          "source_sha256": "3def8a61ea764ee129bf1a79160ab24ee514af9391f254e35af28f73ab298c89"
+        },
+        {
+          "source_file": "receiver-low_plain-clear-white-design-front.png",
+          "source_sha256": "42cab22b7b6a4412c4ca405cef7bc0fcfe952acdc67f492f5d4f84b0e2d60a25"
+        },
+        {
+          "source_file": "receiver-tall_spout-clear-white-design-front.png",
+          "source_sha256": "a629b8e322c44a726e516bc3a123e01b802debb63d916daee4baaca55664a069"
+        },
+        {
+          "source_file": "receiver-tall_plain-clear-white-design-front.png",
+          "source_sha256": "655f3cdf687467b647033eddf880c8ed52244bb12d38c833023b86310b994ce4"
+        },
+        {
+          "source_file": "receiver-heavy_wall-clear-white-design-front.png",
+          "source_sha256": "4f4589bd95140e39cda9cb62e0067c97ac1af59fe2de5aa2067ad5ea82c595d6"
+        },
+        {
+          "source_file": "receiver-low_spout-clear-white-design-front-collision.png",
+          "source_sha256": "46562a0d07c704b85c54ccff47218d2c188634cf9a1d5a17d4f09fd11a6fbbb1"
+        },
+        {
+          "source_file": "receiver-low_plain-clear-white-design-front-collision.png",
+          "source_sha256": "b87a258b159efce6c3a8ad0a79583ff9159c4a4b82ea610b63b4726c921a3738"
+        },
+        {
+          "source_file": "receiver-tall_spout-clear-white-design-front-collision.png",
+          "source_sha256": "743ccb51dea7cd8533b63c1b0b74b03453ae1063a601138b31db831c833a78bf"
+        },
+        {
+          "source_file": "receiver-tall_plain-clear-white-design-front-collision.png",
+          "source_sha256": "ea9a7e099a6b1cf8de5b320eca71768726586b4156738ca07581d7a0bc4e4465"
+        },
+        {
+          "source_file": "receiver-heavy_wall-clear-white-design-front-collision.png",
+          "source_sha256": "8844e76ede08d23aab90295dc3445a34b5f121acd85cb85c797c90ad89abeaf0"
+        },
+        {
+          "source_file": "receiver-low_spout-clear-white-design-side.png",
+          "source_sha256": "4cae543980b36a7dca45a84c6cb8e0aaa7bd419eab3460062c632fcb2ada0d76"
+        },
+        {
+          "source_file": "receiver-low_plain-clear-white-design-side.png",
+          "source_sha256": "3fb0c57730097143dd107a93ad32d5bfa8beb89cb221dbc968c11ef2a4f0bcdb"
+        },
+        {
+          "source_file": "receiver-tall_spout-clear-white-design-side.png",
+          "source_sha256": "d7400c245fcd4a27f3d5c9891c41e4fb2f3f6b508fcaf61f7a15a917f0e52b18"
+        },
+        {
+          "source_file": "receiver-tall_plain-clear-white-design-side.png",
+          "source_sha256": "a9116d5348ad08cfadc275fa4ca2d2b0955f491d0d03badc5eb52b1b63e96947"
+        },
+        {
+          "source_file": "receiver-heavy_wall-clear-white-design-side.png",
+          "source_sha256": "3d168d980720eda2586fdd6ea32d0bf9898d664db6903bc0ce985dbe78864629"
+        },
+        {
+          "source_file": "receiver-low_spout-clear-white-design-side-collision.png",
+          "source_sha256": "7ec506958d4df36a00b38723686370062bfe3490db45120c2a8a80fbcef99f55"
+        },
+        {
+          "source_file": "receiver-low_plain-clear-white-design-side-collision.png",
+          "source_sha256": "0bc9b8e988a33dc0163cec82b9ac3c3d2bba1ef9956536cdabea2ea14f250872"
+        },
+        {
+          "source_file": "receiver-tall_spout-clear-white-design-side-collision.png",
+          "source_sha256": "447243ad0c0c608f33949842337b093e66d3f82927145389ce9e325df21b1996"
+        },
+        {
+          "source_file": "receiver-tall_plain-clear-white-design-side-collision.png",
+          "source_sha256": "8c06f38e05af0ca0a0c6bcc62b19c8c3a08d4e5db5832b3ca3aad232c15005fc"
+        },
+        {
+          "source_file": "receiver-heavy_wall-clear-white-design-side-collision.png",
+          "source_sha256": "6ff8c74420573d6151b6fcfcc939c4b4a0a763bad217e6e4b92451c593987f85"
+        },
+        {
+          "source_file": "receiver-low_spout-clear-white-design-back.png",
+          "source_sha256": "b121c7822758827d7276681624614a8e8fcb7715b7eb3e8e363d3ee91f0f9096"
+        },
+        {
+          "source_file": "receiver-low_plain-clear-white-design-back.png",
+          "source_sha256": "b1e4bc26436596a9cd9a759e22d14291d74dd894dc922f28da355bac4973f44a"
+        },
+        {
+          "source_file": "receiver-tall_spout-clear-white-design-back.png",
+          "source_sha256": "dfee66c6171252796a1f5a6f2b73dd60a54ea95fe08b42b767df1abe8f4f3156"
+        },
+        {
+          "source_file": "receiver-tall_plain-clear-white-design-back.png",
+          "source_sha256": "63129291d0747f1029a88ea7186a91699d781a1bf701963c13a54011b210d484"
+        },
+        {
+          "source_file": "receiver-heavy_wall-clear-white-design-back.png",
+          "source_sha256": "e3955bdb3b763866bccafc2e38714ed0815fc2e39a85f3c8efa73c22a8bbcb41"
+        },
+        {
+          "source_file": "receiver-low_spout-clear-white-design-back-collision.png",
+          "source_sha256": "794de929ec2cb162845bdf6701e23b62c28234f9dc154dd5a0a27cf4fed38192"
+        },
+        {
+          "source_file": "receiver-low_plain-clear-white-design-back-collision.png",
+          "source_sha256": "92f9c6f49d09613dada5890ce74b78d0ac142fe5f212ff8faea67ccffecb00c6"
+        },
+        {
+          "source_file": "receiver-tall_spout-clear-white-design-back-collision.png",
+          "source_sha256": "01e2a248ba6d17122540ac8fe0061c18f67d61f5d2bc0bd6c7edf38e14ca1b34"
+        },
+        {
+          "source_file": "receiver-tall_plain-clear-white-design-back-collision.png",
+          "source_sha256": "c726020e89a24c76a4c0659709d61bdbf66f5302dd2acd4f4e5d93c529b29ffa"
+        },
+        {
+          "source_file": "receiver-heavy_wall-clear-white-design-back-collision.png",
+          "source_sha256": "f37f1dd3446f24127f36bff4ef27ff2b3320ace8b3ca47afebeaf3677698d191"
+        }
+      ],
+      "scope": "Actual full image resized to cells, uncropped. Three views per design, RGB and enabled-collider projection. Not robot contact validation."
+    },
+    {
+      "file": "receiver-materials.jpg",
+      "source_images": [
+        {
+          "source_file": "receiver-low_spout-clear-white-appearance-front.png",
+          "source_sha256": "a57c3e565ae8faf32fbfa0c4876c3ff80386215b248dcfa5e12fcb145fe1b3da"
+        },
+        {
+          "source_file": "receiver-low_spout-clear-graphite-appearance-front.png",
+          "source_sha256": "fd40b51933a1c441cd05f120e879c52cad0f3cb306e9cf83a9b1f2838a2cacbc"
+        },
+        {
+          "source_file": "receiver-low_spout-clear-blue-appearance-front.png",
+          "source_sha256": "a44dc2f463bb00b2878a05c830719cc6d64f5206072084ea2658724480700853"
+        },
+        {
+          "source_file": "receiver-low_spout-clear-green-appearance-front.png",
+          "source_sha256": "cfcddc424a3ee472c6d67024ece3e679abaf239b610c1179b6953621635ec60f"
+        },
+        {
+          "source_file": "receiver-low_spout-clear-orange-appearance-front.png",
+          "source_sha256": "8bade446729bc63ed037acac9e881310a9e40109bcda1a78c69362002fcd59e4"
+        }
+      ],
+      "scope": "One fixed design; 25 texture/color cells for fixture and valve, five graduation-color cells for receiver. This is not an image of all275 combinations."
+    },
+    {
+      "file": "overdose-states.jpg",
+      "source_images": [
+        {
+          "source_file": "yellow-main.png",
+          "source_sha256": "f593cf54447ad0ed271e4856479a4414ae5e0dcd5cd3ea517d521b55eebc0095"
+        },
+        {
+          "source_file": "yellow-detail.png",
+          "source_sha256": "dbffdbfd27ec99f86854bff6cd83bca8045f27fc6456142ce77044cd824fb603"
+        },
+        {
+          "source_file": "green-main.png",
+          "source_sha256": "efeee2fb09c0e6188b563856800cbea3859332418e2b0ea893cc7b2921264b71"
+        },
+        {
+          "source_file": "green-detail.png",
+          "source_sha256": "aee734817ecbcc77bf77180a30d28314a61de6947164a5a5543226754f8e32a9"
+        },
+        {
+          "source_file": "blue-main.png",
+          "source_sha256": "968211c634642021c3d0f4ee1561ba594a1e45c64b8276fd1221291a6c49b0ff"
+        },
+        {
+          "source_file": "blue-detail.png",
+          "source_sha256": "667c63a052ac0dd7ddebaef197577c36a03a60bf9568343673fac600bdc077fd"
+        }
+      ],
+      "scope": "Actual original-video keyframes from one deliberate-overdose physical episode; main row and synchronized detail row."
+    },
+    {
+      "file": "drop-contrast-native-crops.png",
+      "source_images": [
+        {
+          "source_file": "v6/main/000.png",
+          "source_sha256": "c4f820415af68d6dca3a81af343298be282df463738c080aa99f31b84b49127a",
+          "crop_xyxy": [
+            570,
+            630,
+            700,
+            850
+          ]
+        },
+        {
+          "source_file": "v6/main/004.png",
+          "source_sha256": "7aa615c83996100f01f3f8658827f45bd968062fe9bb5deb0e824657f98296ab",
+          "crop_xyxy": [
+            570,
+            630,
+            700,
+            850
+          ]
+        },
+        {
+          "source_file": "v6/main/008.png",
+          "source_sha256": "545fbd222d24c4022bca3c1fd9e79e75f631876b1dfed8aa024bc0d941c2dc20",
+          "crop_xyxy": [
+            570,
+            630,
+            700,
+            850
+          ]
+        },
+        {
+          "source_file": "v6/main/009.png",
+          "source_sha256": "f2c122d335fcd4ae8a394ff20928807287f47ae34a09104143d2d64a4168822f",
+          "crop_xyxy": [
+            570,
+            630,
+            700,
+            850
+          ]
+        },
+        {
+          "source_file": "v6/main/010.png",
+          "source_sha256": "2e6d49eca4f7d3948fa6d19d416e54272c5a4a5d837d0c36c045a852ea0172ad",
+          "crop_xyxy": [
+            570,
+            630,
+            700,
+            850
+          ]
+        },
+        {
+          "source_file": "v6/main/011.png",
+          "source_sha256": "10ef13fd4ec041af494564938aa87ccde2c7f5053ba0a5fcff14bce5993f03f5",
+          "crop_xyxy": [
+            570,
+            630,
+            700,
+            850
+          ]
+        },
+        {
+          "source_file": "v6/main/012.png",
+          "source_sha256": "309d807ec699642d6a827813cb22cdfa8273d0496dbdb61b595fef3c432c6000",
+          "crop_xyxy": [
+            570,
+            630,
+            700,
+            850
+          ]
+        },
+        {
+          "source_file": "v7/main/000.png",
+          "source_sha256": "92dfa7cc0977b851397d9f901373d2a7b09e84e7afac791514004264e0c18f45",
+          "crop_xyxy": [
+            570,
+            630,
+            700,
+            850
+          ]
+        },
+        {
+          "source_file": "v7/main/004.png",
+          "source_sha256": "9462a5278759f8292344c0ae844d19843aa769e6b1257eadcefa44dea52c7565",
+          "crop_xyxy": [
+            570,
+            630,
+            700,
+            850
+          ]
+        },
+        {
+          "source_file": "v7/main/008.png",
+          "source_sha256": "0a829477191b474983fb63ce15428e3a966a3c2560939daf4e3214cb5b0cfb5d",
+          "crop_xyxy": [
+            570,
+            630,
+            700,
+            850
+          ]
+        },
+        {
+          "source_file": "v7/main/009.png",
+          "source_sha256": "0066a8dd2d6aa0c9fa1340dff79ac69833b04f91b5760918058b5cf892e449d6",
+          "crop_xyxy": [
+            570,
+            630,
+            700,
+            850
+          ]
+        },
+        {
+          "source_file": "v7/main/010.png",
+          "source_sha256": "21b055b0f823269e76d6e021ef9a53db591465469f73f22d10ae7cd209ddb4e2",
+          "crop_xyxy": [
+            570,
+            630,
+            700,
+            850
+          ]
+        },
+        {
+          "source_file": "v7/main/011.png",
+          "source_sha256": "f6300029d2a65eb0e1b05a0ccc8c5ca1cbfe9a7dd97d9ab41d959074adc49315",
+          "crop_xyxy": [
+            570,
+            630,
+            700,
+            850
+          ]
+        },
+        {
+          "source_file": "v7/main/012.png",
+          "source_sha256": "172fc2e584bc7f5f227b16d4fa77c22493394568fb37e7fe5caa825e6a10a03c",
+          "crop_xyxy": [
+            570,
+            630,
+            700,
+            850
+          ]
+        },
+        {
+          "source_file": "v6/detail/000.png",
+          "source_sha256": "1599a67b2608e1f97e33de64f784c970eb3bbd3efc83d509f011be73c697a617",
+          "crop_xyxy": [
+            320,
+            450,
+            450,
+            745
+          ]
+        },
+        {
+          "source_file": "v6/detail/004.png",
+          "source_sha256": "57899994594c7f0d2fc2bfb013659a0b67334e1f219eb39f1228106d6106daf2",
+          "crop_xyxy": [
+            320,
+            450,
+            450,
+            745
+          ]
+        },
+        {
+          "source_file": "v6/detail/008.png",
+          "source_sha256": "84290e6afa385d3216de76ef1041710c14e92b96becb8400829f069cda9a0a60",
+          "crop_xyxy": [
+            320,
+            450,
+            450,
+            745
+          ]
+        },
+        {
+          "source_file": "v6/detail/009.png",
+          "source_sha256": "0565668aa1fbb2bd0c81ab2fc10da59f52c10a4a5e50ba3a84c2a1b7c4ec6e21",
+          "crop_xyxy": [
+            320,
+            450,
+            450,
+            745
+          ]
+        },
+        {
+          "source_file": "v6/detail/010.png",
+          "source_sha256": "6f5fcb1b1e7b1163515c793f85ddfcee2bf2b678afe9828c9b2d6060327587eb",
+          "crop_xyxy": [
+            320,
+            450,
+            450,
+            745
+          ]
+        },
+        {
+          "source_file": "v6/detail/011.png",
+          "source_sha256": "493dd98a8f10d7b2f6126a9fca23fc8b3df9d96e2ed25c9c10c3470216a046ba",
+          "crop_xyxy": [
+            320,
+            450,
+            450,
+            745
+          ]
+        },
+        {
+          "source_file": "v6/detail/012.png",
+          "source_sha256": "117f843deaf051d9c3d7194bd7f5e41569ae9766e26c40568586eb5d3f2a71fc",
+          "crop_xyxy": [
+            320,
+            450,
+            450,
+            745
+          ]
+        },
+        {
+          "source_file": "v7/detail/000.png",
+          "source_sha256": "08fb5cb2d8ebc6bafaa5a24ef9ec5d45053f74d68be4378586a3b0826c50fdc8",
+          "crop_xyxy": [
+            320,
+            450,
+            450,
+            745
+          ]
+        },
+        {
+          "source_file": "v7/detail/004.png",
+          "source_sha256": "98af88020d9278bae9ef3daf5938b16de1ece373ca2474a8daeb8a71cd9e2aea",
+          "crop_xyxy": [
+            320,
+            450,
+            450,
+            745
+          ]
+        },
+        {
+          "source_file": "v7/detail/008.png",
+          "source_sha256": "3a09c6e428aa36420190d485645c4b4fae5b3b9cd36ce401018d20d43ad44af9",
+          "crop_xyxy": [
+            320,
+            450,
+            450,
+            745
+          ]
+        },
+        {
+          "source_file": "v7/detail/009.png",
+          "source_sha256": "4b3537ad2c309b31f0b16421e56c600b1a799074b294b5af79223a60748c32c4",
+          "crop_xyxy": [
+            320,
+            450,
+            450,
+            745
+          ]
+        },
+        {
+          "source_file": "v7/detail/010.png",
+          "source_sha256": "98345bc6198037adf1b7018381c09b5d398d0cc2c07c34af15c342bdc8a0c232",
+          "crop_xyxy": [
+            320,
+            450,
+            450,
+            745
+          ]
+        },
+        {
+          "source_file": "v7/detail/011.png",
+          "source_sha256": "3d38bda296e108fd53848185970444751a1d203e547e3cdc4820c2de1465b94a",
+          "crop_xyxy": [
+            320,
+            450,
+            450,
+            745
+          ]
+        },
+        {
+          "source_file": "v7/detail/012.png",
+          "source_sha256": "b6acd0e7773f6f15e42f635dd40f4b8fa57c8e27e9d489364b87bffed8335eaf",
+          "crop_xyxy": [
+            320,
+            450,
+            450,
+            745
+          ]
+        }
+      ],
+      "scope": "Lossless native-pixel diagnostic crops at seven matched times. All160 process states identical. Not a full-frame or policy-resolution visibility claim."
+    }
+  ]
+}

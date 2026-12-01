@@ -1,0 +1,132 @@
+{
+  "schema": "rbench.asset-review-summary.v1",
+  "task": "L-MIX-01",
+  "public_number": 42,
+  "date": "2026-10-23",
+  "seed": 0,
+  "outcome": "success",
+  "valid": true,
+  "sim_time_s": 53.738,
+  "physics_steps": 26869,
+  "physics_rate_hz": 500,
+  "video": {
+    "width": 1280,
+    "height": 960,
+    "fps": 25,
+    "frames": 1343,
+    "duration_s": 53.72,
+    "publication_status": "not_published",
+    "files": [
+      "full-default01/review.mp4",
+      "contact-xray-debug.mp4"
+    ]
+  },
+  "logging": {
+    "outcome": "success",
+    "valid": true,
+    "sim_time_s": 53.738,
+    "physics_steps": 26869,
+    "rod_rows": 26869,
+    "finger_rows": 53738,
+    "last_step": 26869,
+    "last_time_s": 53.738,
+    "contiguous_steps": true,
+    "complete": true
+  },
+  "clock_alignment": {
+    "states": 1075,
+    "maximum_component_error": 0.0,
+    "last_event_time_s": 53.738,
+    "all_events_have_dense_pose": true
+  },
+  "actual_mesh_audit": {
+    "states": 26869,
+    "rate_hz": 500,
+    "scope": "Actual USD visual rod triangle mesh versus actual rack convex pieces and cup source visual triangles / authored convex collision meshes. No invented circular aperture. No continuous or robot finger mesh claim.",
+    "worst": {
+      "home_actual": {
+        "time_s": 53.312,
+        "distance_m": -2.4309692926624718e-06
+      },
+      "home_guides": {
+        "time_s": 4.104,
+        "distance_m": 0.0016607666375149906
+      },
+      "cup_actual_visual": {
+        "time_s": 7.04,
+        "distance_m": 0.015335069276357607
+      },
+      "cup_authored_colliders": {
+        "time_s": 7.04,
+        "distance_m": 0.015182169177159904
+      }
+    }
+  },
+  "finger_audit": {
+    "finger_pose_rows": 53738,
+    "rod_rows": 26869,
+    "final_time_s": 53.738,
+    "worst": {
+      "left_visual": {
+        "signed_distance_m": 0.000526091991241646,
+        "sim_time_s": 47.922000000000004
+      },
+      "left_collider": {
+        "signed_distance_m": -3.6934726659652564e-05,
+        "sim_time_s": 3.56
+      },
+      "right_visual": {
+        "signed_distance_m": 0.0005154568575195075,
+        "sim_time_s": 3.5580000000000003
+      },
+      "right_collider": {
+        "signed_distance_m": -1.1738501195644794e-05,
+        "sim_time_s": 3.5620000000000003
+      }
+    },
+    "scope": "Measured rod visual triangle mesh vs actual finger visual triangles / convexHull collision USD, with measured finger and rod world transforms. Signed negative distances represent overlap and must be interpreted as contact penetration; no zero-penetration claim."
+  },
+  "runtime_asset_hashes": {
+    "assets/models/tools/beaker/variants/artvip_straight/v1/asset.usd": "d356b51ec7ed044ecff36661b60485a87a966a90cb73d4637b7996c9f5c353ab",
+    "assets/models/tools/beaker/variants/artvip_straight/v1/parameters.yaml": "2274d2aa7f88f4332e3d01761510d60e50ad935d4c727177346bce11aac94b46",
+    "assets/models/tools/stirring_rod/variants/open_glass/v1/parameters.yaml": "5a8903f84032870e7802f9ef8df5f2e7e897cd26dadef9b217e6ec3b453ded6f",
+    "assets/models/tools/stirring_rod/variants/open_glass/v1/asset.usd": "67fba85e6b671a107f69b2dc80434621f00ec9d61c59e9363b4e612d7568df70",
+    "assets/models/tools/stirring_stand/variants/wooden_five_hole/v1/asset.usd": "ebb0c7260ed6f45219ac9ff3a04465185c7a0b420071d4ab5a35881c3b69567b",
+    "assets/models/tools/stirring_stand/variants/wooden_five_hole/v1/parameters.yaml": "92ca45bb7dc4ae1a56b05b36934d5f4c1b5ae7cf03eac4f7abf3f8b7531e8299"
+  },
+  "tests": {
+    "laboratory": {
+      "passed": 27
+    }
+  },
+  "acceptance": {
+    "collision_overlay": "evidence_generated_and_automatically_audited; human_review_pending",
+    "functional_motion": "central_hole_pickup_stir_return_release_verified_seed0; human_review_pending",
+    "robot_execution": "valid_success_seed0; human_review_pending"
+  },
+  "coverage": [
+    "One fixed layout and one seed.",
+    "All 26869 physics steps recorded through final release.",
+    "Actual rod/guide/cup meshes and both fingers checked at sampled steps.",
+    "Contact X-ray debug clips cover 2-8 seconds and 48 seconds to end; they jump between intervals."
+  ],
+  "limitations": [
+    "Not a randomized robustness result.",
+    "Not a zero-penetration or continuous-time certificate.",
+    "Four unused rack holes and other robot links are not covered by this robot execution.",
+    "Simplified process visualization, not CFD or measured optical glass."
+  ],
+  "reviewer": {
+    "automated": "RBench expert run plus USD/FCL mesh checks",
+    "human": "pending"
+  },
+  "evidence_role": "prior_full_execution_and_contact_geometry; current particle/gradient full run is pending",
+  "current_visual_revision": {
+    "date": "2026-10-23",
+    "description": "16 angular gradient regions on liquid surface/sides; 16 noncolliding grains shrink with dissolved",
+    "static_preview": "passed visual inspection at manually set dissolved=uniformity=0, 0.5, 1",
+    "full_execution": "infrastructure_invalid at sim 42.258 s: offline planning wall-clock timeout; full acceptance pending",
+    "geometry_inheritance": "65 cup collision prims identical to prior audited asset; see physical-geometry-equivalence.json",
+    "human_review": "pending"
+  }
+}

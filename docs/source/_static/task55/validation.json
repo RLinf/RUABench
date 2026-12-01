@@ -1,0 +1,584 @@
+{
+  "schema": "rbench.task55.pr-evidence.v1",
+  "task_id": "L-TITRATE-01",
+  "task_number": 55,
+  "generated_date": "2026-10-26",
+  "purpose": "Physically operate a fixed gravity-fed burette; choose when to stop while droplets and mixing continue. Random initial sample volume changes the required dose.",
+  "initial_sample_ml_range": [
+    75,
+    125
+  ],
+  "target_dose_ml_range": [
+    2.25,
+    3.75
+  ],
+  "acid_mol_l": 0.003,
+  "base_mol_l": 0.1,
+  "process": {
+    "drop_ml": 0.025,
+    "stock_ml": 10,
+    "column_inner_diameter_mm": 10,
+    "closed_tail_delay_s": 0.12,
+    "mixing_tau_s": 1.8,
+    "native_physics_hz": 500,
+    "max_model_step_s": 0.02,
+    "max_episode_s": 240,
+    "success_total_target_fraction": [
+      0.95,
+      1.05
+    ],
+    "success_mixed_target_fraction_min": 0.95,
+    "success_inflight_plus_unmixed_fraction_max": 0.01,
+    "release_closed_dwell_s": 0.5,
+    "hard_overdose_total_fraction_strictly_greater_than": 1.1,
+    "overdose_ready": "After latch: mixed/target>=1.10 OR residual/target<=0.005. Local blue plume alone is not a failure.",
+    "action_count_requirement": null
+  },
+  "native_episodes": [
+    {
+      "id": "default",
+      "source_run": "native-v7-seed31",
+      "same_asset_design": "slab_foot fixture7 + round_body valve2 + low_spout receiver4",
+      "seed": 31,
+      "outcome": "success",
+      "valid": true,
+      "reason": "titrated_closed_released",
+      "sim_time_s": 60.33,
+      "physics_steps": 30165,
+      "metrics": {
+        "initial_receiver_ml": 75.61391236989877,
+        "equivalence_ml": 2.268417371096963,
+        "committed_ml": 2.2829367742896274,
+        "mixed_ml": 2.2737410288084057,
+        "pending_ml": 0.009195745481210583,
+        "line_ml": 0.0,
+        "committed_ratio": 1.0064006753685029,
+        "mixed_ratio": 1.0023468598765264,
+        "indicator_fraction": 0.5070405796295792,
+        "reservoir_ml": 7.717063225710373
+      },
+      "result_sha256": "efac1991f001c9e5e8ee1c4f89c7c0ed690df4f86e5cb1d7044ef891d3259c04",
+      "input_manifest_sha256": "276d94b964d625ecb6afe5df515951b90eb663701ee5da6923b4f863ce7f7c58",
+      "recorded_runtime_input_hashes": {
+        "evidence_runner/run_native.py": "a248359449230c96796815ec60fc37840e315d5c63b82b7c392ac11d740a63d2",
+        "rbench/task/burette_model.py": "5185239fcf7f1917bd6656cafa207d9a42286e323c0c741fade54da9b7ab744c",
+        "rbench/task/tasks/burette_titration.py": "2be9c240749064a40a2b1ea83856c7627f38bff816d6e07447030a0f1bbf7ad5",
+        "scripts/prepare/burette_assets.py": "3d98e3127dbf2aea7dcb1603cd1cee9025a3b686cb37f60e11387d9b0bd312a3",
+        "rbench/experts/mechanisms.py": "99489787e106321ad302dd282fc45470aa902a4d3c4b56393170dc24409740e6",
+        "scripts/prepare/burette_drop_assets.py": "c7f0d15a2a892b3cb4c1f563664ec045586ac583985f9edc46a196e6df891f88",
+        "assets/models/containers/burette_fixture/variants/slab_foot_smooth_satin_ivory/v7/asset.json": "fc235012d6e3d533be93c7f54c08793bb887ab93219596d05e6ddbf7ddc3cbb9",
+        "assets/models/containers/burette_fixture/variants/slab_foot_smooth_satin_ivory/v7/asset.usd": "f7d31b878dd8f8214a150132d64d0a7c965f9bab95568c647ca188bb1dfd0e69",
+        "assets/models/containers/burette_fixture/variants/slab_foot_smooth_satin_ivory/v7/metadata.json": "110e6fcd630a5308ad30d8d3f1c3642fc1644fab1f582e381a39e34108cf7a86",
+        "assets/models/containers/burette_fixture/variants/slab_foot_smooth_satin_ivory/v7/parameters.yaml": "aabf6bd57032f5037cbe87ef457cf192330d600679c8de5ab0a9dc3bdc7f204b",
+        "assets/shared/burette_materials/v1/optics.mdl": "c98d66f1088c920ca9724369c3529fb90454d1c12520d047c474c03f355f0cd2",
+        "assets/shared/burette_materials/v2/optics.mdl": "16d9128d2e27f9424383529d005f11b1dd125ae1299c9f28e4cee79b4c729cba",
+        "assets/shared/burette_materials/v2/source.json": "2167332f1f5a9036c4d08545f3c64943dbed983a690c48ff05642ca595b4554c",
+        "assets/shared/burette_materials/v3/optics.mdl": "ae5fa241d80517e7b788db1f6cbcb0ef0c61d848dd307d7d9dfbfe822c9cdc7a",
+        "assets/shared/burette_materials/v3/source.json": "5515a86118f3322c304383c6cd4bac96385838292df30fdcf6f26dbc05b4a3e0",
+        "assets/shared/burette_materials/v4/optics.mdl": "bc9dd5101e8651abd5e6bed0c67e7fe7a1be9c62cce9da85356ce17c5e762295",
+        "assets/shared/burette_materials/v4/source.json": "001a71387c41d2e25ba4d8d7e7e4641ac365363e12118d472c691e4ed405665b",
+        "assets/shared/burette_provenance/v1/ATTRIBUTION.txt": "fd049afaf46b31a6b3f45722fcb0fedb99f63f00e71c4e89dab9e649a579a78e",
+        "assets/shared/burette_provenance/v1/DATA_LICENSE.txt": "22fef8fadba36a36f9a669e92320ee425df5fcd535ed4e78265fccc2ac7dc40b",
+        "assets/shared/burette_provenance/v1/LICENSE.Apache-2.0": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "assets/shared/burette_provenance/v1/NOTICE.txt": "23322c5a788af3c592868d958d3921cfe0b3fe3644ca9afff7683bb12714b253",
+        "assets/shared/burette_provenance/v1/apparatus-source.json": "c7ea38fdf31c898053c00f20c7140b455836c61de6eb801826c17c744585101b",
+        "assets/shared/burette_provenance/v1/burette-materials-source.json": "9332e043eea527331af081568737ca00849a387c7240e21ab5e9e29509fb4365",
+        "assets/shared/burette_provenance/v1/electrorecovery-surfaces-source.json": "caefc0e3e11f455278bcc5868f0b8237994c74fec11b93b62383470800e19250",
+        "assets/shared/burette_provenance/v1/source.json": "ae682091347e64b7fafb2fb6e6fed9918085f6d53519d13a8e3b88f5e206e4b0",
+        "assets/shared/electrorecovery_surfaces/v1/smooth_satin_color.png": "1bc5dc76614ffa98f72933cef1e54a3efae3820e98c3f1ebee7baa79322dc468",
+        "assets/shared/electrorecovery_surfaces/v1/smooth_satin_normal.png": "a0166188d2859acc145dc6f6dceaf3c7f9940d829d6f7d1c5ce88f4fb306a0d0",
+        "assets/shared/electrorecovery_surfaces/v1/smooth_satin_roughness.png": "5ca7dd8d2ce71ebe0902ea46129ba3147f58b88a41f9e06681132c64f2186c61",
+        "assets/shared/materials/electrorecovery_optics.mdl": "20f511064ac72d9b2ddf50d16207e8a3aa0bd30d20dbda644bdadbcbc25b9b55",
+        "assets/models/mechanisms/burette_stopcock/variants/round_body_smooth_satin_navy/v2/metadata.json": "4e3441cfecc17255544bd6fa1ac3f5ccf404f8442c9f5a29e129823f8e313b5f",
+        "assets/models/mechanisms/burette_stopcock/variants/round_body_smooth_satin_navy/v2/parameters.yaml": "2d0bc4c0ef6c639f870b4be186c117be36938e0d796622c4f9180f36732e07c6",
+        "assets/models/mechanisms/burette_stopcock/variants/round_body_smooth_satin_navy/v2/asset.usd": "84ae8ce1e439c93a4f40f8a47320739affd4f4c6fd39dbe4e9d077a58ea05066",
+        "assets/models/mechanisms/burette_stopcock/variants/round_body_smooth_satin_navy/v2/asset.json": "8dc6134050015e9d905af7c1991551699dc4e55ee26dbf17369ffc74a160f29f",
+        "assets/models/containers/pipetting_beaker/variants/200ml_low_spout_clear_white/v4/parameters.yaml": "46fdc1507978fecdcecabb84d64a66904e9e0df4011656d3dd2e4bfbb35e38f7",
+        "assets/models/containers/pipetting_beaker/variants/200ml_low_spout_clear_white/v4/asset.json": "2325b8ea1c0e51c71cf32bac8ca503748b9d505b8b7d60cfb9e960a35233d333",
+        "assets/models/containers/pipetting_beaker/variants/200ml_low_spout_clear_white/v4/asset.usd": "9460be7f4753362beecc6c12afb479b5780416c0c66002a799bb3b9f70fe57b9",
+        "assets/models/containers/pipetting_beaker/variants/200ml_low_spout_clear_white/v4/metadata.json": "5e7572b6b7698b6bf07ab4f3cff4e5be198d703b7aee391ca34ad792311fc0d9"
+      },
+      "preview": "default-main-5x.mp4"
+    },
+    {
+      "id": "onepass",
+      "source_run": "canonical-onepass-v7-seed31",
+      "same_asset_design": "slab_foot fixture7 + round_body valve2 + low_spout receiver4",
+      "seed": 31,
+      "outcome": "success",
+      "valid": true,
+      "reason": "titrated_closed_released",
+      "sim_time_s": 62.634,
+      "physics_steps": 31317,
+      "metrics": {
+        "initial_receiver_ml": 75.61391236989877,
+        "equivalence_ml": 2.268417371096963,
+        "committed_ml": 2.2827205483487107,
+        "mixed_ml": 2.273181761595203,
+        "pending_ml": 0.00953878675354683,
+        "line_ml": 0.0,
+        "committed_ratio": 1.0063053551934453,
+        "mixed_ratio": 1.0021003147652392,
+        "indicator_fraction": 0.5063009442957176,
+        "reservoir_ml": 7.717279451651289
+      },
+      "result_sha256": "08644dcdf169165bbb12c015f62ef5f199aa1de6a21b12c88b6eec232b2ad4b6",
+      "input_manifest_sha256": "276d94b964d625ecb6afe5df515951b90eb663701ee5da6923b4f863ce7f7c58",
+      "recorded_runtime_input_hashes": {
+        "evidence_runner/run_native.py": "a248359449230c96796815ec60fc37840e315d5c63b82b7c392ac11d740a63d2",
+        "rbench/task/burette_model.py": "5185239fcf7f1917bd6656cafa207d9a42286e323c0c741fade54da9b7ab744c",
+        "rbench/task/tasks/burette_titration.py": "2be9c240749064a40a2b1ea83856c7627f38bff816d6e07447030a0f1bbf7ad5",
+        "scripts/prepare/burette_assets.py": "3d98e3127dbf2aea7dcb1603cd1cee9025a3b686cb37f60e11387d9b0bd312a3",
+        "rbench/experts/mechanisms.py": "99489787e106321ad302dd282fc45470aa902a4d3c4b56393170dc24409740e6",
+        "scripts/prepare/burette_drop_assets.py": "c7f0d15a2a892b3cb4c1f563664ec045586ac583985f9edc46a196e6df891f88",
+        "assets/models/containers/burette_fixture/variants/slab_foot_smooth_satin_ivory/v7/asset.json": "fc235012d6e3d533be93c7f54c08793bb887ab93219596d05e6ddbf7ddc3cbb9",
+        "assets/models/containers/burette_fixture/variants/slab_foot_smooth_satin_ivory/v7/asset.usd": "f7d31b878dd8f8214a150132d64d0a7c965f9bab95568c647ca188bb1dfd0e69",
+        "assets/models/containers/burette_fixture/variants/slab_foot_smooth_satin_ivory/v7/metadata.json": "110e6fcd630a5308ad30d8d3f1c3642fc1644fab1f582e381a39e34108cf7a86",
+        "assets/models/containers/burette_fixture/variants/slab_foot_smooth_satin_ivory/v7/parameters.yaml": "aabf6bd57032f5037cbe87ef457cf192330d600679c8de5ab0a9dc3bdc7f204b",
+        "assets/shared/burette_materials/v1/optics.mdl": "c98d66f1088c920ca9724369c3529fb90454d1c12520d047c474c03f355f0cd2",
+        "assets/shared/burette_materials/v2/optics.mdl": "16d9128d2e27f9424383529d005f11b1dd125ae1299c9f28e4cee79b4c729cba",
+        "assets/shared/burette_materials/v2/source.json": "2167332f1f5a9036c4d08545f3c64943dbed983a690c48ff05642ca595b4554c",
+        "assets/shared/burette_materials/v3/optics.mdl": "ae5fa241d80517e7b788db1f6cbcb0ef0c61d848dd307d7d9dfbfe822c9cdc7a",
+        "assets/shared/burette_materials/v3/source.json": "5515a86118f3322c304383c6cd4bac96385838292df30fdcf6f26dbc05b4a3e0",
+        "assets/shared/burette_materials/v4/optics.mdl": "bc9dd5101e8651abd5e6bed0c67e7fe7a1be9c62cce9da85356ce17c5e762295",
+        "assets/shared/burette_materials/v4/source.json": "001a71387c41d2e25ba4d8d7e7e4641ac365363e12118d472c691e4ed405665b",
+        "assets/shared/burette_provenance/v1/ATTRIBUTION.txt": "fd049afaf46b31a6b3f45722fcb0fedb99f63f00e71c4e89dab9e649a579a78e",
+        "assets/shared/burette_provenance/v1/DATA_LICENSE.txt": "22fef8fadba36a36f9a669e92320ee425df5fcd535ed4e78265fccc2ac7dc40b",
+        "assets/shared/burette_provenance/v1/LICENSE.Apache-2.0": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "assets/shared/burette_provenance/v1/NOTICE.txt": "23322c5a788af3c592868d958d3921cfe0b3fe3644ca9afff7683bb12714b253",
+        "assets/shared/burette_provenance/v1/apparatus-source.json": "c7ea38fdf31c898053c00f20c7140b455836c61de6eb801826c17c744585101b",
+        "assets/shared/burette_provenance/v1/burette-materials-source.json": "9332e043eea527331af081568737ca00849a387c7240e21ab5e9e29509fb4365",
+        "assets/shared/burette_provenance/v1/electrorecovery-surfaces-source.json": "caefc0e3e11f455278bcc5868f0b8237994c74fec11b93b62383470800e19250",
+        "assets/shared/burette_provenance/v1/source.json": "ae682091347e64b7fafb2fb6e6fed9918085f6d53519d13a8e3b88f5e206e4b0",
+        "assets/shared/electrorecovery_surfaces/v1/smooth_satin_color.png": "1bc5dc76614ffa98f72933cef1e54a3efae3820e98c3f1ebee7baa79322dc468",
+        "assets/shared/electrorecovery_surfaces/v1/smooth_satin_normal.png": "a0166188d2859acc145dc6f6dceaf3c7f9940d829d6f7d1c5ce88f4fb306a0d0",
+        "assets/shared/electrorecovery_surfaces/v1/smooth_satin_roughness.png": "5ca7dd8d2ce71ebe0902ea46129ba3147f58b88a41f9e06681132c64f2186c61",
+        "assets/shared/materials/electrorecovery_optics.mdl": "20f511064ac72d9b2ddf50d16207e8a3aa0bd30d20dbda644bdadbcbc25b9b55",
+        "assets/models/mechanisms/burette_stopcock/variants/round_body_smooth_satin_navy/v2/metadata.json": "4e3441cfecc17255544bd6fa1ac3f5ccf404f8442c9f5a29e129823f8e313b5f",
+        "assets/models/mechanisms/burette_stopcock/variants/round_body_smooth_satin_navy/v2/parameters.yaml": "2d0bc4c0ef6c639f870b4be186c117be36938e0d796622c4f9180f36732e07c6",
+        "assets/models/mechanisms/burette_stopcock/variants/round_body_smooth_satin_navy/v2/asset.usd": "84ae8ce1e439c93a4f40f8a47320739affd4f4c6fd39dbe4e9d077a58ea05066",
+        "assets/models/mechanisms/burette_stopcock/variants/round_body_smooth_satin_navy/v2/asset.json": "8dc6134050015e9d905af7c1991551699dc4e55ee26dbf17369ffc74a160f29f",
+        "assets/models/containers/pipetting_beaker/variants/200ml_low_spout_clear_white/v4/parameters.yaml": "46fdc1507978fecdcecabb84d64a66904e9e0df4011656d3dd2e4bfbb35e38f7",
+        "assets/models/containers/pipetting_beaker/variants/200ml_low_spout_clear_white/v4/asset.json": "2325b8ea1c0e51c71cf32bac8ca503748b9d505b8b7d60cfb9e960a35233d333",
+        "assets/models/containers/pipetting_beaker/variants/200ml_low_spout_clear_white/v4/asset.usd": "9460be7f4753362beecc6c12afb479b5780416c0c66002a799bb3b9f70fe57b9",
+        "assets/models/containers/pipetting_beaker/variants/200ml_low_spout_clear_white/v4/metadata.json": "5e7572b6b7698b6bf07ab4f3cff4e5be198d703b7aee391ca34ad792311fc0d9"
+      },
+      "preview": "onepass-main-5x.mp4"
+    },
+    {
+      "id": "overdose",
+      "source_run": "late-v7-seed31",
+      "same_asset_design": "slab_foot fixture7 + round_body valve2 + low_spout receiver4",
+      "seed": 31,
+      "outcome": "failure",
+      "valid": true,
+      "reason": "titration_overdose_after_mixing",
+      "sim_time_s": 44.87,
+      "physics_steps": 22435,
+      "metrics": {
+        "initial_receiver_ml": 75.61391236989877,
+        "equivalence_ml": 2.268417371096963,
+        "committed_ml": 2.654499800603526,
+        "mixed_ml": 2.4953051124896484,
+        "pending_ml": 0.12969488751034636,
+        "line_ml": 0.02949980060360954,
+        "committed_ratio": 1.1701990270511202,
+        "mixed_ratio": 1.1000202803432806,
+        "indicator_fraction": 1.0,
+        "reservoir_ml": 7.345500199396474
+      },
+      "result_sha256": "173337c1074b670985b8b1e153a83c7e9b86e5e27c210c57f42b8f805bb92e81",
+      "input_manifest_sha256": "276d94b964d625ecb6afe5df515951b90eb663701ee5da6923b4f863ce7f7c58",
+      "recorded_runtime_input_hashes": {
+        "evidence_runner/run_native.py": "a248359449230c96796815ec60fc37840e315d5c63b82b7c392ac11d740a63d2",
+        "rbench/task/burette_model.py": "5185239fcf7f1917bd6656cafa207d9a42286e323c0c741fade54da9b7ab744c",
+        "rbench/task/tasks/burette_titration.py": "2be9c240749064a40a2b1ea83856c7627f38bff816d6e07447030a0f1bbf7ad5",
+        "scripts/prepare/burette_assets.py": "3d98e3127dbf2aea7dcb1603cd1cee9025a3b686cb37f60e11387d9b0bd312a3",
+        "rbench/experts/mechanisms.py": "99489787e106321ad302dd282fc45470aa902a4d3c4b56393170dc24409740e6",
+        "scripts/prepare/burette_drop_assets.py": "c7f0d15a2a892b3cb4c1f563664ec045586ac583985f9edc46a196e6df891f88",
+        "assets/models/containers/burette_fixture/variants/slab_foot_smooth_satin_ivory/v7/asset.json": "fc235012d6e3d533be93c7f54c08793bb887ab93219596d05e6ddbf7ddc3cbb9",
+        "assets/models/containers/burette_fixture/variants/slab_foot_smooth_satin_ivory/v7/asset.usd": "f7d31b878dd8f8214a150132d64d0a7c965f9bab95568c647ca188bb1dfd0e69",
+        "assets/models/containers/burette_fixture/variants/slab_foot_smooth_satin_ivory/v7/metadata.json": "110e6fcd630a5308ad30d8d3f1c3642fc1644fab1f582e381a39e34108cf7a86",
+        "assets/models/containers/burette_fixture/variants/slab_foot_smooth_satin_ivory/v7/parameters.yaml": "aabf6bd57032f5037cbe87ef457cf192330d600679c8de5ab0a9dc3bdc7f204b",
+        "assets/shared/burette_materials/v1/optics.mdl": "c98d66f1088c920ca9724369c3529fb90454d1c12520d047c474c03f355f0cd2",
+        "assets/shared/burette_materials/v2/optics.mdl": "16d9128d2e27f9424383529d005f11b1dd125ae1299c9f28e4cee79b4c729cba",
+        "assets/shared/burette_materials/v2/source.json": "2167332f1f5a9036c4d08545f3c64943dbed983a690c48ff05642ca595b4554c",
+        "assets/shared/burette_materials/v3/optics.mdl": "ae5fa241d80517e7b788db1f6cbcb0ef0c61d848dd307d7d9dfbfe822c9cdc7a",
+        "assets/shared/burette_materials/v3/source.json": "5515a86118f3322c304383c6cd4bac96385838292df30fdcf6f26dbc05b4a3e0",
+        "assets/shared/burette_materials/v4/optics.mdl": "bc9dd5101e8651abd5e6bed0c67e7fe7a1be9c62cce9da85356ce17c5e762295",
+        "assets/shared/burette_materials/v4/source.json": "001a71387c41d2e25ba4d8d7e7e4641ac365363e12118d472c691e4ed405665b",
+        "assets/shared/burette_provenance/v1/ATTRIBUTION.txt": "fd049afaf46b31a6b3f45722fcb0fedb99f63f00e71c4e89dab9e649a579a78e",
+        "assets/shared/burette_provenance/v1/DATA_LICENSE.txt": "22fef8fadba36a36f9a669e92320ee425df5fcd535ed4e78265fccc2ac7dc40b",
+        "assets/shared/burette_provenance/v1/LICENSE.Apache-2.0": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "assets/shared/burette_provenance/v1/NOTICE.txt": "23322c5a788af3c592868d958d3921cfe0b3fe3644ca9afff7683bb12714b253",
+        "assets/shared/burette_provenance/v1/apparatus-source.json": "c7ea38fdf31c898053c00f20c7140b455836c61de6eb801826c17c744585101b",
+        "assets/shared/burette_provenance/v1/burette-materials-source.json": "9332e043eea527331af081568737ca00849a387c7240e21ab5e9e29509fb4365",
+        "assets/shared/burette_provenance/v1/electrorecovery-surfaces-source.json": "caefc0e3e11f455278bcc5868f0b8237994c74fec11b93b62383470800e19250",
+        "assets/shared/burette_provenance/v1/source.json": "ae682091347e64b7fafb2fb6e6fed9918085f6d53519d13a8e3b88f5e206e4b0",
+        "assets/shared/electrorecovery_surfaces/v1/smooth_satin_color.png": "1bc5dc76614ffa98f72933cef1e54a3efae3820e98c3f1ebee7baa79322dc468",
+        "assets/shared/electrorecovery_surfaces/v1/smooth_satin_normal.png": "a0166188d2859acc145dc6f6dceaf3c7f9940d829d6f7d1c5ce88f4fb306a0d0",
+        "assets/shared/electrorecovery_surfaces/v1/smooth_satin_roughness.png": "5ca7dd8d2ce71ebe0902ea46129ba3147f58b88a41f9e06681132c64f2186c61",
+        "assets/shared/materials/electrorecovery_optics.mdl": "20f511064ac72d9b2ddf50d16207e8a3aa0bd30d20dbda644bdadbcbc25b9b55",
+        "assets/models/mechanisms/burette_stopcock/variants/round_body_smooth_satin_navy/v2/metadata.json": "4e3441cfecc17255544bd6fa1ac3f5ccf404f8442c9f5a29e129823f8e313b5f",
+        "assets/models/mechanisms/burette_stopcock/variants/round_body_smooth_satin_navy/v2/parameters.yaml": "2d0bc4c0ef6c639f870b4be186c117be36938e0d796622c4f9180f36732e07c6",
+        "assets/models/mechanisms/burette_stopcock/variants/round_body_smooth_satin_navy/v2/asset.usd": "84ae8ce1e439c93a4f40f8a47320739affd4f4c6fd39dbe4e9d077a58ea05066",
+        "assets/models/mechanisms/burette_stopcock/variants/round_body_smooth_satin_navy/v2/asset.json": "8dc6134050015e9d905af7c1991551699dc4e55ee26dbf17369ffc74a160f29f",
+        "assets/models/containers/pipetting_beaker/variants/200ml_low_spout_clear_white/v4/parameters.yaml": "46fdc1507978fecdcecabb84d64a66904e9e0df4011656d3dd2e4bfbb35e38f7",
+        "assets/models/containers/pipetting_beaker/variants/200ml_low_spout_clear_white/v4/asset.json": "2325b8ea1c0e51c71cf32bac8ca503748b9d505b8b7d60cfb9e960a35233d333",
+        "assets/models/containers/pipetting_beaker/variants/200ml_low_spout_clear_white/v4/asset.usd": "9460be7f4753362beecc6c12afb479b5780416c0c66002a799bb3b9f70fe57b9",
+        "assets/models/containers/pipetting_beaker/variants/200ml_low_spout_clear_white/v4/metadata.json": "5e7572b6b7698b6bf07ab4f3cff4e5be198d703b7aee391ca34ad792311fc0d9"
+      },
+      "preview": "overdose-main-5x.mp4"
+    }
+  ],
+  "asset_variants": {
+    "fixture": {
+      "version": 7,
+      "designs": 5,
+      "textures": 5,
+      "colors": 5,
+      "combinations": 125
+    },
+    "stopcock": {
+      "version": 2,
+      "designs": 5,
+      "textures": 5,
+      "colors": 5,
+      "combinations": 125
+    },
+    "receiver": {
+      "version": 4,
+      "designs": 5,
+      "glass_modes": 1,
+      "graduation_colors": 5,
+      "combinations": 25
+    },
+    "selected_total": 275,
+    "cpu_verified_and_Task_instantiated": "PASS_all275_reverified_and_actual_Task_instantiated",
+    "gallery_designs": 15,
+    "gallery_material_cells": 55,
+    "native_robot_design_coverage": 1,
+    "source_audit_sha256": "f657ebe76e5f707e5ad7c42a03a97c4a1fc5470a4126d7dd72f1ed7a33acc487",
+    "reuse": "Fixture images are newv7. Valve2/receiver4 image reuse fromv1/v3 has byte-identical USD/parameters/runtime-dependency proof; not represented as a fresh render.",
+    "reuse_audit_sha256": "7da28c555713eea14373ba3c90784a1a6d129e2b564884613bdd1faf0c6cdc4c"
+  },
+  "collisions": {
+    "media": "burette/valve/receiver-designs-collisions.jpg plus default-main-collision-5x.mp4",
+    "scope": "Enabled authored apparatus shapes in x-ray. Dynamic video uses actual recorded poses; asset sheets use staged zero-physics stills, not robot contact trials. No pose interpolation or resimulation; not cooked PhysX/contact offsets. Robot/table/room excluded.",
+    "glass": "Visible glass has collision disabled;32tube-wall segments provide replacement collision.",
+    "thin_outlet": "No independent replacement collider; noninteractive visual approximation.",
+    "liquid_and_drops": "Liquid/meniscus/hanging/flying drops have no colliders. Transport and arrival are modeled.",
+    "receiver": "Concave mesh, not a solid convex hull."
+  },
+  "tested_boundaries": [
+    {
+      "tested": "No action invents no liquid; closed-angle inflow is exactly zero.",
+      "source": "tests/test_burette_model.py::test_no_operation_does_not_succeed_or_move_liquid"
+    },
+    {
+      "tested": "Nozzle/in-flight liquid cannot color or increase receiver contents before impact.",
+      "source": "tests/test_burette_discrete_drops.py::test_hanging_then_flying_liquid_does_not_enter_or_color_receiver_before_impact"
+    },
+    {
+      "tested": "Every positive subthreshold tail is released after sealing/source exhaustion; reopening cancels the old timer without duplicating mass.",
+      "source": "tests/test_burette_discrete_drops.py"
+    },
+    {
+      "tested": "Dose95-105% is eligible;105-110% remains incomplete; strictly>110% irreversibly latches overdose while mixing continues.",
+      "source": "tests/test_burette_model.py"
+    },
+    {
+      "tested": "Unmixed/in-flight dose counts toward commitment, preventing a terminal pending-volume exploit.",
+      "source": "tests/test_burette_model.py::test_terminal_pending_exploit_rejected_even_before_remaining_liquid_mixes"
+    },
+    {
+      "tested": "World-authoritative240.0s accepts a completed dwell; nextafter(240,+infinity) and240+1e-6 fail. Accumulated model-clock drift cannot shift this boundary.",
+      "source": "tests/test_burette_task.py"
+    },
+    {
+      "tested": "Premature release, ongoing motion/contact, missing sensors and an open valve do not satisfy the released-closed dwell.",
+      "source": "tests/test_burette_task.py"
+    },
+    {
+      "tested": "Changing initial sample volume changes target dose; conservation, call chunking and timestep convergence are checked.",
+      "source": "tests/test_burette_discrete_drops.py"
+    },
+    {
+      "tested": "Receiver capacity, local rim/bbox coordinates, outlet placement and drop clearance are validated; absent visual droplets are hidden.",
+      "source": "tests/test_burette_task.py + tests/test_burette_drop_visuals.py"
+    }
+  ],
+  "scoped_test_suites": [
+    {
+      "scope": "continuous legacy + discrete drop model",
+      "passed": 72,
+      "log_sha256": "724cbab26c7abfcf1c7dc06c273a82b8d63c5384c56c8eb4b26facb61b2082ff",
+      "note": "Separate scoped suites; counts may overlap and are not summed into a repository-wide claim."
+    },
+    {
+      "scope": "task adapter/geometry/score boundary",
+      "passed": 53,
+      "log_sha256": "e247fb1913da6fd4f5283fede9bf3225cb8a62b4b505996dbd8f51c4fc0a9a5d",
+      "note": "Separate scoped suites; counts may overlap and are not summed into a repository-wide claim."
+    },
+    {
+      "scope": "task55 contracts and cross-task entry",
+      "passed": 45,
+      "log_sha256": "ee8277b482c9c48abab15af6bbdc346e4495d6469c28013d19c0679b15f79759",
+      "note": "Separate scoped suites; counts may overlap and are not summed into a repository-wide claim."
+    },
+    {
+      "scope": "rebuilt selected index",
+      "passed": 4,
+      "log_sha256": "9cf5c1db769c49900ec68f1af77e30d54c73bd5d4bb7b62d9d89d51468e84b20",
+      "note": "Separate scoped suites; counts may overlap and are not summed into a repository-wide claim."
+    },
+    {
+      "scope": "collision projection tools",
+      "passed": 11,
+      "log_sha256": "f11e3020d3c45331ef0062d88b553d5d9b9a2b5e366db92255d4499f91ba33a4",
+      "note": "Separate scoped suites; counts may overlap and are not summed into a repository-wide claim."
+    }
+  ],
+  "asset_only_portability": {
+    "status": "PASS",
+    "files": 1133,
+    "bytes": 55912288,
+    "host_or_outputs_paths": [],
+    "export_reexport_differences": [],
+    "scope": "275 aliases resolve and five Task pairings instantiate after export/verify/install/reexport; not a complete robot/runtime package.",
+    "source_audit_sha256": "f6b2c5a11fd1671e84765b6d82cbf1a84f6f1a8683705ffcbacc748480785736"
+  },
+  "review_page_QA": {
+    "status": "passed",
+    "decoded_images": 174,
+    "collision_runs": 3,
+    "mobile_width_px": 390,
+    "source_sha256": "da8293fd967f6487c5863e53dc4176b126ec3eb088c5979669e4b6494fe562c9",
+    "scope": "Browser/UI/codec only, not human scientific acceptance."
+  },
+  "media": [
+    {
+      "file": "default-main-5x.mp4",
+      "kind": "derived_video",
+      "source_run": "native-v7-seed31",
+      "view": "main",
+      "collision": false,
+      "timeline": "default",
+      "source_sha256": "aed59dfac01b722585d7a470ba1c17bd055b2af9b957a59ca32d4dafa58e6041",
+      "source_bytes": 12073326,
+      "source_frames_sha256": "be9bf179942738da14324daaed71b19d42bfc28e270637f0378106f45e3b6531",
+      "source_frame_count": 1207,
+      "output_frames": 243,
+      "output_fps": 20.0,
+      "duration_s": 12.15,
+      "dimensions": [
+        1280,
+        800
+      ],
+      "bytes": 646100,
+      "sha256": "7f6fb79dea0b535855b5ae4479cab135bc294bacebd024bdfaf1360d4669c213",
+      "fully_decoded": true,
+      "approximate_speed": "5x; see explicit frame map"
+    },
+    {
+      "file": "overdose-main-5x.mp4",
+      "kind": "derived_video",
+      "source_run": "late-v7-seed31",
+      "view": "main",
+      "collision": false,
+      "timeline": "overdose",
+      "source_sha256": "221adb70ba498aa3f72abd3c3930533ff218288765ed0646fb5ea01cea63645c",
+      "source_bytes": 8352473,
+      "source_frames_sha256": "937c214c6780a902c8da3bf3ba4a97921f7e98aac45bd27d2fd9776735b96e93",
+      "source_frame_count": 898,
+      "output_frames": 181,
+      "output_fps": 20.0,
+      "duration_s": 9.05,
+      "dimensions": [
+        1280,
+        800
+      ],
+      "bytes": 468851,
+      "sha256": "8b70a1bbe1eb4f9ba2e3afadf1b302e6b3dd84d4547488573fad2c8aa9a80e32",
+      "fully_decoded": true,
+      "approximate_speed": "5x; see explicit frame map"
+    },
+    {
+      "file": "onepass-main-5x.mp4",
+      "kind": "derived_video",
+      "source_run": "canonical-onepass-v7-seed31",
+      "view": "main",
+      "collision": false,
+      "timeline": "onepass",
+      "source_sha256": "015af4b726070292b3107774732616b80ab3048f0369379184cf08ecfe243706",
+      "source_bytes": 11056236,
+      "source_frames_sha256": "311751fa7222ff481ab3abc82d1cd9d2e6087d7910fd4fdeda873d5e3a5486ae",
+      "source_frame_count": 1253,
+      "output_frames": 252,
+      "output_fps": 20.0,
+      "duration_s": 12.6,
+      "dimensions": [
+        1280,
+        800
+      ],
+      "bytes": 602432,
+      "sha256": "9e7f037486408ad086bd9f9983d0dc0a168f8b3f70e2200488c92130acebfeee",
+      "fully_decoded": true,
+      "approximate_speed": "5x; see explicit frame map"
+    },
+    {
+      "file": "default-detail-5x.mp4",
+      "kind": "derived_video",
+      "source_run": "native-v7-seed31",
+      "view": "detail",
+      "collision": false,
+      "timeline": "default",
+      "source_sha256": "73dd7073b07c61143b397a6af136bef57de8c643caf680794f86f505e26d0daa",
+      "source_bytes": 9777485,
+      "source_frames_sha256": "1f1c7849dfc54182fb8fcb6173217370edfff25bd0945cde7e057aa605ffc7b5",
+      "source_frame_count": 1207,
+      "output_frames": 243,
+      "output_fps": 20.0,
+      "duration_s": 12.15,
+      "dimensions": [
+        1000,
+        800
+      ],
+      "bytes": 939942,
+      "sha256": "bcbae0ed0b8bb2b6549a703799a407b8bc96b005bc829a8fa50d0a28282a85bb",
+      "fully_decoded": true,
+      "approximate_speed": "5x; see explicit frame map"
+    },
+    {
+      "file": "default-main-collision-5x.mp4",
+      "kind": "derived_video",
+      "source_run": "native-v7-seed31",
+      "view": "main",
+      "collision": true,
+      "timeline": "default",
+      "source_sha256": "9123e238361605e6877b292511f78337f93947e76744abc2dd7ea11f03d3a721",
+      "source_bytes": 3518550,
+      "source_frames_sha256": "be9bf179942738da14324daaed71b19d42bfc28e270637f0378106f45e3b6531",
+      "source_frame_count": 1207,
+      "output_frames": 243,
+      "output_fps": 20.0,
+      "duration_s": 12.15,
+      "dimensions": [
+        1280,
+        800
+      ],
+      "bytes": 734279,
+      "sha256": "6bfd96b9fd433ad9febee4b40bc15ca17ab9e3fc516b182b99ff2ef14ac47b6e",
+      "fully_decoded": true,
+      "approximate_speed": "5x; see explicit frame map"
+    },
+    {
+      "file": "burette-designs-collisions.jpg",
+      "kind": "derived_contact_sheet",
+      "scope": "Actual full image resized to cells, uncropped. Three views per design, RGB and enabled-collider projection. Not robot contact validation.",
+      "dimensions": [
+        1500,
+        1552
+      ],
+      "bytes": 587015,
+      "sha256": "70fa30ee86dbd6e2cfc2e5eb90c9205caef2615c1d49ee2decf43f5e0414aa06",
+      "decoded": true
+    },
+    {
+      "file": "burette-materials.jpg",
+      "kind": "derived_contact_sheet",
+      "scope": "One fixed design; 25 texture/color cells for fixture and valve, five graduation-color cells for receiver. This is not an image of all275 combinations.",
+      "dimensions": [
+        1280,
+        1142
+      ],
+      "bytes": 339173,
+      "sha256": "b6164a9d3fd01d6e91959146f4c27348a395632aad9e9cf08fb5fe9a4f76521b",
+      "decoded": true
+    },
+    {
+      "file": "valve-designs-collisions.jpg",
+      "kind": "derived_contact_sheet",
+      "scope": "Actual full image resized to cells, uncropped. Three views per design, RGB and enabled-collider projection. Not robot contact validation.",
+      "dimensions": [
+        1500,
+        1552
+      ],
+      "bytes": 615193,
+      "sha256": "3ae9faa3a46eb091b8d0003f4092b97907445272856f06f3168be70c09ca9b4a",
+      "decoded": true
+    },
+    {
+      "file": "valve-materials.jpg",
+      "kind": "derived_contact_sheet",
+      "scope": "One fixed design; 25 texture/color cells for fixture and valve, five graduation-color cells for receiver. This is not an image of all275 combinations.",
+      "dimensions": [
+        1280,
+        1142
+      ],
+      "bytes": 323826,
+      "sha256": "6ce1f6f8a27c1f1fff572944de5a81c460a28237d18e37fde974f4cecc9d2053",
+      "decoded": true
+    },
+    {
+      "file": "receiver-designs-collisions.jpg",
+      "kind": "derived_contact_sheet",
+      "scope": "Actual full image resized to cells, uncropped. Three views per design, RGB and enabled-collider projection. Not robot contact validation.",
+      "dimensions": [
+        1500,
+        1552
+      ],
+      "bytes": 630632,
+      "sha256": "d83760aa94a20d7202ea21c6eb937bc778afebf9dea51e88d43a8c79008236e0",
+      "decoded": true
+    },
+    {
+      "file": "receiver-materials.jpg",
+      "kind": "derived_contact_sheet",
+      "scope": "One fixed design; 25 texture/color cells for fixture and valve, five graduation-color cells for receiver. This is not an image of all275 combinations.",
+      "dimensions": [
+        1280,
+        278
+      ],
+      "bytes": 74988,
+      "sha256": "0a97f412b1f1b5b1186c5c8ecde8489d100148a94b9a73d2399a285e485116ca",
+      "decoded": true
+    },
+    {
+      "file": "overdose-states.jpg",
+      "kind": "derived_contact_sheet",
+      "scope": "Actual original-video keyframes from one deliberate-overdose physical episode; main row and synchronized detail row.",
+      "dimensions": [
+        1440,
+        808
+      ],
+      "bytes": 268834,
+      "sha256": "65ea5a7432500d77c6567942c3a9ecc699751237e2c9b43ccbd7bdb63c426c44",
+      "decoded": true
+    },
+    {
+      "file": "drop-contrast-native-crops.png",
+      "kind": "derived_contact_sheet",
+      "scope": "Lossless native-pixel diagnostic crops at seven matched times. All160 process states identical. Not a full-frame or policy-resolution visibility claim.",
+      "dimensions": [
+        1080,
+        1220
+      ],
+      "bytes": 745479,
+      "sha256": "905ff7bbaddff04b3841164fb48e8646bea76bdfb7d7143d340b5130a569d544",
+      "decoded": true
+    }
+  ],
+  "timelines": "timelines.json",
+  "image_sources": "image-provenance.json",
+  "limits": [
+    "All three native episodes use the same baseline fixture/seed31, not three designs or275native contact passes.",
+    "Offline privileged reference expert; planning pauses simulation. Not RGB-only policy performance or VLA/inference-latency evidence.",
+    "Nominal5x previews select original frames with an explicit final frame; exact output-frame\u2192source-frame\u2192sim-time mappings are provided.",
+    "v7 uses fixed35%neutral diffuse+dielectric reflection/transmission for drop visibility. This is an engineering rendering approximation, not chemically cloudy titrant or a hidden state-dependent signal.",
+    "Bulk BTB-like yellow/green/blue display is engineered; no universal real-chemistry pH claim.",
+    "Numerical/agent checks do not automatically sign off human appearance, collision, function or full-task acceptance."
+  ],
+  "preview_playback_check": "playback-check.json"
+}

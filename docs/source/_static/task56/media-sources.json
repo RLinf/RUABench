@@ -1,0 +1,436 @@
+{
+  "schema": "task56.pr-media.v1",
+  "scope": "Compact review media from actual assets and native trajectories; two full A1 videos rerendered for the Task56 refraction fix. Other assets retain their dated source provenance.",
+  "source_root": "Original task56-refinement-20261025 evidence directory; artifact identifiers below are relative, not filesystem absolute paths.",
+  "evidence_scope": "Main/detail full videos are A1 v6, seed0, actual simulation duration122.476s. T close clip is from a separate v6 full task, not spliced into A1. Gallery is isolated baseline-white geometry and actual enabled collider surfaces; it is not a native episode. The 2026-10-27 main/detail replacements are saved-state rerenders of that same A1 episode, with actual worldEps0 and zero new physics steps. The separate T clip and isolated galleries retain the original rendering settings.",
+  "assets": [
+    {
+      "file": "task56-mechanisms-v6.jpg",
+      "role": "Actual v6 USD renders, ten isolated baseline-white assets. Original workcell background retained.",
+      "bytes": 224910,
+      "sha256": "63f61be2367a72a6ad87b4510cba5852109b6745baa3c9bcb662b6c36c06513b",
+      "sources": [
+        {
+          "artifact": "gallery-final-v6/separation_stopcock-capsule_molded_polymer_white-0.jpg",
+          "sha256": "598aab6ea092363bd2fd739c8a7df143ed02d404ebb493202de31d3b8ab243b3",
+          "asset_version": "v6",
+          "asset_usd_sha256": "461268b73d33b950344d2b64c69660b69519fc9e084972b56c02792fe6cd38d6",
+          "family": "separation_stopcock",
+          "design": "capsule",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stopcock-oval_blade_molded_polymer_white-0.jpg",
+          "sha256": "b7f3a9eeb4715d289e56e9afe2d2c70b4b1ad6f136f649bac7faef0fee7596ee",
+          "asset_version": "v6",
+          "asset_usd_sha256": "ceffe288798dc20ec4a9bca763cafb7749ffecdd617d0786df7bb70401fbf91a",
+          "family": "separation_stopcock",
+          "design": "oval_blade",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stopcock-t_handle_molded_polymer_white-0.jpg",
+          "sha256": "0320e50bf2b90dd118744346a72bbb48f8e0e4e034393447663980111c8b11a4",
+          "asset_version": "v6",
+          "asset_usd_sha256": "d508573e78bf0c7ce56189600f61c727ddd97e7cffa6bee4fe8062ad0e979d1e",
+          "family": "separation_stopcock",
+          "design": "t_handle",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stopcock-short_lever_molded_polymer_white-0.jpg",
+          "sha256": "2c9b606260d45bff42ca146046da94ca90880ee2f77cd892d265055b2b30bd33",
+          "asset_version": "v6",
+          "asset_usd_sha256": "dd031294ec5106398a8e1c8f64878c3858fe242614b683775199ebabbc1839de",
+          "family": "separation_stopcock",
+          "design": "short_lever",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stopcock-clipped_disk_molded_polymer_white-0.jpg",
+          "sha256": "c2dd01752cf8603c51e659d7ab75eb53e71dec6ffa882ef42d95b7f0d9fa6d8a",
+          "asset_version": "v6",
+          "asset_usd_sha256": "84d60f07d3cf81134c5e82b27b2c2b5e1af23a806c6042deb858d30e7c6ab316",
+          "family": "separation_stopcock",
+          "design": "clipped_disk",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stand-rect_single_molded_polymer_white-0.jpg",
+          "sha256": "994857308640623631aa44099f1eae96a3665cf8b08f0d0b98aeb6665dab3cfd",
+          "asset_version": "v6",
+          "asset_usd_sha256": "0b8af81c411caa85e8608c0e1c349f2d5dbe184dc248a3f1638263bc8dabecd8",
+          "family": "separation_stand",
+          "design": "rect_single",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stand-round_single_molded_polymer_white-0.jpg",
+          "sha256": "2095440aabe471fc4d0efea869b8988fdb5ca962df216a9fadfc084cccd828c8",
+          "asset_version": "v6",
+          "asset_usd_sha256": "6f898e287a68d4252859cd4e6c5604dce9f654df37a02734958fdf6dcc98015d",
+          "family": "separation_stand",
+          "design": "round_single",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stand-u_single_molded_polymer_white-0.jpg",
+          "sha256": "ae6c31bb794d89fd8a6f791d010ebf281191402f8d21873e3fd127047cc875ab",
+          "asset_version": "v6",
+          "asset_usd_sha256": "9d4f245586ece6a6d3a1a612f455eff8b7473776430cc08ad99506c333904c59",
+          "family": "separation_stand",
+          "design": "u_single",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stand-twin_rear_molded_polymer_white-0.jpg",
+          "sha256": "ef1e1fe1824b8f2ddfc9d50dbb7300177161e459624bb7fae4419d5cc7b6453b",
+          "asset_version": "v6",
+          "asset_usd_sha256": "75860d0738c75f430448231293b0e4c9160bc06edec67c4ad1344bf3fe04c239",
+          "family": "separation_stand",
+          "design": "twin_rear",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stand-c_frame_molded_polymer_white-0.jpg",
+          "sha256": "fa678cabcc0426071356f3dd7934b0448a70d232fd883c7f048bfcd635814db7",
+          "asset_version": "v6",
+          "asset_usd_sha256": "3338d1b7458a63f5dc9314a7a95f010a40115dfff99e066f4bc37e53e307707b",
+          "family": "separation_stand",
+          "design": "c_frame",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        }
+      ],
+      "dimensions_px": [
+        1800,
+        708
+      ],
+      "processing": "Proportional resizing and labeled contact-sheet arrangement only; no generated or edited simulation pixels."
+    },
+    {
+      "file": "task56-collisions-v6.jpg",
+      "role": "Actual enabled-collider gallery, resized and arranged; not a contact-force image.",
+      "bytes": 249712,
+      "sha256": "9caa5298714f9821f76a42d7e4ee521526a5cd1f264c9b6a1d714a61e7ce5678",
+      "sources": [
+        {
+          "artifact": "gallery-final-v6/separation_stopcock-capsule_molded_polymer_white-0-collision.jpg",
+          "sha256": "76a0d7e9917120b6460c76d5b706bd7b9f212019e20550a499d6353a92df0436",
+          "asset_version": "v6",
+          "asset_usd_sha256": "461268b73d33b950344d2b64c69660b69519fc9e084972b56c02792fe6cd38d6",
+          "family": "separation_stopcock",
+          "design": "capsule",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stopcock-oval_blade_molded_polymer_white-0-collision.jpg",
+          "sha256": "6005d22dd8951a33417d6e29ba3ea2e97cfb614b42b0451212333ea1ab4a164b",
+          "asset_version": "v6",
+          "asset_usd_sha256": "ceffe288798dc20ec4a9bca763cafb7749ffecdd617d0786df7bb70401fbf91a",
+          "family": "separation_stopcock",
+          "design": "oval_blade",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stopcock-t_handle_molded_polymer_white-0-collision.jpg",
+          "sha256": "ae528c4608785051d5f89a50b262bcb71578838b020968fa836a315657ade97b",
+          "asset_version": "v6",
+          "asset_usd_sha256": "d508573e78bf0c7ce56189600f61c727ddd97e7cffa6bee4fe8062ad0e979d1e",
+          "family": "separation_stopcock",
+          "design": "t_handle",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stopcock-short_lever_molded_polymer_white-0-collision.jpg",
+          "sha256": "65f9cd02c1261a5f42832387b913db56e5a954a425af2e9c9377701fff7798d7",
+          "asset_version": "v6",
+          "asset_usd_sha256": "dd031294ec5106398a8e1c8f64878c3858fe242614b683775199ebabbc1839de",
+          "family": "separation_stopcock",
+          "design": "short_lever",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stopcock-clipped_disk_molded_polymer_white-0-collision.jpg",
+          "sha256": "a5710b36cf546fde330fd4404d4c9a5ec04936b6cfa107fcdc8a184f2443e2fb",
+          "asset_version": "v6",
+          "asset_usd_sha256": "84d60f07d3cf81134c5e82b27b2c2b5e1af23a806c6042deb858d30e7c6ab316",
+          "family": "separation_stopcock",
+          "design": "clipped_disk",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stand-rect_single_molded_polymer_white-0-collision.jpg",
+          "sha256": "cad2b24034242928089a5423cb5f99cd4f3b70ddc7a10b6c9f43d06fc795d9fd",
+          "asset_version": "v6",
+          "asset_usd_sha256": "0b8af81c411caa85e8608c0e1c349f2d5dbe184dc248a3f1638263bc8dabecd8",
+          "family": "separation_stand",
+          "design": "rect_single",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stand-round_single_molded_polymer_white-0-collision.jpg",
+          "sha256": "ad1ca98927849bd8b29c39c037c34a5284cdd86b96826815d9c85114faed35f5",
+          "asset_version": "v6",
+          "asset_usd_sha256": "6f898e287a68d4252859cd4e6c5604dce9f654df37a02734958fdf6dcc98015d",
+          "family": "separation_stand",
+          "design": "round_single",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stand-u_single_molded_polymer_white-0-collision.jpg",
+          "sha256": "d80e08983639080f5450259a627de4a5338c21d98ad130a9cd7aa40863840a2e",
+          "asset_version": "v6",
+          "asset_usd_sha256": "9d4f245586ece6a6d3a1a612f455eff8b7473776430cc08ad99506c333904c59",
+          "family": "separation_stand",
+          "design": "u_single",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stand-twin_rear_molded_polymer_white-0-collision.jpg",
+          "sha256": "e083bc6f9eaa33bcfa5b15003b4fea4d3e7cd8440e4c0e2888eb37e12db87b0c",
+          "asset_version": "v6",
+          "asset_usd_sha256": "75860d0738c75f430448231293b0e4c9160bc06edec67c4ad1344bf3fe04c239",
+          "family": "separation_stand",
+          "design": "twin_rear",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        },
+        {
+          "artifact": "gallery-final-v6/separation_stand-c_frame_molded_polymer_white-0-collision.jpg",
+          "sha256": "e053b3aada8f8944d2e653dff40efd60661a35640d30fb7ba0dc9f16ef4de617",
+          "asset_version": "v6",
+          "asset_usd_sha256": "3338d1b7458a63f5dc9314a7a95f010a40115dfff99e066f4bc37e53e307707b",
+          "family": "separation_stand",
+          "design": "c_frame",
+          "view": 0,
+          "coating": "molded_polymer",
+          "color": "white"
+        }
+      ],
+      "dimensions_px": [
+        1800,
+        708
+      ],
+      "processing": "Proportional resizing and labeled contact-sheet arrangement only; no generated or edited simulation pixels."
+    },
+    {
+      "file": "task56-full-agent-4x.mp4",
+      "role": "Complete saved native A1 trajectory rerendered with the Task56 worldEps0 fix; 4x playback, no truth captions and no new physics.",
+      "bytes": 1006551,
+      "sha256": "4709ad663251d87fad9162d9d38a467e9fdb608cb0d02f75e6218a23c3014931",
+      "sources": [
+        {
+          "artifact": "feedback-20261027/fixed-full/agent-raw.mp4",
+          "sha256": "a6f41bb7c6a0d81c54eb7a3314a9485255f9ac4d21a2951941038ab1ebfcd49d"
+        },
+        {
+          "artifact": "feedback-20261027/fixed-full/report.json",
+          "sha256": "0e987ab0811ba1a2395d70a1ea9cf752e236cd43512920cba836eb99fbbf36d0"
+        },
+        {
+          "artifact": "full-r4-pear/events.jsonl",
+          "sha256": "ad7e446fab0a2d70adb80e820bfc17987bbb9cbfad08b06238091520773af555"
+        },
+        {
+          "artifact": "full-r4-pear/result.json",
+          "sha256": "384f32a0e29a7e0bcee74a6914d06d56424ab529a50df208e5dbc80081b15a8b"
+        },
+        {
+          "artifact": "full-r4-pear/procedure-audit.json",
+          "sha256": "2c33fb5a1b94f72f8940fca505013b29e7684c208572d0e5c77e38cd9a97b3bf"
+        },
+        {
+          "artifact": "full-r4-pear/frames.jsonl",
+          "sha256": "58f8c895daa16c1784bc2eaaacd8bb9d0ef8c80f609e7ca14defcb7983c3275a"
+        },
+        {
+          "artifact": "full-r4-pear/views/frames.jsonl",
+          "sha256": "737122ba7d2cdcd0d885e9e3da837a9c81100af0992e87714ffcad4f0175a5e9"
+        }
+      ],
+      "native_run": "full-r4-pear",
+      "native_outcome": "success",
+      "native_sim_time_s": 122.476,
+      "source_sim_time_s": [
+        0.2,
+        122.476
+      ],
+      "source_frames": 613,
+      "output_frames": 613,
+      "output_duration_s": 30.65,
+      "output_fps": 20,
+      "dimensions_px": [
+        960,
+        720
+      ],
+      "playback_speed": 4,
+      "processing": "Re-render each recorded physical state at its original camera time with traced glass refractions, then H.264 re-encode/resize/4x timestamps. All613 source timeline frames retained; no physics, interpolation or AI frames.",
+      "render_revision": "task56-refraction-worldeps0-20261027",
+      "actual_worldEps": 0.0,
+      "physics_rerun": false
+    },
+    {
+      "file": "task56-full-detail-4x.mp4",
+      "role": "Complete saved native A1 trajectory rerendered with the Task56 worldEps0 fix; 4x playback, no truth captions and no new physics.",
+      "bytes": 2195496,
+      "sha256": "49d2913ab44dcba350570d0310c3d4ef63a5ab3d3caeeff87ef86343b8aa379a",
+      "sources": [
+        {
+          "artifact": "feedback-20261027/fixed-full/detail-raw.mp4",
+          "sha256": "57c137896f7cbfc9cfb8b8fa5d8b2e39e4d2c9d194d52e5c1116e791040d894f"
+        },
+        {
+          "artifact": "feedback-20261027/fixed-full/report.json",
+          "sha256": "0e987ab0811ba1a2395d70a1ea9cf752e236cd43512920cba836eb99fbbf36d0"
+        },
+        {
+          "artifact": "full-r4-pear/events.jsonl",
+          "sha256": "ad7e446fab0a2d70adb80e820bfc17987bbb9cbfad08b06238091520773af555"
+        },
+        {
+          "artifact": "full-r4-pear/result.json",
+          "sha256": "384f32a0e29a7e0bcee74a6914d06d56424ab529a50df208e5dbc80081b15a8b"
+        },
+        {
+          "artifact": "full-r4-pear/procedure-audit.json",
+          "sha256": "2c33fb5a1b94f72f8940fca505013b29e7684c208572d0e5c77e38cd9a97b3bf"
+        },
+        {
+          "artifact": "full-r4-pear/frames.jsonl",
+          "sha256": "58f8c895daa16c1784bc2eaaacd8bb9d0ef8c80f609e7ca14defcb7983c3275a"
+        },
+        {
+          "artifact": "full-r4-pear/views/frames.jsonl",
+          "sha256": "737122ba7d2cdcd0d885e9e3da837a9c81100af0992e87714ffcad4f0175a5e9"
+        }
+      ],
+      "native_run": "full-r4-pear",
+      "native_outcome": "success",
+      "native_sim_time_s": 122.476,
+      "source_sim_time_s": [
+        0.2,
+        122.476
+      ],
+      "source_frames": 613,
+      "output_frames": 613,
+      "output_duration_s": 30.65,
+      "output_fps": 20,
+      "dimensions_px": [
+        960,
+        720
+      ],
+      "playback_speed": 4,
+      "processing": "Re-render each recorded physical state at its original camera time with traced glass refractions, then H.264 re-encode/resize/4x timestamps. All613 source timeline frames retained; no physics, interpolation or AI frames.",
+      "render_revision": "task56-refraction-worldeps0-20261027",
+      "actual_worldEps": 0.0,
+      "physics_rerun": false
+    },
+    {
+      "file": "task56-t-close-detail-2x.mp4",
+      "role": "Actual v6 T-handle close-trigger, continuing outflow, closure and finger release; 2x recorded-video playback.",
+      "bytes": 360914,
+      "sha256": "80e10ca5695b0b7ac9f875fb4b79bdbae05eaceedfdd8f2a2bfb46917e89927e",
+      "sources": [
+        {
+          "artifact": "full-r4-conical/views/detail-raw.mp4",
+          "sha256": "74361d5a6502c099b79024cf94f7002a1c786844278ae7216af0e983f7001f7d"
+        },
+        {
+          "artifact": "full-r4-conical/result.json",
+          "sha256": "ee4db7408663dbc8c969b14cdbbecf4afa39e5f6b8cd5b4a0a64e36c6deea774"
+        },
+        {
+          "artifact": "full-r4-conical/procedure-audit.json",
+          "sha256": "5d807a17e37065829f7aaa9ab006a0dc9a5537616c5f5dd15ee93af44c0a9b1e"
+        },
+        {
+          "artifact": "full-r4-conical/frames.jsonl",
+          "sha256": "83b90f2e7ca24945d0a430a6756f9b32e9f6b7bea91c2349eca8245857460fd2"
+        }
+      ],
+      "native_run": "full-r4-conical",
+      "native_outcome": "success",
+      "native_sim_time_s": 123.08,
+      "source_frame_indices": [
+        554,
+        615
+      ],
+      "source_sim_time_s": [
+        111.0,
+        123.08
+      ],
+      "source_frames": 62,
+      "output_frames": 62,
+      "output_duration_s": 6.2,
+      "output_fps": 10,
+      "dimensions_px": [
+        960,
+        720
+      ],
+      "playback_speed": 2,
+      "processing": "Trim by actual source frame index, then re-encode/resize/timestamp acceleration. Every selected frame retained exactly once; no interpolation, duplicate or synthesized frames. No audio, source metadata removed."
+    },
+    {
+      "file": "task56-close-cue.jpg",
+      "role": "Native v6 A1 detail at close cue; unchanged source pixels apart from JPEG encoding.",
+      "bytes": 87969,
+      "sha256": "3ffb3c2474d2f97858e034a3f41a1d63bdd0d153233d1ba1a1461a43204a28a9",
+      "sources": [
+        {
+          "artifact": "full-r4-pear/views/detail-raw.mp4",
+          "sha256": "2dba98521fcd39c42d6d3579d7f776ade2a5c1f329ff432d7cfb733bfc83dcdd"
+        }
+      ],
+      "source_frame": 568,
+      "source_sim_time_s": 113.8,
+      "dimensions_px": [
+        960,
+        720
+      ]
+    }
+  ],
+  "total_media_bytes": 4125552,
+  "max_budget_bytes": 15000000,
+  "generative_images_used": false,
+  "source_gallery_manifest": {
+    "artifact": "gallery-final-v6/manifest.json",
+    "sha256": "9dbd8416e3f445dc1c02695cbb6a2239e8b08428039488cbba92bb7512ff4b50"
+  }
+}

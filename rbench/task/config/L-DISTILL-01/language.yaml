@@ -1,0 +1,15 @@
+description: >
+  The workspace contains a distillation apparatus, an alcohol lamp, a fixed container with a fill mark, and a long-handled lamp cap.
+  The robot's objective is to collect blue distillate in the fixed container to the marked final level, extinguishing the alcohol lamp with its cap early enough to account for residual flow after heating stops.
+
+instructions:
+  - Collect the blue distillate in the fixed container to the marked final level, extinguishing the alcohol lamp with its cap early enough to account for residual flow.
+  - Collect blue distillate in the fixed receiver and cap the alcohol lamp early enough that residual flow brings the liquid to the marked final level.
+  - Collect the blue distilled liquid in the fixed container, putting out the alcohol lamp with its cap in time for the final liquid level to reach the mark after residual flow ends.
+  - Receive the blue distillate in the fixed container and extinguish the alcohol lamp with its cap early enough to finish at the marked level after residual flow.
+  - Collect blue distilled liquid in the fixed receiver, covering the alcohol lamp with its cap in time to reach the marked final level after residual flow ends.
+  - Collect the blue distillate in the fixed container to its marked final level, allowing for residual flow by putting out the alcohol lamp with its cap early enough.
+  - Receive blue distillate in the fixed receiver and cap the alcohol lamp in time for residual flow to bring the liquid to the marked final level.
+  - Collect the blue distilled liquid in the fixed container, extinguishing the alcohol lamp with its cap early enough that the final level reaches the mark after residual flow ends.
+  - Collect blue distillate in the fixed receiver to the marked final level, accounting for residual flow when covering the alcohol lamp with its cap to put it out.
+  - Receive the blue distilled liquid in the fixed container and put out the alcohol lamp with its cap in time to finish at the marked level after residual flow stops.

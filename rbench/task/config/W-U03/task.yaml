@@ -1,0 +1,488 @@
+task_id: W-U03
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/task47_pool_v4.yaml
+parameters:
+  required_dwell_s: 0.5
+  assembly_kind: tools
+  carrier_speed_m_s: 0.009
+  departure_y_m: null
+  start_after_s: 0
+  tool_pool: true
+  tool_receiver_assets:
+    W01: assets/models/mechanisms/tool_transfer/variants/moving_w01_roomy/v1/parameters.yaml
+    W02: assets/models/mechanisms/tool_transfer/variants/moving_w02_roomy/v1/parameters.yaml
+    W03: assets/models/mechanisms/tool_transfer/variants/moving_w03_roomy/v1/parameters.yaml
+    D01: assets/models/mechanisms/tool_transfer/variants/moving_d01_roomy/v1/parameters.yaml
+    D02: assets/models/mechanisms/tool_transfer/variants/moving_d02_roomy/v1/parameters.yaml
+    D03: assets/models/mechanisms/tool_transfer/variants/moving_d03_roomy/v1/parameters.yaml
+  keyed_assets:
+    part0: assets/models/objects/assembly_piece/variants/l_unequal/v4/parameters.yaml
+    carrier0: assets/models/objects/assembly_piece/variants/l_fixture_roomy/v1/parameters.yaml
+  keyed_grasp_local_offset_m: [-0.020, 0, 0.035]
+  keyed_settings:
+    placement_follow_target_yaw: true
+    grasp_clearance_m: 0.008
+    grasp_tolerance_m: 0.002
+    pre_grasp_width_m: 0.06
+    follow_object_yaw: true
+    symmetric_grasp_yaw: true
+    hold_grasp_orientation: true
+    gripper_closing_effort_n: 8
+    grasp_settle_s: 0.2
+    transport_height_m: 1.0
+    retreat_height_m: 1.0
+    approach_clearance_m: 0.1
+    align_held_object: true
+    keep_object_upright: true
+    hold_release_pose: true
+    release_duration_s: 0.65
+    placement_tolerance_m: 0.001
+    require_precise_placement: true
+    placement_orientation_tolerance_rad: 0.015
+    placement_settle_s: 0.15
+    follow_moving_target: true
+    prediction_s: 0.34
+    placement_prediction_limit_s: 0.34
+    placement_root_height_m: 0.018
+    placement_yaw_rad: 1.5707963267948966
+    placement_contact_tolerance_m: 0.006
+    delivery_bounds_xy_m:
+    - -0.3
+    - 0.3
+    - -0.2
+    - 0.35
+    retreat_offset_xy_m:
+    - -0.08
+    - 0.04
+    placement_clearance_m: 0.05
+    held_orientation_path_tolerance_rad: 0.35
+    held_time_scale: 1.0
+    monitor_held_object: true
+  pickup_slots_xy_m:
+  - - -0.27
+    - -0.15
+  - - -0.25
+    - 0
+  - - -0.29
+    - 0.15
+  carrier_yaw_range_rad: [-0.2617993877991494, 0.2617993877991494]
+  carrier_start_y_m:
+  - 0.1
+  - -0.17
+  - -0.44
+  clutter_count:
+  - 4
+  - 6
+  clutter_parking_xy_m:
+  - - -0.24
+    - 0.45
+  - - -0.24
+    - -0.45
+  - - -0.24
+    - 0.3
+  - - -0.24
+    - 0.6
+  - - -0.24
+    - -0.6
+  - - -0.24
+    - -0.3
+  clutter_assets:
+  - kind: box_juice
+    category: boxes
+    asset: assets/models/objects/track_obstacle/variants/robodojo_juice_carton_tabletop/v1/parameters.yaml
+    can_occlude: true
+    half_size_m:
+    - 0.015154379513114692
+    - 0.011493069492280484
+    - 0.04049999825656414
+    bottom_z_m: -0.040499998256564126
+    top_z_m: 0.040499998256564154
+  - kind: measure_yellow
+    category: measuring
+    asset: assets/models/tools/tape_measure/variants/robodojo_tabletop/v1/parameters.yaml
+    can_occlude: true
+    half_size_m:
+    - 0.030762438662350178
+    - 0.015340874437242746
+    - 0.03048000205308199
+    bottom_z_m: -0.030480002984404564
+    top_z_m: 0.030480001121759415
+  - kind: measure_b
+    category: measuring
+    asset: assets/models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parameters.yaml
+    can_occlude: true
+    half_size_m:
+    - 0.01922330353409052
+    - 0.04848448373377323
+    - 0.035544952377676964
+    bottom_z_m: -0.03938571736216545
+    top_z_m: 0.03170418739318848
+  - kind: compass
+    category: measuring
+    asset: assets/models/tools/drawing_compass/variants/robodojo_metal/v1/parameters.yaml
+    can_occlude: false
+    half_size_m:
+    - 0.03000926971435547
+    - 0.011186262592673302
+    - 0.07499999925494194
+    bottom_z_m: -0.0750628337264061
+    top_z_m: 0.07493716478347778
+  - kind: tape_roll
+    category: tape
+    asset: assets/models/objects/adhesive_tape/variants/robodojo_tabletop/v1/parameters.yaml
+    can_occlude: false
+    half_size_m:
+    - 0.03000000026077032
+    - 0.029999990947544575
+    - 0.012965650297701359
+    bottom_z_m: -0.012997466139495373
+    top_z_m: 0.012933834455907345
+  - kind: tape_dispenser
+    category: tape
+    asset: assets/models/tools/tape_dispenser/variants/robodojo_desktop/v1/parameters.yaml
+    can_occlude: false
+    half_size_m:
+    - 0.05249999836087227
+    - 0.025897218845784664
+    - 0.026534120552241802
+    bottom_z_m: -0.026441242545843124
+    top_z_m: 0.02662699855864048
+  - kind: clip
+    category: clamping
+    asset: assets/models/tools/binder_clip/variants/robodojo_tabletop/v1/parameters.yaml
+    can_occlude: false
+    half_size_m:
+    - 0.030413484200835228
+    - 0.02933090482838452
+    - 0.023425021208822727
+    bottom_z_m: -0.023425020277500153
+    top_z_m: 0.023425022140145302
+  - kind: pliers
+    category: clamping
+    asset: assets/models/tools/pliers/variants/robodojo_yellow_handle/v1/parameters.yaml
+    can_occlude: false
+    half_size_m:
+    - 0.07723728939890862
+    - 0.012163070496171713
+    - 0.03048000205308199
+    bottom_z_m: -0.030480001121759415
+    top_z_m: 0.030480002984404564
+  - kind: eraser
+    category: stationery
+    asset: assets/models/objects/eraser/variants/robodojo_tabletop/v1/parameters.yaml
+    can_occlude: true
+    half_size_m:
+    - 0.010319854132831097
+    - 0.007172988727688789
+    - 0.02110923580130475
+    bottom_z_m: 2.9103173801559024e-05
+    top_z_m: 0.042247574776411057
+  - kind: correction_tape
+    category: stationery
+    asset: assets/models/tools/correction_tape/variants/robodojo_clear/v1/parameters.yaml
+    can_occlude: false
+    half_size_m:
+    - 0.07200000062584877
+    - 0.030203779228031635
+    - 0.012112697586417198
+    bottom_z_m: -0.012160125188529491
+    top_z_m: 0.012065269984304905
+  - kind: glue
+    category: bottled
+    asset: assets/models/objects/glue_stick/variants/robodojo_blue/v1/parameters.yaml
+    can_occlude: false
+    half_size_m:
+    - 0.018329068087041378
+    - 0.018298395909368992
+    - 0.05999999865889549
+    bottom_z_m: -0.06005588173866272
+    top_z_m: 0.059944115579128265
+  - kind: lotion
+    category: bottled
+    asset: assets/models/objects/lotion_tube/variants/robodojo_pink/v1/parameters.yaml
+    can_occlude: false
+    half_size_m:
+    - 0.03697311878204346
+    - 0.02329266630113125
+    - 0.08999999985098839
+    bottom_z_m: -0.09009319543838501
+    top_z_m: 0.08990680426359177
+  equal_arm_asset: assets/models/objects/assembly_piece/variants/l_equal/v4/parameters.yaml
+  occluded_target_count:
+  - 1
+  - 2
+  l_piece_colors:
+  - - 0.08
+    - 0.38
+    - 0.72
+  - - 0.95
+    - 0.38
+    - 0.08
+  - - 0.15
+    - 0.55
+    - 0.3
+  - - 0.55
+    - 0.58
+    - 0.62
+  tool_manipulation_overrides:
+    W02:
+      settings:
+        # The alternate wrist branch can wind up during transfer to the recess.
+        symmetric_grasp_yaw: false
+    D01:
+      settings:
+        placement_clearance_m: 0.015
+        release_on_support: false
+    D03:
+      offset_m:
+      - 0.025
+      - 0.0
+      - 0.044
+      settings:
+        gripper_closing_effort_n: 16.0
+        grasp_settle_s: 0.5
+        held_time_scale: 1.0
+        release_width_m: 0.055
+        release_retract_m: 0.05
+        withdraw_on_support: true
+asset_pool:
+  part0:
+    W01:
+      status: configuration_validated
+      parameters:
+        pool_wrench_id: W01
+    W02:
+      status: configuration_validated
+      parameters:
+        pool_wrench_id: W02
+    W03:
+      status: configuration_validated
+      parameters:
+        pool_wrench_id: W03
+  part1:
+    D01:
+      status: configuration_validated
+      parameters:
+        pool_driver_id: D01
+    D02:
+      status: configuration_validated
+      parameters:
+        pool_driver_id: D02
+    D03:
+      status: configuration_validated
+      parameters:
+        pool_driver_id: D03
+asset_aliases:
+  W01_D01:
+    part0: W01
+    part1: D01
+  W01_D02:
+    part0: W01
+    part1: D02
+  W01_D03:
+    part0: W01
+    part1: D03
+  W02_D01:
+    part0: W02
+    part1: D01
+  W02_D02:
+    part0: W02
+    part1: D02
+  W02_D03:
+    part0: W02
+    part1: D03
+  W03_D01:
+    part0: W03
+    part1: D01
+  W03_D02:
+    part0: W03
+    part1: D02
+  W03_D03:
+    part0: W03
+    part1: D03
+entities: []
+asset_overrides: []
+layout:
+  pickup:
+    offset_m:
+      x:
+      - -0.0
+      - 0.0
+      'y':
+      - -0.0
+      - 0.0
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: false
+  reason: 保留任务原有干扰物；额外干扰区域尚未适配
+expert:
+  steps:
+  - skill: wait
+    until:
+      elapsed_s: 2.0
+  - repeat:
+      selector: assembly
+      steps:
+      - repeat:
+          selector:
+            name: occluders
+            object_id: $object_id
+          steps:
+          - skill: grasp
+            object_id: $object_id
+            settings:
+              grasp_clearance_m: 0.035
+              grasp_tolerance_m: 0.002
+              pre_grasp_width_m: 0.08
+              transport_height_m: 1.0
+              retreat_height_m: 1.0
+              approach_clearance_m: 0.1
+              placement_root_height_m: 0.014
+              release_duration_s: 0.6
+              align_held_object: true
+              keep_object_upright: false
+              follow_object_yaw: false
+              follow_object_tilt: false
+              grasp_anchor_upright: false
+              hold_grasp_orientation: true
+              pickup_prediction_limit_s: 0.0
+              symmetric_grasp_yaw: true
+              lift_offset_xy_m:
+              - 0.04
+              - 0
+              gripper_closing_effort_n: 8
+              grasp_settle_s: 0.2
+              held_time_scale: 1.5
+            support_id: $support_id
+            timeout_s: 20
+          - skill: place
+            object_id: $object_id
+            target_id: $target_id
+            target_query: clutter_parking
+            settings:
+              grasp_clearance_m: 0.057
+              pre_grasp_width_m: 0.08
+              transport_height_m: 1.0
+              retreat_height_m: 1.0
+              approach_clearance_m: 0.1
+              placement_root_height_m: 0.014
+              release_duration_s: 0.6
+              align_held_object: true
+              keep_object_upright: false
+              lift_linear_axis: z
+              follow_object_yaw: false
+              follow_object_tilt: false
+              grasp_anchor_upright: false
+              placement_clearance_m: 0.025
+              hold_grasp_orientation: true
+              gripper_closing_effort_n: 8
+            contacts:
+            - - fixture:table_support
+              - - held_object
+            until:
+              name: clutter_parked
+              object_id: $object_id
+            timeout_s: 20
+      - skill: grasp
+        object_id: $object_id
+        settings:
+          grasp_clearance_m: 0.004
+          pre_grasp_width_m: 0.03
+          pickup_prediction_limit_s: 1.0
+          transport_height_m: 1.08
+          retreat_height_m: 1.1
+          approach_clearance_m: 0.18
+          descent_linear_axis: z
+          align_held_object: true
+          keep_object_upright: false
+          hold_release_pose: true
+          release_duration_s: 0.65
+          placement_tolerance_m: 0.0025
+          placement_root_height_m: 0.035
+          placement_contact_tolerance_m: 0.01
+          grasp_tolerance_m: 0.002
+          follow_object_yaw: true
+          follow_object_tilt: true
+          hold_grasp_orientation: true
+          symmetric_grasp_yaw: true
+          monitor_held_object: true
+          placement_follow_target_yaw: true
+        settings_by_object:
+          part1:
+            pre_grasp_width_m: 0.055
+            grasp_clearance_m: 0.004
+            grasp_settle_s: 0.5
+            descent_correction_radius_m: 0.01
+            grasp_position_bias_limit_m: 0.01
+        timeout_s: 15
+      - skill: place
+        object_id: $object_id
+        target_id: $target_id
+        settings:
+          grasp_clearance_m: 0.004
+          pre_grasp_width_m: 0.03
+          pickup_prediction_limit_s: 1.0
+          transport_height_m: 1.08
+          retreat_height_m: 1.0
+          retreat_offset_xy_m:
+          - -0.1
+          - -0.08
+          approach_clearance_m: 0.18
+          align_held_object: true
+          placement_rotation_step_rad: 0.8
+          retreat_with_release_orientation: true
+          keep_object_upright: false
+          hold_release_pose: true
+          release_duration_s: 0.8
+          placement_tolerance_m: 0.001
+          placement_root_height_m: 0.035
+          placement_contact_tolerance_m: 0.01
+          grasp_tolerance_m: 0.002
+          follow_object_yaw: true
+          follow_object_tilt: true
+          hold_grasp_orientation: true
+          symmetric_grasp_yaw: true
+          monitor_held_object: true
+          placement_follow_target_yaw: true
+          placement_clearance_m: 0.04
+          require_precise_placement: true
+          placement_orientation_tolerance_rad: 0.015
+          placement_settle_s: 0.15
+          release_width_m: 0.08
+          follow_moving_target: true
+          prediction_s: 0.34
+          placement_prediction_limit_s: 0.34
+        until:
+          name: assembly_seated
+          i: $i
+          j: $j
+        target_query: matched_tool_recess
+        settings_by_object:
+          part1:
+            pre_grasp_width_m: 0.055
+            grasp_clearance_m: 0.004
+            placement_clearance_m: 0.0
+            release_on_support: true
+        timeout_s: 25
+overrides:
+  scene:
+    kind: warehouse
+  robot:
+    motion:
+      settle_error_rad: 0.025
+      attachment_spheres: 512
+      goal_timeout_s: 90
+      trajectory_time_scale: 1.25
+      pose_position_tolerance_m: 0.0005
+      pose_orientation_tolerance_rad: 0.002
+  runtime:
+    max_env_steps: 30000
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+
+variants:
+  random: {}

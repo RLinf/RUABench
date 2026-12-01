@@ -1,0 +1,1726 @@
+task_id: C-ORDER-CARTON-LAPTOP
+defaults:
+  scene: ../../../../assets/scenes/skill_compositions/v1/library/scenes/robodojo/configs/packing_conveyor.yaml
+parameters:
+  panel_ids:
+  - east
+  - west
+  - north
+  - south
+  belt_speed_m_s: 0.004
+  shipping_y_m: 0.25
+  required_dwell_s: 2.0
+  closed_angle_tolerance_rad: 0.1745329252
+  closed_rate_tolerance_rad_s: 0.08
+  fold:
+    step_rad: 0.3
+    radius_m: 0.06
+    surface_clearance_m: 0.013
+    finger_offset_m: 0.043
+    approach_m: 0.06
+    retreat_m: 0.12
+  packing:
+    object_ids:
+    - cargo3
+    - cargo2
+    - cargo0
+    carton_yaw_rad: 1.5707963267948966
+    position_jitter_m: 0.012
+    yaw_jitter_rad: 0.05
+    slots_local_m:
+      cargo3:
+      - -0.07
+      - 0
+      - 0
+      cargo2:
+      - 0.02
+      - 0
+      - 0
+      cargo0:
+      - 0.02
+      - 0
+      - 0
+    pickup_gap_m: 0.04
+    pickup_min_radius_m: 0.28
+    low_pickup_min_radius_m: 0.33
+    symmetric_placement_yaw: true
+    slot_yaw_rad:
+      cargo3: -1.5707963267948966
+      cargo2: -1.5707963267948966
+      cargo0: -1.5707963267948966
+    expert_stage_empty_carton: false
+  shipping_boundary:
+    polygon_xy_m:
+    - - 0.16892650331645712
+      - 0.0
+    - - 0.16892611282885178
+      - 0.004146903308165185
+    - - 0.1689256444241155
+      - 0.008298784755833967
+    - - 0.16892601893771408
+      - 0.012460731756290984
+    - - 0.16892538245245597
+      - 0.016637697980388076
+    - - 0.16892402584131125
+      - 0.020834791388384195
+    - - 0.16892364729628867
+      - 0.025057456040274474
+    - - 0.16892454918187555
+      - 0.029311189804422162
+    - - 0.16892403796478467
+      - 0.033601080298906544
+    - - 0.1689229753090546
+      - 0.03793292260184023
+    - - 0.16892354919446503
+      - 0.04231314634244799
+    - - 0.16892430560257607
+      - 0.046747651192821996
+    - - 0.16892606889782683
+      - 0.05124316277498119
+    - - 0.16892819950327254
+      - 0.05580633909100253
+    - - 0.16893180880947575
+      - 0.06044476770404175
+    - - 0.16893030310546336
+      - 0.06516360864085978
+    - - 0.1689332310748467
+      - 0.06997443544670949
+    - - 0.16893113788185535
+      - 0.0748820233699206
+    - - 0.16892813504018772
+      - 0.07989705753102101
+    - - 0.1689256906799423
+      - 0.08503004709766282
+    - - 0.16892293987586662
+      - 0.09029119248119674
+    - - 0.1689184132641418
+      - 0.09569109914644885
+    - - 0.16891432669193207
+      - 0.10124335118755695
+    - - 0.16891150925967757
+      - 0.1069620335907036
+    - - 0.16890893269070653
+      - 0.11286134057767881
+    - - 0.16889916517039177
+      - 0.11895221298675958
+    - - 0.16888773103439264
+      - 0.12525567798030188
+    - - 0.16887359240886446
+      - 0.13179024502915587
+    - - 0.16886088018836626
+      - 0.1385805429712517
+    - - 0.1688436227504726
+      - 0.1456455106082767
+    - - 0.16881575315870073
+      - 0.15300567996122352
+    - - 0.16876959694214702
+      - 0.16068201384573838
+    - - 0.16865900331875153
+      - 0.16865900331875153
+    - - 0.1683259717972685
+      - 0.1767982970539154
+    - - 0.1675529406716157
+      - 0.18486618196528626
+    - - 0.1659708134811131
+      - 0.19240629733081258
+    - - 0.1626381404669957
+      - 0.1981751475541068
+    - - 0.15742513843041703
+      - 0.2017216726194411
+    - - 0.1508123557502049
+      - 0.20334692195438267
+    - - 0.14366227455755576
+      - 0.2039847568195442
+    - - 0.13650579283378902
+      - 0.20429535619227007
+    - - 0.12947114084118694
+      - 0.20445727395891503
+    - - 0.12260680313885303
+      - 0.20455709295599586
+    - - 0.11592176371516216
+      - 0.2046305305739884
+    - - 0.10941414884868937
+      - 0.20469947488383525
+    - - 0.10307040853811009
+      - 0.20476573335265905
+    - - 0.09687362894615378
+      - 0.20482207953772405
+    - - 0.09081358281270896
+      - 0.20487216008964654
+    - - 0.08488310260781423
+      - 0.20492593753209212
+    - - 0.07906625106238066
+      - 0.2049715483222261
+    - - 0.07335437356775844
+      - 0.2050117401652091
+    - - 0.06774009393486757
+      - 0.20505219100538852
+    - - 0.06221335193298035
+      - 0.20508993602023515
+    - - 0.05676707994075036
+      - 0.20512986888953255
+    - - 0.05139140709306084
+      - 0.205165997678328
+    - - 0.046078867983258796
+      - 0.20519851740154607
+    - - 0.0408237444401967
+      - 0.20523482264065382
+    - - 0.035616493766621
+      - 0.2052629113014656
+    - - 0.03045206486348747
+      - 0.20529114592381087
+    - - 0.025323450570106078
+      - 0.2053171130324198
+    - - 0.020223951085052233
+      - 0.20533722127720205
+    - - 0.015148237813140968
+      - 0.20535964963724804
+    - - 0.010089253706312784
+      - 0.20537147717913137
+    - - 0.005041780914387889
+      - 0.20537938512462547
+    - - 1.257597551268601e-17
+      - 0.20538126619759908
+    - - -0.005041740415406508
+      - 0.2053777353790236
+    - - -0.010089171119156139
+      - 0.20536979607893857
+    - - -0.015148062361818438
+      - 0.20535727110170074
+    - - -0.020224182861532294
+      - 0.20533957454329624
+    - - -0.025323201230165425
+      - 0.2053150914375889
+    - - -0.030451346813863696
+      - 0.20528630522644764
+    - - -0.03561573019640481
+      - 0.20525851073787893
+    - - -0.04082270668984388
+      - 0.20522960551732228
+    - - -0.046078442967944104
+      - 0.20519662472240136
+    - - -0.05139038261279032
+      - 0.20516190772382614
+    - - -0.05676608220778497
+      - 0.2051262635458618
+    - - -0.06221352246202558
+      - 0.20509049817915917
+    - - -0.06774036149275252
+      - 0.20505300091466602
+    - - -0.07335313813571977
+      - 0.20500828736396798
+    - - -0.0790642638081431
+      - 0.20496639655933735
+    - - -0.0848845431287981
+      - 0.2049294152573883
+    - - -0.09082035523082053
+      - 0.2048874384200965
+    - - -0.09688516878999105
+      - 0.204846478487552
+    - - -0.1030895375951667
+      - 0.20480373626204973
+    - - -0.1094431822175822
+      - 0.20475379249658476
+    - - -0.11595501852035396
+      - 0.20468923351476886
+    - - -0.12263688157180769
+      - 0.20460727578964263
+    - - -0.12948417258456077
+      - 0.2044778533305638
+    - - -0.13650115441532315
+      - 0.20428841430846453
+    - - -0.14362434921012956
+      - 0.20393090696372188
+    - - -0.15072305111365752
+      - 0.20322650859124794
+    - - -0.15741289775722317
+      - 0.2017059876462833
+    - - -0.16270904377232034
+      - 0.19826154348162078
+    - - -0.16599836365402476
+      - 0.19243823563761242
+    - - -0.16761826959839074
+      - 0.1849382613284796
+    - - -0.16840267897381572
+      - 0.17687886512098527
+    - - -0.16873376397647957
+      - 0.1687337639764796
+    - - -0.16883760774583784
+      - 0.1607467655136829
+    - - -0.1688734253591358
+      - 0.15305795099681904
+    - - -0.16889296652166774
+      - 0.14568807483802954
+    - - -0.16890963236995737
+      - 0.13862055285269015
+    - - -0.16892249756124975
+      - 0.13182841098467393
+    - - -0.16893024907318188
+      - 0.12528721150699637
+    - - -0.1689356032055886
+      - 0.11897787554654302
+    - - -0.16893779084206456
+      - 0.11288062297794609
+    - - -0.16893892442450054
+      - 0.10697939405236512
+    - - -0.16894288855629758
+      - 0.10126047051024062
+    - - -0.1689487103337428
+      - 0.09570826222438109
+    - - -0.16895099587802193
+      - 0.09030618872677906
+    - - -0.1689529632654032
+      - 0.08504377496354809
+    - - -0.1689562990940808
+      - 0.07991037813645874
+    - - -0.16896106757021526
+      - 0.0748952902883308
+    - - -0.16896461253310133
+      - 0.06998743407232563
+    - - -0.16896706729620042
+      - 0.06517779015414163
+    - - -0.16897057049547926
+      - 0.060458636857061654
+    - - -0.1689732257020574
+      - 0.05582121373789246
+    - - -0.16897700095418747
+      - 0.05125861284536751
+    - - -0.1689786498564106
+      - 0.046762690273276
+    - - -0.16897954718659258
+      - 0.04232717310927287
+    - - -0.16898133719971475
+      - 0.03794602820264596
+    - - -0.16898311516988118
+      - 0.033612831485630525
+    - - -0.1689839599338142
+      - 0.02932149854779269
+    - - -0.16898458402674144
+      - 0.02506649515036355
+    - - -0.1689846768473656
+      - 0.02084227197649088
+    - - -0.1689849910215717
+      - 0.016643568912012435
+    - - -0.1689855319865836
+      - 0.012465121702509062
+    - - -0.16898604333240128
+      - 0.008301751963927554
+    - - -0.16898743178319278
+      - 0.004148408604003423
+    - - -0.16898729829488873
+      - 2.0694975395339446e-17
+    - - -0.16899075032129612
+      - -0.004148490069541234
+    - - -0.16898940534254778
+      - -0.008301917128894902
+    - - -0.16898795473963035
+      - -0.012465300415510236
+    - - -0.1689868922088901
+      - -0.01664375616261943
+    - - -0.16898496294434473
+      - -0.02084230726318761
+    - - -0.1689858888507814
+      - -0.02506668870272604
+    - - -0.1689845800255437
+      - -0.029321606143914502
+    - - -0.16898260835942105
+      - -0.033612730674762045
+    - - -0.16898289651349563
+      - -0.037946378358264796
+    - - -0.16898328339341717
+      - -0.04232810898036297
+    - - -0.16898279906148397
+      - -0.04676383851296122
+    - - -0.16898382934712233
+      - -0.051260684215718604
+    - - -0.16898232674647473
+      - -0.05582422031685513
+    - - -0.1689827613283266
+      - -0.060462998806801976
+    - - -0.16898292085341904
+      - -0.06518390554598762
+    - - -0.16898135023586286
+      - -0.06999436705581237
+    - - -0.16897447071515306
+      - -0.07490123149387196
+    - - -0.16896871717240106
+      - -0.07991625145008842
+    - - -0.1689623830434447
+      - -0.08504851648135561
+    - - -0.16895676483962677
+      - -0.09030927230099968
+    - - -0.1689502405855302
+      - -0.095709129101311
+    - - -0.1689423024187662
+      - -0.1012601191929243
+    - - -0.16893353149411686
+      - -0.10697597901686286
+    - - -0.1689255212644775
+      - -0.11287242470830605
+    - - -0.1689207665266426
+      - -0.11896742637829386
+    - - -0.16891981489267507
+      - -0.12527947299132353
+    - - -0.16891670536064407
+      - -0.13182389070695497
+    - - -0.16891280928894212
+      - -0.13862316008272105
+    - - -0.16890556679107846
+      - -0.14569894390517119
+    - - -0.16888962972254595
+      - -0.15307263777572155
+    - - -0.16884194771826158
+      - -0.1607508975109247
+    - - -0.16871362754189428
+      - -0.16871362754189423
+    - - -0.16834290850087555
+      - -0.17681608623002087
+    - - -0.16749749531675734
+      - -0.1848050074432557
+    - - -0.1658088439707444
+      - -0.1922185296557804
+    - - -0.16247758877437146
+      - -0.19797951475060482
+    - - -0.15714846494166643
+      - -0.2013671483072714
+    - - -0.15041035850509127
+      - -0.20280489141569544
+    - - -0.14329131305109807
+      - -0.20345803195097853
+    - - -0.13618070855200556
+      - -0.203808833182801
+    - - -0.12919340070308166
+      - -0.2040186743517977
+    - - -0.12237114461722433
+      - -0.2041639204657215
+    - - -0.11571525737521123
+      - -0.20426599590373534
+    - - -0.10921961931641275
+      - -0.20433553572673874
+    - - -0.10288232277867877
+      - -0.20439207112497007
+    - - -0.0966934801984566
+      - -0.20444118701278333
+    - - -0.09064145108649999
+      - -0.20448383713754864
+    - - -0.08471701101226149
+      - -0.20452495694951217
+    - - -0.07891100587427781
+      - -0.20456909030572176
+    - - -0.0732125827944658
+      - -0.2046154615009896
+    - - -0.06761062928325753
+      - -0.20466029591153304
+    - - -0.062095849634392124
+      - -0.2047025828532549
+    - - -0.05665871153704726
+      - -0.20473827579602502
+    - - -0.05129248595723688
+      - -0.20477108236717395
+    - - -0.0459896144705169
+      - -0.20480105346006672
+    - - -0.04074356051139591
+      - -0.20483171080875942
+    - - -0.03554632158817081
+      - -0.20485849907224815
+    - - -0.030391645311733995
+      - -0.2048838303913075
+    - - -0.025273136817301815
+      - -0.20490917990170426
+    - - -0.02018388196936105
+      - -0.20493039271830937
+    - - -0.015117296000356464
+      - -0.20494018171557
+    - - -0.010068532852065002
+      - -0.204949694501329
+    - - -0.005031433368860788
+      - -0.20495787285068956
+    - - -3.7650709623194346e-17
+      - -0.2049609168913477
+    - - 0.005031434717988435
+      - -0.2049579278080601
+    - - 0.010068539243612755
+      - -0.2049498246042739
+    - - 0.015117020559329867
+      - -0.20493644765267768
+    - - 0.020183055191367174
+      - -0.20492199830046556
+    - - 0.025272270893839623
+      - -0.20490215917975102
+    - - 0.030390876588072366
+      - -0.20487864807733022
+    - - 0.035544972987108805
+      - -0.20485072689282005
+    - - 0.04074059336941171
+      - -0.20481679397868394
+    - - 0.04598495244289504
+      - -0.20478029250829113
+    - - 0.05128539630024913
+      - -0.20474277886992898
+    - - 0.056649160787986604
+      - -0.20470376382351138
+    - - 0.0620858013353445
+      - -0.20466945805054387
+    - - 0.06760284871373734
+      - -0.20463674379144145
+    - - 0.07320742307535287
+      - -0.20460104105211055
+    - - 0.07890968407362926
+      - -0.20456566366639273
+    - - 0.08471772063692426
+      - -0.20452667013499742
+    - - 0.09064111121552176
+      - -0.20448307040090766
+    - - 0.09669033520414931
+      - -0.20443453748100526
+    - - 0.10287572834131074
+      - -0.20437897022799248
+    - - 0.10921046050866101
+      - -0.2043184008026265
+    - - 0.11570491410178838
+      - -0.20424773747269928
+    - - 0.12236488174957134
+      - -0.20415347150230473
+    - - 0.12919920507744326
+      - -0.2040278404605639
+    - - 0.13620229791496793
+      - -0.2038411439478229
+    - - 0.1433590528156367
+      - -0.20355421502645196
+    - - 0.15051163748834048
+      - -0.20294145031632377
+    - - 0.157049601144886
+      - -0.2012404660591446
+    - - 0.16237158506904514
+      - -0.19785034886193947
+    - - 0.165865972257939
+      - -0.19228475721700908
+    - - 0.16751494624096452
+      - -0.1848242615710379
+    - - 0.16835343931636254
+      - -0.17682714709142464
+    - - 0.16868769135476133
+      - -0.16868769135476142
+    - - 0.1688017244695016
+      - -0.16071260179456792
+    - - 0.16884505367551167
+      - -0.15303223640168606
+    - - 0.1688613155958742
+      - -0.14566077256167878
+    - - 0.1688667331795305
+      - -0.13858534639696327
+    - - 0.168865643998399
+      - -0.13178404202874677
+    - - 0.16886980832767617
+      - -0.1252423855950749
+    - - 0.1688781091500045
+      - -0.11893738366407325
+    - - 0.1688796554657066
+      - -0.11284177816135631
+    - - 0.1688827728501977
+      - -0.10694383646009051
+    - - 0.16889275834292575
+      - -0.10123042361666502
+    - - 0.1689026618404017
+      - -0.0956821760751171
+    - - 0.16890128975259958
+      - -0.09027962024921589
+    - - 0.16890528259422383
+      - -0.08501977453057837
+    - - 0.16891060538601388
+      - -0.07988876662206333
+    - - 0.16891513569584984
+      - -0.07487493008870887
+    - - 0.16891722929612574
+      - -0.0699678072929413
+    - - 0.16892096079413238
+      - -0.06516000491371204
+    - - 0.16892553903124097
+      - -0.06044252434151796
+    - - 0.16892027233369006
+      - -0.055803720307903835
+    - - 0.16892021409234007
+      - -0.05124138673915364
+    - - 0.16892103318516705
+      - -0.046746745592961506
+    - - 0.16892197346030222
+      - -0.04231275164158753
+    - - 0.1689230339570153
+      - -0.03793293577168028
+    - - 0.16892282616954624
+      - -0.033600839257846966
+    - - 0.16892303137161252
+      - -0.02931092643935826
+    - - 0.16892545548828397
+      - -0.025057724260219863
+    - - 0.16892566186627792
+      - -0.02083499317281783
+    - - 0.16892719902664627
+      - -0.016637876897329363
+    - - 0.16892829504551476
+      - -0.012460899652088983
+    - - 0.16892696404269342
+      - -0.00829884958453761
+    - - 0.16892604781172357
+      - -0.0041469017120843
+    section_height_m: 0.05
+    source: visible blue tray shell inner section, 5 mm below top rim
+    method: inward halfplane intersection; original 2 mm numeric tolerance
+  order_revision_probability: 0.5
+  order_change_window_s:
+  - 8.0
+  - 18.0
+  order_slots_local_m:
+  - - -0.07
+    - 0
+    - 0
+  - - 0.02
+    - 0
+    - 0
+  order_expert_max_actions: 160
+  order_expert_templates:
+    table_grasp:
+      skill: grasp
+      object_id: cargo3
+      support_id: table_support
+      timeout_s: 45
+      contacts:
+      - - cargo3
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      settings:
+        pre_grasp_width_m: 0.08
+        closed_grasp_width_m: 0.001
+        approach_clearance_m: 0.3
+        transport_height_m: 1.34
+        lifted_height_m: 0.88
+        pickup_prediction_limit_s: 0
+        keep_object_upright: true
+        grasp_orientation_wxyz:
+        - 0
+        - 1
+        - 0
+        - 0
+        follow_object_yaw: true
+        grasp_tolerance_m: 0.004
+        descent_linear_axis: z
+        gripper_closing_effort_n: 20
+    box_grasp:
+      skill: grasp
+      object_id: cargo2
+      support_id: base
+      timeout_s: 45
+      contacts:
+      - - cargo2
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - base
+        - - panda_leftfinger
+          - panda_rightfinger
+          - panda_hand
+      settings:
+        pre_grasp_width_m: 0.08
+        closed_grasp_width_m: 0.001
+        approach_clearance_m: 0.22
+        transport_height_m: 1.34
+        lifted_height_m: 1.13
+        pickup_prediction_limit_s: 0
+        keep_object_upright: true
+        grasp_orientation_wxyz:
+        - 0
+        - 1
+        - 0
+        - 0
+        follow_object_yaw: true
+        grasp_tolerance_m: 0.004
+        descent_linear_axis: z
+        lift_linear_axis: z
+        gripper_closing_effort_n: 20
+    box_place:
+      skill: place
+      object_id: cargo3
+      target_id: base
+      target_query: packing_slot
+      timeout_s: 45
+      contacts:
+      - - cargo3
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - base
+        - - held_object
+          - panda_leftfinger
+          - panda_rightfinger
+      until:
+        name: cargo_packed
+        object_id: cargo3
+      settings:
+        transport_height_m: 1.34
+        retreat_height_m: 1.4
+        align_held_object: true
+        held_offset_follows_rotation: true
+        placement_follow_target_yaw: true
+        placement_root_height_m: 0
+        placement_clearance_m: 0.002
+        placement_tolerance_m: 0.012
+        placement_support_id: base
+        release_on_support: true
+        stop_on_support: true
+        release_width_m: 0.08
+        release_duration_s: 0.4
+        descent_linear_axis: z
+        placement_entry_clearance_m: 0.04
+        placement_contact_tolerance_m: 0.006
+        keep_object_upright: true
+        placement_rotation_step_rad: 0.2
+        gripper_closing_effort_n: 20
+    home_place:
+      skill: place
+      object_id: cargo2
+      target_id: table_support
+      target_query: return_home
+      timeout_s: 45
+      contacts:
+      - - cargo2
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - table_support
+        - - held_object
+      - - fixture:table_slab
+        - - held_object
+      - - table_slab_support
+        - - held_object
+      until:
+        name: cargo_home
+        object_id: $object_id
+      settings:
+        transport_height_m: 1.34
+        retreat_height_m: 1.4
+        align_held_object: true
+        held_offset_follows_rotation: true
+        placement_follow_target_yaw: false
+        placement_root_height_m: 0.002
+        placement_clearance_m: 0.002
+        placement_tolerance_m: 0.012
+        placement_support_id: table_support
+        release_on_support: true
+        stop_on_support: true
+        release_width_m: 0.08
+        release_duration_s: 0.4
+        descent_linear_axis: z
+        placement_entry_clearance_m: 0.24
+        held_time_scale: 2.0
+        placement_descent_orientation_path_tolerance_rad: 0.10
+        transfer_alignment_tolerance_m: 0.003
+        placement_prelower_linear_z: true
+        placement_contact_tolerance_m: 0.006
+        keep_object_upright: true
+        placement_rotation_step_rad: 0.2
+        gripper_closing_effort_n: 20
+    before_tray:
+    - skill: wait
+      condition:
+        name: all_cargo_packed
+        dwell_s: 0.2
+      timeout_s: 4
+    - skill: set_gripper
+      width_m: 0
+      timeout_s: 5
+    - repeat:
+        targets:
+        - &id001
+          key: east
+          object_id: east
+          yaw_rad: 1.5707963267948966
+        - &id002
+          key: west
+          object_id: west
+          yaw_rad: 1.5707963267948966
+        - &id003
+          key: south
+          object_id: south
+          yaw_rad: 3.141592653589793
+        steps:
+        - skill: move
+          target_id: $object_id
+          target_query: flap_above
+          yaw_rad: $yaw_rad
+          grip: -1
+          tolerance_m: 0.015
+          contacts:
+          - - base
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - east
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - west
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - north
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - south
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - tray
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo0
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo2
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo3
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          timeout_s: 70
+        - skill: move
+          target_id: $object_id
+          target_query: flap_outside
+          yaw_rad: $yaw_rad
+          grip: -1
+          tolerance_m: 0.008
+          contacts:
+          - - base
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - east
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - west
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - north
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - south
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - tray
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo0
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo2
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo3
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          timeout_s: 70
+        - skill: move
+          target_id: $object_id
+          target_query: flap_contact
+          yaw_rad: $yaw_rad
+          until:
+            name: flap_contact_or_closed
+            target_id: $object_id
+            max_angle_rad: 0.12
+          grip: -1
+          tolerance_m: 0.005
+          contacts:
+          - - base
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - east
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - west
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - north
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - south
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - tray
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo0
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo2
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo3
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          timeout_s: 70
+        - skill: move
+          target_id: $object_id
+          target_query: flap_push
+          yaw_rad: $yaw_rad
+          grip: -1
+          tolerance_m: 0.005
+          contacts:
+          - - base
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - east
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - west
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - north
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - south
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - tray
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo0
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo2
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo3
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          timeout_s: 70
+          until:
+            name: flap_closed
+            target_id: $object_id
+            max_angle_rad: 0.12
+        - skill: move
+          target_id: $object_id
+          target_query: flap_retreat
+          yaw_rad: $yaw_rad
+          grip: -1
+          tolerance_m: 0.015
+          contacts:
+          - - base
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - east
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - west
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - north
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - south
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - tray
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo0
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo2
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo3
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          timeout_s: 70
+    - skill: grasp
+      object_id: base
+      support_id: table_support
+      timeout_s: 50
+      contacts:
+      - - base
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - east
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - west
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - north
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - south
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - tray
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - cargo0
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - cargo2
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - cargo3
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - cargo0
+        - - held_object
+      - - cargo2
+        - - held_object
+      - - cargo3
+        - - held_object
+      settings:
+        pre_grasp_width_m: 0.07
+        closed_grasp_width_m: 0.001
+        approach_clearance_m: 0.18
+        transport_height_m: 1.38
+        lifted_height_m: 0.92
+        keep_object_upright: false
+        hold_grasp_orientation: true
+        grasp_orientation_wxyz:
+        - 0
+        - 1
+        - 0
+        - 0
+        follow_object_yaw: false
+        grasp_tolerance_m: 0.004
+        descent_linear_axis: z
+        pickup_prediction_limit_s: 0
+        gripper_closing_effort_n: 20
+        held_time_scale: 2.0
+        held_orientation_path_tolerance_rad: 0.1
+        lift_linear_axis: z
+    - skill: wait
+      condition:
+        elapsed_s: 0.5
+      timeout_s: 2
+      grip: -1
+    - skill: place
+      object_id: base
+      target_id: tray
+      timeout_s: 50
+      until:
+        name: carton_on_tray
+      contacts:
+      - - base
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - east
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - west
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - north
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - south
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - tray
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - cargo0
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - cargo2
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - cargo3
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - cargo0
+        - - held_object
+      - - cargo2
+        - - held_object
+      - - cargo3
+        - - held_object
+      settings:
+        transport_height_m: 1.34
+        retreat_height_m: 1.32
+        align_held_object: true
+        held_offset_follows_rotation: false
+        keep_object_upright: false
+        placement_root_height_m: 0
+        placement_clearance_m: 0
+        placement_tolerance_m: 0.008
+        placement_support_id: tray
+        release_on_support: true
+        stop_on_support: true
+        release_width_m: 0.08
+        release_duration_s: 1.0
+        withdraw_on_support: true
+        release_retract_m: 0.035
+        retreat_with_release_orientation: true
+        descent_linear_axis: z
+        placement_contact_tolerance_m: 0.06
+        hold_grasp_orientation: true
+        held_time_scale: 2.0
+        held_orientation_path_tolerance_rad: null
+        placement_follow_target_yaw: false
+        gripper_closing_effort_n: 20
+        transfer_alignment_tolerance_m: 0.006
+        placement_prediction_limit_s: 1.0
+        use_measured_bottom_offset: true
+        placement_entry_clearance_m: null
+    after_tray:
+    - skill: set_gripper
+      width_m: 0
+      timeout_s: 5
+    - repeat:
+        targets:
+        - *id001
+        - *id002
+        - *id003
+        - key: north
+          object_id: north
+          yaw_rad: 3.141592653589793
+        steps:
+        - skill: move
+          target_id: $object_id
+          target_query: flap_above
+          yaw_rad: $yaw_rad
+          grip: -1
+          tolerance_m: 0.015
+          contacts:
+          - - base
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - east
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - west
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - north
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - south
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - tray
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo0
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo2
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo3
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          timeout_s: 70
+        - skill: move
+          target_id: $object_id
+          target_query: flap_outside
+          yaw_rad: $yaw_rad
+          grip: -1
+          tolerance_m: 0.008
+          contacts:
+          - - base
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - east
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - west
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - north
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - south
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - tray
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo0
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo2
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo3
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          timeout_s: 70
+        - skill: move
+          target_id: $object_id
+          target_query: flap_contact
+          yaw_rad: $yaw_rad
+          until:
+            name: flap_contact_or_closed
+            target_id: $object_id
+            max_angle_rad: 0.12
+          grip: -1
+          tolerance_m: 0.005
+          contacts:
+          - - base
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - east
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - west
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - north
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - south
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - tray
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo0
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo2
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo3
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          timeout_s: 70
+        - skill: move
+          target_id: $object_id
+          target_query: flap_push
+          yaw_rad: $yaw_rad
+          grip: -1
+          tolerance_m: 0.005
+          contacts:
+          - - base
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - east
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - west
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - north
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - south
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - tray
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo0
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo2
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo3
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          timeout_s: 70
+          until:
+            name: flap_closed
+            target_id: $object_id
+            max_angle_rad: 0.12
+        - skill: move
+          target_id: $object_id
+          target_query: flap_retreat
+          yaw_rad: $yaw_rad
+          grip: -1
+          tolerance_m: 0.015
+          contacts:
+          - - base
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - east
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - west
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - north
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - south
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - tray
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo0
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo2
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          - - cargo3
+            - - panda_hand
+              - panda_leftfinger
+              - panda_rightfinger
+          timeout_s: 70
+    - skill: move
+      target_id: base
+      target_query: carton_align_stage
+      grip: -1
+      yaw_rad: 0
+      tolerance_m: 0.015
+      contacts: []
+      timeout_s: 20
+      keep_orientation: true
+    - skill: move
+      target_id: base
+      target_query: carton_align_contact
+      grip: -1
+      yaw_rad: 0
+      tolerance_m: 0.004
+      contacts: []
+      timeout_s: 20
+      keep_orientation: true
+      linear_axis: x
+    - skill: move
+      target_id: base
+      target_query: carton_align_push
+      grip: -1
+      yaw_rad: 0
+      tolerance_m: 0.004
+      contacts:
+      - - base
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - north
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - east
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - south
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - west
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      timeout_s: 30
+      until:
+        name: carton_centered
+      keep_orientation: true
+      linear_axis: y
+    - skill: move
+      target_id: base
+      target_query: carton_align_release
+      grip: -1
+      yaw_rad: 0
+      tolerance_m: 0.012
+      contacts:
+      - - base
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - north
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - east
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - south
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      - - west
+        - - panda_hand
+          - panda_leftfinger
+          - panda_rightfinger
+      timeout_s: 20
+      keep_orientation: true
+      linear_axis: y
+    - skill: move
+      target_id: base
+      target_query: carton_align_retreat
+      grip: -1
+      yaw_rad: 0
+      tolerance_m: 0.018
+      contacts: []
+      timeout_s: 20
+      keep_orientation: true
+      linear_axis: x
+    - skill: wait
+      condition:
+        name: carton_loaded
+        dwell_s: 2.0
+      timeout_s: 8
+      position_m:
+      - -0.1
+      - 0
+      - 1.3
+      grip: 1
+asset_pool:
+  combinations:
+    blue_tray:
+      status: configuration_validated
+      assets:
+        tray: ../../../../assets/models/containers/shipping_tray/variants/robodojo_packing/v2/parameters.yaml
+    white_tray:
+      status: configuration_validated
+      assets:
+        tray: ../../../../assets/models/containers/shipping_tray/variants/robodojo_packing_white/v2/parameters.yaml
+entities:
+- entity_id: table_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.775
+  asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_table_support.yaml
+  parameters:
+    reuse_prim: true
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    contact_target: true
+    support_height_m: 0.025
+  prim_path: /World/Workcell/TableSupport
+- entity_id: table_slab_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.775
+  asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_table_support.yaml
+  parameters:
+    reuse_prim: true
+    contact_target: false
+    half_size: [0.4, 1.75, 0.025]
+    support_height_m: 0.025
+  prim_path: /World/Workcell/table_slab/root/slab_collision
+- entity_id: tray
+  parameters:
+    collider_contacts: false
+    replace_sdf_approximation: "convexDecomposition"
+    simplify_concave_collider: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+  role: movable_container
+  position:
+  - 0.1
+  - -0.4
+  - 0.846
+  asset: ../../../../assets/models/containers/shipping_tray/variants/robodojo_packing/v2/parameters.yaml
+- entity_id: base
+  role: movable
+  position:
+  - -0.295
+  - 0.32
+  - 0.805
+  asset: ../../../../assets/models/objects/shipping_carton/variants/artvip_packing_tall/v2/parameters.yaml
+  prim_path: /World/ClosingCarton/Asset/E_body_1
+  parameters:
+    collider_contacts: false
+    solver_position_iteration_count: 6
+    solver_velocity_iteration_count: 1
+    support_contacts:
+    - table_support
+    - tray
+    grasp_entity: north
+    thin_attachment_radius_by_collider_m:
+      PackingCollision/floor: 0.006
+- entity_id: east
+  role: movable
+  position:
+  - -0.295
+  - 0.4809166235262652
+  - 0.9940313456050054
+  asset: ../../../../assets/models/objects/shipping_carton/variants/artvip_packing_tall/v2/recipes/east.yaml
+  prim_path: /World/ClosingCarton/Asset/E_leaves_2_3
+  parameters:
+    collider_contacts: false
+    solver_position_iteration_count: 6
+    solver_velocity_iteration_count: 1
+    support_contacts:
+    - table_support
+    - tray
+- entity_id: west
+  role: movable
+  position:
+  - -0.295
+  - 0.1591149836034542
+  - 0.9940313456050054
+  asset: ../../../../assets/models/objects/shipping_carton/variants/artvip_packing_tall/v2/recipes/west.yaml
+  prim_path: /World/ClosingCarton/Asset/E_leaves_4_5
+  parameters:
+    collider_contacts: false
+    solver_position_iteration_count: 6
+    solver_velocity_iteration_count: 1
+    support_contacts:
+    - table_support
+    - tray
+- entity_id: north
+  role: movable
+  position:
+  - -0.39252287407230574
+  - 0.32
+  - 1.0000313456050054
+  asset: ../../../../assets/models/objects/shipping_carton/variants/artvip_packing_tall/v2/recipes/north.yaml
+  prim_path: /World/ClosingCarton/Asset/E_leaves_1_2
+  parameters:
+    collider_contacts: false
+    solver_position_iteration_count: 6
+    solver_velocity_iteration_count: 1
+    support_contacts:
+    - table_support
+    - tray
+- entity_id: south
+  role: movable
+  position:
+  - -0.19749160318864722
+  - 0.32
+  - 1.0000313456050054
+  asset: ../../../../assets/models/objects/shipping_carton/variants/artvip_packing_tall/v2/recipes/south.yaml
+  prim_path: /World/ClosingCarton/Asset/E_leaves_3_4
+  parameters:
+    collider_contacts: false
+    solver_position_iteration_count: 6
+    solver_velocity_iteration_count: 1
+    support_contacts:
+    - table_support
+    - tray
+- entity_id: cargo0
+  role: movable
+  position:
+  - -0.25
+  - 0.05
+  - 0.805
+  asset: ../../../../assets/models/objects/stapler/variants/robodojo_00000/v1/parameters.yaml
+  parameters:
+    collider_contacts: false
+    simplify_convex_collider: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    support_contacts:
+    - base
+    - table_support
+    - table_slab_support
+    - tray
+- entity_id: cargo2
+  role: movable
+  position:
+  - -0.26
+  - -0.08
+  - 0.805
+  asset: ../../../../assets/models/objects/spray_can/variants/robodojo_00000/v1/parameters.yaml
+  parameters:
+    collider_contacts: false
+    simplify_convex_collider: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    support_contacts:
+    - base
+    - table_support
+    - table_slab_support
+    - tray
+- entity_id: cargo3
+  role: movable
+  position:
+  - -0.25
+  - -0.21
+  - 0.805
+  asset: ../../../../assets/models/objects/wooden_toy/variants/robodojo_00000/v1/parameters.yaml
+  parameters:
+    collider_contacts: false
+    simplify_convex_collider: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    support_contacts:
+    - base
+    - table_support
+    - table_slab_support
+    - tray
+- entity_id: order_screen
+  parameters:
+    collider_contacts: false
+  role: static
+  position:
+  - -0.22
+  - -0.45
+  - 0.8
+  prim_path: /World/Order/laptop
+  asset: ../../../../assets/models/electronics/order_laptop/variants/order_carton/v2/parameters.yaml
+layout:
+  native:
+    randomization:
+      carton_jitter_m: [0.004, 0.008]
+      tray_jitter_m: 0.025
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../shared/clutter_variety_parcel_20261105.yaml
+  count: [2, 4]
+  minimum_categories: 2
+  regions:
+  - support: table_support
+    bounds_xy_m: [[-0.40, 0.62], [-0.14, 1.00]]
+    surface_z_m: 0.8
+  - support: table_slab_support
+    bounds_xy_m: [[-0.40, -1.00], [-0.14, -0.62]]
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - [[-0.13, -1.5], [0.32, 1.5]]
+  - [[-0.60, -0.59], [-0.12, 0.59]]
+expert:
+  steps:
+  - skill: wait
+    condition:
+      elapsed_s: 0.5
+    timeout_s: 2
+  - repeat:
+      selector: current_order_actions
+      steps:
+      - skill: wait
+        condition:
+          name: dispatch_order_action
+          step: $step
+        timeout_s: 1
+overrides:
+  rendering:
+    settings:
+      enable_ambient_occlusion: false
+      dlss_mode: 0
+      antialiasing_mode: DLSS
+  runtime:
+    max_env_steps: 60000
+  scene:
+    kind: warehouse
+    imports:
+    - asset_path: ../../../../assets/models/objects/shipping_carton/variants/artvip_packing_tall/v2/asset.usd
+      prim_path: /World/ClosingCarton
+      position_entity: base
+  simulation:
+    contact_sensor: true
+    physx:
+      min_velocity_iteration_count: 1
+      enable_external_forces_every_iteration: true
+  robot:
+    motion:
+      startup_timeout_s: 900
+      goal_timeout_s: 180
+      attachment_spheres: 2304
+      settle_error_rad: 0.02
+      trajectory_iterations: 100
+      ik_seeds: 8
+      trajectory_seeds: 2
+      compact_attachment_cover: true

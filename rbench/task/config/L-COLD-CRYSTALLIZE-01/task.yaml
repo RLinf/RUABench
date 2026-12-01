@@ -1,0 +1,744 @@
+task_id: L-COLD-CRYSTALLIZE-01
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+parameters:
+  process_rate: 3.0
+  final_temperature_c: 8.0
+  additional_crystal_g: 0.3
+  required_dwell_s: 1.0
+entities:
+- entity_id: sample
+  role: movable
+  position:
+  - 0.06693726348876954
+  - 0.34
+  - 0.9363332389831543
+  prim_path: /World/Task_sample
+  asset: ../../../../assets/models/laboratory/copper_evaporation_beaker/variants/trial/v1/parameters.yaml
+  parameters:
+    contact_target: true
+    collider_contacts: true
+    support_contacts:
+    - hotplate
+    - cooling_pad
+    - cabinet
+    robot_contact: true
+- entity_id: hotplate
+  role: static
+  position:
+  - 0.12
+  - 0.34
+  - 0.8
+  prim_path: /World/Task_hotplate
+  asset: ../../../../assets/models/laboratory/heating_plate/variants/labutopia/v1/parameters.yaml
+- entity_id: cooling_pad
+  role: static
+  position:
+  - -0.2
+  - 0.14
+  - 0.805
+  prim_path: /World/Task_cooling_pad
+  asset: ../../../../assets/selected_user_work/lab/assets/models/furniture/contact_support_mat/variants/bordered_pad_cork_composite_kraft/v1/parameters.yaml
+- entity_id: sample_display
+  role: static
+  position:
+  - 0.27
+  - 0.5
+  - 0.8
+  prim_path: /World/Task_sample_display
+  asset: ../../../../assets/models/furniture/temperature_display/variants/sample_sim_atlas_large/v1/parameters.yaml
+- role: static
+  position:
+  - -0.08
+  - -0.29
+  - 0.855
+  asset: ../../../../assets/models/containers/cold_cabinet/variants/mini_glass_charcoal/v2/parameters.yaml
+  parameters:
+    initial_orientation_wxyz: &id001
+    - 0.08715574274765814
+    - 0
+    - 0
+    - 0.9961946980917455
+  entity_id: cabinet
+  prim_path: /World/Task_cabinet
+- role: mechanism
+  position:
+  - 0.14851084186353236
+  - -0.16883979551511266
+  - 1.055
+  asset: ../../../../assets/models/mechanisms/cabinet_door/variants/mini_glass_charcoal/v1/parameters.yaml
+  parameters:
+    initial_orientation_wxyz: *id001
+  entity_id: cold_door
+  prim_path: /World/Task_cold_door
+expert:
+  steps:
+  - skill: grasp
+    object_id: sample
+    support_id: hotplate
+    settings: &id002
+      transport_height_m: 1.15
+      retreat_height_m: 1.15
+      approach_clearance_m: 0.2
+      align_held_object: true
+      release_duration_s: 0.6
+      placement_root_height_m: 0.0459
+      placement_clearance_m: 0.008
+      descent_linear_axis: z
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      keep_object_upright: true
+    before_lift:
+      name: concentrated
+    timeout_s: 100
+  - skill: place
+    object_id: sample
+    target_id: cooling_pad
+    settings: *id002
+    until:
+      name: sample_supported
+      target_id: cooling_pad
+    timeout_s: 60
+  - skill: turn_handle
+    target_id: cold_door
+    angle_rad: 0.93
+    settings:
+      approach_height_m: 1.14
+      retreat_height_m: 1.36
+      grasp_height_offset_m: 0
+      grasp_orientation_wxyz:
+      - 0.5416752204197018
+      - 0.4545194776720437
+      - -0.5416752204197018
+      - 0.4545194776720437
+      gripper_open_width_m: 0.06
+      retreat_xy_m:
+      - -0.11
+      - -0.12
+      grasp_local_offset_m:
+      - 0
+      - 0
+      - -0.045
+      retreat_local_offset_m:
+      - 0.12268495500194068
+      - 0.11767923273106343
+      - 0.0
+      world_retract_offset_m:
+      - -0.007814167995011875
+      - 0.04431634888554936
+      - 1.249000902703301e-18
+      grasp_frame: world
+      descent_tolerance_m: 0.004
+      close_duration_s: 0.4
+      release_duration_s: 0.25
+      angular_step_rad: 0.06
+      confirm_turn_step_contact: true
+      world_approach_offset_m:
+      - 0.005209445330007908
+      - 0.02954423259036624
+      - 0
+    timeout_s: 55
+  - skill: wait
+    until:
+      name: cooled_for_entry
+    timeout_s: 100
+  - skill: grasp
+    object_id: sample
+    support_id: cooling_pad
+    settings:
+      transport_height_m: 1.03
+      retreat_height_m: 1.03
+      approach_clearance_m: 0.12
+      align_held_object: true
+      release_duration_s: 0.6
+      placement_root_height_m: 0.0459
+      placement_clearance_m: 0.008
+      descent_linear_axis: z
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      keep_object_upright: true
+      grasp_orientation_wxyz:
+      - -0.541675220419702
+      - -0.4545194776720438
+      - 0.541675220419702
+      - -0.45451947767204365
+      grasp_tool_offset_m:
+      - -0.03
+      - 0
+      - -0.04
+      hold_grasp_orientation: true
+      lift_linear_axis: z
+      held_orientation_path_tolerance_rad: 0.12
+    timeout_s: 60
+    contacts:
+    - - cooling_pad
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+  - skill: place
+    object_id: sample
+    target_id: cabinet
+    target_query: cabinet_floor
+    settings:
+      transport_height_m: 0.97
+      retreat_height_m: 1.36
+      approach_clearance_m: 0.2
+      align_held_object: true
+      release_duration_s: 0.6
+      placement_root_height_m: 0.0459
+      placement_clearance_m: 0
+      descent_linear_axis: z
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      keep_object_upright: true
+      retreat_keep_orientation: true
+      hold_grasp_orientation: true
+      held_orientation_path_tolerance_rad: 0.12
+      placement_tolerance_m: 0.006
+      placement_contact_tolerance_m: 0.012
+      release_on_support: true
+      stop_on_support: true
+      hold_release_pose: true
+      retreat_offset_xy_m:
+      - 0.0
+      - 0.19
+      held_time_scale: 2
+      release_retract_m: 0.026
+      release_retract_world_z: true
+    until:
+      name: sample_supported
+      target_id: cabinet
+    timeout_s: 60
+  - skill: move
+    position_m:
+    - -0.12882164865732193
+    - -5.960464477539063e-08
+    - 1.2689693570137024
+    orientation_wxyz:
+    - 0.00860334888215566
+    - 0.9216108038939119
+    - 0.02046267360711733
+    - 0.38748004790295737
+    grip: 1
+    timeout_s: 30
+  - skill: set_gripper
+    width_m: 0.01
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - 0.1432800023994406
+    - 0.12231761606580674
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.9890485472443664
+    - 0.14759055252220038
+    - 0
+    grip: -1
+    timeout_s: 15
+  - skill: move
+    position_m:
+    - 0.0811117886546357
+    - 0.10334096726312689
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.9890485472443664
+    - 0.14759055252220038
+    - 0
+    grip: -1
+    contacts: &id003
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 1.12
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - 0.06759265150565666
+    - 0.09963226349514373
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.9850501061961439
+    - 0.17226807099101565
+    - 0
+    grip: -1
+    contacts: *id003
+    until:
+      field: entities.cold_door.angle_rad
+      max: 1.07
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - 0.05427578424421835
+    - 0.0952525175347067
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.980436040896314
+    - 0.1968379275230293
+    - 0
+    grip: -1
+    contacts: *id003
+    until:
+      field: entities.cold_door.angle_rad
+      max: 1.02
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - 0.04119443903850804
+    - 0.09021268018608153
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.9752092349854947
+    - 0.2212847667576922
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.97
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - 0.028381328991932006
+    - 0.08452534655546945
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.9693729550472404
+    - 0.24559331021626157
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.92
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - 0.015868480206668062
+    - 0.078204732015041
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.9629308485665333
+    - 0.2697483658503532
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.87
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - 0.003687168288113607
+    - 0.07126663480943465
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.9558869416502245
+    - 0.29373483753647667
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.8200000000000001
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - -0.008132159827839464
+    - 0.06372839656837345
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.9482456365108474
+    - 0.31753773451062156
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.77
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - -0.01955996197628848
+    - 0.05560885896162143
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.9400117087153789
+    - 0.3411421807369968
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.72
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - -0.030567674603346667
+    - 0.04692831660462182
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.9311903042006652
+    - 0.3645334242050687
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.67
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - -0.041127784160152114
+    - 0.037708466332528334
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.921786936057379
+    - 0.38769684614908767
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.62
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - -0.051213895872411735
+    - 0.027972352969415748
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.9118074810845171
+    - 0.41061797018434054
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.5700000000000001
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - -0.06080079971359012
+    - 0.017744311728222245
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.9012581761165921
+    - 0.43328247135442016
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.52
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - -0.06986453341684754
+    - 0.007049907385389825
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.8901456141258142
+    - 0.45567618508385654
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.47000000000000003
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - -0.078382442368227
+    - -0.0040841296177626385
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.8784767401016983
+    - 0.4777851160305156
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.42000000000000004
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - -0.08633323623139127
+    - -0.01562996998722152
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.866258846710671
+    - 0.49959544683223256
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.37
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - -0.0936970421623759
+    - -0.027558755135020735
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.8534995697383925
+    - 0.5210935467422131
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.32
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - -0.10045545448134938
+    - -0.03984066931068178
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.8402068833176376
+    - 0.5422659801478069
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.27
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - -0.1065915806772273
+    - -0.05244501412506293
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.8263890949447239
+    - 0.5630995149673281
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.22
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - -0.11209008363015294
+    - -0.06534028528034416
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.812054840287596
+    - 0.5835811309196751
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.16999999999999998
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - -0.11693721994630873
+    - -0.07849425131436448
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.7972130777888146
+    - 0.6036980276615831
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.12000000000000001
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - -0.12112087430924418
+    - -0.09187403416249214
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.7818730830668209
+    - 0.6234376327874218
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.07
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - -0.12463058976185704
+    - -0.10544619133566276
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.766044443118978
+    - 0.6427876096865393
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    until:
+      field: entities.cold_door.angle_rad
+      max: 0.02
+    time_scale: 2
+    timeout_s: 5
+  - skill: move
+    position_m:
+    - -0.10987049466016796
+    - -0.021737532329625053
+    - 1.27
+    orientation_wxyz:
+    - 0
+    - 0.766044443118978
+    - 0.6427876096865393
+    - 0
+    grip: -1
+    contacts:
+    - - cold_door
+      - - panda_leftfinger
+        - panda_rightfinger
+    timeout_s: 10
+  - skill: move
+    position_m:
+    - -0.11
+    - -0.12
+    - 1.36
+    orientation_wxyz:
+    - 0
+    - 1
+    - 0
+    - 0
+    grip: 1
+    timeout_s: 10
+  - skill: wait
+    until:
+      elapsed_s: 35
+    timeout_s: 40
+overrides:
+  scene:
+    kind: laboratory
+  runtime:
+    max_env_steps: 60000
+  simulation:
+    contact_sensor: true
+  robot:
+    motion:
+      attachment_spheres: 2048
+      goal_timeout_s: 180
+      startup_timeout_s: 360
+  rendering:
+    settings:
+      antialiasing_mode: DLAA
+      carb_settings:
+        /rtx/rendermode: RaytracedLighting
+        /rtx/translucency/worldEps: 0.0001

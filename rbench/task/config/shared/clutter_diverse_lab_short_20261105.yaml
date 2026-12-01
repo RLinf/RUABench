@@ -1,0 +1,61 @@
+# Proposed destination rbench/task/config/shared; no task has been edited.
+placement:
+  table_bounds_xy_m:
+  - - -0.4
+    - -0.6
+  - - 0.4
+    - 0.6
+  edge_clearance_m: 0.08
+  minimum_gap_m: 0.02
+table_colliders:
+- /World/Workcell/TableSupport
+- /World/Workcell/table_slab/root/slab_collision
+assets:
+- name: chemlab_globe_weighing_boat_3620
+  category: laboratory
+  asset: ../../../../assets/models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/parameters.yaml
+  bounds_m:
+  - - -0.020500000566244125
+    - -0.020500000566244125
+    - -8.229170935826481e-09
+  - - 0.020500000566244125
+    - 0.020500000566244125
+    - 0.008636008229170933
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: computer_mouse_robodojo_00006
+  category: office
+  asset: ../../../../assets/models/objects/computer_mouse/variants/robodojo_00006/v1/parameters.yaml
+  bounds_m:
+  - - -0.05575298623934139
+    - -0.03074240638393649
+    - -7.662514155662437e-05
+  - - 0.05581412779989434
+    - 0.030743876948890855
+    - 0.03687937750841187
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: action_camera_robodojo_00000
+  category: office
+  asset: ../../../../assets/models/objects/action_camera/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.03255461775179383
+    - -0.017707708987549784
+    - -8.211636537178157e-06
+  - - 0.032537357215133234
+    - 0.017712950307520677
+    - 0.046335430221086785
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0

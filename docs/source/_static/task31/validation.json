@@ -1,0 +1,257 @@
+{
+  "schema": "task31.pr-validation.v1",
+  "task": "F-DEV-01",
+  "task_number": 31,
+  "evidence_base_commit": "02a4ddfaeb36d07b065da5a81bcbbc3dc712b080",
+  "scope": "Previously recorded native evidence for the source implementation; integration CPU/content checks are reported separately by the PR. No new native simulation was run to prepare these media.",
+  "workflow": "Place cup under outlet, physically press START, account for action time and 0.5 s decaying stop tail, press STOP, wait for zero flow, grasp and deliver whole cup upright and released.",
+  "process": {
+    "flow_ml_s": 1.2,
+    "supply_budget_ml": 36,
+    "target_ml": 25,
+    "success_volume_range_ml": [
+      22,
+      26
+    ],
+    "overflow_ml": 30,
+    "linear_stop_tail_s": 0.5,
+    "max_sim_time_s": 90,
+    "default_dwell_s": 0.5,
+    "tall_spout_dwell_s": 5
+  },
+  "coverage": {
+    "successful_geometry_pairings": 5,
+    "successful_native_episodes": 6,
+    "new_asset_versions": 175,
+    "selectable_family_choices": 525,
+    "all_cross_family_combinations_tested": false
+  },
+  "runs": [
+    {
+      "artifact": "implementation/robot-r16-d1-box",
+      "source_result_sha256": "57f7e40824a7622c65c44c7d6b467548a25523e6b29464cf1dcfa01a1fd746f9",
+      "source_config_sha256": "1c6bc9a519874bb7d1b8e1cef29e4b345d70c9856eb2fbafc1b3f775c3ee66ed",
+      "seed": 0,
+      "outcome": "success",
+      "valid": true,
+      "sim_time_s": 46.936,
+      "physics_steps": 23468,
+      "required_dwell_s": 0.5,
+      "retained_volume_ml": 25.312800000004483,
+      "final_flow_ml_s": 0.0,
+      "final_on": false,
+      "valid_stop": true,
+      "spill_ml": 0.0,
+      "balance_error_ml": 0.0,
+      "final_upright": 0.9999999528620243,
+      "destination_contact": true,
+      "delivered": true,
+      "expert_phase": "completed",
+      "mode": "privileged_offline",
+      "freeze_during_planning": true,
+      "independent_review": {
+        "artifact": "implementation/baseline-r16-review.json",
+        "sha256": "7d928e501aa0ab74e91daf8bd65d23f0fa21e56bbd38c5cd34520bc741b53fcc",
+        "scope": "Final D1 box native r16 independent terminal and source-extraction spot review only. Together with already reviewed D2r10/D3r8/D4r5/D5r13 and default D4seed1r14, five representative shape pairings plus one additional default seed have native success evidence. This is not certification of all175 appearance combinations or a measured success rate.",
+        "verdict": "Supported valid success, preserved liquid and stable physical support through actual expert completion. Final raw delivery view clearly shows filled upright cup in tray, with fingers clear."
+      },
+      "first_success_event_s": 44.766,
+      "dispenser_design": "d1_box",
+      "final_finger_contact_n": {
+        "left_finger_n": 0.0,
+        "right_finger_n": 0.0
+      },
+      "actual_task_id": "F-DEV-01"
+    },
+    {
+      "artifact": "implementation/robot-r10-d2-arch",
+      "source_result_sha256": "04e5baa5bebb6cf2e1af2fb087ce176cf0ec5131ba1a89aca32838564f3979a2",
+      "source_config_sha256": "a7b0cfe464804dcfb99ee476988913d25879722d8dac9bfaf328289566b87336",
+      "seed": 0,
+      "outcome": "success",
+      "valid": true,
+      "sim_time_s": 46.738,
+      "physics_steps": 23369,
+      "required_dwell_s": 0.5,
+      "retained_volume_ml": 25.26240000000445,
+      "final_flow_ml_s": 0.0,
+      "final_on": false,
+      "valid_stop": true,
+      "spill_ml": 0.0,
+      "balance_error_ml": 0.0,
+      "final_upright": 0.99999898210243,
+      "destination_contact": true,
+      "delivered": true,
+      "expert_phase": "completed",
+      "mode": "privileged_offline",
+      "freeze_during_planning": true,
+      "independent_review": {
+        "artifact": "implementation/baseline-r10-review.json",
+        "sha256": "c2bb46d047c49be859cd44fe8f9b9630ec50c3a16cc161192b7374b965a6b858",
+        "scope": "Independent native D2 arch v4 + low_plain cup v4 + round_raised buttons seed0 r10 review only. True-success reviewed set is D4 r5, D3 r8 and D2 r10; D1/D5 and all125 material/shape combinations are not certified by these runs.",
+        "verdict": null
+      },
+      "dispenser_design": "d2_arch",
+      "final_finger_contact_n": {
+        "left_finger_n": 0.0,
+        "right_finger_n": 0.0
+      },
+      "actual_task_id": "F-DEV-01"
+    },
+    {
+      "artifact": "implementation/robot-r8-d3-tower",
+      "source_result_sha256": "a94bf3d05ecc9f073c3800e5f8c96848a3b8c5ad6207fa952df67d9ff0f1ec81",
+      "source_config_sha256": "54ef5385a691166059fbd274561be86b590f54e7bf97b869121415f933f186d9",
+      "seed": 0,
+      "outcome": "success",
+      "valid": true,
+      "sim_time_s": 48.036,
+      "physics_steps": 24018,
+      "required_dwell_s": 5.0,
+      "retained_volume_ml": 25.267200000004454,
+      "final_flow_ml_s": 0.0,
+      "final_on": false,
+      "valid_stop": true,
+      "spill_ml": 0.0,
+      "balance_error_ml": 0.0,
+      "final_upright": 0.9999993397423819,
+      "destination_contact": true,
+      "delivered": true,
+      "expert_phase": "completed",
+      "mode": "privileged_offline",
+      "freeze_during_planning": true,
+      "independent_review": {
+        "artifact": "implementation/baseline-r8-review.json",
+        "sha256": "883ff3c81ea545f5cdeac3ae4cd7f685ba43d4aba148f7fdcd1f0158213463f4",
+        "scope": "Independent review of D3 tower v4 + tall_spout v4 + mushroom buttons, seed0 r8 only. This adds to D4 r5 evidence and does not certify D1/D2/D5 or all125 combinations.",
+        "verdict": null
+      },
+      "dispenser_design": "d3_tower",
+      "final_finger_contact_n": {
+        "left_finger_n": 0.0,
+        "right_finger_n": 0.0
+      },
+      "actual_task_id": "F-DEV-01"
+    },
+    {
+      "artifact": "implementation/robot-r5-d4-side",
+      "source_result_sha256": "190f8255628fe7dd0be71dc27d4cc3251c6c418de976f9e715c1ebb3b76e7dee",
+      "source_config_sha256": "24e083cb2128e5523cc0762b4523483c559775077a15afb62be95d67300f49df",
+      "seed": 0,
+      "outcome": "success",
+      "valid": true,
+      "sim_time_s": 43.082,
+      "physics_steps": 21541,
+      "required_dwell_s": 0.5,
+      "retained_volume_ml": 25.267200000004454,
+      "final_flow_ml_s": 0.0,
+      "final_on": false,
+      "valid_stop": true,
+      "spill_ml": 0.0,
+      "balance_error_ml": 0.0,
+      "final_upright": 0.9999956893617249,
+      "destination_contact": true,
+      "delivered": true,
+      "expert_phase": "0:7:place",
+      "mode": "privileged_offline",
+      "freeze_during_planning": true,
+      "independent_review": {
+        "artifact": "implementation/baseline-r5-review.json",
+        "sha256": "e4bdccaed96f11eeb01751e2a8c639c2dd13c8c65f71e6d58ca3ac5ca515c479",
+        "scope": "D4 d4_side v4 / tall_plain cup v4 / square buttons only; other four dispenser pairings are not certified by this report",
+        "verdict": null
+      },
+      "dispenser_design": "d4_side",
+      "final_finger_contact_n": {
+        "left_finger_n": 0.0,
+        "right_finger_n": 0.0
+      },
+      "actual_task_id": "F-DEV-01"
+    },
+    {
+      "artifact": "implementation/robot-r13-d5-shallow",
+      "source_result_sha256": "5dda7162bbff5cd7380b21396d94c3a7a2ff0686cfce203e35c1a8a92e5d35b9",
+      "source_config_sha256": "2381881ddc7dfd6dc51b137402864d34f01621a8fbe19afe780634aa28800440",
+      "seed": 0,
+      "outcome": "success",
+      "valid": true,
+      "sim_time_s": 47.108000000000004,
+      "physics_steps": 23554,
+      "required_dwell_s": 0.5,
+      "retained_volume_ml": 25.312800000004483,
+      "final_flow_ml_s": 0.0,
+      "final_on": false,
+      "valid_stop": true,
+      "spill_ml": 0.0,
+      "balance_error_ml": 0.0,
+      "final_upright": 0.9999999999991392,
+      "destination_contact": true,
+      "delivered": true,
+      "expert_phase": "completed",
+      "mode": "privileged_offline",
+      "freeze_during_planning": true,
+      "independent_review": {
+        "artifact": "implementation/baseline-r13-review.json",
+        "sha256": "2071c21c64d78f7ef6ce6a40928983355e7303d1e7426445ba756cda6b3a58e7",
+        "scope": "Independent native D5 bridge + ribbed cup + shallow oval receiver v2, seed0 r13. Reviewed successful shape pairings now D2/D3/D4/D5 only; no D1 or all175 appearance/native claim.",
+        "verdict": "Supported valid native success, actual floor support and complete expert withdrawal; final raw delivery view clearly shows upright filled cup within basin."
+      },
+      "first_success_event_s": 45.158,
+      "dispenser_design": "d5_bridge",
+      "final_finger_contact_n": {
+        "left_finger_n": 0.0,
+        "right_finger_n": 0.0
+      },
+      "actual_task_id": "F-DEV-01"
+    },
+    {
+      "artifact": "implementation/robot-r14-d4-boundary",
+      "source_result_sha256": "cd16481bd333398350cc15ef8fb3fb74b75a4b69e9b2b28b193d5dfacc81505c",
+      "source_config_sha256": "dee26c7be9555c901507d1dd2db0c534a724fc7a6bfd8b568108ca6a20d497cf",
+      "seed": 1,
+      "outcome": "success",
+      "valid": true,
+      "sim_time_s": 44.936,
+      "physics_steps": 22468,
+      "required_dwell_s": 0.5,
+      "retained_volume_ml": 25.267200000004454,
+      "final_flow_ml_s": 0.0,
+      "final_on": false,
+      "valid_stop": true,
+      "spill_ml": 0.0,
+      "balance_error_ml": 0.0,
+      "final_upright": 0.9999955743217376,
+      "destination_contact": true,
+      "delivered": true,
+      "expert_phase": "completed",
+      "mode": "privileged_offline",
+      "freeze_during_planning": true,
+      "independent_review": {
+        "artifact": "implementation/baseline-r14-review.json",
+        "sha256": "63fa71278583a1c09198f91bd710461766161992bb89b9ce86e21e01fb923672",
+        "scope": "Default D4+ tall_plain v4 seed1 native r14 smoke check only; confirms a second pickup perturbation, not seed-boundary coverage or a statistical success rate. No other baseline rerun.",
+        "verdict": "Supported valid success with post-success expert completion and visibly delivered cup."
+      },
+      "first_success_event_s": 43.124,
+      "dispenser_design": "d4_side",
+      "final_finger_contact_n": {
+        "left_finger_n": 0.0,
+        "right_finger_n": 0.0
+      },
+      "actual_task_id": "F-DEV-01"
+    }
+  ],
+  "limitations": [
+    "Engineering liquid-volume model, not CFD or sloshing; liquid does not add rigid-body mass or inertia.",
+    "Privileged offline expert with simulation frozen during planning; not VLA, end-to-end vision or realtime inference-latency evidence.",
+    "Six native episodes cover five fixed geometry pairings plus one additional default seed; not all selectable appearance combinations or a statistical success rate.",
+    "Seed 1 placement jitter is an interior sample, not an extrema/boundary test, despite its historical directory name.",
+    "Collision sheets show enabled authored USD collision geometry, not PhysX cooked surfaces, collision margins or force measurements.",
+    "The post-success recording option used for r10/r13/r14/r16 continues the original expert retreat after the unchanged task success event."
+  ],
+  "licensing": {
+    "cup_assets": "CC-BY-NC-4.0 AND Apache-2.0; source LabUtopia by Rui Li et al., commit 8df72784265c375a327ffa3f0a0cf8c676f229a7. Extracted beaker mesh, normalized and resized; new materials, collision and liquid displays by RBench contributors. Attribution retained in assets/models/containers/laboratory_beaker/designs/ATTRIBUTION.txt and DATA_LICENSE.txt.",
+    "original_dispenser_geometry_and_code": "Apache-2.0",
+    "scope": "Rendered review images/videos contain the task assets and shared workcell. Retain underlying asset attribution and noncommercial terms; this manifest does not relicense third-party geometry."
+  }
+}

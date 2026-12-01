@@ -1,0 +1,125 @@
+# Existing source assets, stable resting poses. Context: 饮水与生活用品
+placement:
+  table_bounds_xy_m:
+  - - -0.4
+    - -0.6
+  - - 0.4
+    - 0.6
+  edge_clearance_m: 0.08
+  minimum_gap_m: 0.02
+table_colliders:
+- /World/Workcell/TableSupport
+- /World/Workcell/table_slab/root/slab_collision
+assets:
+- name: food_can_tomato_soup
+  category: food_package
+  asset: ../../../../assets/models/objects/food_can/variants/tomato_soup/v2/parameters.yaml
+  bounds_m:
+  - - -0.03732048720121384
+    - -0.038897376507520676
+    - -0.00034394554677419364
+  - - 0.037540994584560394
+    - 0.03889945521950722
+    - 0.09302107244729996
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: food_box_pudding
+  category: food_package
+  asset: ../../../../assets/models/objects/food_box/variants/pudding/v1/parameters.yaml
+  bounds_m:
+  - - -0.04895893856883049
+    - -0.04238516837358475
+    - -0.0002172930253436789
+  - - 0.04930824786424637
+    - 0.042458947747945786
+    - 0.1064150482416153
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: food_box_gelatin
+  category: food_package
+  asset: ../../../../assets/models/objects/food_box/variants/gelatin/v1/parameters.yaml
+  bounds_m:
+  - - -0.038681698963046074
+    - -0.037535931915044785
+    - -0.00033171658287756145
+  - - 0.03911808878183365
+    - 0.037528809159994125
+    - 0.08364420384168625
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: toy_car_robodojo_00000
+  category: toy
+  asset: ../../../../assets/models/objects/toy_car/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.03759479668230895
+    - -0.022982432655244238
+    - 0.0
+  - - 0.03759492592347791
+    - 0.022972980607759746
+    - 0.04267200082540512
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: wooden_toy_robodojo_00000
+  category: toy
+  asset: ../../../../assets/models/objects/wooden_toy/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.021442183293402195
+    - -0.037800002843141556
+    - 0.0
+  - - 0.021442183293402195
+    - 0.037800002843141556
+    - 0.07108334824442863
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: computer_mouse_robodojo_00006
+  category: office
+  asset: ../../../../assets/models/objects/computer_mouse/variants/robodojo_00006/v1/parameters.yaml
+  bounds_m:
+  - - -0.05575298623934139
+    - -0.03074240638393649
+    - -7.662514155662437e-05
+  - - 0.05581412779989434
+    - 0.030743876948890855
+    - 0.03687937750841187
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: action_camera_robodojo_00000
+  category: office
+  asset: ../../../../assets/models/objects/action_camera/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.03255461775179383
+    - -0.017707708987549784
+    - -8.211636537178157e-06
+  - - 0.032537357215133234
+    - 0.017712950307520677
+    - 0.046335430221086785
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0

@@ -1,0 +1,266 @@
+[
+  {
+    "number": 1,
+    "task_id": "C-TR-01",
+    "name": "传送带包裹入篮",
+    "class": "rbench.task.tasks.c_tr_01:ConveyorPickTask"
+  },
+  {
+    "number": 2,
+    "task_id": "C-TR-02",
+    "name": "传送带分类分拣",
+    "class": "rbench.task.tasks.c_tr_02:SortTask"
+  },
+  {
+    "number": 3,
+    "task_id": "W-U15",
+    "name": "组成最大三位数",
+    "class": "rbench.task.tasks.w_u15:Task"
+  },
+  {
+    "number": 4,
+    "task_id": "W-U17",
+    "name": "杆长与槽道匹配",
+    "class": "rbench.task.tasks.w_u17:Task"
+  },
+  {
+    "number": 5,
+    "task_id": "W-U12",
+    "name": "未知按钮映射探查与分流",
+    "class": "rbench.task.tasks.w_u12:Task"
+  },
+  {
+    "number": 6,
+    "task_id": "F-DEV-01",
+    "name": "持续接液与整杯交付",
+    "class": "rbench.task.tasks.f_dev_01:Task"
+  },
+  {
+    "number": 7,
+    "task_id": "D-LEAK-02",
+    "name": "多目标泄漏处置",
+    "class": "rbench.task.tasks.d_leak_02:Task"
+  },
+  {
+    "number": 8,
+    "task_id": "L-DISTILL-01",
+    "name": "固定接液，提前盖灭酒精灯",
+    "class": "rbench.task.tasks.l_distill_01:Task"
+  },
+  {
+    "number": 9,
+    "task_id": "W-U01",
+    "name": "移动杯抓取与转移",
+    "class": "rbench.task.tasks.w_u01:Task"
+  },
+  {
+    "number": 10,
+    "task_id": "W-U02",
+    "name": "多碗收集与嵌套",
+    "class": "rbench.task.tasks.w_u02:Task"
+  },
+  {
+    "number": 11,
+    "task_id": "W-U03",
+    "name": "工具归位与入槽",
+    "class": "rbench.task.tasks.w_u03:Task"
+  },
+  {
+    "number": 12,
+    "task_id": "W-U07",
+    "name": "移动挂钩挂杯",
+    "class": "rbench.task.tasks.w_u07:Task"
+  },
+  {
+    "number": 13,
+    "task_id": "W-U08",
+    "name": "移动卡片压印",
+    "class": "rbench.task.tasks.w_u08:Task"
+  },
+  {
+    "number": 14,
+    "task_id": "W-U14",
+    "name": "订单变更装载",
+    "class": "rbench.task.tasks.w_u14:Task"
+  },
+  {
+    "number": 15,
+    "task_id": "L-TITRATE-01",
+    "name": "分次滴加，等待混匀后停滴",
+    "class": "rbench.task.tasks.l_titrate_01:Task"
+  },
+  {
+    "number": 16,
+    "task_id": "L-EXTRACT-01",
+    "name": "混合、分层并提前关阀收集",
+    "class": "rbench.task.tasks.l_extract_01:Task"
+  },
+  {
+    "number": 17,
+    "task_id": "BOOK-EXTRACT-01",
+    "name": "取出黄色书并平放桌面",
+    "class": "rbench.task.tasks.book_extract:BookExtractTask"
+  },
+  {
+    "number": 18,
+    "task_id": "BASKET-RECOVER-01",
+    "name": "拦住滚动小球并扶正回收篮",
+    "class": "rbench.task.tasks.basket_recovery:BasketRecoveryTask"
+  },
+  {
+    "number": 19,
+    "task_id": "COLD-RETRIEVE-01",
+    "name": "取出瓶装饮料并关闭小冰箱",
+    "class": "rbench.task.tasks.storage:ColdRetrieveTask"
+  },
+  {
+    "number": 20,
+    "task_id": "CARTON-SHIP-01",
+    "name": "合上纸箱并装上移动载盘",
+    "class": "rbench.task.tasks.carton_ship:ScoredCartonShipTask"
+  },
+  {
+    "number": 21,
+    "task_id": "LID-PROP-01",
+    "name": "取出扳手并放到指定位置",
+    "class": "rbench.task.tasks.lid_prop:ScoredLidPropTask"
+  },
+  {
+    "number": 22,
+    "task_id": "WORD-ASSEMBLY-01",
+    "name": "拼出大写 RONDO",
+    "class": "rbench.task.tasks.feed:WordAssemblyTask"
+  },
+  {
+    "number": 23,
+    "task_id": "WIND-SHIELD-01",
+    "name": "放稳挡风板保护两颗小球",
+    "class": "rbench.task.tasks.wind_shield:WindShieldTask"
+  },
+  {
+    "number": 24,
+    "task_id": "BALL-REFLECT-01",
+    "name": "摆放反弹板使小球入篮",
+    "class": "rbench.task.tasks.ball_reflect:BallReflectTask"
+  },
+  {
+    "number": 25,
+    "task_id": "TRACK-CLEAR-01",
+    "name": "清理环轨并让机车完成一圈",
+    "class": "rbench.task.tasks.track_clear:Task"
+  },
+  {
+    "number": 26,
+    "task_id": "CUP-SEARCH-01",
+    "name": "旋转转盘揭杯找球送入碗",
+    "class": "rbench.task.tasks.cup_search:Task"
+  },
+  {
+    "number": 27,
+    "task_id": "PANCAKE-FLIP-01",
+    "name": "单面煎牛排、装盘并归还锅铲",
+    "class": "rbench.task.tasks.pancake_flip:PancakeFlipTask"
+  },
+  {
+    "number": 28,
+    "task_id": "R-FOAM-01",
+    "name": "培养过程消泡剂按需滴加",
+    "class": "rbench.task.tasks.r_foam_01:Task"
+  },
+  {
+    "number": 29,
+    "task_id": "R-PICKLE-01",
+    "name": "酸洗除锈与及时取出",
+    "class": "rbench.task.tasks.rust_pickling:RustPicklingTask"
+  },
+  {
+    "number": 30,
+    "task_id": "R-ELECTRORECOVERY-01",
+    "name": "选择性电解回收铜",
+    "class": "rbench.task.tasks.electrorecovery:Task"
+  },
+  {
+    "number": 31,
+    "task_id": "R-IRON-OXYGEN-01",
+    "name": "氧气中的铁丝燃烧",
+    "class": "rbench.task.tasks.iron_oxygen_standalone:StandaloneIronOxygenTask"
+  },
+  {
+    "number": 32,
+    "task_id": "L-CARBONATE-01",
+    "name": "石灰水碳酸化终点控制",
+    "class": "rbench.task.tasks.limewater_clean_endpoint:Task"
+  },
+  {
+    "number": 36,
+    "task_id": "TRACK-PACK-01",
+    "name": "清理轨道并装箱回收",
+    "class": "rbench.task.tasks.track_pack:TrackPackTask"
+  },
+  {
+    "number": 37,
+    "task_id": "CUP-BOUNCE-01",
+    "name": "揭杯找球并反弹入篮",
+    "class": "rbench.task.tasks.cup_bounce:CupBounceTask"
+  },
+  {
+    "number": 38,
+    "task_id": "CONVEYOR-DISTILL-01",
+    "name": "取接收杯并完成蒸馏",
+    "class": "rbench.task.tasks.conveyor_distill:ConveyorDistillTask"
+  },
+  {
+    "number": 39,
+    "task_id": "CONVEYOR-OXYGEN-01",
+    "name": "取酒精灯并完成铁丝燃烧",
+    "class": "rbench.task.tasks.conveyor_oxygen:ConveyorOxygenTask"
+  },
+  {
+    "number": 40,
+    "task_id": "C-ORDER-CARTON-LAPTOP",
+    "name": "随机订单装箱与移动载盘出货",
+    "class": "rbench.task.tasks.order_carton_laptop:OrderCartonLaptopTask"
+  },
+  {
+    "number": 41,
+    "task_id": "C-BOWL-SETS",
+    "name": "餐具分类套叠与移动托盘交付",
+    "class": "rbench.task.tasks.bowl_sets:BowlSetsTask"
+  },
+  {
+    "number": 43,
+    "task_id": "C-EXTRACT-TITRATE",
+    "name": "分液收集后滴定质检",
+    "class": "rbench.task.tasks.extraction_titration:Task"
+  },
+  {
+    "number": 44,
+    "task_id": "C-PICKLE-IRON-OXYGEN",
+    "name": "同一铁丝除锈、加热与富氧燃烧",
+    "class": "rbench.task.tasks.pickle_iron_oxygen:Task"
+  },
+  {
+    "number": 45,
+    "task_id": "DRAWER-DISPATCH-01",
+    "name": "抽屉找件与托盘发货",
+    "class": "rbench.task.tasks.drawer_dispatch:DrawerDispatchTask"
+  },
+  {
+    "number": 46,
+    "task_id": "W-CUP-RESCUE-01",
+    "name": "两杯避水与固定挂架收纳",
+    "class": "rbench.task.tasks.water_cup_rescue:Task"
+  },
+  {
+    "number": 47,
+    "task_id": "L-COLD-CRYSTALLIZE-01",
+    "name": "硫酸铜热浓缩与冷藏结晶",
+    "class": "rbench.task.tasks.cold_crystallize:ColdCrystallizeTask"
+  },
+  {
+    "number": 48,
+    "task_id": "C-STEAK-SERVICE",
+    "name": "冷柜备料与牛排装盘（演示）",
+    "class": "rbench.task.tasks.steak_service:SteakServiceTask"
+  }
+]

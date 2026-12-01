@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
+<title id="title">历史专家实验各类成功率</title><desc id="desc">57 个任务，每任务十个 seed；当前源码未原生复验。</desc>
+<rect width="960" height="480" fill="#ffffff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#172b3a">
+<text x="24" y="35" font-size="22">ten-seeds-01：有效成功 / 全部计划回合</text>
+<text x="24" y="91" font-size="17">搬运与存储</text>
+<rect x="190" y="70" width="540" height="28" rx="3" fill="#e8edf2"/>
+<rect x="190" y="70" width="486.0" height="28" rx="3" fill="#337da8"/>
+<text x="748" y="91" font-size="17">81/90（90.0%）</text>
+<text x="24" y="135" font-size="17">温度与材料</text>
+<rect x="190" y="114" width="540" height="28" rx="3" fill="#e8edf2"/>
+<rect x="190" y="114" width="540.0" height="28" rx="3" fill="#337da8"/>
+<text x="748" y="135" font-size="17">110/110（100.0%）</text>
+<text x="24" y="179" font-size="17">规则匹配</text>
+<rect x="190" y="158" width="540" height="28" rx="3" fill="#e8edf2"/>
+<rect x="190" y="158" width="507.6" height="28" rx="3" fill="#337da8"/>
+<text x="748" y="179" font-size="17">47/50（94.0%）</text>
+<text x="24" y="223" font-size="17">滚动与接取</text>
+<rect x="190" y="202" width="540" height="28" rx="3" fill="#e8edf2"/>
+<rect x="190" y="202" width="540.0" height="28" rx="3" fill="#337da8"/>
+<text x="748" y="223" font-size="17">60/60（100.0%）</text>
+<text x="24" y="267" font-size="17">液体供给与泄漏</text>
+<rect x="190" y="246" width="540" height="28" rx="3" fill="#e8edf2"/>
+<rect x="190" y="246" width="462.9" height="28" rx="3" fill="#337da8"/>
+<text x="748" y="267" font-size="17">60/70（85.7%）</text>
+<text x="24" y="311" font-size="17">科学过程</text>
+<rect x="190" y="290" width="540" height="28" rx="3" fill="#e8edf2"/>
+<rect x="190" y="290" width="524.6" height="28" rx="3" fill="#337da8"/>
+<text x="748" y="311" font-size="17">68/70（97.1%）</text>
+<text x="24" y="355" font-size="17">装配与订单</text>
+<rect x="190" y="334" width="540" height="28" rx="3" fill="#e8edf2"/>
+<rect x="190" y="334" width="468.0" height="28" rx="3" fill="#337da8"/>
+<text x="748" y="355" font-size="17">78/90（86.7%）</text>
+<text x="24" y="399" font-size="17">液体实验</text>
+<rect x="190" y="378" width="540" height="28" rx="3" fill="#e8edf2"/>
+<rect x="190" y="378" width="540.0" height="28" rx="3" fill="#337da8"/>
+<text x="748" y="399" font-size="17">30/30（100.0%）</text>
+<text x="24" y="464" font-size="15">CPU 物理 / GPU RTX + cuRobo / 离线专家 / 1280×960、25 帧/秒 / 随机种子 0–9</text>
+</g></svg>

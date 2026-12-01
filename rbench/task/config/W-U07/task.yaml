@@ -1,0 +1,432 @@
+# clean：已有资产款式、位置与任务内容随机；rand自动继承此文件。
+task_id: W-U07
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/task49_conveyor_portable.yaml
+parameters:
+  required_dwell_s: 0.5
+  assembly_kind: hook
+  carrier_speed_m_s: 0.009
+  departure_y_m: 0.65
+  start_after_s: 0
+  mug_variant: M01
+  rack_variant: H02
+  tray_variant: U01
+asset_pool:
+  carrier0:
+    U01_H02:
+      status: configuration_validated
+      assets:
+        carrier0: ../../../../assets/models/mechanisms/source_rack_carrier/variants/h02_rack/v1/parameters.yaml
+        tray0: ../../../../assets/models/mechanisms/source_rack_carrier/variants/u01_tray/v1/parameters.yaml
+      parameters:
+        rack_variant: H02
+        tray_variant: U01
+    U01_H03:
+      status: configuration_validated
+      assets:
+        carrier0: ../../../../assets/models/mechanisms/source_rack_carrier/variants/h03_rack/v1/parameters.yaml
+        tray0: ../../../../assets/models/mechanisms/source_rack_carrier/variants/u01_tray/v1/parameters.yaml
+      parameters:
+        rack_variant: H03
+        tray_variant: U01
+    U01_H04:
+      status: configuration_validated
+      assets:
+        carrier0: ../../../../assets/models/mechanisms/source_rack_carrier/variants/h04_rack/v1/parameters.yaml
+        tray0: ../../../../assets/models/mechanisms/source_rack_carrier/variants/u01_tray/v1/parameters.yaml
+      parameters:
+        rack_variant: H04
+        tray_variant: U01
+    U02_H02:
+      status: configuration_validated
+      assets:
+        carrier0: ../../../../assets/models/mechanisms/source_rack_carrier/variants/h02_rack/v1/parameters.yaml
+        tray0: ../../../../assets/models/mechanisms/source_rack_carrier/variants/u02_tray/v1/parameters.yaml
+      parameters:
+        rack_variant: H02
+        tray_variant: U02
+    U03_H02:
+      status: configuration_validated
+      assets:
+        carrier0: ../../../../assets/models/mechanisms/source_rack_carrier/variants/h02_rack/v1/parameters.yaml
+        tray0: ../../../../assets/models/mechanisms/source_rack_carrier/variants/u03_tray/v1/parameters.yaml
+      parameters:
+        rack_variant: H02
+        tray_variant: U03
+  part0:
+    M01:
+      status: configuration_validated
+      assets:
+        part0: ../../../../assets/models/containers/robodojo_hook_mug/variants/mug_00004/v2/parameters.yaml
+      expert_steps:
+        '0':
+          settings:
+            grasp_clearance_m: 0.07080500225722801
+      parameters:
+        mug_variant: M01
+    M02:
+      status: configuration_validated
+      assets:
+        part0: ../../../../assets/models/containers/robodojo_hook_mug/variants/mug_00002/v2/parameters.yaml
+      expert_steps:
+        '0':
+          settings:
+            grasp_clearance_m: 0.05190940250456344
+      parameters:
+        mug_variant: M02
+    M04:
+      status: configuration_validated
+      assets:
+        part0: ../../../../assets/models/containers/robodojo_hook_mug/variants/mug_00010/v2/parameters.yaml
+      expert_steps:
+        '0':
+          settings:
+            grasp_clearance_m: 0.07080499942600739
+      parameters:
+        mug_variant: M04
+asset_aliases:
+  current:
+    carrier0: U01_H02
+    part0: M01
+  h03_m01:
+    carrier0: U01_H03
+    part0: M01
+  h03_m02:
+    carrier0: U01_H03
+    part0: M02
+  h03_m04:
+    carrier0: U01_H03
+    part0: M04
+  h04_m01:
+    carrier0: U01_H04
+    part0: M01
+  h04_m02:
+    carrier0: U01_H04
+    part0: M02
+  h04_m04:
+    carrier0: U01_H04
+    part0: M04
+  m02:
+    carrier0: U01_H02
+    part0: M02
+  m04:
+    carrier0: U01_H02
+    part0: M04
+  u02_m01:
+    carrier0: U02_H02
+    part0: M01
+  u02_m02:
+    carrier0: U02_H02
+    part0: M02
+  u02_m04:
+    carrier0: U02_H02
+    part0: M04
+  u03_m01:
+    carrier0: U03_H02
+    part0: M01
+  u03_m02:
+    carrier0: U03_H02
+    part0: M02
+  u03_m04:
+    carrier0: U03_H02
+    part0: M04
+entities:
+- entity_id: clutter_mouse
+  role: movable
+  position: [0, 0, 0.80060]
+  asset: ../../../../assets/models/objects/computer_mouse/variants/robodojo_00006/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+    desk_clutter_placement:
+      bounds_m: [[-0.05575298623934139, -0.03074240638393649, -7.662514155662437e-05], [0.05581412779989434, 0.030743876948890855, 0.03687937750841187]]
+      poses: [upright]
+- entity_id: clutter_stapler
+  role: movable
+  position: [0, 0, 0.80050]
+  asset: ../../../../assets/models/objects/stapler/variants/robodojo_00000/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+    desk_clutter_placement:
+      bounds_m: [[-0.08682507276535034, -0.02474270761013031, 0.0], [0.08682507276535034, 0.02474270761013031, 0.10475807264447212]]
+      poses: [upright, side]
+- entity_id: clutter_tape_measure
+  role: movable
+  position: [0, 0, 0.80120]
+  asset: ../../../../assets/models/objects/tape_measure/variants/robodojo_00000/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+    desk_clutter_placement:
+      bounds_m: [[-0.03100873422796249, -0.030812502750471784, -0.000697707998141169], [0.031160597128374525, 0.030661205507785585, 0.032155193447712546]]
+      poses: [upright, side]
+- entity_id: clutter_game
+  role: movable
+  position: [0, 0, 0.80050]
+  asset: ../../../../assets/models/objects/game_machine/variants/robodojo_00000/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+    desk_clutter_placement:
+      bounds_m: [[-0.030040552839636803, -0.0323500003866362, -3.484720014783793e-18], [0.030040552839636803, 0.03235000038663619, 0.022939727993583583]]
+      poses: [upright]
+- entity_id: clutter_car
+  role: movable
+  position: [0, 0, 0.80050]
+  asset: ../../../../assets/models/objects/toy_car/variants/robodojo_00000/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+    desk_clutter_placement:
+      bounds_m: [[-0.03759479668230895, -0.022982432655244238, 0.0], [0.03759492592347791, 0.022972980607759746, 0.04267200082540512]]
+      poses: [upright]
+- entity_id: clutter_corrector
+  role: movable
+  position: [0, 0, 0.80530]
+  asset: ../../../../assets/models/objects/correction_tape/variants/compact/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+    desk_clutter_placement:
+      bounds_m: [[-0.028800000250339512, -0.012081511691212654, -0.004845079034566879], [0.02880000025033951, 0.012081511691212654, 0.004845079034566879]]
+      poses: [upright]
+- entity_id: clutter_marker
+  role: movable
+  position: [0, 0, 0.80470]
+  asset: ../../../../assets/models/objects/pen/variants/marker_low/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+    desk_clutter_placement:
+      bounds_m: [[-0.03565612503202496, -0.005101546540106761, -0.004247608495217453], [0.03565612503202496, 0.005101546540106761, 0.004247608495217453]]
+      poses: [upright]
+- entity_id: clutter_tape
+  role: movable
+  position: [0, 0, 0.81350]
+  asset: ../../../../assets/models/objects/adhesive_tape/variants/robodojo_tabletop/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+    desk_clutter_placement:
+      bounds_m: [[-0.030031658709049225, -0.029970401898026466, -0.012997466139495373], [0.029968341812491417, 0.030029579997062683, 0.012933834455907345]]
+      poses: [upright]
+- entity_id: clutter_teddy
+  role: movable
+  position: [0, 0, 0.86350]
+  asset: ../../../../assets/models/objects/desk_toy/variants/robodojo_teddy/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+    desk_clutter_placement:
+      bounds_m: [[-0.049679625779390335, -0.0392422154545784, -0.06299999356269836], [0.049679625779390335, 0.0392422154545784, 0.06299999356269836]]
+      poses: [upright, side]
+- entity_id: clutter_figure
+  role: movable
+  position: [0, 0, 0.86050]
+  asset: ../../../../assets/models/objects/desk_figurine/variants/robodojo_hat_child/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+    desk_clutter_placement:
+      bounds_m: [[-0.03377874940633774, -0.028958208858966827, -0.06000000052154064], [0.03377874940633774, 0.028958208858966827, 0.06000000052154064]]
+      poses: [upright, side]
+- entity_id: clutter_camera
+  role: movable
+  position: [0, 0, 0.80050]
+  asset: ../../../../assets/models/objects/action_camera/variants/robodojo_00000/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+    desk_clutter_placement:
+      bounds_m: [[-0.03255461775179383, -0.017707708987549784, -8.211636537178157e-06], [0.032537357215133234, 0.017712950307520677, 0.046335430221086785]]
+      poses: [upright, side]
+- entity_id: clutter_can
+  role: movable
+  position: [0, 0, 0.87350]
+  asset: ../../../../assets/models/containers/drink_can/variants/robodojo_energy_desk/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+    desk_clutter_placement:
+      bounds_m: [[-0.029000001028180122, -0.029000001028180122, -0.0729999989271164], [0.029000001028180122, 0.029000001028180122, 0.0729999989271164]]
+      poses: [upright, side]
+- entity_id: clutter_bottle
+  role: movable
+  position: [0, 0, 0.85660]
+  asset: ../../../../assets/models/containers/soda_bottle/variants/recovery_tea/v2/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+    desk_clutter_placement:
+      bounds_m: [[-0.017600000192970033, -0.017600000192970033, -0.05610000221580269], [0.017600000192970033, 0.017600000192970033, 0.05610000221580269]]
+      poses: [upright, side]
+- entity_id: clutter_cup_yellow
+  role: movable
+  position: [0, 0, 0.83650]
+  asset: ../../../../assets/models/containers/drinking_cup/variants/robodojo_yellow_desk/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+    desk_clutter_placement:
+      bounds_m: [[-0.03599999658763409, -0.03599999658763409, -0.035999998450279236], [0.03599999658763409, 0.03599999658763409, 0.035999998450279236]]
+      poses: [upright, side, inverted]
+- entity_id: clutter_cup_orange
+  role: movable
+  position: [0, 0, 0.82510]
+  asset: ../../../../assets/models/containers/tumbler/variants/tapered_compact/v1/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: true
+    desk_clutter_placement:
+      bounds_m: [[-0.022628000006079667, -0.023119195946252377, -0.02460879429737958], [0.023030400089919575, 0.02286640738626717, 0.02459600584087043]]
+      poses: [upright, side, inverted]
+- entity_id: tray0
+  role: movable
+  kind: usd
+  position: [0.15, -0.36, 0.8405]
+  asset: ../../../../assets/models/mechanisms/source_rack_carrier/variants/u01_tray/v1/parameters.yaml
+  parameters:
+    support_contacts: [conveyor]
+  prim_path: /World/Assembly/tray0
+- entity_id: carrier0
+  role: movable
+  kind: usd
+  position: [0.15, -0.36, 0.8405]
+  asset: ../../../../assets/models/mechanisms/source_rack_carrier/variants/h02_rack/v1/parameters.yaml
+  parameters:
+    support_contacts: [tray0]
+    collider_contacts: true
+    planning_collision_groups:
+      peg: [rack_target_peg]
+  prim_path: /World/Assembly/carrier0
+- entity_id: part0
+  role: movable
+  position:
+  - -0.15
+  - 0
+  - 0.81
+  asset: ../../../../assets/models/containers/robodojo_hook_mug/variants/mug_00004/v2/parameters.yaml
+  parameters:
+    collider_contacts: true
+    support_contacts:
+    - carrier0
+    - tray0
+    robot_contact: true
+  prim_path: /World/Assembly/part0
+layout:
+  pickup:
+    offset_m:
+      x:
+      - -0.0
+      - 0.0
+      y:
+      - -0.0
+      - 0.0
+  native:
+    randomization:
+      pickup_region_xy_m:
+      - -0.3
+      - -0.08
+      - -0.35
+      - 0.35
+      rack_randomization:
+        offset_xy_m:
+        - 0.04
+        - 0.07
+        yaw_extent_rad: 0.20943951023931953
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: false
+  reason: 关闭通用干扰物注入；本任务使用 entities 中的原生桌面干扰物池
+expert:
+  steps:
+  - skill: grasp
+    object_id: part0
+    settings:
+      transport_height_m: 1.25
+      retreat_height_m: 1.22
+      approach_clearance_m: 0.06
+      align_held_object: true
+      keep_object_upright: true
+      hold_release_pose: false
+      release_duration_s: 0.65
+      placement_tolerance_m: 0.007
+      placement_yaw_rad: -1.5707963267948966
+      lifted_height_m: 1.09
+      grasp_tolerance_m: 0.005
+      pre_grasp_width_m: 0.08
+      close_duration_s: 0.6
+      grasp_clearance_m: 0.07080500225722801
+      gripper_yaw_rad: 0.0
+      descent_linear_axis: z
+  - skill: move_object
+    object_id: part0
+    target_id: carrier0
+    target_query: rack_approach
+    yaw_rad: -1.5707963267948966
+    tolerance_m: 0.012
+  - skill: move_object
+    object_id: part0
+    target_id: carrier0
+    target_query: rack_insert
+    yaw_rad: -1.5707963267948966
+    tolerance_m: 0.004
+    contacts:
+    - - carrier0/peg
+      - - held_object
+    until:
+      name: hook_inserted
+      dwell_s: 0.05
+  - skill: seat
+    object_id: part0
+    target_id: carrier0
+    target_query: rack_seat
+    yaw_rad: -1.5707963267948966
+    tolerance_m: 0.004
+    until:
+      name: hook_supported
+      dwell_s: 0.1
+    contacts:
+    - - carrier0/peg
+      - - held_object
+  - skill: set_gripper
+    width_m: 0.08
+  - skill: move
+    target_query: release_retreat
+    grip: 1
+    contacts:
+    - - part0
+      - - panda_leftfinger
+        - panda_rightfinger
+    keep_orientation: true
+    offset_m:
+    - -0.05
+    - 0
+    - 0.05
+  - skill: wait
+    condition:
+      name: hook_released
+      dwell_s: 0.65
+overrides:
+  scene:
+    kind: warehouse
+  runtime:
+    max_env_steps: 22000
+  robot:
+    gripper_mode: incremental_position
+    gripper_step_m: 0.016
+    motion:
+      attachment_spheres: 2048
+      trajectory_seeds: 1
+      trajectory_iterations: 25
+      goal_timeout_s: 60
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+
+variants:
+  random: {}

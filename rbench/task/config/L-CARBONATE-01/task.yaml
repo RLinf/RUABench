@@ -1,0 +1,469 @@
+task_id: L-CARBONATE-01
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+parameters:
+  core_randomization:
+    translation_x_m:
+    - 0.025
+    - 0.045
+    translation_y_m:
+    - -0.14
+    - 0.14
+    yaw_rad:
+    - 0.0
+    - 0.1
+    full_flow_ml_min:
+    - 48.0
+    - 72.0
+  required_dwell_s: 4.0
+  liquid_top_m: 0.07500000000000008
+  process_parameters:
+    initial_calcium_mmol: 0.6
+    full_flow_ml_min: 60.0
+    absorbed_fraction: 0.6
+    molar_volume_ml_per_mmol: 24.0
+    line_response_s: 0.4
+    reaction_response_s: 0.5
+  target_solid_mmol: 0.4
+  target_finish_solid_mmol: 0.54
+  episode_timeout_s: 90.0
+  closed_flow_ml_s: 0.005
+  pending_carbon_limit_mmol: 0.001
+  solid_rate_limit_mmol_s: 0.0001
+  closure_duration_s: 11.15
+  optical_reference_mmol: 0.6
+  optical_gain: 0.85
+  optical_gamma: 4.0
+asset_pool:
+  combinations:
+    baseline:
+      status: configuration_validated
+      assets: {}
+    rounded:
+      status: configuration_validated
+      assets:
+        cylinder: ../../../../assets/models/objects/carbon_dioxide_supply/variants/metal_crown_ring_foot_smooth_enamel_graphite/v1/parameters.yaml
+        flowmeter: ../../../../assets/models/tools/gas_rotameter/variants/rounded_bezel_smooth_enamel_white/v1/parameters.yaml
+        stand: ../../../../assets/models/furniture/gas_delivery_stand/variants/round_plate_smooth_enamel_white/v1/parameters.yaml
+        valve: ../../../../assets/models/mechanisms/laboratory_gas_valve/variants/rounded_lever_smooth_enamel_red/v1/parameters.yaml
+        beaker: ../../../../assets/models/containers/carbonation_beaker/variants/low_plain_clear_glass_white/v1/parameters.yaml
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    support_height_m: 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: cylinder
+  role: static
+  position:
+  - -0.3400000035762787
+  - -0.25
+  - 0.8
+  prim_path: /World/Limewater_cylinder
+  parameters: {}
+  asset: ../../../../assets/models/objects/carbon_dioxide_supply/variants/laboratory_baseline_smooth_enamel_graphite/v1/parameters.yaml
+- entity_id: flowmeter
+  role: static
+  position:
+  - -0.2199999988079071
+  - -0.28
+  - 0.8
+  prim_path: /World/Limewater_flowmeter
+  parameters: {}
+  asset: ../../../../assets/models/tools/gas_rotameter/variants/rectangular_bezel_smooth_enamel_white/v1/parameters.yaml
+- entity_id: stand
+  role: static
+  position:
+  - 0.23000000417232513
+  - 0.23000000417232513
+  - 0.8
+  prim_path: /World/Limewater_stand
+  parameters: {}
+  asset: ../../../../assets/models/furniture/gas_delivery_stand/variants/rectangular_plate_smooth_enamel_white/v1/parameters.yaml
+- entity_id: tubing
+  role: static
+  position:
+  - 0.0
+  - 0.0
+  - 0.8
+  prim_path: /World/Limewater_tubing
+  parameters: {}
+  asset: ../../../../assets/models/tools/limewater_fixed_gas_route/variants/laboratory_baseline_physical_materials_graphite/v4/parameters.yaml
+- entity_id: valve
+  kind: hinge
+  role: mechanism
+  position:
+  - -0.1
+  - -0.1
+  - 0.9
+  prim_path: /World/Limewater_valve
+  parameters:
+    initial_angle_rad: -1.5707963267948966
+  asset: ../../../../assets/models/mechanisms/laboratory_gas_valve/variants/straight_lever_smooth_enamel_red/v1/parameters.yaml
+- entity_id: beaker
+  role: static
+  position:
+  - 0.14
+  - 0.12
+  - 0.8
+  prim_path: /World/Limewater_beaker
+  parameters: {}
+  asset: ../../../../assets/models/containers/carbonation_beaker/variants/low_spout_clear_glass_white/v1/parameters.yaml
+expert:
+  steps:
+  - skill: wait
+    condition:
+      elapsed_s: 2.0
+  - skill: turn_handle
+    target_id: valve
+    angle_rad: 0.0
+    keep_grasp: true
+    settings: &id001
+      grasp_frame: initial
+      approach_height_m: 1.08
+      grasp_height_offset_m: 0.045
+      close_duration_s: 0.7
+      release_duration_s: 0.6
+      retreat_height_m: 1.21
+      gripper_yaw_rad: 4.71238898038469
+      retreat_xy_m:
+      - 0.03
+      - -0.23
+  - skill: wait
+    condition:
+      name: close_now
+  - skill: turn_handle
+    target_id: valve
+    angle_rad: -1.5707963267948966
+    continue_grasp: true
+    settings: *id001
+  - skill: wait
+    condition:
+      name: sample_complete
+overrides:
+  rendering:
+    settings:
+      enable_ambient_occlusion: false
+      enable_translucency: true
+      enable_reflections: true
+      enable_global_illumination: true
+      antialiasing_mode: DLSS
+      dlss_mode: 0
+      rendering_mode: quality
+      carb_settings:
+        /app/useFabricSceneDelegate: false
+        /rtx/translucency/worldEps: 0.0001
+  camera:
+    recording_warmup_renders: 40
+  scene:
+    kind: laboratory
+  runtime:
+    max_env_steps: 18000
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+  robot:
+    motion:
+      trajectory_seeds: 1
+      trajectory_time_scale: 2.0
+      trajectory_iterations: 25
+
+variants:
+  randomized_v1: {}
+  assets_01: {}
+  single_gpu:
+    overrides:
+      rendering:
+        settings:
+          carb_settings:
+            /rtx/pathtracing/spp: 2
+  assets_02:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    parameters:
+      liquid_top_m: 0.07499999999999991
+    entities:
+    - entity_id: cylinder
+      role: static
+      position:
+      - -0.3400000035762787
+      - -0.25
+      - 0.8
+      prim_path: /World/Limewater_cylinder
+      parameters: {}
+      asset: ../../../../assets/models/objects/carbon_dioxide_supply/variants/metal_crown_ring_foot_smooth_enamel_graphite/v1/parameters.yaml
+    - entity_id: flowmeter
+      role: static
+      position:
+      - -0.2199999988079071
+      - -0.28
+      - 0.8
+      prim_path: /World/Limewater_flowmeter
+      parameters: {}
+      asset: ../../../../assets/models/tools/gas_rotameter/variants/rounded_bezel_smooth_enamel_white/v1/parameters.yaml
+    - entity_id: stand
+      role: static
+      position:
+      - 0.23000000417232513
+      - 0.23000000417232513
+      - 0.8
+      prim_path: /World/Limewater_stand
+      parameters: {}
+      asset: ../../../../assets/models/furniture/gas_delivery_stand/variants/round_plate_smooth_enamel_white/v1/parameters.yaml
+    - entity_id: tubing
+      role: static
+      position:
+      - 0.0
+      - 0.0
+      - 0.8
+      prim_path: /World/Limewater_tubing
+      parameters: {}
+      asset: ../../../../assets/models/tools/limewater_fixed_gas_route/variants/laboratory_baseline_physical_materials_graphite/v4/parameters.yaml
+    - entity_id: valve
+      kind: hinge
+      role: mechanism
+      position:
+      - -0.1
+      - -0.1
+      - 0.9
+      prim_path: /World/Limewater_valve
+      parameters:
+        initial_angle_rad: -1.5707963267948966
+      asset: ../../../../assets/models/mechanisms/laboratory_gas_valve/variants/rounded_lever_smooth_enamel_red/v1/parameters.yaml
+    - entity_id: beaker
+      role: static
+      position:
+      - 0.14
+      - 0.12
+      - 0.8
+      prim_path: /World/Limewater_beaker
+      parameters: {}
+      asset: ../../../../assets/models/containers/carbonation_beaker/variants/low_plain_clear_glass_white/v1/parameters.yaml
+  assets_03:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    parameters:
+      liquid_top_m: 0.07499999999999998
+    entities:
+    - entity_id: cylinder
+      role: static
+      position:
+      - -0.3400000035762787
+      - -0.25
+      - 0.8
+      prim_path: /World/Limewater_cylinder
+      parameters: {}
+      asset: ../../../../assets/models/objects/carbon_dioxide_supply/variants/open_neck_collar_smooth_enamel_graphite/v1/parameters.yaml
+    - entity_id: flowmeter
+      role: static
+      position:
+      - -0.2199999988079071
+      - -0.28
+      - 0.8
+      prim_path: /World/Limewater_flowmeter
+      parameters: {}
+      asset: ../../../../assets/models/tools/gas_rotameter/variants/twin_rail_smooth_enamel_white/v1/parameters.yaml
+    - entity_id: stand
+      role: static
+      position:
+      - 0.23000000417232513
+      - 0.23000000417232513
+      - 0.8
+      prim_path: /World/Limewater_stand
+      parameters: {}
+      asset: ../../../../assets/models/furniture/gas_delivery_stand/variants/triangular_plate_smooth_enamel_white/v1/parameters.yaml
+    - entity_id: tubing
+      role: static
+      position:
+      - 0.0
+      - 0.0
+      - 0.8
+      prim_path: /World/Limewater_tubing
+      parameters: {}
+      asset: ../../../../assets/models/tools/limewater_fixed_gas_route/variants/laboratory_baseline_physical_materials_graphite/v4/parameters.yaml
+    - entity_id: valve
+      kind: hinge
+      role: mechanism
+      position:
+      - -0.1
+      - -0.1
+      - 0.9
+      prim_path: /World/Limewater_valve
+      parameters:
+        initial_angle_rad: -1.5707963267948966
+      asset: ../../../../assets/models/mechanisms/laboratory_gas_valve/variants/tapered_lever_smooth_enamel_red/v1/parameters.yaml
+    - entity_id: beaker
+      role: static
+      position:
+      - 0.14
+      - 0.12
+      - 0.8
+      prim_path: /World/Limewater_beaker
+      parameters: {}
+      asset: ../../../../assets/models/containers/carbonation_beaker/variants/tall_spout_clear_glass_white/v1/parameters.yaml
+  assets_04:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    parameters:
+      liquid_top_m: 0.07500000000000012
+    entities:
+    - entity_id: cylinder
+      role: static
+      position:
+      - -0.3400000035762787
+      - -0.25
+      - 0.8
+      prim_path: /World/Limewater_cylinder
+      parameters: {}
+      asset: ../../../../assets/models/objects/carbon_dioxide_supply/variants/carrying_guard_smooth_enamel_graphite/v1/parameters.yaml
+    - entity_id: flowmeter
+      role: static
+      position:
+      - -0.2199999988079071
+      - -0.28
+      - 0.8
+      prim_path: /World/Limewater_flowmeter
+      parameters: {}
+      asset: ../../../../assets/models/tools/gas_rotameter/variants/panel_flange_smooth_enamel_white/v1/parameters.yaml
+    - entity_id: stand
+      role: static
+      position:
+      - 0.23000000417232513
+      - 0.23000000417232513
+      - 0.8
+      prim_path: /World/Limewater_stand
+      parameters: {}
+      asset: ../../../../assets/models/furniture/gas_delivery_stand/variants/h_foot_smooth_enamel_white/v1/parameters.yaml
+    - entity_id: tubing
+      role: static
+      position:
+      - 0.0
+      - 0.0
+      - 0.8
+      prim_path: /World/Limewater_tubing
+      parameters: {}
+      asset: ../../../../assets/models/tools/limewater_fixed_gas_route/variants/laboratory_baseline_physical_materials_graphite/v4/parameters.yaml
+    - entity_id: valve
+      kind: hinge
+      role: mechanism
+      position:
+      - -0.1
+      - -0.1
+      - 0.9
+      prim_path: /World/Limewater_valve
+      parameters:
+        initial_angle_rad: -1.5707963267948966
+      asset: ../../../../assets/models/mechanisms/laboratory_gas_valve/variants/waisted_lever_smooth_enamel_red/v1/parameters.yaml
+    - entity_id: beaker
+      role: static
+      position:
+      - 0.14
+      - 0.12
+      - 0.8
+      prim_path: /World/Limewater_beaker
+      parameters: {}
+      asset: ../../../../assets/models/containers/carbonation_beaker/variants/tall_plain_clear_glass_white/v1/parameters.yaml
+  assets_05:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    parameters:
+      liquid_top_m: 0.07499999999999978
+    entities:
+    - entity_id: cylinder
+      role: static
+      position:
+      - -0.3400000035762787
+      - -0.25
+      - 0.8
+      prim_path: /World/Limewater_cylinder
+      parameters: {}
+      asset: ../../../../assets/models/objects/carbon_dioxide_supply/variants/round_diaphragm_regulator_smooth_enamel_graphite/v1/parameters.yaml
+    - entity_id: flowmeter
+      role: static
+      position:
+      - -0.2199999988079071
+      - -0.28
+      - 0.8
+      prim_path: /World/Limewater_flowmeter
+      parameters: {}
+      asset: ../../../../assets/models/tools/gas_rotameter/variants/guarded_pedestal_smooth_enamel_white/v1/parameters.yaml
+    - entity_id: stand
+      role: static
+      position:
+      - 0.23000000417232513
+      - 0.23000000417232513
+      - 0.8
+      prim_path: /World/Limewater_stand
+      parameters: {}
+      asset: ../../../../assets/models/furniture/gas_delivery_stand/variants/u_foot_smooth_enamel_white/v1/parameters.yaml
+    - entity_id: tubing
+      role: static
+      position:
+      - 0.0
+      - 0.0
+      - 0.8
+      prim_path: /World/Limewater_tubing
+      parameters: {}
+      asset: ../../../../assets/models/tools/limewater_fixed_gas_route/variants/laboratory_baseline_physical_materials_graphite/v4/parameters.yaml
+    - entity_id: valve
+      kind: hinge
+      role: mechanism
+      position:
+      - -0.1
+      - -0.1
+      - 0.9
+      prim_path: /World/Limewater_valve
+      parameters:
+        initial_angle_rad: -1.5707963267948966
+      asset: ../../../../assets/models/mechanisms/laboratory_gas_valve/variants/stepped_lever_smooth_enamel_red/v1/parameters.yaml
+    - entity_id: beaker
+      role: static
+      position:
+      - 0.14
+      - 0.12
+      - 0.8
+      prim_path: /World/Limewater_beaker
+      parameters: {}
+      asset: ../../../../assets/models/containers/carbonation_beaker/variants/heavy_wall_clear_glass_white/v1/parameters.yaml
+
+# Seeded background clutter stays outside the full randomized rig envelope.
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../shared/clutter_variety_biolab_20261105.yaml
+  count: [2, 4]
+  regions:
+  - support: table_support
+    bounds_xy_m:
+    - - -0.39
+      - -0.85
+    - - 0.28
+      - -0.55
+    surface_z_m: 0.8
+  - support: table_support
+    bounds_xy_m:
+    - - -0.39
+      - 0.55
+    - - 0.28
+      - 0.85
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - - - -0.45
+      - -0.53
+    - - 0.4
+      - 0.51

@@ -1,0 +1,17 @@
+# Task 32
+description: >
+  The workspace contains a rusty iron plate, an acid bath for removing rust, and a tray.
+  The robot's objective is to dip the iron plate in the bath until the rust is removed, then lift it
+  out and place it on the tray.
+
+instructions:
+  - Dip the iron plate in the acid bath to remove the rust, then lift it out and place it on the tray.
+  - Submerge the rusty iron plate in the bath until the rust is gone, then set it on the tray.
+  - Lower the iron plate into the acid bath to strip off the rust and place it on the tray.
+  - Immerse the iron plate in the bath to clean off the rust, then lift it out onto the tray.
+  - Soak the rusty iron plate in the acid bath until clean, then transfer it to the tray.
+  - Dip the iron plate into the bath to remove rust, then raise it out and lay it on the tray.
+  - Place the rusty iron plate in the acid bath to remove the rust, then take it out and put it on the tray.
+  - Submerge the iron plate in the acid bath to strip the rust and move it onto the tray.
+  - Immerse the rusty iron plate in the bath until the rust dissolves, then lift it out and set it on the tray.
+  - Dip the iron plate in the acid bath to remove rust and place the cleaned plate on the tray.

@@ -1,0 +1,240 @@
+task_id: W-U08
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/task49_conveyor_portable.yaml
+parameters:
+  required_dwell_s: 0.5
+  assembly_kind: stamp
+  carrier_speed_m_s: 0.009
+  departure_y_m: 0.65
+  start_after_s: 0
+  stamp_variant: S02
+  press_dwell_s: 0.25
+  lift_clearance_m: 0.04
+  lift_dwell_s: 0.25
+  target_xy_extent_m:
+  - 0.072
+  - 0.041
+  target_size_xy_m:
+  - 0.056
+  - 0.056
+  paper_count: 5
+  prestamped_count: 3
+  paper_spacing_m: 0.22
+  first_paper_y_m: -0.235
+  paper_asset: assets/models/mechanisms/stamp_documents/variants/s02_contact_area/v1/parameters.yaml
+  clutter_assets:
+  - kind: box_juice
+    category: boxes
+    asset: assets/models/objects/track_obstacle/variants/robodojo_juice_carton_tabletop/v1/parameters.yaml
+  - kind: measure_yellow
+    category: measuring
+    asset: assets/models/tools/tape_measure/variants/robodojo_tabletop/v1/parameters.yaml
+  - kind: measure_b
+    category: measuring
+    asset: assets/models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parameters.yaml
+  - kind: compass
+    category: measuring
+    asset: assets/models/tools/drawing_compass/variants/robodojo_metal/v1/parameters.yaml
+  - kind: tape_roll
+    category: tape
+    asset: assets/models/objects/adhesive_tape/variants/robodojo_tabletop/v1/parameters.yaml
+  - kind: tape_dispenser
+    category: tape
+    asset: assets/models/tools/tape_dispenser/variants/robodojo_desktop/v1/parameters.yaml
+  - kind: clip
+    category: clamping
+    asset: assets/models/tools/binder_clip/variants/robodojo_tabletop/v1/parameters.yaml
+  - kind: pliers
+    category: clamping
+    asset: assets/models/tools/pliers/variants/robodojo_yellow_handle/v1/parameters.yaml
+  - kind: eraser
+    category: stationery
+    asset: assets/models/objects/eraser/variants/robodojo_tabletop/v1/parameters.yaml
+  - kind: correction_tape
+    category: stationery
+    asset: assets/models/tools/correction_tape/variants/robodojo_clear/v1/parameters.yaml
+  - kind: glue
+    category: bottled
+    asset: assets/models/objects/glue_stick/variants/robodojo_blue/v1/parameters.yaml
+  - kind: lotion
+    category: bottled
+    asset: assets/models/objects/lotion_tube/variants/robodojo_pink/v1/parameters.yaml
+  clutter_count:
+  - 4
+  - 6
+  expert_ready_y_m: -0.35
+  max_ink_outside_fraction: 0.1
+asset_pool:
+  part0:
+    S02:
+      status: configuration_validated
+      assets:
+        part0: ../../../../assets/models/objects/embodiedgen_stamp/variants/s02/v2/parameters.yaml
+      expert_steps:
+        '0':
+          settings:
+            grasp_clearance_m: 0.05384900048375141
+      parameters:
+        stamp_variant: S02
+    S04:
+      status: configuration_validated
+      assets:
+        part0: ../../../../assets/models/objects/embodiedgen_stamp/variants/s04/v4/parameters.yaml
+      expert_steps:
+        '0':
+          settings:
+            grasp_clearance_m: 0.043849000483751406
+      parameters:
+        stamp_variant: S04
+    S05:
+      status: configuration_validated
+      assets:
+        part0: ../../../../assets/models/objects/embodiedgen_stamp/variants/s05/v2/parameters.yaml
+      expert_steps:
+        '0':
+          settings:
+            grasp_clearance_m: 0.05384900048375141
+      parameters:
+        stamp_variant: S05
+asset_aliases:
+  current:
+    part0: S02
+  s04:
+    part0: S04
+  s05:
+    part0: S05
+entities:
+- entity_id: part0
+  role: movable
+  position:
+  - -0.15
+  - 0
+  - 0.81
+  asset: ../../../../assets/models/objects/embodiedgen_stamp/variants/s02/v2/parameters.yaml
+  parameters:
+    support_contacts:
+    - carrier0
+    robot_contact: true
+    collider_contacts: true
+  prim_path: /World/Assembly/part0
+- entity_id: carrier0
+  kind: slider
+  role: mechanism
+  position:
+  - 0.13
+  - -0.235
+  - 0.845
+  asset: ../../../../assets/models/mechanisms/stamp_documents/variants/s02_contact_area/v1/parameters.yaml
+  parameters:
+    collider_contacts: true
+  prim_path: /World/Assembly/carrier0
+layout:
+  pickup:
+    offset_m:
+      x:
+      - -0.0
+      - 0.0
+      y:
+      - -0.0
+      - 0.0
+  native:
+    randomization:
+      pickup_region_xy_m:
+      - -0.34
+      - -0.1
+      - -0.55
+      - 0.55
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: false
+  reason: "\u4FDD\u7559\u4EFB\u52A1\u539F\u6709\u5E72\u6270\u7269\uFF1B\u989D\u5916\
+    \u5E72\u6270\u533A\u57DF\u5C1A\u672A\u9002\u914D"
+expert:
+  steps:
+  - skill: grasp
+    object_id: part0
+    settings:
+      transport_height_m: 1.08
+      retreat_height_m: 1.1
+      approach_clearance_m: 0.09
+      grasp_clearance_m: 0.05384900048375141
+      align_held_object: true
+      keep_object_upright: true
+      hold_release_pose: true
+      lifted_height_m: 0.96
+      grasp_tolerance_m: 0.005
+      pre_grasp_width_m: 0.08
+      close_duration_s: 0.6
+      descent_linear_axis: z
+  - repeat:
+      selector: blank_papers
+      steps:
+      - skill: move_object
+        object_id: part0
+        target_id: $target_id
+        target_query: paper_approach
+        tolerance_m: 0.004
+      - skill: move_object
+        object_id: part0
+        target_id: $target_id
+        target_query: paper_align
+        tolerance_m: 0.004
+        timeout_s: 15
+        until:
+          name: stamp_aligned
+          dwell_s: 0.05
+          target_id: $target_id
+        contacts:
+        - - $target_id
+          - - held_object
+      - skill: seat
+        object_id: part0
+        target_id: $target_id
+        target_query: paper_press
+        until:
+          name: paper_imprinted
+          target_id: $target_id
+        contacts:
+        - - $target_id
+          - - held_object
+        timeout_s: 25
+        offset_m:
+        - 0
+        - 0
+        - -0.0054
+      - skill: move_object
+        object_id: part0
+        target_id: $target_id
+        target_query: paper_lift
+        tolerance_m: 0.005
+        contacts:
+        - - $target_id
+          - - held_object
+        until:
+          name: stamp_complete
+          target_id: $target_id
+        predict_target: false
+        linear_axis: z
+overrides:
+  scene:
+    kind: warehouse
+  runtime:
+    max_env_steps: 36000
+  robot:
+    gripper_mode: incremental_position
+    gripper_step_m: 0.016
+    motion:
+      attachment_spheres: 3072
+      trajectory_seeds: 1
+      trajectory_iterations: 25
+      goal_timeout_s: 60
+      startup_timeout_s: 300
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+
+variants:
+  random: {}

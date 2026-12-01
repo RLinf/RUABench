@@ -1,0 +1,15 @@
+description: >
+  The workspace contains a transfer cup on its mat holding a liquid mixture, a separating funnel, a fixed collection beaker beneath the funnel, and a mat for the transfer cup.
+  The robot's objective is to pour the liquid mixture from the transfer cup into the funnel, return that cup to its mat, collect only the purple liquid layer from the separating funnel in the collection beaker beneath it, and close the funnel valve.
+
+instructions:
+  - Pour the liquid mixture from the transfer cup into the separating funnel, put that cup on its mat, collect only the purple liquid layer from the separating funnel in the collection beaker beneath it, and close the funnel valve.
+  - Add the liquid mixture from the transfer cup to the separating funnel, set that cup on its mat, drain only the purple liquid layer from the separating funnel into the collection beaker beneath it, and shut the funnel valve.
+  - Transfer the liquid mixture from the transfer cup into the separating funnel, place that cup on its mat, drain only the purple liquid layer from the separating funnel into the collection beaker beneath it, and close the funnel valve.
+  - Pour the liquid mixture from the transfer cup into the separating funnel, return that cup to its mat, collect only the purple liquid layer from the separating funnel in the collection beaker beneath it, and shut the funnel valve.
+  - Transfer the liquid mixture from the transfer cup into the separating funnel, put that cup on its mat, collect only the purple liquid layer from the separating funnel in the collection beaker beneath it, and close the funnel valve.
+  - Add the liquid mixture from the transfer cup to the separating funnel, place that cup on its mat, drain only the purple liquid layer from the separating funnel into the collection beaker beneath it, and shut the funnel valve.
+  - Pour the liquid mixture from the transfer cup into the separating funnel, set that cup on its mat, collect only the purple liquid layer from the separating funnel in the collection beaker beneath it, and close the funnel valve.
+  - Transfer the liquid mixture from the transfer cup into the separating funnel, return that cup to its mat, collect only the purple liquid layer from the separating funnel in the collection beaker beneath it, and shut the funnel valve.
+  - Add the liquid mixture from the transfer cup to the separating funnel, put that cup on its mat, drain only the purple liquid layer from the separating funnel into the collection beaker beneath it, and close the funnel valve.
+  - Pour the liquid mixture from the transfer cup into the separating funnel, set that cup on its mat, collect only the purple liquid layer from the separating funnel in the collection beaker beneath it, and shut the funnel valve.

@@ -1,0 +1,28 @@
+name: RBench checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Ruff
+        run: |
+          python - <<'PY'
+          import subprocess
+          import sys
+          import tomllib
+
+          with open("pyproject.toml", "rb") as source:
+              dependencies = tomllib.load(source)["project"]["optional-dependencies"]["dev"]
+          requirement = next(item for item in dependencies if item.startswith("ruff=="))
+          subprocess.run([sys.executable, "-m", "pip", "install", requirement], check=True)
+          PY
+      - name: Check Python syntax
+        run: python -m compileall -q rbench tests scripts
+      - run: ruff check rbench tests scripts
+      - run: ruff format --check rbench tests scripts

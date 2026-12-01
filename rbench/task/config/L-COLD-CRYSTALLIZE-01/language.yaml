@@ -1,0 +1,17 @@
+# Task 47
+description: >
+  The workspace contains a copper sulfate sample, a heater, and a mini fridge for
+  growing crystals. The robot's objective is to heat the sample until crystals appear
+  with liquid remaining, stop heating, then let it cool before refrigerating it with the
+  fridge door closed.
+instructions:
+  - Heat the sample until crystals appear with liquid remaining, stop heating, let it cool, then refrigerate it with the fridge door closed.
+  - Concentrate the sample until crystals appear with liquid remaining, end heating, and cool it down before chilling it with the fridge door shut.
+  - Warm the sample until crystals appear with liquid remaining, stop heating, then let it cool before chilling it with the fridge door closed.
+  - Heat the sample until crystals appear with liquid remaining, end the heating, let it cool, and finally chill it with the fridge door closed.
+  - Concentrate the sample until crystals appear with liquid remaining, stop the heating, cool it, then refrigerate it with the fridge door shut.
+  - Heat the sample until crystals appear with liquid remaining, stop heating, then let it cool before refrigerating it with the fridge door shut.
+  - Warm the sample until crystals appear with liquid remaining, end heating, let it cool, and finally refrigerate it with the fridge door closed.
+  - Concentrate the sample until crystals appear with liquid remaining, stop heating, then cool it down before chilling it with the fridge door closed.
+  - Heat the sample until crystals appear with liquid remaining, end heating, then let it cool before chilling it with the fridge door closed.
+  - Warm the sample until crystals appear with liquid remaining, stop heating, then cool it before refrigerating it with the fridge door closed.

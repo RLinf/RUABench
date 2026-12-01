@@ -1,0 +1,257 @@
+# Task 46: Sequential conveyor cup rescue and fixed mug-rack hanging.
+task_id: W-CUP-RESCUE-01
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/task49_conveyor_portable.yaml
+parameters:
+  required_dwell_s: 0.6
+  cup_ids:
+  - cup0
+  - cup1
+  peg_names:
+  - rack_target_peg
+  - rack_component_01
+  mug_variants:
+  - M01
+  - M04
+  belt_speed_m_s:
+  - 0.012
+  - 0.016
+  departure_y_m: 0.65
+  pickup_ready_y_m: -0.28
+  cup_x_m:
+  - 0.1
+  - 0.16
+  lead_cup_y_m:
+  - -0.3
+  - -0.2
+  cup_spacing_y_m:
+  - 0.34
+  - 0.44
+  cup_yaw_rad:
+  - 1.25
+  - 1.85
+  rack_x_m:
+  - -0.2
+  - -0.15
+  rack_y_m:
+  - 0.18
+  - 0.3
+  rack_yaw_rad:
+  - 0.4
+  - 0.7
+entities:
+- entity_id: table_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.775
+  asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_table_support.yaml
+  parameters:
+    reuse_prim: true
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    contact_target: true
+    support_height_m: 0.025
+  prim_path: /World/Workcell/TableSupport
+- entity_id: rack
+  role: static
+  position:
+  - -0.175
+  - 0.24
+  - 0.792
+  asset: ../../../../assets/models/mechanisms/robodojo_cup_rack/variants/fixed_two_hooks/v1/parameters.yaml
+  parameters: {}
+  prim_path: /World/Rescue/rack
+- entity_id: cup0
+  role: movable
+  position:
+  - 0.12
+  - -0.28
+  - 0.841
+  asset: ../../../../assets/models/containers/robodojo_hook_mug/variants/mug_00004/v2/parameters.yaml
+  parameters:
+    support_contacts:
+    - conveyor
+    - rack
+    - table_support
+    robot_contact: true
+    collider_contacts: true
+    solver_position_iteration_count: 32
+  prim_path: /World/Rescue/cup0
+- entity_id: cup1
+  role: movable
+  position:
+  - 0.12
+  - -0.7
+  - 0.841
+  asset: ../../../../assets/models/containers/robodojo_hook_mug/variants/mug_00010/v2/parameters.yaml
+  parameters:
+    support_contacts:
+    - conveyor
+    - rack
+    - table_support
+    robot_contact: true
+    collider_contacts: true
+    solver_position_iteration_count: 32
+  prim_path: /World/Rescue/cup1
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: false
+expert:
+  steps:
+  - repeat:
+      selector: rescue_sequence
+      steps:
+      - skill: wait
+        condition:
+          name: pickup_ready
+          object_id: $object_id
+        timeout_s: 60
+      - skill: grasp
+        object_id: $object_id
+        support_id: conveyor
+        timeout_s: 45
+        settings:
+          transport_height_m: 1.25
+          retreat_height_m: 1.22
+          approach_clearance_m: 0.065
+          align_held_object: true
+          keep_object_upright: true
+          hold_release_pose: false
+          release_duration_s: 0.65
+          placement_tolerance_m: 0.007
+          placement_yaw_rad: -1.5707963267948966
+          lifted_height_m: 1.09
+          grasp_tolerance_m: 0.01
+          pre_grasp_width_m: 0.08
+          close_duration_s: 0.55
+          grasp_clearance_m: 0.056
+          gripper_yaw_rad: 0.0
+          follow_object_yaw: true
+          pickup_prediction_limit_s: 0.65
+          descent_linear_axis: z
+        contacts:
+        - - $object_id
+          - - panda_hand
+            - panda_leftfinger
+            - panda_rightfinger
+        - - conveyor
+          - - held_object
+      - skill: move_object
+        object_id: $object_id
+        target_id: rack
+        target_query: rack_approach
+        yaw_rad: $yaw
+        tolerance_m: 0.012
+      - skill: move_object
+        object_id: $object_id
+        target_id: rack
+        target_query: rack_insert
+        yaw_rad: $yaw
+        tolerance_m: 0.004
+        contacts:
+        - - $peg_group
+          - - held_object
+        until:
+          name: hook_inserted
+          dwell_s: 0.05
+          object_id: $object_id
+          peg: $peg
+      - skill: seat
+        object_id: $object_id
+        target_id: rack
+        target_query: rack_seat
+        yaw_rad: $yaw
+        tolerance_m: 0.004
+        until:
+          name: hook_supported
+          dwell_s: 0.1
+          object_id: $object_id
+          peg: $peg
+        contacts:
+        - - $peg_group
+          - - held_object
+      - skill: set_gripper
+        width_m: 0.08
+      - skill: move
+        target_query: release_retreat
+        grip: 1
+        contacts:
+        - - $object_id
+          - - panda_leftfinger
+            - panda_rightfinger
+        keep_orientation: true
+        offset_m:
+        - -0.05
+        - 0
+        - 0.06
+        object_id: $object_id
+      - skill: wait
+        condition:
+          name: hook_released
+          dwell_s: 0.65
+          object_id: $object_id
+          peg: $peg
+overrides:
+  scene:
+    kind: warehouse
+  runtime:
+    max_env_steps: 24000
+  robot:
+    gripper_mode: incremental_position
+    gripper_step_m: 0.016
+    motion:
+      attachment_spheres: 2048
+      trajectory_seeds: 1
+      trajectory_iterations: 25
+      goal_timeout_s: 60
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+    physx:
+      solver_type: 0
+      min_velocity_iteration_count: 8
+      min_position_iteration_count: 32
+variants:
+  random:
+    appearance:
+      enabled: false
+      reason: Keep mug and wooden rack source materials for handle and peg contrast
+    lighting:
+      enabled: true
+      # Retain the seeded draws so object placement stays reproducible.
+      intensity_scale: [1.0, 1.0]
+    distractors:
+      enabled: true
+      profile: background_clutter
+      pool: ../shared/clutter_variety_dining_20261105.yaml
+      count:
+      - 3
+      - 5
+      minimum_categories: 2
+      regions:
+      - support: table_support
+        bounds_xy_m:
+        - - -0.37
+          - -0.68
+        - - -0.12
+          - -0.16
+        surface_z_m: 0.8
+      - support: table_support
+        bounds_xy_m:
+        - - -0.37
+          - 0.5
+        - - -0.12
+          - 0.88
+        surface_z_m: 0.8
+      reserved_xy_m:
+      - - - -0.02
+          - -1.4
+        - - 0.34
+          - 1.4

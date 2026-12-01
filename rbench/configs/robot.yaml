@@ -1,0 +1,11 @@
+panda_usd: ../../assets/models/robots/panda/v1/panda_instanceable.usd
+position_m:
+- -0.56
+- 0.0
+- 0.852
+gripper_mode: binary
+gripper_step_m: 0.004
+joint_control_hz: 200
+arm_stiffness: 400.0
+arm_damping: 80.0
+motion: {}

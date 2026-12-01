@@ -1,0 +1,217 @@
+# Same scene pool and physics; optional colors affect only explicitly audited material inputs.
+placement:
+  table_bounds_xy_m:
+  - - -0.4
+    - -0.6
+  - - 0.4
+    - 0.6
+  edge_clearance_m: 0.08
+  minimum_gap_m: 0.02
+table_colliders:
+- /World/Workcell/TableSupport
+- /World/Workcell/table_slab/root/slab_collision
+assets:
+- name: chemlab_duran_gl45_100ml_amber
+  instrument_family: reagent_bottle
+  category: laboratory
+  asset: ../../../../assets/models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/parameters.yaml
+  bounds_m:
+  - - -0.029146369805121117
+    - -0.029146368255222734
+    - -9.499490256914545e-11
+  - - 0.029146369933647578
+    - 0.029146369240264675
+    - 0.10500000417232513
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+  color_variants:
+  - name: source
+    asset: ../../../../assets/models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/parameters.yaml
+  - name: green
+    asset: ../../../../assets/models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_green/v1/parameters.yaml
+  - name: orange
+    asset: ../../../../assets/models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_orange/v1/parameters.yaml
+  - name: charcoal
+    asset: ../../../../assets/models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_charcoal/v1/parameters.yaml
+  - name: ivory
+    asset: ../../../../assets/models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_ivory/v1/parameters.yaml
+- name: chemlab_globe_weighing_boat_3620
+  instrument_family: weighing_boat
+  category: laboratory
+  asset: ../../../../assets/models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/parameters.yaml
+  bounds_m:
+  - - -0.020500000566244125
+    - -0.020500000566244125
+    - -8.229170935826481e-09
+  - - 0.020500000566244125
+    - 0.020500000566244125
+    - 0.008636008229170933
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+  color_variants:
+  - name: source
+    asset: ../../../../assets/models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/parameters.yaml
+  - name: blue
+    asset: ../../../../assets/models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_blue/v1/parameters.yaml
+  - name: green
+    asset: ../../../../assets/models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_green/v1/parameters.yaml
+  - name: orange
+    asset: ../../../../assets/models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_orange/v1/parameters.yaml
+  - name: charcoal
+    asset: ../../../../assets/models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_charcoal/v1/parameters.yaml
+- name: chemlab_opentrons_flex_tiprack_200ul
+  instrument_family: tip_rack
+  category: laboratory
+  asset: ../../../../assets/models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/parameters.yaml
+  bounds_m:
+  - - -0.0638749971985817
+    - -0.04287499934434891
+    - 0.0
+  - - 0.0638749971985817
+    - 0.04287499934434891
+    - 0.10000000149011612
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+  color_variants:
+  - name: source
+    asset: ../../../../assets/models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/parameters.yaml
+  - name: blue
+    asset: ../../../../assets/models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_blue/v1/parameters.yaml
+  - name: green
+    asset: ../../../../assets/models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_green/v1/parameters.yaml
+  - name: orange
+    asset: ../../../../assets/models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_orange/v1/parameters.yaml
+  - name: ivory
+    asset: ../../../../assets/models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_ivory/v1/parameters.yaml
+- name: chemlab_biorad_hardshell_pcr_plate_96
+  instrument_family: pcr_plate
+  category: laboratory
+  asset: ../../../../assets/models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/parameters.yaml
+  bounds_m:
+  - - -0.06387999653816223
+    - -0.042739998549222946
+    - -1.4275312355815917e-10
+  - - 0.06387999653816223
+    - 0.042739998549222946
+    - 0.01606000028550625
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+  color_variants:
+  - name: source
+    asset: ../../../../assets/models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original/v1/parameters.yaml
+  - name: blue
+    asset: ../../../../assets/models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_blue/v1/parameters.yaml
+  - name: green
+    asset: ../../../../assets/models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_green/v1/parameters.yaml
+  - name: orange
+    asset: ../../../../assets/models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_orange/v1/parameters.yaml
+  - name: charcoal
+    asset: ../../../../assets/models/laboratory/chemlab_biorad_hardshell_pcr_plate_96/variants/source_original_color_charcoal/v1/parameters.yaml
+- name: chemlab_nest_12_reservoir_15ml
+  instrument_family: reservoir
+  category: laboratory
+  asset: ../../../../assets/models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/parameters.yaml
+  bounds_m:
+  - - -0.06387999653816223
+    - -0.042739998549222946
+    - 0.0
+  - - 0.06387999653816223
+    - 0.042739998549222946
+    - 0.03139999940693378
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+  color_variants:
+  - name: source
+    asset: ../../../../assets/models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original/v1/parameters.yaml
+  - name: blue
+    asset: ../../../../assets/models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_blue/v1/parameters.yaml
+  - name: green
+    asset: ../../../../assets/models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_green/v1/parameters.yaml
+  - name: orange
+    asset: ../../../../assets/models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_orange/v1/parameters.yaml
+  - name: charcoal
+    asset: ../../../../assets/models/laboratory/chemlab_nest_12_reservoir_15ml/variants/source_original_color_charcoal/v1/parameters.yaml
+- name: computer_mouse_robodojo_00006
+  category: office
+  asset: ../../../../assets/models/objects/computer_mouse/variants/robodojo_00006/v1/parameters.yaml
+  bounds_m:
+  - - -0.05575298623934139
+    - -0.03074240638393649
+    - -7.662514155662437e-05
+  - - 0.05581412779989434
+    - 0.030743876948890855
+    - 0.03687937750841187
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: glue_stick_robodojo_blue
+  category: office
+  asset: ../../../../assets/models/objects/glue_stick/variants/robodojo_blue/v1/parameters.yaml
+  bounds_m:
+  - - -0.018387319520115852
+    - -0.01822027936577797
+    - -0.06005588173866272
+  - - 0.018270816653966904
+    - 0.018376512452960014
+    - 0.059944115579128265
+  functional: false
+  orientation_wxyz:
+  - 0.7075823714282926
+  - 0.7066154069749336
+  - -0.0046748550311628105
+  - 0.0
+- name: correction_tape_robodojo_clear
+  category: office
+  asset: ../../../../assets/models/tools/correction_tape/variants/robodojo_clear/v1/parameters.yaml
+  bounds_m:
+  - - -0.07207923382520676
+    - -0.030140811577439308
+    - -0.012160125188529491
+  - - 0.07192076742649078
+    - 0.030266746878623962
+    - 0.012065269984304905
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: action_camera_robodojo_00000
+  category: office
+  asset: ../../../../assets/models/objects/action_camera/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.03255461775179383
+    - -0.017707708987549784
+    - -8.211636537178157e-06
+  - - 0.032537357215133234
+    - 0.017712950307520677
+    - 0.046335430221086785
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0

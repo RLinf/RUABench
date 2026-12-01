@@ -1,0 +1,371 @@
+task_id: W-U02
+defaults:
+  scene: ../../../../assets/selected_user_work/assembly/assets/scenes/warehouse/configs/warehouse_process.yaml
+parameters:
+  required_dwell_s: 0.5
+  assembly_kind: nesting
+  carrier_speed_m_s: 0.009
+  departure_y_m: 0.65
+  start_after_s: 0
+  pickup_ready_y_m: -0.34
+  pickup_clearance_y_m: 0.04
+  receiver_x_m: [-0.23, -0.18]
+  receiver_y_m: [-0.29, -0.20]
+  # Early, middle, late bowl centers in arrival order on the +Y belt.
+  bowl_feed_y_m:
+  - [0.09, 0.15]
+  - [-0.47, -0.42]
+  - [-0.84, -0.77]
+  # Logical tabletop regions; no visible or physical staging trays.
+  staging_positions_xy_m:
+    part0: [-0.2, -0.62]
+    part1: [-0.16, 0.22]
+    part2: [-0.2, 0.49]
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: conveyor
+  role: conveyor
+  asset_id: template/cuboid
+  position:
+  - 0.1
+  - 0
+  - 0.82
+  parameters:
+    half_size:
+    - 0.14
+    - 2.05
+    - 0.02
+    reuse_prim: true
+    contact_target: true
+    speed_m_s: 0.0
+    direction:
+    - 0
+    - 1
+    - 0
+- entity_id: carrier5
+  role: movable
+  position:
+  - -0.2
+  - -0.25
+  - 0.801017
+  asset: ../../../../assets/selected_user_work/assembly/assets/models/open_assets_task45_46/receiver/v2/parameters.yaml
+  parameters:
+    rigid_properties:
+      kinematic_enabled: false
+- entity_id: part0
+  role: movable
+  position:
+  - 0.1
+  - 0.12
+  - 0.8482
+  asset: ../../../../assets/selected_user_work/assembly/assets/models/open_assets_task45_46/bowl_140/v2/parameters.yaml
+  parameters:
+    contact_point_targets: [carrier5]
+    support_contacts:
+    - table_support
+    - conveyor
+    - carrier5
+    - part1
+    - part2
+- entity_id: part1
+  role: movable
+  position:
+  - 0.1
+  - -0.36
+  - 0.8482
+  asset: ../../../../assets/selected_user_work/assembly/assets/models/open_assets_task45_46/bowl_125/v2/parameters.yaml
+  parameters:
+    support_contacts:
+    - table_support
+    - conveyor
+    - carrier5
+    - part0
+    - part2
+- entity_id: part2
+  role: movable
+  position:
+  - 0.1
+  - -0.84
+  - 0.8482
+  asset: ../../../../assets/selected_user_work/assembly/assets/models/open_assets_task45_46/bowl_110/v2/parameters.yaml
+  parameters:
+    support_contacts:
+    - table_support
+    - conveyor
+    - carrier5
+    - part0
+    - part1
+- entity_id: part3
+  role: movable
+  position:
+  - 0.1
+  - -0.12
+  - 0.8482
+  asset: ../../../../assets/selected_user_work/assembly/assets/models/containers/serving_plate/variants/blue_ring_130/v1/parameters.yaml
+  parameters:
+    support_contacts:
+    - conveyor
+- entity_id: part4
+  role: movable
+  position:
+  - 0.1
+  - -0.6
+  - 0.8482
+  asset: ../../../../assets/selected_user_work/assembly/assets/models/open_assets_task45_46/mug_00003/variants/blue_bands/v1/parameters.yaml
+  parameters:
+    support_contacts:
+    - conveyor
+expert:
+  steps:
+  - repeat:
+      selector: stage_bowls
+      steps:
+      - skill: wait
+        timeout_s: 80
+        condition:
+          name: belt_pickup_ready
+          object_id: $object_id
+      - skill: grasp
+        object_id: $object_id
+        contacts:
+        - - table_support
+          - - held_object
+        - - fixture:table_slab
+          - - held_object
+        support_id: $source_id
+        settings: &staging_settings
+          gripper_yaw_rad: 1.5707963267948966
+          grasp_clearance_m: 0.028
+          transport_height_m: 1.08
+          retreat_height_m: 1.1
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          hold_release_pose: true
+          release_duration_s: 0.65
+          release_width_m: 0.03
+          placement_tolerance_m: 0.007
+          placement_root_height_m: 0.0
+          require_precise_placement: true
+          placement_clearance_m: 0.0
+          release_on_support: true
+          placement_contact_tolerance_m: 0.006
+          placement_contact_overshoot_m: 0.006
+          stop_on_support: true
+          descent_linear_axis: z
+      - skill: place
+        object_id: $object_id
+        contacts:
+        - - table_support
+          - - held_object
+        - - fixture:table_slab
+          - - held_object
+        target_id: $target_id
+        target_query: tabletop_staging
+        settings: *staging_settings
+        until:
+          name: bowl_staged
+          object_id: $object_id
+          target_id: $target_id
+  - repeat:
+      selector: assembly
+      steps:
+      - skill: grasp
+        object_id: $object_id
+        contacts:
+        - - table_support
+          - - held_object
+        - - fixture:table_slab
+          - - held_object
+        settings: &nesting_settings
+          gripper_yaw_rad: 1.5707963267948966
+          grasp_clearance_m: 0.0
+          transport_height_m: 1.08
+          retreat_height_m: 1.1
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: false
+          hold_release_pose: true
+          release_duration_s: 0.65
+          release_width_m: 0.03
+          placement_tolerance_m: 0.007
+          placement_root_height_m: 0.0
+          release_on_support: true
+          placement_contact_tolerance_m: 0.006
+          placement_contact_overshoot_m: 0.006
+          stop_on_support: true
+          descent_linear_axis: z
+          placement_clearance_m: 0.0
+          hold_grasp_orientation: true
+          held_orientation_path_tolerance_rad: 0.1
+          lift_linear_axis: z
+          gripper_closing_effort_n: 2.0
+          close_ramp_s: 0.45
+          close_duration_s: 0.65
+          monitor_held_object: true
+          pre_grasp_width_m: 0.03
+          follow_object_yaw: true
+          # Match the tapered wall before closing instead of twisting a loaded bowl upright.
+          grasp_orientation_wxyz:
+          - 0.12278780396897282
+          - 0.6963642403200189
+          - 0.6963642403200189
+          - 0.12278780396897282
+          # Finger-pad clearance follows the tilted tool axis, not world Z.
+          grasp_tool_offset_m:
+          - 0.0
+          - 0.0
+          - -0.036
+        settings_by_object: &nesting_by_size
+          part0:
+            placement_root_height_m: 0.0
+            placement_clearance_m: 0.0
+            placement_support_ids:
+            - carrier5
+          part1:
+            grasp_clearance_m: 0.028
+            grasp_orientation_wxyz: null
+            grasp_tool_offset_m: null
+            follow_object_yaw: false
+            placement_root_height_m: 0.019
+            placement_clearance_m: 0.0
+            placement_support_ids:
+            - part0
+          part2:
+            placement_root_height_m: 0.035
+            placement_clearance_m: 0.0
+            placement_support_ids:
+            - part1
+        support_id: $stage_id
+      - skill: place
+        object_id: $object_id
+        contacts:
+        - - table_support
+          - - held_object
+        - - fixture:table_slab
+          - - held_object
+        - - $nest_support_id
+          - - held_object
+        target_id: $target_id
+        # Placement keeps the held orientation; grasp descent remains vertical.
+        # Withdraw along the tilted tool axis before the normal retreat.
+        settings:
+          gripper_yaw_rad: 1.5707963267948966
+          grasp_clearance_m: 0.0
+          transport_height_m: 1.08
+          retreat_height_m: 1.1
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: false
+          hold_release_pose: true
+          release_duration_s: 1.0
+          release_width_m: 0.03
+          placement_tolerance_m: 0.007
+          placement_root_height_m: 0.0
+          release_on_support: true
+          placement_contact_tolerance_m: 0.006
+          placement_contact_overshoot_m: 0.006
+          stop_on_support: true
+          descent_linear_axis: null
+          placement_clearance_m: 0.0
+          hold_grasp_orientation: true
+          held_orientation_path_tolerance_rad: 0.1
+          lift_linear_axis: z
+          gripper_closing_effort_n: 2.0
+          close_ramp_s: 0.45
+          close_duration_s: 0.65
+          monitor_held_object: true
+          pre_grasp_width_m: 0.03
+          follow_object_yaw: true
+          grasp_orientation_wxyz:
+          - 0.12278780396897282
+          - 0.6963642403200189
+          - 0.6963642403200189
+          - 0.12278780396897282
+          grasp_tool_offset_m:
+          - 0.0
+          - 0.0
+          - -0.036
+          allow_free_contact_placement: true
+          release_retract_m: 0.06
+        settings_by_object:
+          part0:
+            placement_root_height_m: 0.0
+            placement_clearance_m: 0.0
+            placement_support_ids:
+            - carrier5
+          part1:
+            placement_root_height_m: 0.019
+            placement_clearance_m: 0.0
+            placement_support_ids:
+            - part0
+            # Stay above the larger bowl while lowering, avoiding lateral rim contact.
+            descent_linear_axis: z
+            placement_entry_clearance_m: 0.06
+            transfer_alignment_tolerance_m: 0.003
+          part2:
+            placement_root_height_m: 0.035
+            placement_clearance_m: 0.0
+            placement_support_ids:
+            - part1
+            # Clear both pads before the light bowl falls along the tapered inner finger.
+            # Larger bowls retain their slower supported release.
+            release_duration_s: 0.1
+        until:
+          name: assembly_seated
+          i: $i
+          j: $j
+        target_query: nesting_support
+overrides:
+  scene:
+    kind: warehouse
+    bindings:
+      table_support: table_support
+  runtime:
+    max_env_steps: 22000
+  robot:
+    motion:
+      attachment_spheres: 2048
+      trajectory_seeds: 2
+      trajectory_iterations: 50
+      startup_timeout_s: 300
+      trajectory_time_scale: 1.5
+      goal_timeout_s: 600
+      settle_error_rad: 0.015
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+randomization:
+  pickup_jitter_m:
+  - 0.0
+  - 0.0
+variants:
+  random: {}
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../shared/clutter_pool.yaml
+  count:
+  - 4
+  - 6
+  regions:
+  - support: conveyor
+    bounds_xy_m:
+    - [-0.04, -1.4]
+    - [0.24, 0.54]
+    surface_z_m: 0.84
+  reserved_xy_m: []

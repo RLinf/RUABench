@@ -1,0 +1,509 @@
+task_id: C-EXTRACT-TITRATE
+defaults:
+  scene: ../../../../assets/scenes/skill_compositions/v1/library/scenes/warehouse/configs/warehouse_process.yaml
+parameters:
+  initial_separator_solvent_ml: 3.0
+  required_dwell_s: 0.5
+  process_kind: extract
+  work_ids:
+  - work
+  destination_ids:
+  - home
+  source_ids: []
+  button_ids: []
+  variant: 1
+  process_rate: 1.0
+  lid_id: lid
+  parking_id: park
+  visual_hz: 10
+  separator_id: separator
+  receiver_id: receiver
+  valve_id: separation_valve
+  outlet_m:
+  - -0.18
+  - 0.04
+  - 1.013
+  initial_extracted: 0.95
+  acid_concentration_mol_l: 0.005
+  organic_acid_concentration_mol_l: 0.003
+  process_config:
+    acid_concentration_mol_l: 0.005
+    base_concentration_mol_l: 0.05
+    head_offset_m: 0.12
+    initial_burette_ml: 10
+    column_inner_radius_m: 0.005
+    max_flow_ml_s: 0.4
+    drop_volume_ml: 0.025
+    nozzle_drain_delay_s: 0.12
+randomization:
+  pickup_jitter_m:
+  - 0
+  - 0
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position: [0, 0, 0.775]
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size: [0.4, 1.75, 0.025]
+    support_height_m: 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: home
+  parameters:
+    collider_contacts: false
+  role: static
+  position:
+  - 0.1
+  - -0.22
+  - 0.805
+  prim_path: /World/Task_home
+  asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_ivory/v1/parameters.yaml
+- entity_id: work
+  role: movable
+  position:
+  - 0.1
+  - -0.22
+  - 0.8475
+  prim_path: /World/Task_work
+  asset: ../../../../assets/models/containers/transfer_beaker/variants/low_spout_clear_white_gravity_liquid/v1/parameters.yaml
+  parameters:
+    collider_contacts: false
+    support_contacts:
+    - home
+- entity_id: separator
+  parameters:
+    collider_contacts: false
+  role: static
+  position:
+  - -0.18
+  - 0.04
+  - 1.0530000000000002
+  asset: ../../../../assets/models/containers/separatory_funnel/variants/pear_clear_white/v4/parameters.yaml
+- entity_id: receiver
+  role: movable
+  position:
+  - -0.18
+  - 0.04
+  - 0.96255
+  asset: ../../../../assets/models/containers/transfer_beaker/variants/low_spout_clear_white/v5/parameters.yaml
+  parameters:
+    collider_contacts: false
+    robot_contact: true
+    grasp_offset_m: 0.01
+    grasp_local_offset_m:
+    - 0.042
+    - 0
+    - 0.01
+    support_contacts:
+    - apparatus
+    - titration_pad
+- entity_id: separation_valve
+  kind: hinge
+  role: mechanism
+  position:
+  - -0.18
+  - 0.04
+  - 1.0330000000000001
+  asset: ../../../../assets/models/mechanisms/separation_stopcock/variants/capsule_molded_polymer_graphite/v6/parameters.yaml
+- entity_id: flow_display
+  role: static
+  position:
+  - 0
+  - 0
+  - 0
+  asset: ../../../../assets/models/furniture/compound/parameters/compound_flow_display_2.yaml
+  parameters:
+    collider_contacts: false
+    half_size:
+    - 0.001
+    - 0.001
+    - 0.01
+    usd_path: ../../../../assets/models/furniture/compound/variants/flow_display_0086/v1/asset.usd
+- entity_id: apparatus
+  parameters:
+    collider_contacts: false
+  role: static
+  position:
+  - -0.18
+  - 0.04
+  - 0.9000000003999999
+  asset: ../../../../assets/models/furniture/separation_stand/variants/rect_single_molded_polymer_graphite/v101/parameters.yaml
+- entity_id: burette
+  parameters:
+    collider_contacts: false
+  role: static
+  position:
+  - -0.18
+  - -0.3
+  - 0.9
+  asset: ../../../../assets/models/containers/burette_fixture/variants/slab_foot_smooth_satin_ivory/v7/parameters.yaml
+- entity_id: valve
+  kind: hinge
+  role: mechanism
+  position:
+  - -0.18
+  - -0.3
+  - 1.1
+  asset: ../../../../assets/models/mechanisms/burette_stopcock/variants/round_body_smooth_satin_navy/v2/parameters.yaml
+- entity_id: titration_pad
+  parameters:
+    collider_contacts: false
+  role: static
+  position:
+  - -0.18
+  - -0.3
+  - 0.915
+  asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_ivory/v101/parameters.yaml
+- entity_id: instrument_riser
+  role: static
+  position:
+  - -0.2
+  - -0.16
+  - 0.8
+  parameters:
+    collider_contacts: false
+    half_size:
+    - 0.16
+    - 0.34
+    - 0.1
+    parts:
+    - name: deck
+      half_size:
+      - 0.16
+      - 0.34
+      - 0.005
+      position:
+      - 0
+      - 0
+      - 0.095
+      color:
+      - 0.39
+      - 0.43
+      - 0.45
+    - name: leg0
+      shape: cylinder
+      half_size:
+      - 0.012
+      - 0.012
+      - 0.045
+      position:
+      - -0.14
+      - -0.32
+      - 0.045
+      color:
+      - 0.44
+      - 0.47
+      - 0.48
+    - name: leg1
+      shape: cylinder
+      half_size:
+      - 0.012
+      - 0.012
+      - 0.045
+      position:
+      - -0.14
+      - 0.32
+      - 0.045
+      color:
+      - 0.44
+      - 0.47
+      - 0.48
+    - name: leg2
+      shape: cylinder
+      half_size:
+      - 0.012
+      - 0.012
+      - 0.045
+      position:
+      - 0.14
+      - -0.32
+      - 0.045
+      color:
+      - 0.44
+      - 0.47
+      - 0.48
+    - name: leg3
+      shape: cylinder
+      half_size:
+      - 0.012
+      - 0.012
+      - 0.045
+      position:
+      - 0.14
+      - 0.32
+      - 0.045
+      color:
+      - 0.44
+      - 0.47
+      - 0.48
+    usd_path: ../../../../assets/models/furniture/instrument_riser/v1/asset.usda
+  asset: ../../../../assets/models/furniture/instrument_riser/v1/parameters.yaml
+expert:
+  steps:
+  - skill: grasp
+    object_id: work
+    settings:
+      keep_object_upright: true
+      hold_release_pose: true
+      align_held_object: true
+      transport_height_m: 1.12
+      lifted_height_m: 0.96
+      retreat_height_m: 1.12
+      placement_tolerance_m: 0.008
+  - skill: move_object
+    object_id: work
+    target_id: separator
+    height_m: 1.225
+  - skill: pour
+    object_id: work
+    target_id: separator
+    feature_query: pour_lips
+    tilt_rad: 1.72
+    height_m: 1.25
+    until:
+      name: extraction_pour_tilted
+      tilt_rad: 1.72
+      upright_tolerance: 0.02
+      dwell_s: 6
+  - skill: move_object
+    object_id: work
+    target_id: separator
+    height_m: 1.225
+  - skill: wait
+    condition:
+      elapsed_s: 1
+  - skill: place
+    object_id: work
+    target_id: home
+    settings:
+      keep_object_upright: true
+      hold_release_pose: true
+      align_held_object: true
+      transport_height_m: 1.12
+      lifted_height_m: 0.96
+      retreat_height_m: 1.12
+      placement_tolerance_m: 0.008
+  - skill: wait
+    condition:
+      elapsed_s: 20
+    position_m:
+    - 0
+    - -0.15
+    - 1.15
+    grip: 1
+  - skill: turn_handle
+    target_id: separation_valve
+    settings:
+      grasp_frame: initial
+      approach_height_m: 1.1500000000000001
+      retreat_height_m: 1.25
+      grasp_height_offset_m: 0.001
+      grasp_offset_xy_m:
+      - 0.04
+      - 0
+      close_duration_s: 0.7
+      release_duration_s: 0.5
+      grasp_orientation_wxyz:
+      - 0.7071067811865476
+      - 0
+      - -0.7071067811865476
+      - 0
+      gripper_yaw_rad: 0
+      retreat_xy_m:
+      - -0.08
+      - 0.04
+    keep_grasp: true
+    angle_rad: -1.5707963267948966
+  - skill: wait
+    condition:
+      name: collected_sample_ml
+      min_ml: 21.0
+  - skill: turn_handle
+    target_id: separation_valve
+    settings:
+      grasp_frame: initial
+      approach_height_m: 1.1500000000000001
+      retreat_height_m: 1.25
+      grasp_height_offset_m: 0.001
+      grasp_offset_xy_m:
+      - 0.04
+      - 0
+      close_duration_s: 0.7
+      release_duration_s: 0.5
+      grasp_orientation_wxyz:
+      - 0.7071067811865476
+      - 0
+      - -0.7071067811865476
+      - 0
+      gripper_yaw_rad: 0
+      retreat_xy_m:
+      - -0.08
+      - 0.04
+    continue_grasp: true
+    angle_rad: 0.025
+  - skill: move
+    position_m:
+    - 0.05
+    - -0.15
+    - 1.25
+    grip: 1
+  - skill: grasp
+    object_id: receiver
+    settings:
+      grasp_orientation_wxyz:
+      - 0.7071067811865476
+      - 0
+      - -0.7071067811865476
+      - 0
+      approach_clearance_m: 0
+      approach_offset_xy_m:
+      - 0.1
+      - 0
+      descent_linear_axis: x
+      lift_after_grasp: false
+      close_duration_s: 0.7
+      grasp_tolerance_m: 0.008
+      keep_object_upright: true
+      hold_grasp_orientation: true
+    timeout_s: 90
+  - skill: move_object
+    object_id: receiver
+    position_m:
+    - -0.18
+    - -0.1
+    - 0.966
+    timeout_s: 60
+  - skill: move_object
+    object_id: receiver
+    position_m:
+    - -0.18
+    - -0.15
+    - 0.966
+    timeout_s: 60
+  - skill: place
+    object_id: receiver
+    target_id: titration_pad
+    timeout_s: 90
+    settings:
+      require_precise_placement: true
+      keep_object_upright: true
+      hold_release_pose: true
+      align_held_object: true
+      hold_grasp_orientation: true
+      transport_height_m: 0.997
+      lifted_height_m: 0.8
+      placement_root_height_m: 0.0325
+      retreat_height_m: 1.23
+      placement_tolerance_m: 0.008
+      retreat_offset_xy_m:
+      - 0
+      - 0.14
+      release_duration_s: 0.5
+      retreat_with_release_orientation: true
+      retreat_keep_orientation: true
+  - skill: turn_handle
+    target_id: valve
+    angle_rad: 0.6
+    timeout_s: 90
+    settings: &id001
+      grasp_frame: initial
+      approach_height_m: 1.28
+      grasp_height_offset_m: 1.0e-06
+      grasp_offset_xy_m:
+      - -0.035
+      - 0
+      gripper_open_width_m: 0.08
+      grasp_orientation_wxyz:
+      - 0.5
+      - -0.5
+      - 0.5
+      - -0.5
+      close_duration_s: 0.7
+      release_duration_s: 0.6
+      retreat_height_m: 1.32
+      retreat_xy_m:
+      - -0.2
+      - 0.14
+      world_approach_offset_m:
+      - -0.08
+      - 0
+      - 0
+      descent_linear_axis: x
+    keep_grasp: true
+  - skill: wait
+    condition:
+      name: burette_dose_fraction
+      fraction: 0.35
+    grip: -1
+  - skill: turn_handle
+    target_id: valve
+    angle_rad: 0
+    timeout_s: 90
+    settings: *id001
+    keep_grasp: true
+    continue_grasp: true
+  - skill: wait
+    condition:
+      name: burette_settled
+    grip: -1
+  - skill: turn_handle
+    target_id: valve
+    angle_rad: 0.4
+    timeout_s: 90
+    settings: *id001
+    keep_grasp: true
+    continue_grasp: true
+  - skill: wait
+    condition:
+      name: burette_indicator
+      ratio: 0.94
+    grip: -1
+  - skill: turn_handle
+    target_id: valve
+    angle_rad: 0
+    timeout_s: 90
+    settings: *id001
+    keep_grasp: false
+    continue_grasp: true
+  - skill: wait
+    condition:
+      elapsed_s: 10
+    grip: 1
+overrides:
+  scene:
+    kind: laboratory
+  robot:
+    motion:
+      attachment_spheres: 2048
+      goal_timeout_s: 120
+      trajectory_iterations: 25
+      settle_error_rad: 0.006
+      trajectory_time_scale: 1.5
+  runtime:
+    max_env_steps: 60000
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+  rendering:
+    settings:
+      enable_ambient_occlusion: false
+      dlss_mode: 0
+      antialiasing_mode: DLSS
+      carb_settings:
+        /app/useFabricSceneDelegate: false
+        /rtx/translucency/worldEps: 0.0
+
+# Physical seed-dependent background props; sample, reaction and scoring are unchanged.
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../shared/clutter_variety_separation_20261105.yaml
+  count: [2, 4]
+  regions:
+  - support: table_support
+    bounds_xy_m: [[0.27, -0.55], [0.4, 0.55]]
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - [[-0.75, -0.65], [0.24, 0.74]]

@@ -1,0 +1,17 @@
+# Task 44
+description: >
+  The workspace contains a drawer holding a rusty iron coil, an acid bath, an alcohol
+  lamp, and an oxygen jar. The robot's objective is to retrieve the coil, remove its
+  rust in the bath, heat it directly, and transfer it into the oxygen jar to
+  react.
+instructions:
+  - Grab the coil, strip its rust in the bath, heat it directly, then transfer it into the oxygen jar to react.
+  - Take out the coil, remove its rust in the bath, heat it directly before moving it into the oxygen jar to react.
+  - Retrieve the coil, strip its rust in the bath, heat it directly, and drop it into the oxygen jar to react.
+  - Pick up the coil, remove its rust in the bath, heat it directly, then move it into the oxygen jar to react.
+  - Grab the coil, remove its rust in the bath, heat it directly before transferring it into the oxygen jar to react.
+  - Take the coil, strip its rust in the bath, heat it directly, and place it into the oxygen jar to react.
+  - Extract the coil, remove its rust in the bath, heat it directly, and then move it into the oxygen jar to react.
+  - Pick up the coil, strip its rust in the bath, heat it directly before placing it into the oxygen jar to react.
+  - Retrieve the coil, remove its rust in the bath, heat it directly, and finally drop it into the oxygen jar to react.
+  - Take out the coil, strip its rust in the bath, heat it directly, then transfer it into the oxygen jar to react.

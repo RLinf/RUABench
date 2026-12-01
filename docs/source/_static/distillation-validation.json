@@ -1,0 +1,173 @@
+{
+  "schema": "rbench.distillation_validation.v2",
+  "config_id": "L-DISTILL-01",
+  "task_number": 12,
+  "current_metadata": {
+    "integration_target": "cb89aa7b3",
+    "physics_hz": 200,
+    "max_env_steps": 36000,
+    "max_sim_time_s": 180,
+    "selector": "scripts/build_assets/select_distillation_attributes.py",
+    "selector_default": "rbench/task/config/L-DISTILL-01/task.yaml (current camera/runtime/clutter retained)",
+    "new_native_execution_in_pr78": false,
+    "reused_pr90_native": {
+      "scope": "Unchanged default task/model/assets; inherited PR90 evidence, not a new PR78 or optional375-combination run",
+      "source_commit": "fda3c2d646dde64b86d970ebc00f7ba0932efcc0",
+      "seed": 0,
+      "outcome": "success",
+      "sim_time_s": 100.69500000000001,
+      "physics_steps": 20139,
+      "receiver_ml": 1.8988279352577297,
+      "evidence_path": "outputs/pr90-integration-20261105/native/L-DISTILL-01-seed0-full-r1",
+      "unchanged_default_task_runtime_and_assets": true,
+      "reuse_scope": "Default distillation task modules, configuration, shared runtime and tracked assets match PR90. Unrelated CLI/catalogue changes in the later base are not claimed as identical recorder snapshots."
+    },
+    "delivery": {
+      "release_url": "https://github.com/huanming99/RBench/releases/tag/task43-distillation-redesign-20261102",
+      "release_asset": "distillation-375-canonical-assets-runtime-patch-v3-20261102.zip",
+      "sha256": "5ccc6cffbe88c6960875c54cd9d27cf549058131958af97bca3a790571d7eb71",
+      "bytes": 112235853,
+      "release_status": "Published private-fork Release; repository access required",
+      "current_hf_pin": "7d21e8b713049a15167e2a6adea74cc2a72f3752",
+      "full_375_on_hf": "not_verified",
+      "manifest": "rbench/task/config/shared/distillation_attributes_delivery.json"
+    },
+    "authorization": "User authorized PR78 merge; this is not automatic per-variant appearance/collision/function checkbox approval",
+    "limits": [
+      "375 combinations are assets/configurations, not375 physical episodes.",
+      "Historical native evidence below uses500Hz and frozen source snapshots; it is not current200Hz evidence.",
+      "Optional shape-profile CPU checks require the separately installed attribute catalog.",
+      "Legacy receiver-switching scene has external compound dependencies absent from this optional patch; entry isolation is checked without claiming that legacy scene ran."
+    ],
+    "cpu_checks": {
+      "profiles": 9,
+      "selector": 8,
+      "total": 17,
+      "skipped_in_installed_bundle_run": 0,
+      "execution": "15 passed in combined run; two schema assertions corrected to current run/background_clutter fields and both rerun passed. No changes to task/runtime implementation.",
+      "pure_fixture_selector_cases": 7,
+      "optional_bundle_cases": "Five shape profiles, shape2 expert recipe and three-family selection ran with optional catalog installed; absence is an explicit skip for these optional assets only."
+    }
+  },
+  "historical_20261102": {
+    "task_number": 43,
+    "feishu_row": 16,
+    "config_id": "L-DISTILL-01",
+    "implementation": "quantitative collection and physical spirit-lamp snuffing",
+    "asset_variants": {
+      "families": 3,
+      "designs_per_family": 5,
+      "textures_per_design": 5,
+      "colors_per_texture": 5,
+      "canonical_combinations": 375,
+      "private_scene_binding_records": 4,
+      "random_sampler_added": false
+    },
+    "checks": {
+      "cpu_task_suite": 138,
+      "additional_existing_scene_regressions": 18,
+      "whole_repository_ruff_and_format": "PASS (648 files)",
+      "wheel_build": "PASS",
+      "wheel_runtime_config_cases": 6,
+      "repository_selector": "PASS: chained three-family selection and five rejection categories",
+      "private_scene": "105 composed prims / 19 colliders; both global-library environment modes",
+      "asset_relocation": "Fresh V3 extraction; 7 profiles x 2 library env modes; 379 registry records",
+      "current_runtime_independent_review": "PASS: both native episodes; actual SDK collision shapes, continuous video, terminal contact/release/support and source snapshots verified",
+      "offline_review_bundle": "PASS: file:// page, 15 designs / 375 images / 8 videos, both native videos seek/play, 390px layout"
+    },
+    "source_runtime_native_runs": [
+      {
+        "paired_shape": 1,
+        "seed": 0,
+        "status": "success",
+        "sim_time_s": 102.93,
+        "receiver_ml": 1.945998
+      },
+      {
+        "paired_shape": 2,
+        "seed": 0,
+        "status": "success",
+        "sim_time_s": 98.694,
+        "receiver_ml": 1.856556
+      },
+      {
+        "paired_shape": 3,
+        "seed": 0,
+        "status": "success",
+        "sim_time_s": 102.638,
+        "receiver_ml": 1.939833
+      },
+      {
+        "paired_shape": 4,
+        "seed": 0,
+        "status": "success",
+        "sim_time_s": 100.388,
+        "receiver_ml": 1.892324
+      },
+      {
+        "paired_shape": 5,
+        "seed": 0,
+        "status": "success",
+        "sim_time_s": 101.536,
+        "receiver_ml": 1.916564
+      }
+    ],
+    "current_runtime_native_runs": [
+      {
+        "profile": "default",
+        "seed": 0,
+        "status": "success",
+        "sim_time_s": 102.93,
+        "physics_steps": 51465,
+        "receiver_ml": 1.9459981169489589,
+        "video_sha256": "0c18fd179fc0bef142d1d5ea2101df608d504bcd7d48f2c76dd5f326f9eec905",
+        "library_env": "global root"
+      },
+      {
+        "profile": "shape2",
+        "seed": 0,
+        "status": "success",
+        "sim_time_s": 98.694,
+        "physics_steps": 49347,
+        "receiver_ml": 1.8565557944866415,
+        "video_sha256": "731a8191a8052d33b988542affbf3b360ba638023f28e5ad73e418afcb9037e6",
+        "library_env": "unset"
+      }
+    ],
+    "wrist_support_diagnostic": {
+      "case": "source paired shape3 initial wrist/support contact",
+      "maximum_penetration_mm": 0.238503766,
+      "normal_impulse_ns": 0.352716,
+      "equivalent_force_over_2ms_n": 176.358,
+      "conclusion": "Real contact response is enabled. This is an expert-trajectory contact; small overlap does not imply small contact force.",
+      "replay": "11 trajectories and 2053 sampled states reproduced; continuous native replay 102.638s / 51319 physics steps"
+    },
+    "deployment": {
+      "status": "DRAFT_PENDING_AUTHORIZED_HF_PUBLICATION",
+      "asset_dataset": "EDuoLong/Rondo",
+      "existing_base_pin": "d5e91b08092543172614b445a2017f3abfd922ee",
+      "asset_patch_sha256": "5ccc6cffbe88c6960875c54cd9d27cf549058131958af97bca3a790571d7eb71",
+      "asset_patch_files": 3359,
+      "asset_patch_bytes": 112235853,
+      "official_assets_published": false,
+      "source_runtime_base": "fbb44f9eb",
+      "integration_runtime_base": "228d01a3de71828b1ebd2e09d26346b1ed406b60",
+      "raw_recorder_revision_label_error": "Integration source manifests preserve an incorrect copied fbb44f9eb label. A separate provenance correction verifies actual W2 source snapshots by all 123 SHA256 values; raw records are not rewritten.",
+      "installed_wheel_hdr": "Pass the approved external rendering.hdr path explicitly; binaries are not embedded in the wheel."
+    },
+    "limits": [
+      "Offline expert planning pauses simulation; none of these videos are VLA, real-time agent, or latency benchmark scores.",
+      "375 asset combinations are not 375 physical episodes; five paired geometries are covered in source-runtime videos, with current-runtime integrations listed separately.",
+      "Subtle plain/satin texture differences and precision reading after policy image downscaling remain unverified.",
+      "During lateral cap approach, the schematic flame can overlap the cap side before seating.",
+      "The engineering preheated heat/flow model and blue product cue do not claim literal essential-oil chemistry or volatile dye transport.",
+      "Prototype authoring generators are not distributed as portable production CLIs; editable USD, metadata, parameters, materials and licenses are included."
+    ],
+    "human_review": {
+      "appearance": "not_checked",
+      "collision": "not_checked",
+      "function": "not_checked",
+      "note": "PR authorization is not an automatic per-variant checkbox approval."
+    }
+  }
+}

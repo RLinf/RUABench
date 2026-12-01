@@ -1,0 +1,366 @@
+task_id: CUP-SEARCH-01
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+parameters:
+  required_dwell_s: 0.5
+  drive_damping_nm_s: 0.12
+  drive_torque_limit_nm: 0.025
+  angular_speed_rad_s: 0.06
+  angular_acceleration_rad_s2: 0.001
+  angular_acceleration_growth_rad_s3: 0.0
+  maximum_angular_speed_rad_s: 2.5
+  fail_ball_escape: true
+  clear_site_search_radius_m: 0.32
+  clear_site_task_palm_check: true
+  position_jitter_m:
+    bowl:
+    - 0.2
+    - 0.4
+    - 0
+    pad0:
+    - 0.18
+    - 0.25
+    - 0
+    pad1:
+    - 0.18
+    - 0.25
+    - 0
+  placement_bounds:
+    table_xy_m:
+    - - -0.4
+      - 0.4
+    - - -1.75
+      - 1.75
+    robot_base_xy_m:
+    - -0.56
+    - 0
+    max_reach_m: 0.72
+    pad_min_abs_y_m: 0.18
+    minimum_gap_m: 0.02
+    max_attempts: 512
+asset_pool:
+  turntable:
+    turntable_continuous_v3:
+      status: not_accepted
+      entities:
+        turntable:
+          asset: ../../../../assets/models/mechanisms/turntable/variants/continuous/v3/parameters.yaml
+  cup0:
+    search_cup_faceted_tumbler_v1:
+      status: not_accepted
+      entities:
+        cup0:
+          asset: ../../../../assets/models/containers/tumbler/variants/faceted_inverted/v1/parameters.yaml
+          parameters:
+            support_contacts:
+            - turntable
+            - pad0
+            robot_contact: true
+            thin_attachment_radius_m: 0.012
+          asset_choices: &id001
+          - ../../../../assets/models/containers/tumbler/variants/faceted_inverted/v1/parameters.yaml
+          - ../../../../assets/models/containers/tumbler/variants/ribbed_inverted/v1/parameters.yaml
+          - ../../../../assets/models/containers/tumbler/variants/tapered_small_inverted/v1/parameters.yaml
+          - ../../../../assets/models/containers/tumbler/variants/tapered_large_inverted/v1/parameters.yaml
+  cup1:
+    search_cup_ceramic_handle_v1:
+      status: not_accepted
+      entities:
+        cup1:
+          asset: ../../../../assets/models/containers/tumbler/variants/faceted_inverted/v1/parameters.yaml
+          parameters:
+            support_contacts:
+            - turntable
+            - pad1
+            robot_contact: true
+            thin_attachment_radius_m: 0.012
+          asset_choices: *id001
+  ball:
+    ball_rubber_v2:
+      status: configuration_validated
+      entities:
+        ball:
+          asset: ../../../../assets/models/objects/ball/variants/rubber/v2/parameters.yaml
+          parameters:
+            support_contacts:
+            - turntable
+            - bowl
+            robot_contact: true
+            rigid_properties:
+              linear_damping: 0.0
+              angular_damping: 2.0
+  pad0:
+    cup_coaster_cork_round_v1:
+      status: not_accepted
+      entities:
+        pad0:
+          asset: ../../../../assets/models/containers/cup_coaster/variants/cork_round/v1/parameters.yaml
+  pad1:
+    cup_coaster_cork_round_v1:
+      status: not_accepted
+      entities:
+        pad1:
+          asset: ../../../../assets/models/containers/cup_coaster/variants/cork_round/v1/parameters.yaml
+  bowl:
+    serving_bowl_deep_round_v1:
+      status: configuration_validated
+      entities:
+        bowl:
+          asset: ../../../../assets/models/containers/serving_bowl/variants/deep_round/v1/parameters.yaml
+          asset_choices:
+          - ../../../../assets/models/containers/serving_bowl/variants/deep_round/v1/parameters.yaml
+          - ../../../../assets/models/containers/serving_bowl/variants/plain_round/v1/parameters.yaml
+          - ../../../../assets/models/containers/serving_bowl/variants/shallow_round/v1/parameters.yaml
+entities:
+- entity_id: turntable
+  kind: hinge
+  role: mechanism
+  position:
+  - 0.03
+  - 0
+  - 0.835
+- entity_id: cup0
+  role: movable
+  position:
+  - 0.03
+  - -0.12
+  - 0.849
+- entity_id: cup1
+  role: movable
+  position:
+  - 0.03
+  - 0.12
+  - 0.849
+- entity_id: ball
+  role: movable
+  position:
+  - 0.03
+  - -0.095
+  - 0.843
+- entity_id: pad0
+  role: static
+  position:
+  - -0.16
+  - -0.27
+  - 0.8
+- entity_id: pad1
+  role: static
+  position:
+  - -0.16
+  - 0.27
+  - 0.8
+- entity_id: bowl
+  role: static
+  position:
+  - -0.28
+  - 0
+  - 0.8
+- entity_id: table_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.75
+  asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_table_support.yaml
+  prim_path: /World/Workcell/table_slab/root
+  parameters:
+    support_height_m: 0.05
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: true
+  profile: interaction_clutter
+  pool: ../shared/clutter_pool.yaml
+  count:
+  - 6
+  - 8
+expert:
+  steps:
+  - repeat:
+      selector: blocking_clutter
+      steps:
+      - skill: grasp
+        object_id: $object_id
+        support_id: table_support
+        settings:
+          align_held_object: true
+          held_offset_follows_rotation: true
+          keep_object_upright: true
+          pre_grasp_width_m: 0.08
+          release_width_m: 0.08
+          approach_clearance_m: 0.13
+          transport_height_m: 1.22
+          lifted_height_m: 0.94
+          retreat_height_m: 1.22
+          release_duration_s: 0.6
+          placement_tolerance_m: 0.009
+        timeout_s: 65
+      - skill: place
+        object_id: $object_id
+        target_id: table_support
+        target_query: clutter_clear_site
+        settings:
+          align_held_object: true
+          held_offset_follows_rotation: true
+          keep_object_upright: true
+          pre_grasp_width_m: 0.08
+          release_width_m: 0.08
+          approach_clearance_m: 0.13
+          transport_height_m: 1.22
+          lifted_height_m: 0.94
+          retreat_height_m: 1.22
+          release_duration_s: 0.6
+          placement_tolerance_m: 0.009
+          placement_root_height_m: 0.001
+          placement_clearance_m: 0.0
+          release_on_support: true
+          placement_contact_tolerance_m: 0.002
+          placement_contact_search_step_m: 0.001
+          placement_contact_search_joint_limit_rad: 0.35
+          placement_contact_search_path_tolerance_m: 0.003
+          release_retract_m: 0.04
+          retreat_with_release_orientation: true
+          withdraw_on_support: true
+          require_precise_placement: true
+          stop_on_support: true
+          allow_free_contact_placement: true
+        timeout_s: 65
+        until:
+          name: clutter_cleared
+          object_id: $object_id
+        contacts:
+        - - fixture:table_slab
+          - - held_object
+        - - fixture:table_support
+          - - held_object
+        - - table_support
+          - - held_object
+  - repeat:
+      selector: unchecked_cups
+      steps:
+      - skill: grasp
+        object_id: $object_id
+        support_id: turntable
+        contacts:
+        - - ball
+          - - held_object
+        settings:
+          align_held_object: true
+          held_offset_follows_rotation: true
+          keep_object_upright: true
+          pre_grasp_width_m: 0.08
+          release_width_m: 0.08
+          approach_clearance_m: 0.1
+          transport_height_m: 1.14
+          lifted_height_m: 0.91
+          retreat_height_m: 1.14
+          release_duration_s: 0.6
+          pickup_prediction_limit_s: 1.0
+          placement_tolerance_m: 0.009
+        timeout_s: 65
+      - skill: place
+        object_id: $object_id
+        target_id: $target_id
+        settings:
+          align_held_object: true
+          held_offset_follows_rotation: true
+          keep_object_upright: true
+          pre_grasp_width_m: 0.08
+          release_width_m: 0.08
+          approach_clearance_m: 0.1
+          transport_height_m: 1.14
+          lifted_height_m: 0.91
+          retreat_height_m: 1.14
+          release_duration_s: 0.6
+          pickup_prediction_limit_s: 1.0
+          placement_tolerance_m: 0.009
+          placement_root_height_m: 0.001
+          release_retract_m: 0.04
+          withdraw_on_support: true
+        timeout_s: 65
+        until:
+          name: supported
+          object_id: $object_id
+          target_id: $target_id
+          radius_m: 0.09
+        contacts:
+        - - fixture:table_slab
+          - - held_object
+        - - fixture:table_support
+          - - held_object
+        - - table_support
+          - - held_object
+  - skill: grasp
+    object_id: ball
+    support_id: turntable
+    before_lift:
+      name: ball_visible
+    settings:
+      align_held_object: true
+      held_offset_follows_rotation: true
+      keep_object_upright: false
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      approach_clearance_m: 0.12
+      transport_height_m: 1.14
+      lifted_height_m: 0.91
+      retreat_height_m: 1.14
+      release_duration_s: 0.6
+      pickup_prediction_limit_s: 1.0
+      placement_tolerance_m: 0.009
+    timeout_s: 65
+    contacts:
+    - - turntable
+      - - panda_leftfinger
+        - panda_rightfinger
+  - skill: place
+    object_id: ball
+    target_id: bowl
+    settings:
+      align_held_object: true
+      held_offset_follows_rotation: true
+      keep_object_upright: false
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.07
+      approach_clearance_m: 0.1
+      transport_height_m: 1.14
+      lifted_height_m: 0.91
+      retreat_height_m: 1.14
+      release_duration_s: 0.6
+      pickup_prediction_limit_s: 1.0
+      placement_tolerance_m: 0.009
+      placement_root_height_m: 0.019
+      placement_clearance_m: 0.002
+    until:
+      name: ball_delivered
+    timeout_s: 65
+    contacts:
+    - - fixture:table_slab
+      - - held_object
+    - - fixture:table_support
+      - - held_object
+    - - table_support
+      - - held_object
+overrides:
+  scene:
+    kind: home
+  camera:
+    recording_warmup_renders: 40
+  runtime:
+    max_env_steps: 18000
+  simulation:
+    contact_sensor: true
+  robot:
+    motion:
+      pose_position_tolerance_m: 0.0005
+      startup_timeout_s: 300
+      goal_timeout_s: 35
+      settle_error_rad: 0.02
+      trajectory_iterations: 25
+      trajectory_time_scale: 1.5
+      attachment_spheres: 2048
+
+variants:
+  random: {}

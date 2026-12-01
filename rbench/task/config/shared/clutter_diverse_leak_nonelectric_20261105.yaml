@@ -1,0 +1,61 @@
+# Proposed destination rbench/task/config/shared; no task has been edited.
+placement:
+  table_bounds_xy_m:
+  - - -0.4
+    - -0.6
+  - - 0.4
+    - 0.6
+  edge_clearance_m: 0.08
+  minimum_gap_m: 0.02
+table_colliders:
+- /World/Workcell/TableSupport
+- /World/Workcell/table_slab/root/slab_collision
+assets:
+- name: correction_tape_robodojo_clear
+  category: office
+  asset: ../../../../assets/models/tools/correction_tape/variants/robodojo_clear/v1/parameters.yaml
+  bounds_m:
+  - - -0.07207923382520676
+    - -0.030140811577439308
+    - -0.012160125188529491
+  - - 0.07192076742649078
+    - 0.030266746878623962
+    - 0.012065269984304905
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: tape_measure_robodojo_yellow_5m
+  category: office
+  asset: ../../../../assets/models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parameters.yaml
+  bounds_m:
+  - - -0.021482648327946663
+    - -0.032079730182886124
+    - -0.03938571736216545
+  - - 0.016963958740234375
+    - 0.06488923728466034
+    - 0.03170418739318848
+  functional: false
+  orientation_wxyz:
+  - 0.7067944997394011
+  - -0.00029123504404169205
+  - 0.707418864832059
+  - 0.0
+- name: toy_car_robodojo_00000
+  category: toy
+  asset: ../../../../assets/models/objects/toy_car/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.03759479668230895
+    - -0.022982432655244238
+    - 0.0
+  - - 0.03759492592347791
+    - 0.022972980607759746
+    - 0.04267200082540512
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0

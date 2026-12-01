@@ -1,0 +1,29 @@
+* text=auto
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+MANIFEST.in text eol=lf
+uv.lock text eol=lf
+
+
+# Portable USD assets
+*.usd -text
+*.usdc -text
+*.usdz -text
+*.hdr -text
+
+# Review geometry as assets while preserving all original file bytes.
+*.obj -diff linguist-generated=true
+*.usd -diff linguist-generated=true
+*.usda -diff linguist-generated=true
+*.usdc -diff linguist-generated=true
+*.usdz -diff linguist-generated=true
+*.stl -diff linguist-generated=true
+*.ply -diff linguist-generated=true
+*.STEP -diff linguist-generated=true
+*.step -diff linguist-generated=true

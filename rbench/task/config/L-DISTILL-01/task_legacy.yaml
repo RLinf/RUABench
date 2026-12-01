@@ -1,0 +1,258 @@
+task_id: L-DISTILL-01
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+parameters:
+  required_dwell_s: 0.5
+  process_kind: distill
+  work_ids:
+  - work
+  destination_ids:
+  - home
+  source_ids: []
+  button_ids: []
+  variant: 1
+  process_rate: 1.0
+  lid_id: lid
+  parking_id: park
+  visual_hz: 25
+  rod_tip_local_m:
+  - 0.0
+  - 0.0
+  - -0.094
+  reaction_center_m:
+  - -0.2
+  - -0.16
+  beam_origin_m:
+  - 0.1
+  - -0.22
+  - 0.81
+  flow_origin_m:
+  - -0.2
+  - -0.16
+  - 1.61
+  shutter_id: shutter
+  heads_id: waste
+randomization:
+  pickup_jitter_m:
+  - 0.006
+  - 0.015
+entities:
+- entity_id: home
+  role: static
+  position:
+  - 0.1
+  - -0.22
+  - 0.81
+  prim_path: /World/Task_home
+  asset: ../../../../assets/models/furniture/compound/parameters/compound_home_4.yaml
+  parameters:
+    half_size:
+    - 0.047
+    - 0.047
+    - 0.005
+    usd_path: ../../../../assets/models/furniture/compound/variants/home_0077/v1/asset.usd
+- entity_id: dest
+  role: static
+  position:
+  - -0.2
+  - -0.16
+  - 0.81
+  prim_path: /World/Task_dest
+  asset: ../../../../assets/models/furniture/compound/parameters/compound_home_4.yaml
+  parameters:
+    half_size:
+    - 0.047
+    - 0.047
+    - 0.005
+    usd_path: ../../../../assets/models/furniture/compound/variants/home_0077/v1/asset.usd
+- entity_id: storage
+  role: static
+  position:
+  - -0.2
+  - 0.2
+  - 0.81
+  prim_path: /World/Task_storage
+  asset: ../../../../assets/models/furniture/compound/parameters/compound_home_4.yaml
+  parameters:
+    half_size:
+    - 0.047
+    - 0.047
+    - 0.005
+    usd_path: ../../../../assets/models/furniture/compound/variants/home_0077/v1/asset.usd
+- entity_id: work
+  role: movable
+  position:
+  - 0.1
+  - -0.22
+  - 0.831
+  prim_path: /World/Task_work
+  asset: ../../../../assets/models/objects/compound/parameters/compound_work_3.yaml
+  parameters:
+    half_size:
+    - 0.02
+    - 0.02
+    - 0.02
+    mass_kg: 0.07
+    usd_path: ../../../../assets/models/objects/compound/variants/work_0078/v1/asset.usd
+- entity_id: waste
+  role: movable
+  position:
+  - -0.2
+  - -0.16
+  - 0.831
+  prim_path: /World/Task_waste
+  asset: ../../../../assets/models/objects/compound/parameters/compound_work_3.yaml
+  parameters:
+    half_size:
+    - 0.02
+    - 0.02
+    - 0.02
+    mass_kg: 0.07
+    usd_path: ../../../../assets/models/objects/compound/variants/work_0078/v1/asset.usd
+- entity_id: apparatus
+  role: static
+  position:
+  - 0
+  - 0
+  - 0
+  prim_path: /World/Task_apparatus
+  asset: ../../../../assets/models/furniture/compound/parameters/compound_apparatus.yaml
+  parameters:
+    half_size:
+    - 0.3
+    - 0.3
+    - 0.5
+    usd_path: ../../../../assets/models/furniture/compound/variants/apparatus_0079/v1/asset.usd
+- entity_id: flow_display
+  role: static
+  position:
+  - 0
+  - 0
+  - 0
+  prim_path: /World/Task_flow_display
+  asset: ../../../../assets/models/furniture/compound/parameters/compound_flow_display_4.yaml
+  parameters:
+    half_size:
+    - 0.02
+    - 0.02
+    - 0.02
+    usd_path: ../../../../assets/models/furniture/compound/variants/flow_display_0080/v1/asset.usd
+expert:
+  steps:
+  - skill: wait
+    condition:
+      field: sim_time_s
+      min: 5
+    position_m:
+    - 0
+    - -0.05
+    - 1.12
+    grip: 1
+  - skill: grasp
+    object_id: waste
+    settings:
+      keep_object_upright: true
+      hold_release_pose: true
+      align_held_object: true
+      held_offset_follows_rotation: true
+      transport_height_m: 1.12
+      lifted_height_m: 0.91
+      retreat_height_m: 1.12
+      placement_tolerance_m: 0.008
+  - skill: place
+    object_id: waste
+    target_id: storage
+    settings:
+      keep_object_upright: true
+      hold_release_pose: true
+      align_held_object: true
+      held_offset_follows_rotation: true
+      transport_height_m: 1.12
+      lifted_height_m: 0.91
+      retreat_height_m: 1.12
+      placement_tolerance_m: 0.008
+  - skill: grasp
+    object_id: work
+    settings:
+      keep_object_upright: true
+      hold_release_pose: true
+      align_held_object: true
+      held_offset_follows_rotation: true
+      transport_height_m: 1.12
+      lifted_height_m: 0.91
+      retreat_height_m: 1.12
+      placement_tolerance_m: 0.008
+  - skill: place
+    object_id: work
+    target_id: dest
+    settings:
+      keep_object_upright: true
+      hold_release_pose: true
+      align_held_object: true
+      held_offset_follows_rotation: true
+      transport_height_m: 1.12
+      lifted_height_m: 0.91
+      retreat_height_m: 1.12
+      placement_tolerance_m: 0.008
+  - skill: wait
+    condition:
+      field: process.volumes_ml.work
+      min: 16
+    position_m:
+    - 0.02
+    - -0.04
+    - 1.1
+    grip: 1
+  - skill: grasp
+    object_id: work
+    settings:
+      keep_object_upright: true
+      hold_release_pose: true
+      align_held_object: true
+      held_offset_follows_rotation: true
+      transport_height_m: 1.12
+      lifted_height_m: 0.91
+      retreat_height_m: 1.12
+      placement_tolerance_m: 0.008
+  - skill: place
+    object_id: work
+    target_id: home
+    settings:
+      keep_object_upright: true
+      hold_release_pose: true
+      align_held_object: true
+      held_offset_follows_rotation: true
+      transport_height_m: 1.12
+      lifted_height_m: 0.91
+      retreat_height_m: 1.12
+      placement_tolerance_m: 0.008
+  - skill: move
+    position_m:
+    - 0
+    - -0.1
+    - 1.14
+    grip: 1
+overrides:
+  camera:
+    vertical_fov_degrees: 54
+  runtime:
+    max_env_steps: 30000
+  robot:
+    motion:
+      attachment_spheres: 512
+      trajectory_iterations: 25
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+  rendering:
+    appearance:
+      enabled: false
+    background:
+      random: false
+asset_pool:
+  combinations:
+    current:
+      status: configuration_validated
+      task: {}
+variants:
+  random: {}

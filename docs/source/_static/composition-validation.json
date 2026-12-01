@@ -1,0 +1,150 @@
+{
+  "status": "PR_SUBMISSION_UPSTREAM_MIGRATION_CHECKED",
+  "production_code_candidate": "migration of 84087efe4 onto 00161697d; see PR head",
+  "task_numbers": {
+    "C-ORDER-CARTON-LAPTOP": 38,
+    "C-BOWL-SETS": 39,
+    "C-MOVING-CUP-WATER": 40,
+    "C-EXTRACT-TITRATE": 41,
+    "C-PICKLE-IRON-OXYGEN": 42
+  },
+  "runtime": {
+    "mode": "offline_expert",
+    "planning_pauses_simulation": true,
+    "vla_or_online_latency_claim": false,
+    "records": [
+      {
+        "task": "C-ORDER-CARTON-LAPTOP",
+        "run": "order-nochange-r9-split",
+        "seed": 1,
+        "outcome": "success",
+        "sim_time_s": 84.256,
+        "source_commit_equivalent": "e8459cc0a",
+        "note": "Executed AB actions/selected packing slots are independently equivalent to84087; source module is frozen e845, not identical whole-module SHA."
+      },
+      {
+        "task": "C-ORDER-CARTON-LAPTOP",
+        "run": "order-changed-r7-split",
+        "seed": 15,
+        "outcome": "success",
+        "note": "Independent10.634s BC-to-AC update; B physically retrieved/returned, AC shipped with original2s final stability.",
+        "sim_time_s": 93.654
+      },
+      {
+        "task": "C-BOWL-SETS",
+        "run": "bowl-r2-remote",
+        "seed": 0,
+        "outcome": "success",
+        "sim_time_s": 74.506
+      },
+      {
+        "task": "C-MOVING-CUP-WATER",
+        "run": "moving-cup-r4-remote",
+        "seed": 0,
+        "outcome": "success",
+        "sim_time_s": 47.07
+      },
+      {
+        "task": "C-EXTRACT-TITRATE",
+        "run": "extraction-r2-split",
+        "seed": 0,
+        "outcome": "success",
+        "sim_time_s": 165.274
+      },
+      {
+        "task": "C-PICKLE-IRON-OXYGEN",
+        "run": "iron-r1-parallel",
+        "seed": 0,
+        "outcome": "success",
+        "sim_time_s": 152.178
+      }
+    ],
+    "scope": "Frozen native runs on 228d01a3; not rerun on 00161697d."
+  },
+  "assets": {
+    "existing_adapters_formalized": 13,
+    "new_attribute_series": 0,
+    "actual_required_files": 494,
+    "base_files_reused": 305,
+    "new_patch_files": 189,
+    "registry_new_records": 13,
+    "private_scene_roots": 3,
+    "private_scene_libraries": 1,
+    "zip_sha256": "787e7e04d43aaa165ab12bd0d46abcd4348faca99fb0270f60ac59c1203967db",
+    "zip_path": "assets/five-compositions-minimum-assets-patch-v3-20261102.zip"
+  },
+  "limits": [
+    "Upstream00161697d API, catalogue, test and wheel migration checked separately from frozen228d native successes; no new-upstream full-episode claim.",
+    "Only documented seeds/branches have native evidence; all nine order branches are not physically validated. The retained-C-right then B-left branch still requires tilt-recovery validation.",
+    "Source and integrated records are separate; old failures and source videos have not been rewritten.",
+    "Direct review camera moving-frame content lag is documented; static/settled overlays do not certify exact dynamic synchronization or PhysX-cooked buffers.",
+    "Scientific processes are conservation-based engineering models; no-rinse iron task is not a real laboratory procedure.",
+    "Installed wheel needs external assets/ at the installation root next to rbench/. Official HF snapshot is unchanged; scoped patch requires matching base bytes."
+  ],
+  "human_review": {
+    "scope": "User requested reuse of source asset reviews; only changed laptop display and five composition integrations are in the new review scope.",
+    "repeated_source_asset_review_required": false,
+    "submission_authorized": true,
+    "automatic_visual_signoff": false
+  },
+  "upstream_at_review": {
+    "commit": "00161697d",
+    "merged_prs": [
+      77,
+      81
+    ],
+    "migration": "completed; CPU/shared path/wheel evidence distinct from frozen native episodes"
+  },
+  "native_evidence_base": "228d01a3de71828b1ebd2e09d26346b1ed406b60",
+  "frozen_baseline_checks": {
+    "targeted_cpu": {
+      "passed": 122,
+      "deselected": 4,
+      "reason": "Unchanged legacy task0 alias cases depend on base resources absent from the scoped mirror; failures retained separately.",
+      "report": "final-r10-combined-cpu.xml"
+    },
+    "actual_external_usd_path_cases": 4,
+    "order_current_cpu_cases": 50,
+    "source_resource_preflight": "5 tasks x 2 workcell modes passed",
+    "native_independent_reviews": [
+      "moving-cup-r4-remote",
+      "bowl-r2-remote",
+      "iron-r1-parallel",
+      "extraction-r2-split",
+      "order-nochange-r9-split",
+      "order-changed-r7-split"
+    ],
+    "final_wheel": {
+      "status": "PASS_WITH_DOCUMENTED_EXTERNAL_ASSET_WORKCELL_AND_HDR_REQUIREMENTS",
+      "sha256": "0f3e89373228c0e5d8c9d024511e42cc612332f104533e2a47dc947dd4597472",
+      "source_payloads": 380,
+      "isolated_factories": 20,
+      "external_workcell_groups": 3,
+      "inherited_unchanged_actual_usd_path_cases": 4
+    },
+    "ci_scope_lint": "PASS: rbench tests scripts (and setup.py)",
+    "whole_tree_extra_lint": "Two unchanged baseline docs/task_reviews import-order errors, retained separately; no all-tree lint pass claim.",
+    "format": "660 files pass"
+  },
+  "checks": {
+    "composition_unit_cases": 126,
+    "source_scene_factories": 10,
+    "isolated_wheel_scene_factories": 10,
+    "wheel_members": 172,
+    "wheel_source_files_exact": 165,
+    "wheel_sha256": "65621c35567b7d2f00ce6fda0f6d152d3842e6094bd181ceca72b2d2c87b600d",
+    "new_upstream_native_runs": 0,
+    "full_unit_suite": {
+      "passed": 296,
+      "failed": 98,
+      "classification": {
+        "missing_mother_assets_outside_scoped_494": 97,
+        "subprocess_missing_optional_pxr": 1
+      },
+      "unique_missing_paths": 33,
+      "representative_failures_reproduced_on_unmodified_upstream": true,
+      "full_suite_pass_claim": false,
+      "note": "Missing dependencies may hide later assertions; no complete-catalogue regression-free claim."
+    }
+  }
+}

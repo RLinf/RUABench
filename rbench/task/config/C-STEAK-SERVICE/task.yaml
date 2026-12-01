@@ -1,0 +1,1185 @@
+task_id: C-STEAK-SERVICE
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+parameters:
+  target_id: steak
+  retained_ids: [food1, food2, food3]
+  initial_temperature_c: 4
+  ambient_temperature_c: 22
+  temperature_limit_c: 10
+  warming_time_constant_s: 240
+  cooling_time_constant_s: 180
+  door_ids: [cold_door]
+  door_open_angle_rad: 0.14
+  door_closed_angle_rad: 0.05
+  required_dwell_s: 0.5
+  hotplate_temperature_c: 175
+  heating_time_constant_s: 6
+  cooking_scale: 3800
+  cooked_range: [0.55, 1.25]
+  burn_limit: 1.35
+  table_contact_dwell_s: 0.10
+  steak_tray_jitter_xy_m: [0.008, 0.012]
+  steak_tray_yaw_jitter_deg: 15
+  tray_access_angle_rad: 1.18
+  tray_grasp_clearance_m: 0.035
+  tabletop:
+    # World XY bounds of the shared workcell and candidate anchor positions.
+    support_xy_m: [[-0.4, -1.75], [0.4, 1.75]]
+    ranges_xy_m:
+      cabinet: [[-0.15, -0.06], [0.37, 0.46]]
+      hotplate: [[0.06, 0.18], [-0.33, -0.17]]
+      plate: [[0.13, 0.24], [-0.09, 0.12]]
+      tool_pad: [[-0.19, -0.035], [-0.50, -0.38]]
+    # XY envelopes measured from the referenced USD collision parts.
+    footprints_xy_m:
+      cabinet: [[[-0.212, -0.156], [0.210, 0.150]]]
+      cold_door: [[[0, -0.028], [0.408, 0.010]], [[0.378, -0.069], [0.398, -0.028]]]
+      hotplate: [[[-0.151, -0.134], [0.143, 0.133]], [[-0.320, -0.030], [-0.151, 0.014]]]
+    edge_margin_m: 0.02
+    clearance_m: 0.01
+  upper_shelf:
+    bounds_xy_m: [[-0.189, -0.116], [0.189, 0.106]]
+    height_m: 0.287
+    ceiling_m: 0.385
+  physical_serving_geometry:
+    food_outline:
+    - [-0.0399946, -0.0]
+    - [-0.039802, -0.0027957]
+    - [-0.0392261, -0.0055645]
+    - [-0.0382724, -0.0082797]
+    - [-0.0369502, -0.0109151]
+    - [-0.0352721, -0.0134454]
+    - [-0.0332543, -0.0158463]
+    - [-0.0309162, -0.0180945]
+    - [-0.0282804, -0.0201685]
+    - [-0.0253723, -0.0220482]
+    - [-0.0222198, -0.0237156]
+    - [-0.0188533, -0.0251546]
+    - [-0.0153053, -0.0263514]
+    - [-0.0116098, -0.0272944]
+    - [-0.0078026, -0.0279745]
+    - [-0.0039202, -0.0283852]
+    - [0.0, -0.0285226]
+    - [0.0039202, -0.0283852]
+    - [0.0078026, -0.0279745]
+    - [0.0116098, -0.0272944]
+    - [0.0153053, -0.0263514]
+    - [0.0188533, -0.0251546]
+    - [0.0222198, -0.0237156]
+    - [0.0253723, -0.0220482]
+    - [0.0282804, -0.0201685]
+    - [0.0309162, -0.0180945]
+    - [0.0332543, -0.0158463]
+    - [0.0352721, -0.0134454]
+    - [0.0369502, -0.0109151]
+    - [0.0382724, -0.0082797]
+    - [0.0392261, -0.0055645]
+    - [0.039802, -0.0027957]
+    - [0.0399946, 0.0]
+    - [0.039802, 0.0027957]
+    - [0.0392261, 0.0055645]
+    - [0.0382724, 0.0082797]
+    - [0.0369502, 0.0109151]
+    - [0.0352721, 0.0134454]
+    - [0.0332543, 0.0158463]
+    - [0.0309162, 0.0180945]
+    - [0.0282804, 0.0201685]
+    - [0.0253723, 0.0220482]
+    - [0.0222198, 0.0237156]
+    - [0.0188533, 0.0251546]
+    - [0.0153053, 0.0263514]
+    - [0.0116098, 0.0272944]
+    - [0.0078026, 0.0279745]
+    - [0.0039202, 0.0283852]
+    - [0.0, 0.0285226]
+    - [-0.0039202, 0.0283852]
+    - [-0.0078026, 0.0279745]
+    - [-0.0116098, 0.0272944]
+    - [-0.0153053, 0.0263514]
+    - [-0.0188533, 0.0251546]
+    - [-0.0222198, 0.0237156]
+    - [-0.0253723, 0.0220482]
+    - [-0.0282804, 0.0201685]
+    - [-0.0309162, 0.0180945]
+    - [-0.0332543, 0.0158463]
+    - [-0.0352721, 0.0134454]
+    - [-0.0369502, 0.0109151]
+    - [-0.0382724, 0.0082797]
+    - [-0.0392261, 0.0055645]
+    - [-0.039802, 0.0027957]
+    plate_outline:
+    - [-0.0930598, -0.076378]
+    - [-0.0929024, -0.080923]
+    - [-0.0926839, -0.0841361]
+    - [-0.0923107, -0.0872461]
+    - [-0.0916302, -0.0894935]
+    - [-0.0905223, -0.0910034]
+    - [-0.08931, -0.0918866]
+    - [-0.087921, -0.092455]
+    - [-0.0870914, -0.092677]
+    - [-0.0859251, -0.0929148]
+    - [-0.0806302, -0.0934268]
+    - [-0.0659938, -0.093468]
+    - [0.0716811, -0.0937979]
+    - [0.0796612, -0.0937553]
+    - [0.0845684, -0.0935155]
+    - [0.0864983, -0.0933368]
+    - [0.0888137, -0.0930076]
+    - [0.091123, -0.0917361]
+    - [0.0920227, -0.0903959]
+    - [0.0927986, -0.0862976]
+    - [0.0930584, -0.0814282]
+    - [0.093123, -0.0767753]
+    - [0.0931698, -0.0715079]
+    - [0.0929402, 0.07329]
+    - [0.0928962, 0.0813148]
+    - [0.0926179, 0.0847065]
+    - [0.0924509, 0.0866467]
+    - [0.0919388, 0.0890454]
+    - [0.0914797, 0.0899416]
+    - [0.0904378, 0.0916976]
+    - [0.0894928, 0.0925155]
+    - [0.0888969, 0.0928852]
+    - [0.087255, 0.0934351]
+    - [0.0840062, 0.0939203]
+    - [0.0784412, 0.0941299]
+    - [0.0740144, 0.0942021]
+    - [-0.0706907, 0.0938481]
+    - [-0.0762371, 0.093767]
+    - [-0.0811038, 0.0936557]
+    - [-0.0852227, 0.0934234]
+    - [-0.0887959, 0.0926715]
+    - [-0.0899416, 0.0921327]
+    - [-0.0906309, 0.0914179]
+    - [-0.0913292, 0.0906371]
+    - [-0.0919959, 0.0893244]
+    - [-0.0922942, 0.0882041]
+    - [-0.0926887, 0.085855]
+    - [-0.0930309, 0.0795588]
+    - [-0.0930344, 0.0727533]
+# Keep the glass cabinet, skillet, tray and spatula compatible.
+# The round alternative uses its own measured collision silhouette for serving.
+asset_pool:
+  combinations:
+    square_porcelain:
+      status: configuration_validated
+      assets:
+        plate: ../../../../assets/models/containers/serving_plate/variants/white_porcelain_square/v2/parameters.yaml
+    round_smooth:
+      status: configuration_validated
+      assets:
+        plate: ../../../../assets/models/containers/serving_plate/variants/round_smooth_contact/v2/parameters.yaml
+      parameters:
+        physical_serving_geometry:
+          plate_outline:
+          - [-0.094, 0.0]
+          - [-0.09379874, -0.00614789]
+          - [-0.09319582, -0.01226946]
+          - [-0.09219382, -0.01833849]
+          - [-0.09079703, -0.02432899]
+          - [-0.08901143, -0.03021531]
+          - [-0.08684468, -0.03597224]
+          - [-0.08430604, -0.04157514]
+          - [-0.08140638, -0.047]
+          - [-0.07815814, -0.0522236]
+          - [-0.07457522, -0.05722357]
+          - [-0.07067294, -0.06197851]
+          - [-0.06646804, -0.06646804]
+          - [-0.06197851, -0.07067294]
+          - [-0.05722357, -0.07457522]
+          - [-0.0522236, -0.07815814]
+          - [-0.047, -0.08140638]
+          - [-0.04157514, -0.08430604]
+          - [-0.03597224, -0.08684468]
+          - [-0.03021531, -0.08901143]
+          - [-0.02432899, -0.09079703]
+          - [-0.01833849, -0.09219382]
+          - [-0.01226946, -0.09319582]
+          - [-0.00614789, -0.09379874]
+          - [-0.0, -0.094]
+          - [0.00614789, -0.09379874]
+          - [0.01226946, -0.09319582]
+          - [0.01833849, -0.09219382]
+          - [0.02432899, -0.09079703]
+          - [0.03021531, -0.08901143]
+          - [0.03597224, -0.08684468]
+          - [0.04157514, -0.08430604]
+          - [0.047, -0.08140638]
+          - [0.0522236, -0.07815814]
+          - [0.05722357, -0.07457522]
+          - [0.06197851, -0.07067294]
+          - [0.06646804, -0.06646804]
+          - [0.07067294, -0.06197851]
+          - [0.07457522, -0.05722357]
+          - [0.07815814, -0.0522236]
+          - [0.08140638, -0.047]
+          - [0.08430604, -0.04157514]
+          - [0.08684468, -0.03597224]
+          - [0.08901143, -0.03021531]
+          - [0.09079703, -0.02432899]
+          - [0.09219382, -0.01833849]
+          - [0.09319582, -0.01226946]
+          - [0.09379874, -0.00614789]
+          - [0.094, 0.0]
+          - [0.09379874, 0.00614789]
+          - [0.09319582, 0.01226946]
+          - [0.09219382, 0.01833849]
+          - [0.09079703, 0.02432899]
+          - [0.08901143, 0.03021531]
+          - [0.08684468, 0.03597224]
+          - [0.08430604, 0.04157514]
+          - [0.08140638, 0.047]
+          - [0.07815814, 0.0522236]
+          - [0.07457522, 0.05722357]
+          - [0.07067294, 0.06197851]
+          - [0.06646804, 0.06646804]
+          - [0.06197851, 0.07067294]
+          - [0.05722357, 0.07457522]
+          - [0.0522236, 0.07815814]
+          - [0.047, 0.08140638]
+          - [0.04157514, 0.08430604]
+          - [0.03597224, 0.08684468]
+          - [0.03021531, 0.08901143]
+          - [0.02432899, 0.09079703]
+          - [0.01833849, 0.09219382]
+          - [0.01226946, 0.09319582]
+          - [0.00614789, 0.09379874]
+          - [0.0, 0.094]
+          - [-0.00614789, 0.09379874]
+          - [-0.01226946, 0.09319582]
+          - [-0.01833849, 0.09219382]
+          - [-0.02432899, 0.09079703]
+          - [-0.03021531, 0.08901143]
+          - [-0.03597224, 0.08684468]
+          - [-0.04157514, 0.08430604]
+          - [-0.047, 0.08140638]
+          - [-0.0522236, 0.07815814]
+          - [-0.05722357, 0.07457522]
+          - [-0.06197851, 0.07067294]
+          - [-0.06646804, 0.06646804]
+          - [-0.07067294, 0.06197851]
+          - [-0.07457522, 0.05722357]
+          - [-0.07815814, 0.0522236]
+          - [-0.08140638, 0.047]
+          - [-0.08430604, 0.04157514]
+          - [-0.08684468, 0.03597224]
+          - [-0.08901143, 0.03021531]
+          - [-0.09079703, 0.02432899]
+          - [-0.09219382, 0.01833849]
+          - [-0.09319582, 0.01226946]
+          - [-0.09379874, 0.00614789]
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position: [0, 0, 0.775]
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size: [0.4, 1.75, 0.025]
+    reuse_prim: true
+    contact_target: true
+- entity_id: cabinet
+  role: static
+  position: [-0.105, 0.435, 0.855]
+  asset: ../../../../assets/models/containers/cold_cabinet/variants/mini_glass_charcoal/v2/parameters.yaml
+  parameters:
+    initial_orientation_wxyz: &cabinet_rotation [1, 0, 0, 0]
+- entity_id: cold_door
+  kind: hinge
+  role: mechanism
+  position: [-0.309, 0.276, 1.055]
+  asset: ../../../../assets/models/mechanisms/cabinet_door/variants/mini_glass_charcoal/v1/parameters.yaml
+  parameters:
+    initial_orientation_wxyz: *cabinet_rotation
+- entity_id: thermal_display
+  role: static
+  position: [-0.185, 0.435, 1.255]
+  asset: ../../../../assets/models/furniture/temperature_display/variants/cold_storage/v2/parameters.yaml
+  parameters:
+    initial_orientation_wxyz: *cabinet_rotation
+- entity_id: hotplate
+  role: static
+  position: [0.13, -0.246, 0.8]
+  asset: ../../../../assets/models/mechanisms/griddle/variants/skillet_proportional_separate_fixed/v1/parameters.yaml
+- entity_id: prep_tray
+  role: movable_container
+  position: [-0.18, 0.395, 0.872]
+  asset: ../../../../assets/models/containers/shipping_tray/variants/letter_order_white/v2/parameters.yaml
+  parameters:
+    support_contacts: [cabinet, table_support]
+    robot_contact: true
+    carry_supported_objects: true
+    forbid_carried_robot_contact: true
+- entity_id: steak
+  role: movable
+  position: [-0.18, 0.395, 0.877]
+  asset: ../../../../assets/models/objects/steak/variants/regular_cut_thermal/v5/parameters.yaml
+  parameters:
+    support_contacts: [prep_tray, hotplate, spatula, plate]
+    robot_contact: true
+    collider_contacts: true
+- entity_id: spatula
+  role: movable
+  position: [-0.1023027516734124, -0.47442578026922086, 0.8947602619124443]
+  asset: ../../../../assets/models/tools/spatula/variants/slotted_steel_red/v5/parameters.yaml
+  parameters:
+    support_contacts: [tool_pad]
+    robot_contact: true
+    carry_supported_objects: true
+    collider_contacts: true
+    solver_position_iteration_count: 128
+- entity_id: tool_pad
+  role: static
+  position: [-0.10, -0.475, 0.8]
+  asset: ../../../../assets/models/containers/utensil_rest/variants/raised_open_cradle/v1/parameters.yaml
+- entity_id: plate
+  role: static
+  position: [0.20, 0.02, 0.8]
+  asset: ../../../../assets/models/containers/serving_plate/variants/white_porcelain_square/v2/parameters.yaml
+- entity_id: food1
+  role: movable
+  position: [-0.022, 0.355, 0.895]
+  asset: ../../../../assets/models/objects/chilled_food/variants/robodojo_yogurt/v2/parameters.yaml
+  parameters:
+    support_contacts: [cabinet]
+  # Pool shared by all three retained food slots.
+  asset_choices:
+  - ../../../../assets/models/objects/chilled_food/variants/robodojo_yogurt/v2/parameters.yaml
+  - ../../../../assets/models/objects/chilled_food/variants/robodojo_dessert_cup/v2/parameters.yaml
+  - ../../../../assets/models/objects/chilled_food/variants/robodojo_egg/v1/parameters.yaml
+  - ../../../../assets/models/objects/chilled_food/variants/robodojo_kiwi/v1/parameters.yaml
+  - ../../../../assets/models/objects/chilled_food/variants/robodojo_pepper/v1/parameters.yaml
+- entity_id: food2
+  role: movable
+  position: [-0.035, 0.49, 0.89]
+  asset: ../../../../assets/models/objects/chilled_food/variants/robodojo_egg/v1/parameters.yaml
+  parameters:
+    support_contacts: [cabinet]
+- entity_id: food3
+  role: movable
+  position: [0.036, 0.49, 0.875]
+  asset: ../../../../assets/models/objects/chilled_food/variants/robodojo_kiwi/v1/parameters.yaml
+  parameters:
+    support_contacts: [cabinet]
+appearance:
+  enabled: false
+lighting:
+  enabled: true
+  # Retain the seeded draws so object placement stays reproducible.
+  intensity_scale: [1.0, 1.0]
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../shared/clutter_pool.yaml
+  # Avoid dense multipart imports in the robot planning world.
+  exclude_assets: [food_can_tomato_soup, food_can_tuna_fish, food_box_pudding, food_box_gelatin, food_box_printed_carton_tabletop, drinking_cup_ivory_blue, bottle_profile_00005, bottle_profile_00022, bottle_profile_00025]
+  count: [4, 6]
+  minimum_categories: 3
+  near_count: [2, 3]
+  regions:
+  - support: table_support
+    bounds_xy_m: [[-0.36, -0.92], [0.36, -0.56]]
+    surface_z_m: 0.8
+    near: true
+  - support: table_support
+    bounds_xy_m: [[-0.36, 0.57], [0.36, 0.94]]
+    surface_z_m: 0.8
+    near: true
+  - support: table_support
+    bounds_xy_m: [[-0.36, -1.3], [0.36, -0.96]]
+    surface_z_m: 0.8
+    near: false
+  - support: table_support
+    bounds_xy_m: [[-0.36, 0.98], [0.36, 1.3]]
+    surface_z_m: 0.8
+    near: false
+  # Episode-dependent swept workspaces are added by the task.
+  reserved_xy_m: []
+expert:
+  steps:
+  - skill: turn_handle
+    target_id: cold_door
+    angle_rad: 1.42
+    settings:
+      approach_height_m: 1.14
+      retreat_height_m: 1.36
+      grasp_height_offset_m: 0
+      grasp_orientation_wxyz:
+      - 0.5
+      - -0.5
+      - -0.5
+      - -0.5
+      gripper_open_width_m: 0.06
+      retreat_xy_m:
+      - -0.11
+      - -0.12
+      grasp_local_offset_m:
+      - 0
+      - 0
+      - -0.045
+      grasp_frame: world
+      angular_step_rad: 0.08
+      confirm_turn_step_contact: true
+      descent_tolerance_m: 0.004
+      close_duration_s: 0.4
+      release_duration_s: 0.25
+      world_approach_offset_m:
+      - 0.0
+      - -0.055
+      - 0.0
+      world_retract_offset_m:
+      - 0.0
+      - -0.05
+      - 0.0
+    timeout_s: 90
+  - skill: wait
+    condition:
+      field: entities.cold_door.angle_rad
+      min: 1.36
+      dwell_s: 0.25
+    timeout_s: 3
+  - skill: grasp
+    object_id: prep_tray
+    support_id: cabinet
+    settings:
+      grasp_orientation_wxyz:
+      - 0.1949050434465293
+      - -0.6797146636928665
+      - -0.6797146636928666
+      - -0.19490504344652934
+      hold_grasp_orientation: true
+      world_grasp_offset_m:
+      - -0.05991379310344828
+      - -0.045
+      - 0.03
+      approach_clearance_m: 0.09
+      descent_linear_axis: null
+      lift_linear_axis: z
+      pre_grasp_width_m: 0.026
+      grasp_tolerance_m: 0.004
+      close_duration_s: 0.6
+      grasp_stable_dwell_s: 0.3
+      lift_after_grasp: false
+      approach_offset_xy_m:
+      - 0
+      - -0.075
+    timeout_s: 28
+    contacts:
+    - - steak
+      - - held_object
+  - skill: move_object
+    object_id: prep_tray
+    position_m:
+    - -0.044424351304769516
+    - 0.41758400201797485
+    - 0.8814998960494995
+    orientation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    linear_axis: z
+    linear_speed_m_s: 0.022
+    contacts:
+    - - cabinet
+      - - held_object
+    - - steak
+      - - held_object
+    tolerance_m: 0.006
+    timeout_s: 18
+  - skill: move_object
+    object_id: prep_tray
+    position_m:
+    - -0.044424351304769516
+    - 0.179
+    - 0.8814998960494995
+    orientation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    linear_axis: y
+    linear_speed_m_s: 0.033
+    tolerance_m: 0.007
+    timeout_s: 22
+    contacts:
+    - - steak
+      - - held_object
+  - skill: wait
+    condition:
+      all:
+      - field: entities.prep_tray.grasped
+        equals: true
+      - field: entities.steak.support_contact_n.prep_tray
+        min: 0.08
+      dwell_s: 0.35
+    timeout_s: 3
+  - skill: place
+    object_id: prep_tray
+    target_id: table_support
+    target_query: prep_tray_early_staging
+    until:
+      name: loaded_tray_staged
+    timeout_s: 22
+    settings:
+      align_held_object: true
+      keep_object_upright: true
+      hold_release_pose: true
+      transport_height_m: 1.0
+      retreat_height_m: 1.12
+      approach_clearance_m: 0.055
+      placement_root_height_m: 0.0025
+      placement_clearance_m: 0.0
+      release_width_m: 0.08
+      placement_contact_tolerance_m: 0.012
+      placement_contact_overshoot_m: 0.005
+      placement_tolerance_m: 0.013
+      require_precise_placement: true
+      descent_linear_axis: z
+      stop_on_support: true
+      release_on_support: true
+      held_time_scale: 4.0
+      held_orientation_path_tolerance_rad: 0.13
+      placement_descent_orientation_path_tolerance_rad: 0.13
+    contacts:
+    - - table_support
+      - - held_object
+    - - steak
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+  - skill: turn_handle
+    target_id: cold_door
+    angle_rad: 0
+    settings:
+      approach_height_m: 1.14
+      retreat_height_m: 1.36
+      grasp_height_offset_m: 0
+      grasp_orientation_wxyz:
+      - 0.5
+      - -0.5
+      - -0.5
+      - -0.5
+      gripper_open_width_m: 0.028
+      retreat_xy_m:
+      - -0.11
+      - -0.12
+      grasp_local_offset_m:
+      - 0
+      - 0
+      - -0.045
+      grasp_frame: world
+      angular_step_rad: 0.08
+      confirm_turn_step_contact: true
+      descent_tolerance_m: 0.004
+      close_duration_s: 0.4
+      release_duration_s: 0.25
+      world_approach_offset_m:
+      - 0.0
+      - -0.055
+      - 0.0
+      world_retract_offset_m:
+      - 0.0
+      - -0.05
+      - 0.0
+    timeout_s: 60
+  - skill: wait
+    condition:
+      name: loaded_tray_and_cabinet_closed
+      dwell_s: 0.4
+    timeout_s: 5
+  - skill: grasp
+    object_id: prep_tray
+    support_id: table_support
+    settings:
+      grasp_orientation_wxyz:
+      - 0.1949050434465293
+      - -0.6797146636928665
+      - -0.6797146636928666
+      - -0.19490504344652934
+      hold_grasp_orientation: true
+      world_grasp_offset_m:
+      - -0.05991379310344828
+      - -0.045
+      - 0.03
+      approach_clearance_m: 0.09
+      descent_linear_axis: null
+      lift_linear_axis: z
+      pre_grasp_width_m: 0.026
+      grasp_tolerance_m: 0.004
+      close_duration_s: 0.6
+      grasp_stable_dwell_s: 0.3
+      lift_after_grasp: true
+      approach_offset_xy_m:
+      - 0
+      - -0.075
+      lifted_height_m: 0.99
+      transport_height_m: 1.075
+    timeout_s: 28
+    contacts:
+    - - steak
+      - - held_object
+  - skill: move_object
+    object_id: prep_tray
+    target_query: prep_tray_above_pan
+    orientation_wxyz:
+    - 1.0
+    - -0.0
+    - 0.0
+    - 0.0
+    tolerance_m: 0.01
+    time_scale: 1.2
+    timeout_s: 12
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.35
+    object_pose_recovery: true
+    settle_recovery:
+      wait_s: 0.18
+      max_retries: 2
+    contacts:
+    - - steak
+      - - held_object
+  - skill: move_object
+    object_id: prep_tray
+    target_query: prep_tray_pour_clearance
+    orientation_wxyz:
+    - 0.9933947843142158
+    - -0.11474668839366382
+    - 0.0
+    - 0.0
+    tolerance_m: 0.01
+    time_scale: 1.2
+    timeout_s: 12
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.35
+    object_pose_recovery: true
+    settle_recovery:
+      wait_s: 0.18
+      max_retries: 2
+    contacts:
+    - - steak
+      - - held_object
+  - skill: move_object
+    object_id: prep_tray
+    target_query: prep_tray_pour_clearance
+    orientation_wxyz:
+    - 0.9650925008813303
+    - -0.2619092681495244
+    - 0.0
+    - 0.0
+    tolerance_m: 0.01
+    time_scale: 1.2
+    timeout_s: 12
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.35
+    object_pose_recovery: true
+    settle_recovery:
+      wait_s: 0.18
+      max_retries: 2
+    contacts:
+    - - steak
+      - - held_object
+  - skill: move_object
+    object_id: prep_tray
+    target_query: prep_tray_pour_clearance
+    orientation_wxyz:
+    - 0.9068700422993367
+    - -0.42141040136664804
+    - 0.0
+    - 0.0
+    tolerance_m: 0.01
+    time_scale: 1.2
+    timeout_s: 12
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.35
+    object_pose_recovery: true
+    settle_recovery:
+      wait_s: 0.18
+      max_retries: 2
+    contacts:
+    - - steak
+      - - held_object
+  - skill: move_object
+    object_id: prep_tray
+    target_query: prep_tray_pour_clearance
+    orientation_wxyz:
+    - 0.8196480178454795
+    - -0.5728674601004813
+    - 0.0
+    - 0.0
+    tolerance_m: 0.01
+    time_scale: 1.2
+    timeout_s: 12
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.35
+    object_pose_recovery: true
+    settle_recovery:
+      wait_s: 0.18
+      max_retries: 2
+    contacts:
+    - - steak
+      - - held_object
+  - skill: move_object
+    object_id: prep_tray
+    target_query: prep_tray_pour_clearance
+    orientation_wxyz:
+    - 0.754709580222772
+    - -0.6560590289905073
+    - 0.0
+    - 0.0
+    tolerance_m: 0.01
+    time_scale: 1.2
+    timeout_s: 12
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.35
+    object_pose_recovery: true
+    settle_recovery:
+      wait_s: 0.18
+      max_retries: 2
+    contacts:
+    - - steak
+      - - held_object
+  - skill: move_object
+    object_id: prep_tray
+    target_query: prep_tray_pour_clearance
+    orientation_wxyz:
+    - 0.6691306063588582
+    - -0.7431448254773942
+    - 0.0
+    - 0.0
+    tolerance_m: 0.01
+    time_scale: 1.2
+    timeout_s: 12
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.35
+    object_pose_recovery: true
+    settle_recovery:
+      wait_s: 0.18
+      max_retries: 2
+    contacts:
+    - - steak
+      - - held_object
+  - skill: wait
+    condition:
+      name: steak_transferred_to_pan
+    timeout_s: 3
+  - skill: move_object
+    object_id: prep_tray
+    target_query: prep_tray_retreat
+    timeout_s: 12
+    tolerance_m: 0.015
+    measured_pose_feedback: true
+    orientation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    time_scale: 1.15
+    contacts:
+    - - steak
+      - - held_object
+  - skill: place
+    object_id: prep_tray
+    target_id: table_support
+    target_query: prep_tray_early_staging
+    until:
+      name: empty_tray_staged
+    timeout_s: 22
+    settings:
+      align_held_object: true
+      keep_object_upright: true
+      hold_release_pose: true
+      transport_height_m: 1.0
+      retreat_height_m: 1.12
+      approach_clearance_m: 0.055
+      placement_root_height_m: 0.0025
+      placement_clearance_m: 0.0
+      release_width_m: 0.08
+      placement_contact_tolerance_m: 0.012
+      placement_contact_overshoot_m: 0.005
+      placement_tolerance_m: 0.013
+      require_precise_placement: true
+      descent_linear_axis: z
+      stop_on_support: true
+      release_on_support: true
+      held_orientation_path_tolerance_rad: 0.13
+      placement_descent_orientation_path_tolerance_rad: 0.13
+    contacts:
+    - - table_support
+      - - held_object
+    - - steak
+      - - held_object
+    - - fixture:table_slab
+      - - held_object
+  - skill: set_gripper
+    timeout_s: 10
+    width_m: 0.08
+  - contacts:
+    - - spatula
+      - - panda_leftfinger
+        - panda_rightfinger
+    keep_orientation: true
+    offset_m:
+    - 0
+    - 0.1
+    - 0.12
+    skill: move
+    target_query: spatula_pickup
+    timeout_s: 20
+    tolerance_m: 0.006
+    require_motion_complete: false
+  - contacts:
+    - - spatula
+      - - panda_leftfinger
+        - panda_rightfinger
+    keep_orientation: true
+    offset_m:
+    - 0
+    - 0.07
+    - 0.06
+    skill: move
+    target_query: spatula_pickup
+    timeout_s: 20
+    tolerance_m: 0.006
+    require_motion_complete: false
+  - contacts:
+    - - spatula
+      - - panda_leftfinger
+        - panda_rightfinger
+    keep_orientation: true
+    offset_m:
+    - 0
+    - 0.04
+    - 0
+    skill: move
+    target_query: spatula_pickup
+    timeout_s: 20
+    tolerance_m: 0.006
+    require_motion_complete: false
+  - contacts:
+    - - spatula
+      - - panda_leftfinger
+        - panda_rightfinger
+    keep_orientation: true
+    offset_m:
+    - 0
+    - 0.009
+    - 0
+    skill: move
+    target_query: spatula_pickup
+    timeout_s: 20
+    tolerance_m: 0.006
+    require_motion_complete: false
+  - contacts:
+    - - spatula
+      - - panda_leftfinger
+        - panda_rightfinger
+    object_id: spatula
+    settings:
+      align_held_object: true
+      approach_clearance_m: 0
+      close_duration_s: 0.8
+      gripper_closing_effort_n: 4.0
+      descent_linear_axis: null
+      grasp_clearance_m: 0
+      grasp_orientation_wxyz:
+      - -0.3821380036785698
+      - -0.38339610989830203
+      - 0.5949542386978662
+      - -0.594144277860899
+      grasp_tolerance_m: 0.004
+      gripper_yaw_rad: 0
+      held_offset_follows_rotation: true
+      keep_object_upright: false
+      lift_after_grasp: false
+      lifted_height_m: 1.03
+      pickup_prediction_limit_s: 0
+      placement_tolerance_m: 0.009
+      pre_grasp_width_m: 0.08
+      release_duration_s: 0.6
+      release_width_m: 0.08
+      retreat_height_m: 1.24
+      transport_height_m: 1.28
+    skill: grasp
+    support_id: tool_pad
+    timeout_s: 75
+  - skill: move_object
+    object_id: spatula
+    target_query: rest_lift_probe
+    contacts:
+    - - tool_pad
+      - - held_object
+    timeout_s: 15
+    measured_pose_feedback: true
+    tolerance_m: 0.004
+    time_scale: 2.0
+    until:
+      name: rest_safely_lifted
+      dwell_s: 0.3
+  - skill: move_object
+    object_id: spatula
+    target_query: spatula_pan_approach
+    timeout_s: 12
+    tolerance_m: 0.006
+    orientation_wxyz:
+    - 0.7044160264027587
+    - -0.06162841671621935
+    - 0.06162841671621935
+    - 0.7044160264027587
+    measured_pose_feedback: true
+    contacts:
+    - - steak
+      - - held_object
+    - - hotplate
+      - - held_object
+    - - plate
+      - - held_object
+    time_scale: 1.0
+  - skill: move_object
+    object_id: spatula
+    target_query: spatula_pan_hover
+    timeout_s: 12
+    tolerance_m: 0.006
+    orientation_wxyz:
+    - 0.7044160264027587
+    - -0.06162841671621935
+    - 0.06162841671621935
+    - 0.7044160264027587
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.3
+    contacts:
+    - - steak
+      - - held_object
+    - - hotplate
+      - - held_object
+    - - plate
+      - - held_object
+    time_scale: 1.0
+    linear_axis: z
+  - skill: move_object
+    object_id: spatula
+    target_query: spatula_pan_clear_rim
+    timeout_s: 12
+    tolerance_m: 0.006
+    orientation_wxyz:
+    - 0.7018361144661901
+    - -0.08617463914053185
+    - 0.08617463914053185
+    - 0.7018361144661901
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.3
+    contacts:
+    - - steak
+      - - held_object
+    - - hotplate
+      - - held_object
+    - - plate
+      - - held_object
+    time_scale: 1.0
+    linear_axis: y
+    linear_speed_m_s: 0.045
+  - skill: move_object
+    object_id: spatula
+    target_query: spatula_pan_enter
+    timeout_s: 12
+    tolerance_m: 0.006
+    orientation_wxyz:
+    - 0.7018361144661901
+    - -0.08617463914053185
+    - 0.08617463914053185
+    - 0.7018361144661901
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.3
+    contacts:
+    - - steak
+      - - held_object
+    - - hotplate
+      - - held_object
+    - - plate
+      - - held_object
+    time_scale: 1.0
+    linear_axis: z
+    until:
+      name: spatula_tip_ready
+    require_motion_complete: true
+  - skill: wait
+    condition:
+      name: steak_nearly_cooked
+    timeout_s: 25
+  - skill: move_object
+    object_id: spatula
+    target_query: spatula_pan_pitch_slide
+    timeout_s: 12
+    tolerance_m: 0.006
+    orientation_wxyz:
+    - 0.7018361144661901
+    - -0.08617463914053185
+    - 0.08617463914053185
+    - 0.7018361144661901
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.3
+    contacts:
+    - - steak
+      - - held_object
+    - - hotplate
+      - - held_object
+    - - plate
+      - - held_object
+    time_scale: 1.0
+    linear_axis: y
+    linear_speed_m_s: 0.03
+  - skill: move_object
+    object_id: spatula
+    target_query: spatula_pan_flatten
+    timeout_s: 12
+    tolerance_m: 0.006
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0.0
+    - 0.0
+    - 0.7071067811865476
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.3
+    contacts:
+    - - steak
+      - - held_object
+    - - hotplate
+      - - held_object
+    - - plate
+      - - held_object
+    time_scale: 1.0
+  - skill: move_object
+    object_id: spatula
+    target_query: spatula_scoop
+    timeout_s: 12
+    tolerance_m: 0.006
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0.0
+    - 0.0
+    - 0.7071067811865476
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.3
+    contacts:
+    - - steak
+      - - held_object
+    - - hotplate
+      - - held_object
+    - - plate
+      - - held_object
+    time_scale: 1.0
+    linear_axis: y
+    linear_speed_m_s: 0.036
+  - skill: wait
+    condition:
+      name: steak_cooked_for_lift
+    timeout_s: 5
+  - skill: move_object
+    object_id: spatula
+    target_query: spatula_lift
+    timeout_s: 12
+    tolerance_m: 0.006
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0.0
+    - 0.0
+    - 0.7071067811865476
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.1
+    contacts:
+    - - steak
+      - - held_object
+    - - hotplate
+      - - held_object
+    - - plate
+      - - held_object
+    time_scale: 1.0
+    linear_axis: z
+    until:
+      name: steak_on_spatula
+    require_motion_complete: true
+    linear_speed_m_s: 0.062
+  - skill: move_object
+    object_id: spatula
+    target_query: spatula_plate_approach
+    timeout_s: 12
+    tolerance_m: 0.006
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0.0
+    - 0.0
+    - 0.7071067811865476
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.1
+    contacts:
+    - - steak
+      - - held_object
+    - - hotplate
+      - - held_object
+    - - plate
+      - - held_object
+    time_scale: 1.0
+    linear_axis: y
+    linear_speed_m_s: 0.107
+  - skill: move_object
+    object_id: spatula
+    target_query: spatula_plate_tip_1
+    timeout_s: 12
+    tolerance_m: 0.006
+    orientation_wxyz:
+    - 0.6984011233337104
+    - -0.11061587104123716
+    - 0.11061587104123716
+    - 0.6984011233337104
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.49
+    contacts:
+    - - steak
+      - - held_object
+    - - hotplate
+      - - held_object
+    - - plate
+      - - held_object
+    time_scale: 1.0
+  - skill: move_object
+    object_id: spatula
+    target_query: spatula_plate_tip_2
+    timeout_s: 12
+    tolerance_m: 0.006
+    orientation_wxyz:
+    - 0.6601410503592006
+    - -0.25340440728340036
+    - 0.25340440728340036
+    - 0.6601410503592006
+    measured_pose_feedback: true
+    orientation_path_tolerance_rad: 0.49
+    contacts:
+    - - steak
+      - - held_object
+    - - hotplate
+      - - held_object
+    - - plate
+      - - held_object
+    time_scale: 1.0
+  - skill: wait
+    condition:
+      name: steak_served
+    timeout_s: 5
+overrides:
+  scene:
+    kind: warehouse
+    bindings:
+      table_support: table_support
+  runtime:
+    max_env_steps: 24000
+  simulation:
+    contact_sensor: true
+    physx:
+      enable_ccd: true
+  policy:
+    kind: none
+  robot:
+    motion:
+      attachment_spheres: 2048
+      goal_timeout_s: 16

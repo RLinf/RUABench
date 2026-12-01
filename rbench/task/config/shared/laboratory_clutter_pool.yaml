@@ -1,0 +1,143 @@
+# Laboratory-only background props; measured USD bounds, dynamic variants for contact.
+placement:
+  table_bounds_xy_m:
+  - - -0.4
+    - -0.6
+  - - 0.4
+    - 0.6
+  edge_clearance_m: 0.08
+  minimum_gap_m: 0.02
+assets:
+- name: laboratory_beaker_tall_spout_clear_blue
+  instrument_family: beaker
+  category: laboratory
+  asset: ../../../../assets/models/containers/laboratory_beaker/variants/tall_spout_clear_blue_background_dynamic/v1/parameters.yaml
+  bounds_m:
+  - - -0.0608837865293026
+    - -0.05273273214697838
+    - 0.0
+  - - 0.05273272097110748
+    - 0.052732694894075394
+    - 0.13499999046325684
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: laboratory_beaker_low_plain_clear_white
+  instrument_family: beaker
+  category: laboratory
+  asset: ../../../../assets/models/containers/laboratory_beaker/variants/low_plain_clear_white_background_dynamic/v1/parameters.yaml
+  bounds_m:
+  - - -0.055961254984140396
+    - -0.055961254984140396
+    - 5.063731212118228e-09
+  - - 0.055961254984140396
+    - 0.055961254984140396
+    - 0.11998031288385391
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: incubation_vial_round_molded_polymer_graphite
+  instrument_family: sample_vial
+  category: laboratory
+  asset: ../../../../assets/models/containers/incubation_vial/variants/round_molded_polymer_graphite/v1/parameters.yaml
+  bounds_m:
+  - - -0.01899999938905239
+    - -0.01899999938905239
+    - -0.02999999971687794
+  - - 0.020100000023748725
+    - 0.01899999938905239
+    - 0.03600000005215406
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: incubation_vial_wide_satin_enamel_white
+  instrument_family: sample_vial
+  category: laboratory
+  asset: ../../../../assets/models/containers/incubation_vial/variants/wide_satin_enamel_white/v1/parameters.yaml
+  bounds_m:
+  - - -0.02199999988079071
+    - -0.02199999988079071
+    - -0.02999999971687794
+  - - 0.023100000023748724
+    - 0.02199999988079071
+    - 0.03600000005215406
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+# Compact clear beakers remain in the shared pool for other clutter profiles.
+- name: sample_beaker_low_spout_clear_blue
+  category: laboratory
+  asset: ../../../../assets/models/containers/sample_beaker/variants/low_spout_clear_blue_background_dynamic/v1/parameters.yaml
+  bounds_m:
+  - - -0.02050168439745903
+    - -0.01775694079697132
+    - 0.0
+  - - 0.017756935209035873
+    - 0.017756927758455276
+    - 0.04874999821186066
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: sample_beaker_tall_plain_clear_green
+  category: laboratory
+  asset: ../../../../assets/models/containers/sample_beaker/variants/tall_plain_clear_green_background_dynamic/v1/parameters.yaml
+  bounds_m:
+  - - -0.017756935209035873
+    - -0.017756935209035873
+    - 2.5318658281037187e-09
+  - - 0.017756935209035873
+    - 0.017756935209035873
+    - 0.059990160167217255
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: sample_beaker_heavy_wall_clear_white
+  category: laboratory
+  asset: ../../../../assets/models/containers/sample_beaker/variants/heavy_wall_clear_white_background_dynamic/v1/parameters.yaml
+  bounds_m:
+  - - -0.02050168439745903
+    - -0.01775694079697132
+    - 0.0
+  - - 0.017756935209035873
+    - 0.017756927758455276
+    - 0.04874999821186066
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: sample_beaker_low_plain_clear_orange
+  category: laboratory
+  asset: ../../../../assets/models/containers/sample_beaker/variants/low_plain_clear_orange_background_dynamic/v1/parameters.yaml
+  bounds_m:
+  - - -0.017756935209035873
+    - -0.017756935209035873
+    - 2.0571406800229397e-09
+  - - 0.017756935209035873
+    - 0.017756935209035873
+    - 0.04874200373888016
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0

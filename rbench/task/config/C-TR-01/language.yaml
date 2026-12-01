@@ -1,0 +1,15 @@
+description: >
+  The workspace contains numbered parcels on a conveyor and a basket.
+  The robot's objective is to pick out parcel {target_number}, place it in the basket, and return other inspected parcels to the belt.
+
+instructions:
+  - Pick out parcel {target_number}, place it in the basket, and return other inspected parcels to the conveyor.
+  - Select package {target_number}, transfer it to the basket, and put other checked packages back on the belt.
+  - Locate parcel {target_number}, set it in the basket, and return other examined parcels to the moving belt.
+  - Find package {target_number}, move it into the basket, and put other inspected packages back on the conveyor.
+  - Find parcel {target_number}, deliver it to the basket, and return other checked parcels to the belt.
+  - Retrieve package {target_number}, put it in the basket, and take other examined packages back to the moving belt.
+  - Pick out package {target_number}, place it in the basket, and put other inspected packages back on the conveyor.
+  - Select parcel {target_number}, set it in the basket, and return other checked parcels to the moving belt.
+  - Locate package {target_number}, transfer it to the basket, and put other examined packages back on the belt.
+  - Find parcel {target_number}, put it in the basket, and take other inspected parcels back to the conveyor.

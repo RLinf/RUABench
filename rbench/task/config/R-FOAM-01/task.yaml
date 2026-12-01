@@ -1,0 +1,458 @@
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    support_height_m: 0.025
+    reuse_prim: true
+    contact_target: true
+- asset: ../../../../assets/models/furniture/foam_manual_reactor/variants/rectangular_plate_clear_factory_white/v1/parameters.yaml
+  entity_id: reactor
+  position:
+  - 0
+  - 0
+  - 0
+  prim_path: /World/Task_reactor
+  role: static
+  parameters:
+    foam_process_config:
+      pulse_ml: 2
+      do_min_fraction: 0.3
+      completion_mode: continuous_control
+      duration_s: 120
+      observation_window_s: 0
+      stock_ml: 25
+      dose_equivalent_ppm_per_ml: 4.166666666666667
+      kla_scale_ppm: 1.0
+      kla0_s_inv: 0.048
+    manual_syringe:
+      bore_diameter_m: 0.02303
+      preload_ml: 25.0
+      nominal_capacity_ml: 25.0
+      nominal_stroke_m: 0.06001533731395507
+      stock_part: fixed/stock_liquid
+      stock_base_height_m: 0.06001533731395507
+      stock_bottom_z_m: -0.14001533731395507
+      cap_half_height_m: 0.003
+      cap_radius_m: 0.017
+      fingertip_offset_m: 0.054
+      initial_cap_position_m:
+      - -0.2
+      - -0.2
+      - 1.145
+      line_inner_diameter_m: 0.002
+      line_length_m: 0.5304108279081401
+      line_initially_primed: true
+      stock_excludes_line_inventory: true
+      slow_press:
+        speed_m_s: 0.0015
+        end_margin_m: 0.001
+- entity_id: nutrient_syringe
+  kind: slider
+  role: mechanism
+  position:
+  - -0.2
+  - -0.2
+  - 1.145
+  prim_path: /World/Task_nutrient_syringe
+  asset: ../../../../assets/models/mechanisms/manual_syringe/variants/flat_wings_clear_glass_white/v1/parameters.yaml
+- entity_id: foam_meter
+  role: static
+  position:
+  - 0.29
+  - 0.25
+  - 0.915
+  prim_path: /World/Task_foam_meter
+  asset: ../../../../assets/models/furniture/foam_manual_display/variants/rounded_shell_molded_polymer_white/v1/parameters.yaml
+- entity_id: syringe_stand
+  role: static
+  position:
+  - 0
+  - 0
+  - 0
+  prim_path: /World/Task_syringe_stand
+  asset: ../../../../assets/models/furniture/manual_syringe_stand/variants/rectangular_plate_smooth_enamel_white/v1/parameters.yaml
+expert:
+  steps:
+  - repeat:
+      selector: foam_manual_dose
+      steps:
+      - skill: slow_press
+        target_id: $target_id
+        settings: $settings
+        until:
+          name: manual_dose_reached
+          target_ml: $target_ml
+overrides:
+  scene:
+    kind: laboratory
+  robot:
+    motion:
+      goal_timeout_s: 60
+      trajectory_time_scale: 3.0
+  runtime:
+    max_env_steps: 38000
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+  rendering:
+    settings:
+      antialiasing_mode: DLAA
+      carb_settings:
+        /rtx/translucency/worldEps: 0.0001
+parameters:
+  liquid_depth_range_mm: [55.0, 75.0]
+  initial_do_range: [0.35, 0.40]
+  apparatus_layout:
+    entities: [reactor, nutrient_syringe, syringe_stand, foam_meter]
+    # Nominal group centres. Bounds include the full authored USD silhouettes.
+    x_m: [-0.01, 0.05]
+    y_m:
+      left: [-0.28, -0.20]
+      right: [0.20, 0.28]
+    bounds_xy_m:
+      left: [[-0.275001, -0.325001], [0.343371, 0.335001]]
+      right: [[-0.275001, -0.335001], [0.343371, 0.255838]]
+    syringe_swap_y_m: 0.40
+    meter_swap_y_m: -0.50
+    right_syringe_usd: models/furniture/foam_manual_reactor/variants/rectangular_plate_clear_factory_white_syringe_right/v1/asset.usd
+  button_ids: []
+  destination_ids: []
+  lid_id: lid
+  parking_id: park
+  process_kind: photo
+  process_rate: 1
+  required_dwell_s: 0.5
+  source_ids: []
+  variant: 1
+  visual_hz: 25
+  work_ids: []
+randomization:
+  pickup_jitter_m:
+  - 0
+  - 0
+task_id: R-FOAM-01
+
+variants:
+  design_02:
+    parameters:
+      apparatus_layout: null
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - asset: ../../../../assets/models/furniture/foam_manual_reactor/variants/round_plate_clear_factory_white/v2/parameters.yaml
+      entity_id: reactor
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_reactor
+      role: static
+      parameters:
+        foam_process_config:
+          pulse_ml: 2
+          do_min_fraction: 0.3
+          completion_mode: continuous_control
+          duration_s: 120
+          observation_window_s: 0
+          stock_ml: 25
+          dose_equivalent_ppm_per_ml: 4.166666666666667
+          kla_scale_ppm: 1.0
+          kla0_s_inv: 0.048
+        manual_syringe:
+          bore_diameter_m: 0.02303
+          preload_ml: 25.0
+          nominal_capacity_ml: 25.0
+          nominal_stroke_m: 0.06001533731395507
+          stock_part: fixed/stock_liquid
+          stock_base_height_m: 0.06001533731395507
+          stock_bottom_z_m: -0.14001533731395507
+          cap_half_height_m: 0.003
+          cap_radius_m: 0.017
+          fingertip_offset_m: 0.054
+          initial_cap_position_m:
+          - -0.2
+          - -0.2
+          - 1.145
+          line_inner_diameter_m: 0.002
+          line_length_m: 0.5304108279081401
+          line_initially_primed: true
+          stock_excludes_line_inventory: true
+          slow_press:
+            speed_m_s: 0.0015
+            end_margin_m: 0.001
+    - entity_id: nutrient_syringe
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.2
+      - 1.145
+      prim_path: /World/Task_nutrient_syringe
+      asset: ../../../../assets/models/mechanisms/manual_syringe/variants/oval_wings_clear_glass_white/v1/parameters.yaml
+    - entity_id: foam_meter
+      role: static
+      position:
+      - 0.29
+      - 0.25
+      - 0.915
+      prim_path: /World/Task_foam_meter
+      asset: ../../../../assets/models/furniture/foam_manual_display/variants/chamfered_shell_molded_polymer_white/v1/parameters.yaml
+    - entity_id: syringe_stand
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_syringe_stand
+      asset: ../../../../assets/models/furniture/manual_syringe_stand/variants/round_plate_smooth_enamel_white/v1/parameters.yaml
+  design_03:
+    parameters:
+      apparatus_layout: null
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - asset: ../../../../assets/models/furniture/foam_manual_reactor/variants/chamfered_plate_clear_factory_white/v2/parameters.yaml
+      entity_id: reactor
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_reactor
+      role: static
+      parameters:
+        foam_process_config:
+          pulse_ml: 2
+          do_min_fraction: 0.3
+          completion_mode: continuous_control
+          duration_s: 120
+          observation_window_s: 0
+          stock_ml: 25
+          dose_equivalent_ppm_per_ml: 4.166666666666667
+          kla_scale_ppm: 1.0
+          kla0_s_inv: 0.048
+        manual_syringe:
+          bore_diameter_m: 0.02303
+          preload_ml: 25.0
+          nominal_capacity_ml: 25.0
+          nominal_stroke_m: 0.06001533731395507
+          stock_part: fixed/stock_liquid
+          stock_base_height_m: 0.06001533731395507
+          stock_bottom_z_m: -0.14001533731395507
+          cap_half_height_m: 0.003
+          cap_radius_m: 0.017
+          fingertip_offset_m: 0.054
+          initial_cap_position_m:
+          - -0.2
+          - -0.2
+          - 1.145
+          line_inner_diameter_m: 0.002
+          line_length_m: 0.5304108279081401
+          line_initially_primed: true
+          stock_excludes_line_inventory: true
+          slow_press:
+            speed_m_s: 0.0015
+            end_margin_m: 0.001
+    - entity_id: nutrient_syringe
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.2
+      - 1.145
+      prim_path: /World/Task_nutrient_syringe
+      asset: ../../../../assets/models/mechanisms/manual_syringe/variants/broad_wings_clear_glass_white/v1/parameters.yaml
+    - entity_id: foam_meter
+      role: static
+      position:
+      - 0.29
+      - 0.25
+      - 0.915
+      prim_path: /World/Task_foam_meter
+      asset: ../../../../assets/models/furniture/foam_manual_display/variants/flanged_shell_molded_polymer_white/v1/parameters.yaml
+    - entity_id: syringe_stand
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_syringe_stand
+      asset: ../../../../assets/models/furniture/manual_syringe_stand/variants/triangular_plate_smooth_enamel_white/v1/parameters.yaml
+  design_04:
+    parameters:
+      apparatus_layout: null
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - asset: ../../../../assets/models/furniture/foam_manual_reactor/variants/four_feet_clear_factory_white/v1/parameters.yaml
+      entity_id: reactor
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_reactor
+      role: static
+      parameters:
+        foam_process_config:
+          pulse_ml: 2
+          do_min_fraction: 0.3
+          completion_mode: continuous_control
+          duration_s: 120
+          observation_window_s: 0
+          stock_ml: 25
+          dose_equivalent_ppm_per_ml: 4.166666666666667
+          kla_scale_ppm: 1.0
+          kla0_s_inv: 0.048
+        manual_syringe:
+          bore_diameter_m: 0.02303
+          preload_ml: 25.0
+          nominal_capacity_ml: 25.0
+          nominal_stroke_m: 0.06001533731395507
+          stock_part: fixed/stock_liquid
+          stock_base_height_m: 0.06001533731395507
+          stock_bottom_z_m: -0.14001533731395507
+          cap_half_height_m: 0.003
+          cap_radius_m: 0.017
+          fingertip_offset_m: 0.054
+          initial_cap_position_m:
+          - -0.2
+          - -0.2
+          - 1.145
+          line_inner_diameter_m: 0.002
+          line_length_m: 0.5304108279081401
+          line_initially_primed: true
+          stock_excludes_line_inventory: true
+          slow_press:
+            speed_m_s: 0.0015
+            end_margin_m: 0.001
+    - entity_id: nutrient_syringe
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.2
+      - 1.145
+      prim_path: /World/Task_nutrient_syringe
+      asset: ../../../../assets/models/mechanisms/manual_syringe/variants/swept_wings_clear_glass_white/v1/parameters.yaml
+    - entity_id: foam_meter
+      role: static
+      position:
+      - 0.29
+      - 0.25
+      - 0.915
+      prim_path: /World/Task_foam_meter
+      asset: ../../../../assets/models/furniture/foam_manual_display/variants/ribbed_back_molded_polymer_white/v1/parameters.yaml
+    - entity_id: syringe_stand
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_syringe_stand
+      asset: ../../../../assets/models/furniture/manual_syringe_stand/variants/h_foot_smooth_enamel_white/v1/parameters.yaml
+  design_05:
+    parameters:
+      apparatus_layout: null
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - asset: ../../../../assets/models/furniture/foam_manual_reactor/variants/runner_base_clear_factory_white/v2/parameters.yaml
+      entity_id: reactor
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_reactor
+      role: static
+      parameters:
+        foam_process_config:
+          pulse_ml: 2
+          do_min_fraction: 0.3
+          completion_mode: continuous_control
+          duration_s: 120
+          observation_window_s: 0
+          stock_ml: 25
+          dose_equivalent_ppm_per_ml: 4.166666666666667
+          kla_scale_ppm: 1.0
+          kla0_s_inv: 0.048
+        manual_syringe:
+          bore_diameter_m: 0.02303
+          preload_ml: 25.0
+          nominal_capacity_ml: 25.0
+          nominal_stroke_m: 0.06001533731395507
+          stock_part: fixed/stock_liquid
+          stock_base_height_m: 0.06001533731395507
+          stock_bottom_z_m: -0.14001533731395507
+          cap_half_height_m: 0.003
+          cap_radius_m: 0.017
+          fingertip_offset_m: 0.054
+          initial_cap_position_m:
+          - -0.2
+          - -0.2
+          - 1.145
+          line_inner_diameter_m: 0.002
+          line_length_m: 0.5304108279081401
+          line_initially_primed: true
+          stock_excludes_line_inventory: true
+          slow_press:
+            speed_m_s: 0.0015
+            end_margin_m: 0.001
+    - entity_id: nutrient_syringe
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.2
+      - 1.145
+      prim_path: /World/Task_nutrient_syringe
+      asset: ../../../../assets/models/mechanisms/manual_syringe/variants/crescent_wings_clear_glass_white/v1/parameters.yaml
+    - entity_id: foam_meter
+      role: static
+      position:
+      - 0.29
+      - 0.25
+      - 0.915
+      prim_path: /World/Task_foam_meter
+      asset: ../../../../assets/models/furniture/foam_manual_display/variants/wide_kickstand_molded_polymer_white/v1/parameters.yaml
+    - entity_id: syringe_stand
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_syringe_stand
+      asset: ../../../../assets/models/furniture/manual_syringe_stand/variants/u_foot_smooth_enamel_white/v1/parameters.yaml
+
+# Seeded ordinary clutter; core manipulation and process cues are reserved.
+
+# Seeded mixed background props. Original task process and reserved workspace are unchanged.
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool:
+  - ../shared/clutter_variety_biolab_20261105.yaml
+  - ../shared/laboratory_clutter_pool.yaml
+  count: [4, 4]
+  minimum_categories: 3
+  main_view:
+    minimum_depth_span_m: 0.12
+    max_device_distance_m: 0.27
+    max_footprint_m: 0.13
+  regions:
+  - {support: table_support, bounds_xy_m: [[-0.29, -0.66], [0.33, 0.66]], surface_z_m: 0.8, near: true}
+  reserved_xy_m: []

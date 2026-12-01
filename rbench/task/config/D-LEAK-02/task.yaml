@@ -1,0 +1,2595 @@
+task_id: D-LEAK-02
+defaults:
+  scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+parameters:
+  required_dwell_s: 0.6
+  process_kind: leak
+  work_ids:
+  - work0
+  - work1
+  destination_ids:
+  - dest0
+  - dest1
+  source_ids: []
+  button_ids: []
+  variant: 2
+  process_rate: 1
+  lid_id: lid
+  parking_id: park
+  visual_hz: 25
+  flow_origin_m:
+  - 0.18
+  - -0.2
+  - 1.2
+  station_id: station
+  catchsite_id: catchsite
+  multi_parcel_leak: true
+  faucet_control: true
+  valve_id: valve
+  valve_closed_rad: -1.5707963267948966
+  valve_open_rad: 0.0
+  valve_seat_rad: 0.025
+  valve_friction_nm: 0.035
+  require_catch: false
+  leak_layout:
+    parcel_radii_m: [0.12, 0.16]
+    station_y_m: [-0.28, 0.18]
+    station_jitter_y_m: 0.012
+    arc_jitter_deg: 3.0
+    pad_jitter_xy_m: 0.015
+    dry_margin_m: 0.03
+randomization:
+  pickup_jitter_m:
+  - 0
+  - 0
+entities:
+- entity_id: dest0
+  role: static
+  position:
+  - -0.2
+  - -0.16
+  - 0.805
+  prim_path: /World/Task_dest0
+  asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_ivory/v1/parameters.yaml
+  parameters:
+    half_size:
+    - 0.075
+    - 0.065
+    - 0.005
+    support_height_m: 0.005
+- entity_id: catchsite
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.75
+  prim_path: /World/Workcell/table_slab/root
+  asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_station.yaml
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.05
+    support_height_m: 0.05
+    reuse_prim: true
+    contact_target: true
+    placement_offset_m:
+    - 0.18
+    - -0.2
+- entity_id: work0
+  role: movable
+  position:
+  - 0.08
+  - -0.14
+  - 0.8292
+  prim_path: /World/Task_work0
+  asset: ../../../../assets/models/objects/wet_parcel/variants/sealed_carton_corrugated_paper_kraft/v1/parameters.yaml
+  parameters:
+    robot_contact: true
+    support_contacts:
+    - dest0
+- entity_id: flow_display
+  role: static
+  position:
+  - 0
+  - 0
+  - 0
+  prim_path: /World/Task_flow_display
+  asset: ../../../../assets/shared/effects/liquid_flow/leak/v6/parameters.yaml
+  parameters:
+    half_size:
+    - 0.01
+    - 0.01
+    - 0.01
+- entity_id: work1
+  role: movable
+  position:
+  - 0.18
+  - -0.04
+  - 0.8196
+  prim_path: /World/Task_work1
+  asset: ../../../../assets/models/objects/wet_parcel/variants/padded_mailer_corrugated_paper_ivory/v1/parameters.yaml
+  parameters:
+    robot_contact: true
+    support_contacts:
+    - dest1
+- entity_id: dest1
+  role: static
+  position:
+  - -0.2
+  - 0.05
+  - 0.805
+  prim_path: /World/Task_dest1
+  asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_blue/v1/parameters.yaml
+  parameters:
+    half_size:
+    - 0.075
+    - 0.065
+    - 0.005
+    support_height_m: 0.005
+- entity_id: valve
+  kind: hinge
+  role: mechanism
+  position:
+  - -0.08
+  - -0.28
+  - 1.06
+  prim_path: /World/Task_valve
+  asset: ../../../../assets/models/mechanisms/laboratory_water_faucet/variants/wrist_blade_round_column_satin_coat_ivory/v2/parameters.yaml
+expert:
+  steps:
+  - repeat:
+      selector: leak_rescue_order
+      steps:
+      - skill: grasp
+        object_id: $object_id
+        settings:
+          transport_height_m: 1.0
+          lift_offset_xy_m:
+          - -0.08
+          - -0.04
+          retreat_height_m: 1.05
+          approach_clearance_m: 0.18
+          keep_object_upright: true
+          hold_release_pose: true
+          release_duration_s: 0.45
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          gripper_yaw_rad: 0
+          pre_grasp_waypoints_m:
+          - - -0.08
+            - 0
+            - 1.15
+      - skill: place
+        object_id: $object_id
+        target_id: $target_id
+        settings:
+          transport_height_m: 1.0
+          lift_offset_xy_m:
+          - -0.08
+          - -0.04
+          retreat_height_m: 1.05
+          approach_clearance_m: 0.18
+          keep_object_upright: true
+          hold_release_pose: true
+          release_duration_s: 0.45
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          gripper_yaw_rad: 0
+          pre_grasp_waypoints_m:
+          - - -0.08
+            - 0
+            - 1.15
+  - skill: move
+    position_m:
+    - -0.28
+    - 0.05
+    - 1.25
+    keep_orientation: true
+    grip: 1
+  - skill: move
+    position_m:
+    - -0.28
+    - -0.4
+    - 1.25
+    keep_orientation: true
+    grip: 1
+    linear_axis: y
+  - skill: turn_handle
+    target_id: valve
+    angle_rad: -1.5707963267948966
+    settings:
+      grasp_frame: initial
+      confirm_turn_step_contact: true
+      approach_height_m: 1.25
+      grasp_height_offset_m: 0.045
+      close_duration_s: 0.7
+      release_duration_s: 0.5
+      retreat_height_m: 1.12
+      gripper_yaw_rad: 1.5707963267948966
+      retreat_xy_m:
+      - -0.28
+      - -0.4
+  - skill: wait
+    condition:
+      elapsed_s: 2
+overrides:
+  scene:
+    kind: home
+  runtime:
+    max_env_steps: 22000
+  robot:
+    motion:
+      attachment_spheres: 2048
+      goal_timeout_s: 60
+      trajectory_time_scale: 1.0
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+    physx:
+      solver_type: 0
+      min_velocity_iteration_count: 4
+      min_position_iteration_count: 16
+  rendering:
+    settings:
+      carb_settings:
+        /rtx/translucency/worldEps: 0.0001
+variants:
+  random: {}
+  refined: {}
+  legacy:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    inherit: false
+    task_id: D-LEAK-02
+    defaults:
+      scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+    parameters:
+      required_dwell_s: 2
+      initial_volume_ml: 5600
+      inflow_ml_s: 18
+      drain_ml_s: 180
+    randomization:
+      pickup_jitter_m:
+      - 0.0
+      - 0.0
+    entities:
+    - entity_id: pan
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.8
+      asset: ../../../../assets/models/containers/packing_station/variants/drain_pan/v1/parameters.yaml
+      parameters: {}
+    - entity_id: blocker
+      role: movable
+      position:
+      - 0.17
+      - 0
+      - 0.811
+      asset: ../../../../assets/models/containers/packing_station/variants/drain_blocker/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - pan
+        - waste
+        robot_contact: true
+    - entity_id: pipes
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.8
+      asset: ../../../../assets/models/containers/packing_station/variants/drain_pipes/v1/parameters.yaml
+      parameters: {}
+    - entity_id: waste
+      role: static
+      position:
+      - -0.19
+      - 0.24
+      - 0.8
+      asset: ../../../../assets/models/containers/packing_station/variants/seal_parking/v1/parameters.yaml
+      parameters: {}
+    - entity_id: console
+      role: static
+      position:
+      - -0.135
+      - -0.4
+      - 0.824
+      prim_path: /World/Task_console
+      asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_console_2.yaml
+      parameters:
+        usd_path: ../../../../assets/models/furniture/cuboid/variants/console_0036/v1/asset.usd
+        half_size:
+        - 0.115
+        - 0.047
+        - 0.024
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/slider/parameters/slider_button0.yaml
+      parameters:
+        usd_path: ../../../../assets/models/mechanisms/slider/variants/button0_0037/v1/asset.usd
+        half_size:
+        - 0.039
+        - 0.034
+        mass_kg: 0.015
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.07
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/slider/parameters/slider_button1_4.yaml
+      parameters:
+        usd_path: ../../../../assets/models/mechanisms/slider/variants/button1_0038/v1/asset.usd
+        half_size:
+        - 0.039
+        - 0.034
+        mass_kg: 0.015
+    expert:
+      steps:
+      - skill: grasp
+        object_id: blocker
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+        timeout_s: 90
+        contacts:
+        - - pan
+          - - panda_leftfinger
+            - panda_rightfinger
+      - skill: place
+        object_id: blocker
+        target_id: waste
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+          placement_root_height_m: 0
+          placement_clearance_m: 0.003
+          placement_tolerance_m: 0.008
+        until:
+          name: discarded
+        timeout_s: 90
+      - skill: move
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+      - skill: wait
+        condition:
+          name: drained
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+        timeout_s: 120
+    overrides:
+      runtime:
+        max_env_steps: 36000
+      simulation:
+        contact_sensor: true
+      robot:
+        motion:
+          attachment_spheres: 1024
+          startup_timeout_s: 300
+          goal_timeout_s: 20
+  legacy_design_braced:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    inherit: false
+    task_id: D-LEAK-02
+    defaults:
+      scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+    parameters:
+      required_dwell_s: 2
+      initial_volume_ml: 5600
+      inflow_ml_s: 18
+      drain_ml_s: 180
+    randomization:
+      pickup_jitter_m:
+      - 0.0
+      - 0.0
+    entities:
+    - entity_id: pan
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/containers/drain_tray/variants/braced_molded_polymer_white/v2/parameters.yaml
+      parameters: {}
+    - entity_id: blocker
+      role: movable
+      position:
+      - 0.17
+      - 0
+      - 0.896
+      asset: ../../../../assets/models/objects/drain_debris/variants/split_flap_kraft_fiber_kraft/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - pan
+        - waste
+        robot_contact: true
+    - entity_id: pipes
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/furniture/drain_plumbing/variants/low_arch_brushed_metal_graphite/v1/parameters.yaml
+      parameters: {}
+    - entity_id: waste
+      role: static
+      position:
+      - -0.19
+      - 0.24
+      - 0.805
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_ivory/v1/parameters.yaml
+      parameters:
+        support_height_m: 0.005
+    - entity_id: console
+      role: static
+      position:
+      - -0.135
+      - -0.4
+      - 0.824
+      prim_path: /World/Task_console
+      asset: ../../../../assets/models/furniture/control_box/variants/low_box_molded_polymer_graphite/v3/parameters.yaml
+      parameters: {}
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_green/v1/parameters.yaml
+      parameters: {}
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.07
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_red/v1/parameters.yaml
+      parameters: {}
+    expert:
+      steps:
+      - skill: grasp
+        object_id: blocker
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+        timeout_s: 90
+        contacts:
+        - - pan
+          - - panda_leftfinger
+            - panda_rightfinger
+      - skill: place
+        object_id: blocker
+        target_id: waste
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+          placement_root_height_m: 0
+          placement_clearance_m: 0.003
+          placement_tolerance_m: 0.008
+        until:
+          name: discarded
+        timeout_s: 90
+      - skill: move
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+      - skill: wait
+        condition:
+          name: drained
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+        timeout_s: 120
+    overrides:
+      runtime:
+        max_env_steps: 36000
+      simulation:
+        contact_sensor: true
+      robot:
+        motion:
+          attachment_spheres: 1024
+          startup_timeout_s: 300
+          goal_timeout_s: 60
+  legacy_design_legged:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    inherit: false
+    task_id: D-LEAK-02
+    defaults:
+      scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+    parameters:
+      required_dwell_s: 2
+      initial_volume_ml: 5600
+      inflow_ml_s: 18
+      drain_ml_s: 180
+    randomization:
+      pickup_jitter_m:
+      - 0.0
+      - 0.0
+    entities:
+    - entity_id: pan
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/containers/drain_tray/variants/legged_molded_polymer_white/v2/parameters.yaml
+      parameters: {}
+    - entity_id: blocker
+      role: movable
+      position:
+      - 0.17
+      - 0
+      - 0.896
+      asset: ../../../../assets/models/objects/drain_debris/variants/folded_kraft_fiber_kraft/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - pan
+        - waste
+        robot_contact: true
+    - entity_id: pipes
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/furniture/drain_plumbing/variants/straight_brushed_metal_graphite/v1/parameters.yaml
+      parameters: {}
+    - entity_id: waste
+      role: static
+      position:
+      - -0.19
+      - 0.24
+      - 0.805
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_ivory/v1/parameters.yaml
+      parameters:
+        support_height_m: 0.005
+    - entity_id: console
+      role: static
+      position:
+      - -0.135
+      - -0.4
+      - 0.824
+      prim_path: /World/Task_console
+      asset: ../../../../assets/models/furniture/control_box/variants/low_box_molded_polymer_graphite/v3/parameters.yaml
+      parameters: {}
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_green/v1/parameters.yaml
+      parameters: {}
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.07
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_red/v1/parameters.yaml
+      parameters: {}
+    expert:
+      steps:
+      - skill: grasp
+        object_id: blocker
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+        timeout_s: 90
+        contacts:
+        - - pan
+          - - panda_leftfinger
+            - panda_rightfinger
+      - skill: place
+        object_id: blocker
+        target_id: waste
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+          placement_root_height_m: 0
+          placement_clearance_m: 0.003
+          placement_tolerance_m: 0.008
+        until:
+          name: discarded
+        timeout_s: 90
+      - skill: move
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+      - skill: wait
+        condition:
+          name: drained
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+        timeout_s: 120
+    overrides:
+      runtime:
+        max_env_steps: 36000
+      simulation:
+        contact_sensor: true
+      robot:
+        motion:
+          attachment_spheres: 1024
+          startup_timeout_s: 300
+          goal_timeout_s: 60
+  legacy_design_ribbed:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    inherit: false
+    task_id: D-LEAK-02
+    defaults:
+      scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+    parameters:
+      required_dwell_s: 2
+      initial_volume_ml: 5600
+      inflow_ml_s: 18
+      drain_ml_s: 180
+    randomization:
+      pickup_jitter_m:
+      - 0.0
+      - 0.0
+    entities:
+    - entity_id: pan
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/containers/drain_tray/variants/ribbed_molded_polymer_white/v2/parameters.yaml
+      parameters: {}
+    - entity_id: blocker
+      role: movable
+      position:
+      - 0.17
+      - 0
+      - 0.896
+      asset: ../../../../assets/models/objects/drain_debris/variants/tented_kraft_fiber_kraft/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - pan
+        - waste
+        robot_contact: true
+    - entity_id: pipes
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/furniture/drain_plumbing/variants/offset_brushed_metal_graphite/v1/parameters.yaml
+      parameters: {}
+    - entity_id: waste
+      role: static
+      position:
+      - -0.19
+      - 0.24
+      - 0.805
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_ivory/v1/parameters.yaml
+      parameters:
+        support_height_m: 0.005
+    - entity_id: console
+      role: static
+      position:
+      - -0.135
+      - -0.4
+      - 0.824
+      prim_path: /World/Task_console
+      asset: ../../../../assets/models/furniture/control_box/variants/low_box_molded_polymer_graphite/v3/parameters.yaml
+      parameters: {}
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_green/v1/parameters.yaml
+      parameters: {}
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.07
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_red/v1/parameters.yaml
+      parameters: {}
+    expert:
+      steps:
+      - skill: grasp
+        object_id: blocker
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+        timeout_s: 90
+        contacts:
+        - - pan
+          - - panda_leftfinger
+            - panda_rightfinger
+      - skill: place
+        object_id: blocker
+        target_id: waste
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+          placement_root_height_m: 0
+          placement_clearance_m: 0.003
+          placement_tolerance_m: 0.008
+        until:
+          name: discarded
+        timeout_s: 90
+      - skill: move
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+      - skill: wait
+        condition:
+          name: drained
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+        timeout_s: 120
+    overrides:
+      runtime:
+        max_env_steps: 36000
+      simulation:
+        contact_sensor: true
+      robot:
+        motion:
+          attachment_spheres: 1024
+          startup_timeout_s: 300
+          goal_timeout_s: 60
+  legacy_design_rimmed:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    inherit: false
+    task_id: D-LEAK-02
+    defaults:
+      scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+    parameters:
+      required_dwell_s: 2
+      initial_volume_ml: 5600
+      inflow_ml_s: 18
+      drain_ml_s: 180
+    randomization:
+      pickup_jitter_m:
+      - 0.0
+      - 0.0
+    entities:
+    - entity_id: pan
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/containers/drain_tray/variants/rimmed_molded_polymer_white/v2/parameters.yaml
+      parameters: {}
+    - entity_id: blocker
+      role: movable
+      position:
+      - 0.17
+      - 0
+      - 0.896
+      asset: ../../../../assets/models/objects/drain_debris/variants/double_fold_kraft_fiber_kraft/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - pan
+        - waste
+        robot_contact: true
+    - entity_id: pipes
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/furniture/drain_plumbing/variants/elbow_brushed_metal_graphite/v1/parameters.yaml
+      parameters: {}
+    - entity_id: waste
+      role: static
+      position:
+      - -0.19
+      - 0.24
+      - 0.805
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_ivory/v1/parameters.yaml
+      parameters:
+        support_height_m: 0.005
+    - entity_id: console
+      role: static
+      position:
+      - -0.135
+      - -0.4
+      - 0.824
+      prim_path: /World/Task_console
+      asset: ../../../../assets/models/furniture/control_box/variants/low_box_molded_polymer_graphite/v3/parameters.yaml
+      parameters: {}
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_green/v1/parameters.yaml
+      parameters: {}
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.07
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_red/v1/parameters.yaml
+      parameters: {}
+    expert:
+      steps:
+      - skill: grasp
+        object_id: blocker
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+        timeout_s: 90
+        contacts:
+        - - pan
+          - - panda_leftfinger
+            - panda_rightfinger
+      - skill: place
+        object_id: blocker
+        target_id: waste
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+          placement_root_height_m: 0
+          placement_clearance_m: 0.003
+          placement_tolerance_m: 0.008
+        until:
+          name: discarded
+        timeout_s: 90
+      - skill: move
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+      - skill: wait
+        condition:
+          name: drained
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+        timeout_s: 120
+    overrides:
+      runtime:
+        max_env_steps: 36000
+      simulation:
+        contact_sensor: true
+      robot:
+        motion:
+          attachment_spheres: 1024
+          startup_timeout_s: 300
+          goal_timeout_s: 60
+  legacy_design_round_feet:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    inherit: false
+    task_id: D-LEAK-02
+    defaults:
+      scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+    parameters:
+      required_dwell_s: 2
+      initial_volume_ml: 5600
+      inflow_ml_s: 18
+      drain_ml_s: 180
+    randomization:
+      pickup_jitter_m:
+      - 0.0
+      - 0.0
+    entities:
+    - entity_id: pan
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/containers/drain_tray/variants/round_feet_molded_polymer_white/v2/parameters.yaml
+      parameters: {}
+    - entity_id: blocker
+      role: movable
+      position:
+      - 0.17
+      - 0
+      - 0.896
+      asset: ../../../../assets/models/objects/drain_debris/variants/corner_flap_kraft_fiber_kraft/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - pan
+        - waste
+        robot_contact: true
+    - entity_id: pipes
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/furniture/drain_plumbing/variants/double_rail_brushed_metal_graphite/v1/parameters.yaml
+      parameters: {}
+    - entity_id: waste
+      role: static
+      position:
+      - -0.19
+      - 0.24
+      - 0.805
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_ivory/v1/parameters.yaml
+      parameters:
+        support_height_m: 0.005
+    - entity_id: console
+      role: static
+      position:
+      - -0.135
+      - -0.4
+      - 0.824
+      prim_path: /World/Task_console
+      asset: ../../../../assets/models/furniture/control_box/variants/low_box_molded_polymer_graphite/v3/parameters.yaml
+      parameters: {}
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_green/v1/parameters.yaml
+      parameters: {}
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.07
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_red/v1/parameters.yaml
+      parameters: {}
+    expert:
+      steps:
+      - skill: grasp
+        object_id: blocker
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+        timeout_s: 90
+        contacts:
+        - - pan
+          - - panda_leftfinger
+            - panda_rightfinger
+      - skill: place
+        object_id: blocker
+        target_id: waste
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+          placement_root_height_m: 0
+          placement_clearance_m: 0.003
+          placement_tolerance_m: 0.008
+        until:
+          name: discarded
+        timeout_s: 90
+      - skill: move
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+      - skill: wait
+        condition:
+          name: drained
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+        timeout_s: 120
+    overrides:
+      runtime:
+        max_env_steps: 36000
+      simulation:
+        contact_sensor: true
+      robot:
+        motion:
+          attachment_spheres: 1024
+          startup_timeout_s: 300
+          goal_timeout_s: 60
+  legacy_optical_braced:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    inherit: false
+    task_id: D-LEAK-02
+    defaults:
+      scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+    parameters:
+      required_dwell_s: 2
+      initial_volume_ml: 5600
+      inflow_ml_s: 18
+      drain_ml_s: 180
+    randomization:
+      pickup_jitter_m:
+      - 0.0
+      - 0.0
+    entities:
+    - entity_id: pan
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/containers/drain_tray/variants/braced_molded_polymer_white/v2/parameters.yaml
+      parameters: {}
+    - entity_id: blocker
+      role: movable
+      position:
+      - 0.17
+      - 0
+      - 0.896
+      asset: ../../../../assets/models/objects/drain_debris/variants/split_flap_kraft_fiber_kraft/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - pan
+        - waste
+        robot_contact: true
+    - entity_id: pipes
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/furniture/drain_plumbing/variants/low_arch_brushed_metal_graphite/v1/parameters.yaml
+      parameters: {}
+    - entity_id: waste
+      role: static
+      position:
+      - -0.19
+      - 0.24
+      - 0.805
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_ivory/v1/parameters.yaml
+      parameters:
+        support_height_m: 0.005
+    - entity_id: console
+      role: static
+      position:
+      - -0.135
+      - -0.4
+      - 0.824
+      prim_path: /World/Task_console
+      asset: ../../../../assets/models/furniture/control_box/variants/low_box_molded_polymer_graphite/v3/parameters.yaml
+      parameters: {}
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_green/v1/parameters.yaml
+      parameters: {}
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.07
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_red/v1/parameters.yaml
+      parameters: {}
+    expert:
+      steps:
+      - skill: grasp
+        object_id: blocker
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+        timeout_s: 90
+        contacts:
+        - - pan
+          - - panda_leftfinger
+            - panda_rightfinger
+      - skill: place
+        object_id: blocker
+        target_id: waste
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+          placement_root_height_m: 0
+          placement_clearance_m: 0.003
+          placement_tolerance_m: 0.008
+        until:
+          name: discarded
+        timeout_s: 90
+      - skill: move
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+      - skill: wait
+        condition:
+          name: drained
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+        timeout_s: 120
+    overrides:
+      runtime:
+        max_env_steps: 36000
+      simulation:
+        contact_sensor: true
+      robot:
+        motion:
+          attachment_spheres: 1024
+          startup_timeout_s: 300
+          goal_timeout_s: 60
+  legacy_optical_legged:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    inherit: false
+    task_id: D-LEAK-02
+    defaults:
+      scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+    parameters:
+      required_dwell_s: 2
+      initial_volume_ml: 5600
+      inflow_ml_s: 18
+      drain_ml_s: 180
+    randomization:
+      pickup_jitter_m:
+      - 0.0
+      - 0.0
+    entities:
+    - entity_id: pan
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/containers/drain_tray/variants/legged_molded_polymer_white/v2/parameters.yaml
+      parameters: {}
+    - entity_id: blocker
+      role: movable
+      position:
+      - 0.17
+      - 0
+      - 0.896
+      asset: ../../../../assets/models/objects/drain_debris/variants/folded_kraft_fiber_kraft/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - pan
+        - waste
+        robot_contact: true
+    - entity_id: pipes
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/furniture/drain_plumbing/variants/straight_brushed_metal_graphite/v1/parameters.yaml
+      parameters: {}
+    - entity_id: waste
+      role: static
+      position:
+      - -0.19
+      - 0.24
+      - 0.805
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_ivory/v1/parameters.yaml
+      parameters:
+        support_height_m: 0.005
+    - entity_id: console
+      role: static
+      position:
+      - -0.135
+      - -0.4
+      - 0.824
+      prim_path: /World/Task_console
+      asset: ../../../../assets/models/furniture/control_box/variants/low_box_molded_polymer_graphite/v3/parameters.yaml
+      parameters: {}
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_green/v1/parameters.yaml
+      parameters: {}
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.07
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_red/v1/parameters.yaml
+      parameters: {}
+    expert:
+      steps:
+      - skill: grasp
+        object_id: blocker
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+        timeout_s: 90
+        contacts:
+        - - pan
+          - - panda_leftfinger
+            - panda_rightfinger
+      - skill: place
+        object_id: blocker
+        target_id: waste
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+          placement_root_height_m: 0
+          placement_clearance_m: 0.003
+          placement_tolerance_m: 0.008
+        until:
+          name: discarded
+        timeout_s: 90
+      - skill: move
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+      - skill: wait
+        condition:
+          name: drained
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+        timeout_s: 120
+    overrides:
+      runtime:
+        max_env_steps: 36000
+      simulation:
+        contact_sensor: true
+      robot:
+        motion:
+          attachment_spheres: 1024
+          startup_timeout_s: 300
+          goal_timeout_s: 60
+  legacy_optical_ribbed:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    inherit: false
+    task_id: D-LEAK-02
+    defaults:
+      scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+    parameters:
+      required_dwell_s: 2
+      initial_volume_ml: 5600
+      inflow_ml_s: 18
+      drain_ml_s: 180
+    randomization:
+      pickup_jitter_m:
+      - 0.0
+      - 0.0
+    entities:
+    - entity_id: pan
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/containers/drain_tray/variants/ribbed_molded_polymer_white/v2/parameters.yaml
+      parameters: {}
+    - entity_id: blocker
+      role: movable
+      position:
+      - 0.17
+      - 0
+      - 0.896
+      asset: ../../../../assets/models/objects/drain_debris/variants/tented_kraft_fiber_kraft/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - pan
+        - waste
+        robot_contact: true
+    - entity_id: pipes
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/furniture/drain_plumbing/variants/offset_brushed_metal_graphite/v1/parameters.yaml
+      parameters: {}
+    - entity_id: waste
+      role: static
+      position:
+      - -0.19
+      - 0.24
+      - 0.805
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_ivory/v1/parameters.yaml
+      parameters:
+        support_height_m: 0.005
+    - entity_id: console
+      role: static
+      position:
+      - -0.135
+      - -0.4
+      - 0.824
+      prim_path: /World/Task_console
+      asset: ../../../../assets/models/furniture/control_box/variants/low_box_molded_polymer_graphite/v3/parameters.yaml
+      parameters: {}
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_green/v1/parameters.yaml
+      parameters: {}
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.07
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_red/v1/parameters.yaml
+      parameters: {}
+    expert:
+      steps:
+      - skill: grasp
+        object_id: blocker
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+        timeout_s: 90
+        contacts:
+        - - pan
+          - - panda_leftfinger
+            - panda_rightfinger
+      - skill: place
+        object_id: blocker
+        target_id: waste
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+          placement_root_height_m: 0
+          placement_clearance_m: 0.003
+          placement_tolerance_m: 0.008
+        until:
+          name: discarded
+        timeout_s: 90
+      - skill: move
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+      - skill: wait
+        condition:
+          name: drained
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+        timeout_s: 120
+    overrides:
+      runtime:
+        max_env_steps: 36000
+      simulation:
+        contact_sensor: true
+      robot:
+        motion:
+          attachment_spheres: 1024
+          startup_timeout_s: 300
+          goal_timeout_s: 60
+  legacy_optical_rimmed:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    inherit: false
+    task_id: D-LEAK-02
+    defaults:
+      scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+    parameters:
+      required_dwell_s: 2
+      initial_volume_ml: 5600
+      inflow_ml_s: 18
+      drain_ml_s: 180
+    randomization:
+      pickup_jitter_m:
+      - 0.0
+      - 0.0
+    entities:
+    - entity_id: pan
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/containers/drain_tray/variants/rimmed_molded_polymer_white/v2/parameters.yaml
+      parameters: {}
+    - entity_id: blocker
+      role: movable
+      position:
+      - 0.17
+      - 0
+      - 0.896
+      asset: ../../../../assets/models/objects/drain_debris/variants/double_fold_kraft_fiber_kraft/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - pan
+        - waste
+        robot_contact: true
+    - entity_id: pipes
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/furniture/drain_plumbing/variants/elbow_brushed_metal_graphite/v1/parameters.yaml
+      parameters: {}
+    - entity_id: waste
+      role: static
+      position:
+      - -0.19
+      - 0.24
+      - 0.805
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_ivory/v1/parameters.yaml
+      parameters:
+        support_height_m: 0.005
+    - entity_id: console
+      role: static
+      position:
+      - -0.135
+      - -0.4
+      - 0.824
+      prim_path: /World/Task_console
+      asset: ../../../../assets/models/furniture/control_box/variants/low_box_molded_polymer_graphite/v3/parameters.yaml
+      parameters: {}
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_green/v1/parameters.yaml
+      parameters: {}
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.07
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_red/v1/parameters.yaml
+      parameters: {}
+    expert:
+      steps:
+      - skill: grasp
+        object_id: blocker
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+        timeout_s: 90
+        contacts:
+        - - pan
+          - - panda_leftfinger
+            - panda_rightfinger
+      - skill: place
+        object_id: blocker
+        target_id: waste
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+          placement_root_height_m: 0
+          placement_clearance_m: 0.003
+          placement_tolerance_m: 0.008
+        until:
+          name: discarded
+        timeout_s: 90
+      - skill: move
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+      - skill: wait
+        condition:
+          name: drained
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+        timeout_s: 120
+    overrides:
+      runtime:
+        max_env_steps: 36000
+      simulation:
+        contact_sensor: true
+      robot:
+        motion:
+          attachment_spheres: 1024
+          startup_timeout_s: 300
+          goal_timeout_s: 60
+  legacy_optical_round_feet:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    inherit: false
+    task_id: D-LEAK-02
+    defaults:
+      scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+    parameters:
+      required_dwell_s: 2
+      initial_volume_ml: 5600
+      inflow_ml_s: 18
+      drain_ml_s: 180
+    randomization:
+      pickup_jitter_m:
+      - 0.0
+      - 0.0
+    entities:
+    - entity_id: pan
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/containers/drain_tray/variants/round_feet_molded_polymer_white/v2/parameters.yaml
+      parameters: {}
+    - entity_id: blocker
+      role: movable
+      position:
+      - 0.17
+      - 0
+      - 0.896
+      asset: ../../../../assets/models/objects/drain_debris/variants/corner_flap_kraft_fiber_kraft/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - pan
+        - waste
+        robot_contact: true
+    - entity_id: pipes
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/furniture/drain_plumbing/variants/double_rail_brushed_metal_graphite/v1/parameters.yaml
+      parameters: {}
+    - entity_id: waste
+      role: static
+      position:
+      - -0.19
+      - 0.24
+      - 0.805
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_ivory/v1/parameters.yaml
+      parameters:
+        support_height_m: 0.005
+    - entity_id: console
+      role: static
+      position:
+      - -0.135
+      - -0.4
+      - 0.824
+      prim_path: /World/Task_console
+      asset: ../../../../assets/models/furniture/control_box/variants/low_box_molded_polymer_graphite/v3/parameters.yaml
+      parameters: {}
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_green/v1/parameters.yaml
+      parameters: {}
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.07
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_red/v1/parameters.yaml
+      parameters: {}
+    expert:
+      steps:
+      - skill: grasp
+        object_id: blocker
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+        timeout_s: 90
+        contacts:
+        - - pan
+          - - panda_leftfinger
+            - panda_rightfinger
+      - skill: place
+        object_id: blocker
+        target_id: waste
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+          placement_root_height_m: 0
+          placement_clearance_m: 0.003
+          placement_tolerance_m: 0.008
+        until:
+          name: discarded
+        timeout_s: 90
+      - skill: move
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+      - skill: wait
+        condition:
+          name: drained
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+        timeout_s: 120
+    overrides:
+      runtime:
+        max_env_steps: 36000
+      simulation:
+        contact_sensor: true
+      robot:
+        motion:
+          attachment_spheres: 1024
+          startup_timeout_s: 300
+          goal_timeout_s: 60
+  legacy_refined:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    inherit: false
+    task_id: D-LEAK-02
+    defaults:
+      scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+    parameters:
+      required_dwell_s: 2
+      initial_volume_ml: 5600
+      inflow_ml_s: 18
+      drain_ml_s: 180
+    randomization:
+      pickup_jitter_m:
+      - 0.0
+      - 0.0
+    entities:
+    - entity_id: pan
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/containers/drain_tray/variants/legged_molded_polymer_white/v2/parameters.yaml
+      parameters: {}
+    - entity_id: blocker
+      role: movable
+      position:
+      - 0.17
+      - 0
+      - 0.896
+      asset: ../../../../assets/models/objects/drain_debris/variants/folded_kraft_fiber_kraft/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - pan
+        - waste
+        robot_contact: true
+    - entity_id: pipes
+      role: static
+      position:
+      - 0.17
+      - 0
+      - 0.885
+      asset: ../../../../assets/models/furniture/drain_plumbing/variants/straight_brushed_metal_graphite/v1/parameters.yaml
+      parameters: {}
+    - entity_id: waste
+      role: static
+      position:
+      - -0.19
+      - 0.24
+      - 0.805
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_ivory/v1/parameters.yaml
+      parameters:
+        support_height_m: 0.005
+    - entity_id: console
+      role: static
+      position:
+      - -0.135
+      - -0.4
+      - 0.824
+      prim_path: /World/Task_console
+      asset: ../../../../assets/models/furniture/control_box/variants/low_box_molded_polymer_graphite/v3/parameters.yaml
+      parameters: {}
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_green/v1/parameters.yaml
+      parameters: {}
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.07
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_red/v1/parameters.yaml
+      parameters: {}
+    expert:
+      steps:
+      - skill: grasp
+        object_id: blocker
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+        timeout_s: 90
+        contacts:
+        - - pan
+          - - panda_leftfinger
+            - panda_rightfinger
+      - skill: place
+        object_id: blocker
+        target_id: waste
+        settings:
+          transport_height_m: 1.2
+          retreat_height_m: 1.2
+          approach_clearance_m: 0.18
+          align_held_object: true
+          keep_object_upright: true
+          release_width_m: 0.075
+          pre_grasp_width_m: 0.08
+          placement_root_height_m: 0
+          placement_clearance_m: 0.003
+          placement_tolerance_m: 0.008
+        until:
+          name: discarded
+        timeout_s: 90
+      - skill: move
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+      - skill: wait
+        condition:
+          name: drained
+        position_m:
+        - -0.2
+        - -0.3
+        - 1.2
+        grip: 1
+        timeout_s: 120
+    overrides:
+      runtime:
+        max_env_steps: 36000
+      simulation:
+        contact_sensor: true
+      robot:
+        motion:
+          attachment_spheres: 1024
+          startup_timeout_s: 300
+          goal_timeout_s: 60
+  multi_parcel_r1:
+    inherit: false
+    task_id: D-LEAK-02
+    defaults:
+      scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+    parameters:
+      required_dwell_s: 0.6
+      process_kind: leak
+      work_ids:
+      - work0
+      - work1
+      destination_ids:
+      - dest0
+      - dest1
+      source_ids: []
+      button_ids:
+      - button0
+      - button1
+      variant: 2
+      process_rate: 1
+      lid_id: lid
+      parking_id: park
+      visual_hz: 25
+      flow_origin_m:
+      - 0.18
+      - -0.2
+      - 1.302
+      station_id: station
+      catch_id: catch
+      catchsite_id: catchsite
+      multi_parcel_leak: true
+    randomization:
+      pickup_jitter_m:
+      - 0
+      - 0
+    entities:
+    - entity_id: dest0
+      role: static
+      position:
+      - -0.2
+      - -0.16
+      - 0.805
+      prim_path: /World/Task_dest0
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_ivory/v1/parameters.yaml
+      parameters:
+        half_size:
+        - 0.075
+        - 0.065
+        - 0.005
+        support_height_m: 0.005
+    - entity_id: console
+      role: static
+      position:
+      - -0.135
+      - -0.4
+      - 0.824
+      prim_path: /World/Task_console
+      asset: ../../../../assets/models/furniture/control_box/variants/low_box_molded_polymer_graphite/v3/parameters.yaml
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_green/v1/parameters.yaml
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.07
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_red/v1/parameters.yaml
+    - entity_id: catchsite
+      role: static
+      position:
+      - 0
+      - 0
+      - 0.75
+      prim_path: /World/Workcell/table_slab/root
+      asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_station.yaml
+      parameters:
+        half_size:
+        - 0.4
+        - 1.75
+        - 0.05
+        support_height_m: 0.05
+        reuse_prim: true
+        contact_target: true
+        placement_offset_m:
+        - 0.18
+        - -0.2
+    - entity_id: work0
+      role: movable
+      position:
+      - 0.08
+      - -0.14
+      - 0.8292
+      prim_path: /World/Task_work0
+      asset: ../../../../assets/models/objects/wet_parcel/variants/sealed_carton_corrugated_paper_kraft/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - dest0
+    - entity_id: catch
+      role: movable
+      position:
+      - 0.18
+      - 0.28
+      - 0.8335
+      prim_path: /World/Task_catch
+      asset: ../../../../assets/models/containers/transfer_beaker/variants/low_spout_clear_white/v4/parameters.yaml
+      parameters:
+        support_contacts:
+        - catchsite
+    - entity_id: flow_display
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_flow_display
+      asset: ../../../../assets/shared/effects/liquid_flow/leak/v4/parameters.yaml
+      parameters:
+        half_size:
+        - 0.01
+        - 0.01
+        - 0.01
+    - entity_id: dispenser
+      role: static
+      position:
+      - 0.32
+      - -0.34
+      - 0.801
+      prim_path: /World/Task_dispenser
+      asset: ../../../../assets/models/furniture/liquid_dispenser/variants/round_column_molded_polymer_white/v1/parameters.yaml
+    - entity_id: work1
+      role: movable
+      position:
+      - 0.18
+      - -0.04
+      - 0.8196
+      prim_path: /World/Task_work1
+      asset: ../../../../assets/models/objects/wet_parcel/variants/padded_mailer_corrugated_paper_ivory/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - dest1
+    - entity_id: dest1
+      role: static
+      position:
+      - -0.2
+      - 0.05
+      - 0.805
+      prim_path: /World/Task_dest1
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_blue/v1/parameters.yaml
+      parameters:
+        half_size:
+        - 0.075
+        - 0.065
+        - 0.005
+        support_height_m: 0.005
+    expert:
+      steps:
+      - skill: grasp
+        object_id: work0
+        settings:
+          transport_height_m: 1.0
+          lift_offset_xy_m:
+          - -0.08
+          - -0.04
+          retreat_height_m: 1.05
+          approach_clearance_m: 0.18
+          keep_object_upright: true
+          hold_release_pose: true
+          release_duration_s: 0.45
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          gripper_yaw_rad: 0
+          pre_grasp_waypoints_m:
+          - - -0.08
+            - 0
+            - 1.15
+      - skill: place
+        object_id: work0
+        target_id: dest0
+        settings:
+          transport_height_m: 1.0
+          lift_offset_xy_m:
+          - -0.08
+          - -0.04
+          retreat_height_m: 1.05
+          approach_clearance_m: 0.18
+          keep_object_upright: true
+          hold_release_pose: true
+          release_duration_s: 0.45
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          gripper_yaw_rad: 0
+          pre_grasp_waypoints_m:
+          - - -0.08
+            - 0
+            - 1.15
+      - skill: grasp
+        object_id: work1
+        settings:
+          transport_height_m: 1.0
+          lift_offset_xy_m:
+          - -0.08
+          - -0.04
+          retreat_height_m: 1.05
+          approach_clearance_m: 0.18
+          keep_object_upright: true
+          hold_release_pose: true
+          release_duration_s: 0.45
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          gripper_yaw_rad: 0
+          pre_grasp_waypoints_m:
+          - - -0.08
+            - 0
+            - 1.15
+      - skill: place
+        object_id: work1
+        target_id: dest1
+        settings:
+          transport_height_m: 1.0
+          lift_offset_xy_m:
+          - -0.08
+          - -0.04
+          retreat_height_m: 1.05
+          approach_clearance_m: 0.18
+          keep_object_upright: true
+          hold_release_pose: true
+          release_duration_s: 0.45
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          gripper_yaw_rad: 0
+          pre_grasp_waypoints_m:
+          - - -0.08
+            - 0
+            - 1.15
+      - skill: grasp
+        object_id: catch
+        settings:
+          transport_height_m: 1.0
+          lift_offset_xy_m:
+          - -0.08
+          - -0.04
+          retreat_height_m: 1.05
+          approach_clearance_m: 0.18
+          keep_object_upright: true
+          hold_release_pose: true
+          release_duration_s: 0.45
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          gripper_yaw_rad: 1.5707963267948966
+          pre_grasp_waypoints_m:
+          - - -0.08
+            - 0
+            - 1.15
+      - skill: place
+        object_id: catch
+        target_id: catchsite
+        settings:
+          transport_height_m: 1.0
+          lift_offset_xy_m:
+          - -0.08
+          - -0.04
+          retreat_height_m: 1.05
+          approach_clearance_m: 0.18
+          keep_object_upright: true
+          hold_release_pose: true
+          release_duration_s: 0.45
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          gripper_yaw_rad: 1.5707963267948966
+          pre_grasp_waypoints_m:
+          - - -0.08
+            - 0
+            - 1.15
+      - skill: press
+        target_id: button1
+        until:
+          field: process.on
+          equals: false
+      - skill: move
+        position_m:
+        - -0.08
+        - -0.32
+        - 1.12
+        grip: 1
+    overrides:
+      runtime:
+        max_env_steps: 22000
+      robot:
+        motion:
+          attachment_spheres: 2048
+          goal_timeout_s: 60
+      simulation:
+        contact_sensor: true
+        profile_timing: true
+  multi_parcel_r1_boundary:
+    inherit: false
+    task_id: D-LEAK-02
+    defaults:
+      scene: ../../../../assets/scenes/warehouse/configs/warehouse_process.yaml
+    parameters:
+      required_dwell_s: 0.6
+      process_kind: leak
+      work_ids:
+      - work0
+      - work1
+      destination_ids:
+      - dest0
+      - dest1
+      source_ids: []
+      button_ids:
+      - button0
+      - button1
+      variant: 2
+      process_rate: 1
+      lid_id: lid
+      parking_id: park
+      visual_hz: 25
+      flow_origin_m:
+      - 0.18
+      - -0.2
+      - 1.302
+      station_id: station
+      catch_id: catch
+      catchsite_id: catchsite
+      multi_parcel_leak: true
+    randomization:
+      pickup_jitter_m:
+      - 0.003
+      - 0.003
+    entities:
+    - entity_id: dest0
+      role: static
+      position:
+      - -0.2
+      - -0.16
+      - 0.805
+      prim_path: /World/Task_dest0
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_ivory/v1/parameters.yaml
+      parameters:
+        half_size:
+        - 0.075
+        - 0.065
+        - 0.005
+        support_height_m: 0.005
+    - entity_id: console
+      role: static
+      position:
+      - -0.135
+      - -0.4
+      - 0.824
+      prim_path: /World/Task_console
+      asset: ../../../../assets/models/furniture/control_box/variants/low_box_molded_polymer_graphite/v3/parameters.yaml
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.2
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button0
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_green/v1/parameters.yaml
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.07
+      - -0.4
+      - 0.865
+      prim_path: /World/Task_button1
+      asset: ../../../../assets/models/mechanisms/pushbutton/variants/round_flat_molded_polymer_red/v1/parameters.yaml
+    - entity_id: catchsite
+      role: static
+      position:
+      - 0
+      - 0
+      - 0.75
+      prim_path: /World/Workcell/table_slab/root
+      asset: ../../../../assets/models/furniture/cuboid/parameters/cuboid_station.yaml
+      parameters:
+        half_size:
+        - 0.4
+        - 1.75
+        - 0.05
+        support_height_m: 0.05
+        reuse_prim: true
+        contact_target: true
+        placement_offset_m:
+        - 0.18
+        - -0.2
+    - entity_id: work0
+      role: movable
+      position:
+      - 0.08
+      - -0.14
+      - 0.8292
+      prim_path: /World/Task_work0
+      asset: ../../../../assets/models/objects/wet_parcel/variants/sealed_carton_corrugated_paper_kraft/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - dest0
+    - entity_id: catch
+      role: movable
+      position:
+      - 0.18
+      - 0.28
+      - 0.8335
+      prim_path: /World/Task_catch
+      asset: ../../../../assets/models/containers/transfer_beaker/variants/low_spout_clear_white/v4/parameters.yaml
+      parameters:
+        support_contacts:
+        - catchsite
+    - entity_id: flow_display
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_flow_display
+      asset: ../../../../assets/shared/effects/liquid_flow/leak/v4/parameters.yaml
+      parameters:
+        half_size:
+        - 0.01
+        - 0.01
+        - 0.01
+    - entity_id: dispenser
+      role: static
+      position:
+      - 0.32
+      - -0.34
+      - 0.801
+      prim_path: /World/Task_dispenser
+      asset: ../../../../assets/models/furniture/liquid_dispenser/variants/round_column_molded_polymer_white/v1/parameters.yaml
+    - entity_id: work1
+      role: movable
+      position:
+      - 0.18
+      - -0.04
+      - 0.8196
+      prim_path: /World/Task_work1
+      asset: ../../../../assets/models/objects/wet_parcel/variants/padded_mailer_corrugated_paper_ivory/v1/parameters.yaml
+      parameters:
+        support_contacts:
+        - dest1
+    - entity_id: dest1
+      role: static
+      position:
+      - -0.2
+      - 0.05
+      - 0.805
+      prim_path: /World/Task_dest1
+      asset: ../../../../assets/models/furniture/contact_support_mat/variants/ribbed_pad_fine_rubber_blue/v1/parameters.yaml
+      parameters:
+        half_size:
+        - 0.075
+        - 0.065
+        - 0.005
+        support_height_m: 0.005
+    expert:
+      steps:
+      - skill: grasp
+        object_id: work0
+        settings:
+          transport_height_m: 1.0
+          lift_offset_xy_m:
+          - -0.08
+          - -0.04
+          retreat_height_m: 1.05
+          approach_clearance_m: 0.18
+          keep_object_upright: true
+          hold_release_pose: true
+          release_duration_s: 0.45
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          gripper_yaw_rad: 0
+          pre_grasp_waypoints_m:
+          - - -0.08
+            - 0
+            - 1.15
+      - skill: place
+        object_id: work0
+        target_id: dest0
+        settings:
+          transport_height_m: 1.0
+          lift_offset_xy_m:
+          - -0.08
+          - -0.04
+          retreat_height_m: 1.05
+          approach_clearance_m: 0.18
+          keep_object_upright: true
+          hold_release_pose: true
+          release_duration_s: 0.45
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          gripper_yaw_rad: 0
+          pre_grasp_waypoints_m:
+          - - -0.08
+            - 0
+            - 1.15
+      - skill: grasp
+        object_id: work1
+        settings:
+          transport_height_m: 1.0
+          lift_offset_xy_m:
+          - -0.08
+          - -0.04
+          retreat_height_m: 1.05
+          approach_clearance_m: 0.18
+          keep_object_upright: true
+          hold_release_pose: true
+          release_duration_s: 0.45
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          gripper_yaw_rad: 0
+          pre_grasp_waypoints_m:
+          - - -0.08
+            - 0
+            - 1.15
+      - skill: place
+        object_id: work1
+        target_id: dest1
+        settings:
+          transport_height_m: 1.0
+          lift_offset_xy_m:
+          - -0.08
+          - -0.04
+          retreat_height_m: 1.05
+          approach_clearance_m: 0.18
+          keep_object_upright: true
+          hold_release_pose: true
+          release_duration_s: 0.45
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          gripper_yaw_rad: 0
+          pre_grasp_waypoints_m:
+          - - -0.08
+            - 0
+            - 1.15
+      - skill: grasp
+        object_id: catch
+        settings:
+          transport_height_m: 1.0
+          lift_offset_xy_m:
+          - -0.08
+          - -0.04
+          retreat_height_m: 1.05
+          approach_clearance_m: 0.18
+          keep_object_upright: true
+          hold_release_pose: true
+          release_duration_s: 0.45
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          gripper_yaw_rad: 1.5707963267948966
+          pre_grasp_waypoints_m:
+          - - -0.08
+            - 0
+            - 1.15
+      - skill: place
+        object_id: catch
+        target_id: catchsite
+        settings:
+          transport_height_m: 1.0
+          lift_offset_xy_m:
+          - -0.08
+          - -0.04
+          retreat_height_m: 1.05
+          approach_clearance_m: 0.18
+          keep_object_upright: true
+          hold_release_pose: true
+          release_duration_s: 0.45
+          align_held_object: true
+          placement_tolerance_m: 0.008
+          gripper_yaw_rad: 1.5707963267948966
+          pre_grasp_waypoints_m:
+          - - -0.08
+            - 0
+            - 1.15
+      - skill: press
+        target_id: button1
+        until:
+          field: process.on
+          equals: false
+      - skill: move
+        position_m:
+        - -0.08
+        - -0.32
+        - 1.12
+        grip: 1
+    overrides:
+      runtime:
+        max_env_steps: 22000
+      robot:
+        motion:
+          attachment_spheres: 2048
+          goal_timeout_s: 60
+      simulation:
+        contact_sensor: true
+        profile_timing: true
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../shared/clutter_variety_parcel_20261105.yaml
+  count:
+  - 2
+  - 4
+  regions:
+  - support: catchsite
+    bounds_xy_m:
+    - - -0.15
+      - 0.22
+    - - 0.39
+      - 0.58
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - - - -0.4
+      - -0.52
+    - - 0.3
+      - 0.18

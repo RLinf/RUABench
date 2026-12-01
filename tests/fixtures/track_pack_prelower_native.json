@@ -1,0 +1,320 @@
+{
+  "provenance": {
+    "episode": "track/policy-a1-capture-seed0/episode",
+    "source_commit": "679780e67957d244a24b5fdff1de03499a996708",
+    "source_record_sha256": "da28945c371a8739d76b229f897a20d53d01b39270593ae26a19f6685cd11c24",
+    "time_s": 83.85000000000001,
+    "scope": "Native measured hand/carton/tray poses; bottom geometry and tray support height from frozen episode configuration. No physical simulation in unit regression."
+  },
+  "settings": {
+    "transport_height_m": 1.34,
+    "retreat_height_m": 1.32,
+    "align_held_object": true,
+    "held_offset_follows_rotation": true,
+    "keep_object_upright": true,
+    "placement_root_height_m": 0,
+    "placement_clearance_m": 0,
+    "placement_tolerance_m": 0.008,
+    "placement_support_id": "tray",
+    "release_on_support": true,
+    "stop_on_support": true,
+    "release_width_m": 0.08,
+    "release_duration_s": 1.0,
+    "withdraw_on_support": true,
+    "release_retract_m": 0.035,
+    "retreat_with_release_orientation": true,
+    "descent_linear_axis": "z",
+    "placement_contact_tolerance_m": 0.06,
+    "hold_grasp_orientation": true,
+    "held_time_scale": 2.0,
+    "held_orientation_path_tolerance_rad": null,
+    "placement_follow_target_yaw": false,
+    "gripper_closing_effort_n": 20,
+    "transfer_alignment_tolerance_m": 0.006,
+    "placement_prediction_limit_s": 1.0,
+    "use_measured_bottom_offset": true,
+    "placement_entry_clearance_m": 0.04,
+    "require_upright_placement": true,
+    "placement_yaw_rad": 1.5707963267948966,
+    "placement_rotation_step_rad": 0.15
+  },
+  "state": {
+    "sim_time_s": 83.85000000000001,
+    "robot": {
+      "robot_id": "panda",
+      "tool_frame": "panda_hand",
+      "finger_links": [
+        "panda_leftfinger",
+        "panda_rightfinger"
+      ],
+      "gripper_max_width_m": 0.08,
+      "gripper_mode": "binary",
+      "gripper_step_m": 0.004,
+      "hand_position": [
+        -0.011946042999625206,
+        -0.06882056593894958,
+        1.201430082321167
+      ],
+      "hand_quaternion": [
+        -0.2933000326156616,
+        -0.6466873288154602,
+        -0.6492701172828674,
+        -0.2724316418170929
+      ],
+      "finger_mid_position": [
+        0.03021101001650095,
+        -0.07032941281795502,
+        1.1610318422317505
+      ],
+      "left_finger_position": [
+        -0.12757964432239532,
+        -0.03996064141392708,
+        1.270237922668457
+      ],
+      "right_finger_position": [
+        -0.13006365299224854,
+        0.03996052220463753,
+        1.2677007913589478
+      ],
+      "joint_pos": [
+        0.0,
+        -0.5690000057220459,
+        0.0,
+        -2.809999942779541,
+        0.0,
+        3.0369999408721924,
+        0.7409999966621399,
+        0.03999999910593033,
+        0.03999999910593033
+      ],
+      "finger_gap": 0.009559782920405269,
+      "gripper_closing_effort_n": 0.0,
+      "finger_applied_effort_n": [
+        0.0,
+        0.0
+      ]
+    },
+    "entities": {
+      "base": {
+        "position": [
+          0.1977439522743225,
+          -0.06819988787174225,
+          0.8718810081481934
+        ],
+        "velocity": [
+          -0.009097464382648468,
+          0.0015229417476803064,
+          0.03420723229646683
+        ],
+        "link_velocity": [
+          -5.3552761528408155e-05,
+          6.485825724666938e-05,
+          -2.92296135739889e-05
+        ],
+        "angular_velocity": [
+          0.003364275675266981,
+          0.16845348477363586,
+          -0.02841613069176674
+        ],
+        "orientation_wxyz": [
+          0.7063668966293335,
+          0.015025367960333824,
+          0.006645104382187128,
+          0.7076551914215088
+        ],
+        "rotation": [
+          [
+            -0.0016400730519865458,
+            -0.9995287309163536,
+            0.030653323361879082
+          ],
+          [
+            0.9999281114775733,
+            -0.0020032815988217934,
+            -0.01182196006293546
+          ],
+          [
+            0.01187779597728328,
+            0.030631730861634246,
+            0.9994601618009307
+          ]
+        ],
+        "half_size": [
+          0.16090164189622086,
+          0.0975,
+          0.195
+        ],
+        "extents": [
+          0.09750007068672385,
+          0.1609017047623258,
+          0.19500008721646536
+        ],
+        "grasped": true,
+        "grasped_source": "jointed_part_bilateral_contact",
+        "grasp_offset_m": 0.18,
+        "place_offset_m": 0.06,
+        "contact_force_n": {
+          "left_finger_n": 27.98670768737793,
+          "right_finger_n": 31.751379013061523,
+          "net_contact_n": 2.8485236167907715,
+          "robot_n": 59.73808670043945
+        },
+        "support_contact_force_w": {
+          "table_support": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tray": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "support_contact_n": {
+          "table_support": 0.0,
+          "tray": 0.0
+        },
+        "grasp_position": [
+          -0.4428298751515061,
+          0.36991143303954593,
+          1.0996039871599668
+        ],
+        "floor_z": 0.8029998331069943,
+        "role": "movable",
+        "grasp_entity": "north",
+        "own_contact_force_n": {
+          "left_finger_n": 0.0,
+          "right_finger_n": 0.0,
+          "net_contact_n": 2.118933916091919,
+          "robot_n": 0.0
+        },
+        "jointed_part_contact_force_n": {
+          "left_finger_n": 0.0,
+          "right_finger_n": 0.0,
+          "net_contact_n": 0.0,
+          "robot_n": 0.0
+        },
+        "bottom_vertices_local_m": [
+          [
+            -0.160901642,
+            -0.0975,
+            0.0
+          ],
+          [
+            -0.160901642,
+            -0.0975,
+            0.195
+          ],
+          [
+            -0.160901642,
+            0.0975,
+            0.0
+          ],
+          [
+            -0.160901642,
+            0.0975,
+            0.195
+          ],
+          [
+            0.160901642,
+            -0.0975,
+            0.0
+          ],
+          [
+            0.160901642,
+            -0.0975,
+            0.195
+          ],
+          [
+            0.160901642,
+            0.0975,
+            0.0
+          ],
+          [
+            0.160901642,
+            0.0975,
+            0.195
+          ]
+        ],
+        "bottom_clearance_m": 0.004897750635095214
+      },
+      "tray": {
+        "position": [
+          0.20999978482723236,
+          -0.07137992233037949,
+          0.845300018787384
+        ],
+        "velocity": [
+          -3.126983574475162e-05,
+          0.004020337015390396,
+          -7.789768278598785e-05
+        ],
+        "link_velocity": [
+          1.4452883988269605e-05,
+          -5.485832389240386e-06,
+          -0.00010354218102293089
+        ],
+        "angular_velocity": [
+          -0.000955119845457375,
+          -0.0014238489093258977,
+          -7.568548426206689e-06
+        ],
+        "orientation_wxyz": [
+          1.0,
+          3.3129779808405146e-08,
+          6.382826711615053e-08,
+          -0.0001568454026710242
+        ],
+        "rotation": [
+          [
+            0.9999999507990324,
+            0.00031369079762933177,
+            1.2764613858483517e-07
+          ],
+          [
+            -0.00031369079762087325,
+            0.9999999507990384,
+            -6.627958032681569e-08
+          ],
+          [
+            -1.2766692359894164e-07,
+            6.623953564677031e-08,
+            0.9999999999999897
+          ]
+        ],
+        "half_size": [
+          0.1875,
+          0.237,
+          0.0036909948586248574
+        ],
+        "extents": [
+          0.18750064508870767,
+          0.23700050997174843,
+          0.0036910437454725593
+        ],
+        "grasped": false,
+        "grasped_source": "bilateral_contact",
+        "grasp_offset_m": 0.035,
+        "place_offset_m": 0.06,
+        "contact_force_n": {
+          "left_finger_n": 0.0,
+          "right_finger_n": 0.0,
+          "net_contact_n": 5.077246189117432
+        },
+        "support_contact_force_w": {
+          "conveyor": [
+            6.402226517820964e-07,
+            -3.386722937648301e-07,
+            5.077246189117432
+          ]
+        },
+        "support_contact_n": {
+          "conveyor": 5.077246189117432
+        },
+        "floor_z": 0.8476820085046337,
+        "role": "movable_container"
+      }
+    }
+  }
+}

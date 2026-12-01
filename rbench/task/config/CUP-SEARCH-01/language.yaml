@@ -1,0 +1,16 @@
+# Task 28
+description: >
+  The workspace contains a turntable, two cups with a ball hidden under one of
+  them, cup pads, and a bowl. The robot's objective is to find the ball, catch
+  it before it rolls off, put it in the bowl, and place each cup on its own pad.
+instructions:
+  - Find the ball under the cups, catch it before it rolls off the turntable, put it in the bowl, and place each cup on its own pad.
+  - Search under the cups for the ball, catch it before it leaves the rotating platform, place it in the bowl, and put each cup on its own pad.
+  - Uncover the ball hidden under the cups, catch it before it escapes the turntable, put it in the bowl, and set each cup on its own pad.
+  - Lift cups as needed to find the ball, catch it before it rolls off the turntable, set it in the bowl, and place each cup on its own pad.
+  - Find the hidden ball under the cups on the turntable, catch it before it leaves, place it in the bowl, and put each cup on its own pad.
+  - Search under the cups on the rotating platform to find the ball, catch it before it rolls off, put it in the bowl, and set each cup on its own pad.
+  - Uncover the ball under the cups, catch it before it rolls off the turntable, place it in the bowl, and put each cup on its own pad.
+  - Lift cups as needed to uncover the ball, catch it before it leaves the turntable, put it in the bowl, and place each cup on its own pad.
+  - Search under the cups for the hidden ball, catch it before it escapes the rotating platform, set it in the bowl, and put each cup on its own pad.
+  - Find the ball by lifting cups as needed, catch it before it rolls off the turntable, place it in the bowl, and set each cup on its own pad.

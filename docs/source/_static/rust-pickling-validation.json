@@ -1,0 +1,395 @@
+{
+  "task_id": "R-PICKLE-01",
+  "task_number": 81,
+  "source_revision": "scene-v3/bath-v2; pre-integration rust task worktree",
+  "scope": "Source episode evidence, not a claim of rerunning all combinations on the PR integration.",
+  "geometry_pairings": 5,
+  "selectable_family_combinations": {
+    "plate": 125,
+    "bath": 25,
+    "tray": 125,
+    "stand": 125
+  },
+  "episodes": [
+    {
+      "episode": "native-rgb-r2",
+      "result": {
+        "outcome": "success",
+        "valid": true,
+        "task_result": {
+          "status": "success",
+          "reason": "clean_intact_plate_delivered",
+          "metrics": {
+            "rust_coverage_fraction": 0.0037563892364604052,
+            "damage_fraction": 0.020477997397251008,
+            "quality_score": 0.975842536695296
+          }
+        },
+        "sim_time_s": 49.066,
+        "wall_time_s": 316.06880436465144,
+        "ranking_eligible": false
+      },
+      "strict_independent_all_checks_pass": true,
+      "failed_checks": [],
+      "audit_file": "native-rgb-r2-independent-audit.json",
+      "audit_sha256": "952e03cbc962b3b5b88c32506107e9fd7e721c18d89f0e8034745f95ee6da336",
+      "actual_whole_mesh_containment_pass": true,
+      "mesh_file": "native-rgb-r2-independent-mesh-delivery.json",
+      "mesh_sha256": "91fa25c597aa751c53d69de4e7141cd7ec750583ed5ed552f0d87c5c549591f0",
+      "source_exception": null
+    },
+    {
+      "episode": "case-early-r2",
+      "result": {
+        "outcome": "failure",
+        "valid": true,
+        "task_result": {
+          "status": "failure",
+          "reason": "rust_remaining",
+          "metrics": {
+            "rust_coverage_fraction": 0.4589350199036941,
+            "damage_fraction": 0.0,
+            "quality_score": 0.5410649800963059
+          }
+        },
+        "sim_time_s": 70.0,
+        "wall_time_s": 376.1992421709001,
+        "ranking_eligible": false
+      },
+      "strict_independent_all_checks_pass": true,
+      "failed_checks": [],
+      "audit_file": "case-early-r2-independent-audit.json",
+      "audit_sha256": "4d7df4e7e3eb803945a5b2e3986926f4efa28dcfc953efa793aecace681fd147",
+      "actual_whole_mesh_containment_pass": true,
+      "mesh_file": "case-early-r2-independent-mesh-delivery.json",
+      "mesh_sha256": "82cd1b06798555cd79004c7374ba465ca603b3527b62612c45fff0deaa366c7e",
+      "source_exception": null
+    },
+    {
+      "episode": "case-reinsert-r2",
+      "result": {
+        "outcome": "success",
+        "valid": true,
+        "task_result": {
+          "status": "success",
+          "reason": "clean_intact_plate_delivered",
+          "metrics": {
+            "rust_coverage_fraction": 0.027877335617523622,
+            "damage_fraction": 0.0043090900361960095,
+            "quality_score": 0.9679337002954255
+          }
+        },
+        "sim_time_s": 54.910000000000004,
+        "wall_time_s": 365.6389517057687,
+        "ranking_eligible": false
+      },
+      "strict_independent_all_checks_pass": true,
+      "failed_checks": [],
+      "audit_file": "case-reinsert-r2-independent-audit.json",
+      "audit_sha256": "93a967d15201e039c8072d72cd282173458410653e3f4e6862e1971a801b4b55",
+      "actual_whole_mesh_containment_pass": true,
+      "mesh_file": "case-reinsert-r2-independent-mesh-delivery.json",
+      "mesh_sha256": "26b470bfd49c2fc55a679c524edfaf3686931e1bb79d5daef55ad32b0ee0ac8f",
+      "source_exception": null
+    },
+    {
+      "episode": "case-design-01-r2",
+      "result": {
+        "outcome": "success",
+        "valid": true,
+        "task_result": {
+          "status": "success",
+          "reason": "clean_intact_plate_delivered",
+          "metrics": {
+            "rust_coverage_fraction": 0.00022036199485990027,
+            "damage_fraction": 0.04290841229061523,
+            "quality_score": 0.9568806810978535
+          }
+        },
+        "sim_time_s": 49.752,
+        "wall_time_s": 322.79966472648084,
+        "ranking_eligible": false
+      },
+      "strict_independent_all_checks_pass": false,
+      "failed_checks": [
+        "loaded_asset_actual_dependency_hashes_match_run_start"
+      ],
+      "audit_file": "case-design-01-r2-independent-audit.json",
+      "audit_sha256": "c563e468e2bfb9d52ffa30cbe2cd4b1c96ea9aeff334c81b347e3a2cf595b0a3",
+      "actual_whole_mesh_containment_pass": true,
+      "mesh_file": "case-design-01-r2-independent-mesh-delivery.json",
+      "mesh_sha256": "b0fcf6de605cb3f00bdbc5c565ab1b1c824ab2a363948d161dcc1f0629877e9e",
+      "source_exception": "Two selected shared molded-polymer texture files lack direct run-start hashes; original source was not backfilled. Native physical success remains, strict provenance all-pass is not asserted."
+    },
+    {
+      "episode": "case-design-02-r2",
+      "result": {
+        "outcome": "success",
+        "valid": true,
+        "task_result": {
+          "status": "success",
+          "reason": "clean_intact_plate_delivered",
+          "metrics": {
+            "rust_coverage_fraction": 0.02581848058488269,
+            "damage_fraction": 0.0018142506695738015,
+            "quality_score": 0.9724141099412321
+          }
+        },
+        "sim_time_s": 47.902,
+        "wall_time_s": 316.67863771878183,
+        "ranking_eligible": false
+      },
+      "strict_independent_all_checks_pass": false,
+      "failed_checks": [
+        "loaded_asset_actual_dependency_hashes_match_run_start"
+      ],
+      "audit_file": "case-design-02-r2-independent-audit-revised.json",
+      "audit_sha256": "9dfe068ca601f868a80433d7aed00ec3d8fa9e47819cf2a8fc6d95526c8292ea",
+      "actual_whole_mesh_containment_pass": true,
+      "mesh_file": "case-design-02-r2-independent-mesh-delivery.json",
+      "mesh_sha256": "3824222ca307df8a28891a81ffd316fc920f5f746def280caed21a4c1552da07",
+      "source_exception": "Two selected shared molded-polymer texture files lack direct run-start hashes; original source was not backfilled. Native physical success remains, strict provenance all-pass is not asserted."
+    },
+    {
+      "episode": "case-design-03-r2",
+      "result": {
+        "outcome": "success",
+        "valid": true,
+        "task_result": {
+          "status": "success",
+          "reason": "clean_intact_plate_delivered",
+          "metrics": {
+            "rust_coverage_fraction": 0.02577331740541583,
+            "damage_fraction": 0.001815056794261985,
+            "quality_score": 0.9724584058351896
+          }
+        },
+        "sim_time_s": 47.752,
+        "wall_time_s": 305.39511075615883,
+        "ranking_eligible": false
+      },
+      "strict_independent_all_checks_pass": true,
+      "failed_checks": [],
+      "audit_file": "case-design-03-r2-independent-audit-resumed.json",
+      "audit_sha256": "dac543297f2c83f24e830a5dfb0a48c6d1a3e13cc6726e70f49907d7839b2e83",
+      "actual_whole_mesh_containment_pass": true,
+      "mesh_file": "case-design-03-r2-independent-mesh-delivery.json",
+      "mesh_sha256": "442452ba766e8d394dcf1b705c43dcb9a9f8ec5fc25ff82c5555f4d45405e138",
+      "source_exception": null
+    },
+    {
+      "episode": "case-design-04-r3",
+      "result": {
+        "outcome": "success",
+        "valid": true,
+        "task_result": {
+          "status": "success",
+          "reason": "clean_intact_plate_delivered",
+          "metrics": {
+            "rust_coverage_fraction": 0.025651353655866252,
+            "damage_fraction": 0.0018377042603690472,
+            "quality_score": 0.9725580816856624
+          }
+        },
+        "sim_time_s": 47.85,
+        "wall_time_s": 297.009950036183,
+        "ranking_eligible": false
+      },
+      "strict_independent_all_checks_pass": true,
+      "failed_checks": [],
+      "audit_file": "case-design-04-r3-independent-audit.json",
+      "audit_sha256": "37482f1c790da294a96ea1344a74fc965030dec4d1fa3bdac177238e0c8e7df8",
+      "actual_whole_mesh_containment_pass": true,
+      "mesh_file": "case-design-04-r3-independent-mesh-delivery.json",
+      "mesh_sha256": "0bf2a6417a87a5205a1abe8c15e308bf4091bf295c52d400d19c2b2f48c4a0ca",
+      "source_exception": null
+    },
+    {
+      "episode": "case-design-05-r5",
+      "result": {
+        "outcome": "success",
+        "valid": true,
+        "task_result": {
+          "status": "success",
+          "reason": "clean_intact_plate_delivered",
+          "metrics": {
+            "rust_coverage_fraction": 0.025676734285836934,
+            "damage_fraction": 0.0018386251899098667,
+            "quality_score": 0.9725318504147058
+          }
+        },
+        "sim_time_s": 47.78,
+        "wall_time_s": 350.10105264000595,
+        "ranking_eligible": false
+      },
+      "strict_independent_all_checks_pass": true,
+      "failed_checks": [],
+      "audit_file": "case-design-05-r5-independent-audit.json",
+      "audit_sha256": "51c1ca01562a333e596653e987f969fbc2376db24c91e5ade6a845d2ef956e71",
+      "actual_whole_mesh_containment_pass": true,
+      "mesh_file": "case-design-05-r5-independent-mesh-delivery.json",
+      "mesh_sha256": "bf17c787a176e00d826d71435482ab4b4d38bbd8ad0aeb960c42fdcc3bfdfe46",
+      "source_exception": null
+    },
+    {
+      "episode": "case-late-r5",
+      "result": {
+        "outcome": "failure",
+        "valid": true,
+        "task_result": {
+          "status": "failure",
+          "reason": "visible_perforation",
+          "metrics": {
+            "rust_coverage_fraction": 0.0,
+            "damage_fraction": 0.7602686374388101,
+            "quality_score": 0.23973136256118988
+          }
+        },
+        "sim_time_s": 57.422000000000004,
+        "wall_time_s": 223.61851952783763,
+        "ranking_eligible": false
+      },
+      "strict_independent_all_checks_pass": true,
+      "failed_checks": [],
+      "audit_file": "case-late-r5-independent-audit.json",
+      "audit_sha256": "ece008b80473220e0244ef7b85fc2f0da7a962f7723759618303047822e114d7",
+      "actual_whole_mesh_containment_pass": null,
+      "mesh_file": null,
+      "mesh_sha256": null,
+      "source_exception": null
+    }
+  ],
+  "limits": [
+    "Early/design/reinsert cases use privileged offline motion/timing; successful RGB baseline uses RGB readiness with privileged robot motion. No realtime ranking claim.",
+    "State streams are sampled; dwell checks compare sampled continuity with production dwell and do not reconstruct every500Hz state.",
+    "Terminal live USD collider attributes and a separate identical-source native physics probe are complementary; no live terminal PhysX cooked-topology query is asserted.",
+    "Old delivery-corner convex hull is not a universal enclosure of the wide shoulder in all orientations. No physically realizable scoring false-positive was established; actual full solid mesh is checked for all selected final deliveries.",
+    "Initial/terminal frame reviews do not independently prove absence of temporal flicker; optical A/B evidence is separate."
+  ],
+  "realtime": {
+    "scope": "Pre-integration source worktree, CPU physics, idle standard recorder",
+    "physics_hz": 500,
+    "joint_control_hz": 250,
+    "camera_hz": 10,
+    "resolution": [
+      1280,
+      960
+    ],
+    "max_allowed_lag_s": 0.25,
+    "observed_max_lag_s": 0.30468938648700716,
+    "physics_steps": 50,
+    "sim_time_s": 0.1,
+    "outcome": "infrastructure_invalid",
+    "ranking_eligible": false
+  },
+  "integration_validation": {
+    "base_commit": "1cc323bcbc297390cd3f536663c259a83563d542",
+    "runner": "python -m rbench run",
+    "episodes": [
+      {
+        "task_id": "R-PICKLE-01",
+        "outcome": "success",
+        "valid": true,
+        "task_result": {
+          "status": "success",
+          "reason": "clean_intact_plate_delivered",
+          "metrics": {
+            "rust_coverage_fraction": 0.025727635360034473,
+            "damage_fraction": 0.0018273485746644693,
+            "quality_score": 0.9724920294231058
+          }
+        },
+        "sim_time_s": 47.862,
+        "wall_time_s": 270.78678390569985,
+        "physics_steps": 23931,
+        "expert_mode": "privileged_offline",
+        "mode": "offline",
+        "ranking_eligible": false,
+        "episode": "native-default-r1",
+        "result_sha256": "4260e8664244962091d7dec4823e60363a61eec85a7e139d570b0ec10828a877"
+      },
+      {
+        "task_id": "R-PICKLE-01",
+        "outcome": "failure",
+        "valid": true,
+        "task_result": {
+          "status": "failure",
+          "reason": "visible_perforation",
+          "metrics": {
+            "rust_coverage_fraction": 0.0,
+            "damage_fraction": 0.7602686374388101,
+            "quality_score": 0.23973136256118988
+          }
+        },
+        "sim_time_s": 57.422000000000004,
+        "wall_time_s": 179.9314666055143,
+        "physics_steps": 28711,
+        "expert_mode": "privileged_offline",
+        "mode": "offline",
+        "ranking_eligible": false,
+        "episode": "native-late-r1",
+        "result_sha256": "794080ee9e23be3bd9c5a944b222958bc5d13c193370ee1d68f354a0ffa4f263"
+      }
+    ],
+    "default_whole_solid_mesh_containment": {
+      "passed": true,
+      "minimum_xy_margin_m": 0.00202368893598881
+    },
+    "video_full_decode_passed": true,
+    "source_capture_scope": "Default captured shortly after invocation; late before invocation. 2403 recorded files unchanged during each run. After runs one world.py formatting-only change preserves the Python AST.",
+    "regression_tests": {
+      "focused": {
+        "passed": 413,
+        "log": "final-focused-tests.log",
+        "scope": "Process, task adapter, gains, numbering, all task configs, runtime, async, contact and motion-interface checks."
+      },
+      "repository_wide": {
+        "completed": false,
+        "reason": "Initial broad run interrupted during expensive asset/package checks before catalogue finalization. Its four failures are retained; finalized affected package/index checks are separate.",
+        "finalized_initial_failures": "Three index/package failures fixed and all five final index/package checks pass. The one-version-only reference catalogue assertion also fails on committed PR head (1741 existing repeated IDs); unchanged.",
+        "full_suite_pass_claimed": false
+      },
+      "foam_motion_actions": {
+        "passed": 276,
+        "skipped": 2
+      },
+      "asset_variants_and_torsional_contact": {
+        "passed": 52
+      },
+      "historical_registry": {
+        "passed": 3
+      },
+      "final_index_and_task_packages": {
+        "passed": 5
+      },
+      "counting_note": "Separate overlapping suites; counts are not a unique-test total."
+    },
+    "independent_native_review": "Passed: sampled milestones, local reaction freeze, monotonic material, stable release/support, whole-solid-mesh containment and terminal frame inspection. Not a real-time score.",
+    "asset_validation": {
+      "logical_combinations": 400,
+      "logical_baselines": 4,
+      "physical_version_packages": 430,
+      "all_430_packages_verified_and_registered": true,
+      "asset_files_byte_identical_to_validated_source": 2164,
+      "dependency_files_byte_identical_to_source": 37,
+      "strict_registry_equals_catalogue_selection": true,
+      "representative_export": {
+        "verified_assets": 6,
+        "verified_resources": 27,
+        "keys": [
+          "rust_pickling_plate_baseline@1",
+          "rust_pickling_bath_baseline@1",
+          "rust_pickling_bath_baseline@2",
+          "rust_pickling_tray_baseline@1",
+          "rust_pickling_stand_baseline@1",
+          "rust_pickling_tray_rounded_outer_rounded_pebbles_orange@1"
+        ]
+      },
+      "isolated_scene_export_usd_checks": [
+        "scenes/rust_pickling/bench/v2",
+        "scenes/rust_pickling/bench/v3"
+      ],
+      "historical_catalogue_repair": "Explicitly select 15 already-registered foam reactor v1 packages; preserve all previous records, runtime assets and family options."
+    }
+  }
+}

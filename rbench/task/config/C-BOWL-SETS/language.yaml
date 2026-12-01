@@ -1,0 +1,17 @@
+description: >
+  The workspace contains small and large bowls in two colours and their
+  matching trays on a conveyor. The robot's objective is to nest each small
+  bowl inside the large bowl of the same colour and place each nested pair on
+  its matching tray.
+
+instructions:
+  - Match the bowls by colour and place each nested pair on its matching tray.
+  - Pair the same-colour bowls, then set each pair on its matching tray with the small bowl inside the large one.
+  - Sort the bowls by colour, then nest each pair on its matching tray.
+  - Arrange the bowls in same-colour pairs and nest each small bowl inside the large bowl on the matching tray.
+  - Group the bowls by colour and put each small bowl inside its matching large bowl on the corresponding tray.
+  - Pair up the bowls of the same colour and arrange both nested sets on their matching trays.
+  - Match the bowls of each colour and place the nested sets on the corresponding trays.
+  - Form a pair for each bowl colour, then nest each pair on its matching tray.
+  - Pair each small bowl with the large bowl of the same colour and place the nested pairs on their matching trays.
+  - Group the same-colour bowls together and arrange each nested set on its corresponding tray.

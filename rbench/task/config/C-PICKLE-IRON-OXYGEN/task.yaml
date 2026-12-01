@@ -1,0 +1,880 @@
+task_id: C-PICKLE-IRON-OXYGEN
+defaults:
+  scene: ../../../../assets/scenes/skill_compositions/v1/library/scenes/rust_pickling/configs/scene-v3.yaml
+parameters:
+  # Leave room for the held-object hand pose beside the opened cabinet.
+  minimum_cabinet_acid_dx_m: 0.34
+  # Translate related bodies together; reserve the complete drawer travel.
+  apparatus_layout:
+    cabinet:
+      entities: [lower, upper, fixture]
+      anchor: lower
+      x_m: [-0.225, -0.175]
+      y_m: [-0.485, -0.415]
+      sweep_xy_m: [0, 0.27]
+    acid:
+      entities: [acid_bath]
+      anchor: acid_bath
+      x_m: [0.135, 0.185]
+      y_m: [-0.33, -0.27]
+    heating:
+      entities: [lamp]
+      anchor: lamp
+      x_m: [0.175, 0.225]
+      y_m: [0.025, 0.075]
+    rest:
+      entities: [stand]
+      anchor: stand
+      x_m: [-0.015, 0.015]
+      y_m: [0.28, 0.32]
+    oxygen:
+      entities: [jar, lid, lid_pad]
+      anchor: jar
+      x_m: [-0.295, -0.245]
+      y_m: [0.45, 0.51]
+  drawer_ids:
+  - lower
+  - upper
+  fixture_slots_m:
+  - - -0.2
+    - -0.385
+    - 0.86788
+  - - -0.2
+    - -0.385
+    - 1.07788
+  visual_hz: 10
+  required_dwell_s: 0.3
+  model:
+    jar_volume_l: 2.53
+    acid_bath_volume_ml: 5538.291
+    rinse_bath_volume_ml: 679.8626413854064
+  spark_density: dense
+  acid_id: acid_bath
+  acid_liquid_bounds_m:
+  - - -0.1045
+    - -0.0605
+    - 0.006
+  - - 0.1045
+    - 0.0605
+    - 0.225
+  preparation_requires_rinse: false
+# Replace complete, published recipes before sampling the physical layout.
+# Keep each cabinet and each jar/lid pair compatible; the iron sample is fixed.
+asset_pool:
+  cabinet:
+    raised_ivory:
+      status: configuration_validated
+      assets:
+        lower: ../../../../assets/models/containers/iron_oxygen_drawer/variants/raised_frame_block_smooth_satin_ivory/v1/parameters.yaml
+        upper: ../../../../assets/models/containers/iron_oxygen_drawer/variants/raised_frame_block_smooth_satin_ivory/v1/parameters.yaml
+    slab_blue:
+      status: configuration_validated
+      assets:
+        lower: ../../../../assets/models/containers/iron_oxygen_drawer/variants/slab_block_smooth_satin_slate_blue/v1/parameters.yaml
+        upper: ../../../../assets/models/containers/iron_oxygen_drawer/variants/slab_block_smooth_satin_slate_blue/v1/parameters.yaml
+  lamp:
+    ivory:
+      status: configuration_validated
+      assets:
+        lamp: ../../../../assets/models/containers/iron_oxygen_lamp/variants/baseline_plain_ivory/v2/parameters.yaml
+    blue:
+      status: configuration_validated
+      assets:
+        lamp: ../../../../assets/models/containers/iron_oxygen_lamp/variants/baseline_plain_slate_blue/v2/parameters.yaml
+  stand:
+    runners_ivory:
+      status: configuration_validated
+      assets:
+        stand: ../../../../assets/models/containers/iron_oxygen_stand/variants/twin_runner_feet_smooth_satin_ivory/v1/parameters.yaml
+    braced_sage:
+      status: configuration_validated
+      assets:
+        stand: ../../../../assets/models/containers/iron_oxygen_stand/variants/cross_braced_four_post_linear_mold_sage/v1/parameters.yaml
+  lid_pad:
+    square_ivory:
+      status: configuration_validated
+      assets:
+        lid_pad: ../../../../assets/models/containers/iron_oxygen_lid_pad/variants/rounded_square_smooth_satin_ivory/v1/parameters.yaml
+    disc_gray:
+      status: configuration_validated
+      assets:
+        lid_pad: ../../../../assets/models/containers/iron_oxygen_lid_pad/variants/round_disc_smooth_satin_gray/v1/parameters.yaml
+  oxygen:
+    ivory:
+      status: configuration_validated
+      assets:
+        jar: ../../../../assets/models/containers/iron_oxygen_jar/variants/baseline_plain_ivory/v2/parameters.yaml
+        lid: ../../../../assets/models/objects/iron_oxygen_lid/variants/baseline_plain_ivory/v2/parameters.yaml
+    blue:
+      status: configuration_validated
+      assets:
+        jar: ../../../../assets/models/containers/iron_oxygen_jar/variants/baseline_plain_slate_blue/v2/parameters.yaml
+        lid: ../../../../assets/models/objects/iron_oxygen_lid/variants/baseline_plain_slate_blue/v2/parameters.yaml
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    support_height_m: 0.025
+    reuse_prim: true
+    contact_target: true
+    collider_contacts: false
+- entity_id: lower
+  kind: slider
+  role: mechanism
+  position:
+  - -0.2
+  - -0.45
+  - 0.815
+  asset: ../../../../assets/models/containers/iron_oxygen_drawer/variants/raised_frame_block_smooth_satin_ivory/v1/parameters.yaml
+  parameters:
+    collider_contacts: false
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+  prim_path: /World/Task_lower
+- entity_id: upper
+  kind: slider
+  role: mechanism
+  position:
+  - -0.2
+  - -0.45
+  - 1.025
+  asset: ../../../../assets/models/containers/iron_oxygen_drawer/variants/raised_frame_block_smooth_satin_ivory/v1/parameters.yaml
+  parameters:
+    collider_contacts: false
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+  prim_path: /World/Task_upper
+- entity_id: lamp
+  role: static
+  position:
+  - 0.2
+  - 0.05
+  - 0.8
+  asset: ../../../../assets/models/containers/iron_oxygen_lamp/variants/baseline_plain_ivory/v2/parameters.yaml
+  parameters:
+    collider_contacts: false
+  prim_path: /World/Task_lamp
+- entity_id: stand
+  role: static
+  position:
+  - 0
+  - 0.3
+  - 0.8
+  asset: ../../../../assets/models/containers/iron_oxygen_stand/variants/twin_runner_feet_smooth_satin_ivory/v1/parameters.yaml
+  prim_path: /World/Task_stand
+  parameters:
+    collider_contacts: false
+    placement_offset_m:
+    - -0.06
+    - 0
+- entity_id: jar
+  role: static
+  position:
+  - -0.27
+  - 0.48
+  - 0.8
+  asset: ../../../../assets/models/containers/iron_oxygen_jar/variants/baseline_plain_ivory/v2/parameters.yaml
+  parameters:
+    collider_contacts: false
+  prim_path: /World/Task_jar
+- entity_id: lid
+  role: movable
+  position:
+  - -0.27
+  - 0.48
+  - 1.04
+  asset: ../../../../assets/models/objects/iron_oxygen_lid/variants/baseline_plain_ivory/v2/parameters.yaml
+  prim_path: /World/Task_lid
+  parameters:
+    collider_contacts: false
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    support_contacts:
+    - jar
+    - lid_pad
+    robot_contact: true
+- entity_id: lid_pad
+  role: static
+  position:
+  - -0.25
+  - 0.2
+  - 0.8
+  asset: ../../../../assets/models/containers/iron_oxygen_lid_pad/variants/rounded_square_smooth_satin_ivory/v1/parameters.yaml
+  parameters:
+    collider_contacts: false
+  prim_path: /World/Task_lid_pad
+- entity_id: fixture
+  role: movable
+  position:
+  - -0.2
+  - -0.385
+  - 0.86788
+  asset: ../../../../assets/compositions/pickle_iron_oxygen/rusty_fixture/v1/parameters.yaml
+  prim_path: /World/Task_fixture
+  parameters:
+    collider_contacts: false
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+    support_contacts:
+    - lower
+    - upper
+    - stand
+    - jar
+    - acid_bath
+    robot_contact: true
+- entity_id: acid_bath
+  role: static
+  position:
+  - 0.16
+  - -0.3
+  - 0.8
+  asset: ../../../../assets/compositions/pickle_iron_oxygen/acid_bath/v1/parameters.yaml
+  parameters:
+    contact_target: true
+    collider_contacts: false
+expert:
+  steps:
+  - repeat:
+      selector: find_iron_lower
+      steps:
+      - skill: set_gripper
+        width_m: 0.08
+        timeout_s: 5
+      - skill: move
+        goal: $prealign_hand_goal
+        timeout_s: 60
+      - skill: move
+        position_m: $insert_finger_position
+        keep_orientation: true
+        linear_axis: y
+        grip: 1
+        tolerance_m: 0.005
+        timeout_s: 60
+      - skill: handle
+        target_id: $drawer_id
+        operation: open
+        threshold_m: 0.23
+        settings:
+          gripper_yaw_rad: 0.0
+          grasp_height_offset_m: 0.001
+          approach_height_m: 0.9560799999999999
+          retreat_height_m: 1.29
+          linear_axis: null
+          descent_linear_axis: null
+          slide_step_m: 0.04
+          travel_margin_m: 0.01
+          grasp_orientation_wxyz:
+          - 0.5
+          - 0.5
+          - 0.5
+          - -0.5
+          grasp_offset_xy_m:
+          - 0
+          - 0.045
+          gripper_open_width_m: 0.08
+        timeout_s: 90
+      - skill: wait
+        condition:
+          name: iron_inspected
+          drawer_id: $drawer_id
+        timeout_s: 2
+  - repeat:
+      selector: find_iron_upper
+      steps:
+      - skill: set_gripper
+        width_m: 0.08
+        timeout_s: 5
+      - skill: move
+        goal: $prealign_hand_goal
+        timeout_s: 60
+      - skill: move
+        position_m: $insert_finger_position
+        keep_orientation: true
+        linear_axis: y
+        grip: 1
+        tolerance_m: 0.005
+        timeout_s: 60
+      - skill: handle
+        target_id: $drawer_id
+        operation: open
+        threshold_m: 0.23
+        settings:
+          gripper_yaw_rad: 0.0
+          grasp_height_offset_m: 0.001
+          approach_height_m: 1.16608
+          retreat_height_m: 1.29
+          linear_axis: null
+          descent_linear_axis: null
+          slide_step_m: 0.04
+          travel_margin_m: 0.01
+          grasp_orientation_wxyz:
+          - 0.5
+          - 0.5
+          - 0.5
+          - -0.5
+          grasp_offset_xy_m:
+          - 0
+          - 0.045
+          gripper_open_width_m: 0.08
+        timeout_s: 90
+      - skill: wait
+        condition:
+          name: iron_inspected
+          drawer_id: $drawer_id
+        timeout_s: 2
+  - skill: grasp
+    object_id: fixture
+    settings:
+      align_held_object: true
+      keep_object_upright: true
+      transport_height_m: 1.3
+      retreat_height_m: 1.3
+      lifted_height_m: 1.15
+      approach_clearance_m: 0.04
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      close_duration_s: 0.35
+      release_duration_s: 0.3
+      descent_linear_axis: z
+      follow_object_yaw: true
+      lift_after_grasp: false
+      grasp_clearance_m: 0.006
+    timeout_s: 60
+  - repeat:
+      selector: extract_iron
+      steps:
+      - skill: move_object
+        object_id: fixture
+        position_m: $lift_position
+        orientation_wxyz: $orientation_wxyz
+        linear_axis: z
+        tolerance_m: 0.005
+        timeout_s: 60
+      - skill: move_object
+        object_id: fixture
+        position_m: $out_position
+        orientation_wxyz: $orientation_wxyz
+        linear_axis: null
+        tolerance_m: 0.005
+        timeout_s: 60
+      - skill: move_object
+        object_id: fixture
+        position_m: $high_position
+        orientation_wxyz: $orientation_wxyz
+        linear_axis: z
+        tolerance_m: 0.005
+        timeout_s: 60
+  - skill: move_object
+    object_id: fixture
+    require_motion_complete: false
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    target_id: lamp
+    offset_m: [-0.122, 0, 0]
+    height_m: 1.3
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+  - skill: move_object
+    object_id: fixture
+    require_motion_complete: false
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    target_id: lamp
+    offset_m: [-0.122, 0, 0]
+    height_m: 1.3
+    orientation_wxyz: &id002
+    - 0
+    - -0.7071067811865476
+    - 0
+    - 0.7071067811865476
+    tolerance_m: 0.005
+    timeout_s: 90
+  - skill: move_object
+    object_id: fixture
+    require_motion_complete: false
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    target_id: acid_bath
+    offset_m: [0.014, 0, 0]
+    height_m: 1.22
+    orientation_wxyz: &id001
+    - 0.275360350564871
+    - -0.651288474745862
+    - 0.275360350564871
+    - 0.651288474745862
+    tolerance_m: 0.005
+    timeout_s: 90
+  - skill: move_object
+    object_id: fixture
+    require_motion_complete: false
+    measured_pose_feedback: true
+    target_id: acid_bath
+    offset_m: [0.014, 0, 0]
+    height_m: 1.117
+    orientation_wxyz: *id001
+    tolerance_m: 0.005
+    timeout_s: 155
+    hold_at_target_until_ready: true
+    until:
+      name: wire_pickled
+      remaining_fraction: 0.04
+      minimum_wetted_fraction: 0.99
+  - skill: move_object
+    object_id: fixture
+    require_motion_complete: false
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    target_id: acid_bath
+    offset_m: [0.014, 0, 0]
+    height_m: 1.22
+    orientation_wxyz: *id001
+    tolerance_m: 0.005
+    timeout_s: 90
+  - skill: move_object
+    object_id: fixture
+    require_motion_complete: false
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    target_id: lamp
+    offset_m: [-0.122, 0, 0]
+    height_m: 1.3
+    orientation_wxyz: *id002
+    tolerance_m: 0.005
+    timeout_s: 90
+  - skill: move_object
+    object_id: fixture
+    require_motion_complete: false
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    target_id: lamp
+    offset_m: [-0.122, 0, 0]
+    height_m: 1.3
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+  - skill: move_object
+    object_id: fixture
+    require_motion_complete: false
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    target_id: lamp
+    offset_m: [-0.122, 0, 0]
+    height_m: 1.3
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+  - skill: move_object
+    object_id: fixture
+    require_motion_complete: false
+    measured_pose_feedback: true
+    target_id: lamp
+    offset_m: [-0.122, 0, 0]
+    height_m: 0.919
+    tolerance_m: 0.008
+    timeout_s: 180
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    linear_axis: z
+    hold_at_target_until_ready: true
+    until:
+      name: wire_heated
+      temperature_k: 1025
+  - skill: move_object
+    object_id: fixture
+    require_motion_complete: false
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    target_id: lamp
+    offset_m: [-0.122, 0, 0]
+    height_m: 1.3
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    linear_axis: z
+  - skill: place
+    object_id: fixture
+    target_id: stand
+    settings:
+      align_held_object: true
+      keep_object_upright: true
+      transport_height_m: 1.3
+      retreat_height_m: 1.3
+      lifted_height_m: 1.15
+      approach_clearance_m: 0.12
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      close_duration_s: 0.35
+      release_duration_s: 0.3
+      descent_linear_axis: z
+      lift_linear_axis: z
+      placement_root_height_m: 0.001
+      placement_clearance_m: 0.001
+      placement_tolerance_m: 0.012
+      release_retract_m: 0.04
+    timeout_s: 60
+    until:
+      name: iron_supported
+      object_id: fixture
+      target_id: stand
+      stable_s: 0.3
+  - skill: grasp
+    object_id: lid
+    support_id: jar
+    settings:
+      align_held_object: true
+      keep_object_upright: true
+      transport_height_m: 1.3
+      retreat_height_m: 1.3
+      lifted_height_m: 1.15
+      approach_clearance_m: 0.12
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      close_duration_s: 0.35
+      release_duration_s: 0.3
+      descent_linear_axis: z
+      lift_linear_axis: z
+    timeout_s: 60
+  - skill: place
+    object_id: lid
+    target_id: lid_pad
+    settings:
+      align_held_object: true
+      keep_object_upright: true
+      transport_height_m: 1.16
+      retreat_height_m: 1.16
+      lifted_height_m: 1.15
+      approach_clearance_m: 0.12
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      close_duration_s: 0.35
+      release_duration_s: 0.3
+      descent_linear_axis: z
+      lift_linear_axis: z
+      placement_root_height_m: 0.001
+      placement_clearance_m: 0.001
+      placement_tolerance_m: 0.012
+      release_retract_m: 0.04
+    timeout_s: 60
+    until:
+      name: iron_supported
+      object_id: lid
+      target_id: lid_pad
+      stable_s: 0.3
+  - skill: grasp
+    object_id: fixture
+    support_id: stand
+    settings:
+      align_held_object: true
+      keep_object_upright: true
+      transport_height_m: 1.3
+      retreat_height_m: 1.3
+      lifted_height_m: 1.15
+      approach_clearance_m: 0.12
+      pre_grasp_width_m: 0.08
+      release_width_m: 0.08
+      close_duration_s: 0.35
+      release_duration_s: 0.3
+      descent_linear_axis: z
+      lift_linear_axis: z
+      follow_object_yaw: true
+      grasp_clearance_m: 0.006
+    timeout_s: 60
+  - skill: move_object
+    object_id: fixture
+    target_id: jar
+    offset_m: [-0.014, 0, 0]
+    # Validate the measured holder pose; recover bounded load/slip tracking bias.
+    require_motion_complete: false
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    height_m: 1.3
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+  - skill: move_object
+    object_id: fixture
+    target_id: jar
+    offset_m: [-0.014, 0, 0]
+    # Validate the measured holder pose; recover bounded load/slip tracking bias.
+    require_motion_complete: false
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    height_m: 1.3
+    tolerance_m: 0.008
+    timeout_s: 60
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0.7071067811865476
+    - 0
+  - skill: move_object
+    object_id: fixture
+    target_id: jar
+    offset_m: [-0.014, 0, 0]
+    # Validate the measured holder pose; recover bounded load/slip tracking bias.
+    require_motion_complete: false
+    measured_pose_feedback: true
+    settle_recovery:
+      wait_s: 0.3
+      max_retries: 3
+    height_m: 1.075
+    tolerance_m: 0.003
+    timeout_s: 60
+    orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0.7071067811865476
+    - 0
+    linear_axis: z
+  - skill: wait
+    condition:
+      name: iron_success
+    timeout_s: 90
+overrides:
+  rendering:
+    settings:
+      dlss_mode: 0
+      antialiasing_mode: DLSS
+      carb_settings:
+        /app/useFabricSceneDelegate: false
+        /rtx/translucency/worldEps: 0.001
+        /rtx/translucency/maxRefractionBounces: 8
+    appearance:
+      independent_rng: true
+    background:
+      random: false
+  scene:
+    kind: laboratory
+  runtime:
+    max_env_steps: 72000
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+  robot:
+    arm_stiffness: 4000.0
+    arm_damping: 200.0
+    motion:
+      goal_timeout_s: 180
+      startup_timeout_s: 900
+      attachment_spheres: 1024
+      trajectory_time_scale: 1.5
+
+# Physical laboratory props, clear of sampled apparatus and manipulation corridors.
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool:
+    # Task 44 subset of published laboratory recipes; measured bounds from shared pools.
+    # No unpublished dynamic-beaker wrappers are required.
+    placement:
+      table_bounds_xy_m:
+      - - -0.4
+        - -0.6
+      - - 0.4
+        - 0.6
+      edge_clearance_m: 0.08
+      minimum_gap_m: 0.02
+    table_colliders:
+    - /World/Workcell/TableSupport
+    - /World/Workcell/table_slab/root/slab_collision
+    assets:
+    - name: chemlab_duran_gl45_100ml_amber
+      instrument_family: reagent_bottle
+      category: laboratory
+      asset: ../../../../assets/models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/parameters.yaml
+      bounds_m:
+      - - -0.029146369805121117
+        - -0.029146368255222734
+        - -9.499490256914545e-11
+      - - 0.029146369933647578
+        - 0.029146369240264675
+        - 0.10500000417232513
+      functional: false
+      orientation_wxyz:
+      - 1
+      - 0
+      - 0
+      - 0
+      color_variants:
+      - name: source
+        asset: ../../../../assets/models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background/v1/parameters.yaml
+      - name: green
+        asset: ../../../../assets/models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_green/v1/parameters.yaml
+      - name: orange
+        asset: ../../../../assets/models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_orange/v1/parameters.yaml
+      - name: charcoal
+        asset: ../../../../assets/models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_charcoal/v1/parameters.yaml
+      - name: ivory
+        asset: ../../../../assets/models/laboratory/chemlab_duran_gl45_100ml_amber/variants/closed_cap_rigid_background_color_ivory/v1/parameters.yaml
+    - name: chemlab_globe_weighing_boat_3620
+      instrument_family: weighing_boat
+      category: laboratory
+      asset: ../../../../assets/models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/parameters.yaml
+      bounds_m:
+      - - -0.020500000566244125
+        - -0.020500000566244125
+        - -8.229170935826481e-09
+      - - 0.020500000566244125
+        - 0.020500000566244125
+        - 0.008636008229170933
+      functional: false
+      orientation_wxyz:
+      - 1
+      - 0
+      - 0
+      - 0
+      color_variants:
+      - name: source
+        asset: ../../../../assets/models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original/v1/parameters.yaml
+      - name: blue
+        asset: ../../../../assets/models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_blue/v1/parameters.yaml
+      - name: green
+        asset: ../../../../assets/models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_green/v1/parameters.yaml
+      - name: orange
+        asset: ../../../../assets/models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_orange/v1/parameters.yaml
+      - name: charcoal
+        asset: ../../../../assets/models/laboratory/chemlab_globe_weighing_boat_3620/variants/source_original_color_charcoal/v1/parameters.yaml
+    - name: chemlab_opentrons_flex_tiprack_200ul
+      instrument_family: tip_rack
+      category: laboratory
+      asset: ../../../../assets/models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/parameters.yaml
+      bounds_m:
+      - - -0.0638749971985817
+        - -0.04287499934434891
+        - 0.0
+      - - 0.0638749971985817
+        - 0.04287499934434891
+        - 0.10000000149011612
+      functional: false
+      orientation_wxyz:
+      - 1
+      - 0
+      - 0
+      - 0
+      color_variants:
+      - name: source
+        asset: ../../../../assets/models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original/v1/parameters.yaml
+      - name: blue
+        asset: ../../../../assets/models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_blue/v1/parameters.yaml
+      - name: green
+        asset: ../../../../assets/models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_green/v1/parameters.yaml
+      - name: orange
+        asset: ../../../../assets/models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_orange/v1/parameters.yaml
+      - name: ivory
+        asset: ../../../../assets/models/laboratory/chemlab_opentrons_flex_tiprack_200ul/variants/source_original_color_ivory/v1/parameters.yaml
+    - name: incubation_vial_round_molded_polymer_graphite
+      instrument_family: sample_vial
+      category: laboratory
+      asset: ../../../../assets/models/containers/incubation_vial/variants/round_molded_polymer_graphite/v1/parameters.yaml
+      bounds_m:
+      - - -0.01899999938905239
+        - -0.01899999938905239
+        - -0.02999999971687794
+      - - 0.020100000023748725
+        - 0.01899999938905239
+        - 0.03600000005215406
+      functional: false
+      orientation_wxyz:
+      - 1
+      - 0
+      - 0
+      - 0
+    - name: incubation_vial_wide_satin_enamel_white
+      instrument_family: sample_vial
+      category: laboratory
+      asset: ../../../../assets/models/containers/incubation_vial/variants/wide_satin_enamel_white/v1/parameters.yaml
+      bounds_m:
+      - - -0.02199999988079071
+        - -0.02199999988079071
+        - -0.02999999971687794
+      - - 0.023100000023748724
+        - 0.02199999988079071
+        - 0.03600000005215406
+      functional: false
+      orientation_wxyz:
+      - 1
+      - 0
+      - 0
+      - 0
+  count: [2, 4]
+  minimum_categories: 2
+  # Keep a prop near preparation and at least one near the oxygen-jar work area.
+  near_count: [1, 1]
+  regions:
+  - support: table_support
+    near: true
+    # Keep complete prop envelopes inside the default view and above captions.
+    bounds_xy_m: [[0.12, -0.60], [0.28, -0.42]]
+    surface_z_m: 0.8
+  - support: table_support
+    bounds_xy_m: [[0.12, 0.25], [0.28, 0.60]]
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - [[-0.45, -0.72], [0.07, 0.72]]
+  - [[0.02, -0.24], [0.28, 0.23]]

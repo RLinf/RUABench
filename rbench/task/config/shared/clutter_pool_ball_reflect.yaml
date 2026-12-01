@@ -1,0 +1,520 @@
+placement:
+  table_bounds_xy_m: [[-0.4, -0.85], [0.4, 0.85]]
+  edge_clearance_m: 0.05
+  minimum_gap_m: 0.04
+assets:
+- name: computer_mouse_robodojo_00006
+  category: office
+  asset: ../../../../assets/models/objects/computer_mouse/variants/robodojo_00006/v1/parameters.yaml
+  bounds_m:
+  - - -0.05575298623934139
+    - -0.03074240638393649
+    - -7.662514155662437e-05
+  - - 0.05581412779989434
+    - 0.030743876948890855
+    - 0.03687937750841187
+  functional: true
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: remote_control_robodojo_00000
+  category: office
+  asset: ../../../../assets/models/objects/remote_control/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.08002135979576287
+    - -0.01853236814873647
+    - -9.142969766566562e-05
+  - - 0.08003166756751022
+    - 0.018545281585496582
+    - 0.02427916203724691
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: power_bank_robodojo_00002
+  category: office
+  asset: ../../../../assets/models/objects/power_bank/variants/robodojo_00002/v1/parameters.yaml
+  bounds_m:
+  - - -0.07526411738605754
+    - -0.034853868872809377
+    - -0.00014518002645496145
+  - - 0.07526447623885595
+    - 0.03496864974526591
+    - 0.029317364380987546
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: action_camera_robodojo_00000
+  category: office
+  asset: ../../../../assets/models/objects/action_camera/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.03255461775179383
+    - -0.017707708987549784
+    - -8.211636537178157e-06
+  - - 0.032537357215133234
+    - 0.017712950307520677
+    - 0.046335430221086785
+  functional: true
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: stapler_robodojo_00000
+  category: office
+  asset: ../../../../assets/models/objects/stapler/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.08682507276535034
+    - -0.02474270761013031
+    - 0.0
+  - - 0.08682507276535034
+    - 0.02474270761013031
+    - 0.10475807264447212
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: correction_tape_robodojo_clear
+  category: office
+  asset: ../../../../assets/models/tools/correction_tape/variants/robodojo_clear/v1/parameters.yaml
+  bounds_m:
+  - - -0.07207923382520676
+    - -0.030140811577439308
+    - -0.012160125188529491
+  - - 0.07192076742649078
+    - 0.030266746878623962
+    - 0.012065269984304905
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: tape_measure_robodojo_yellow_5m
+  category: office
+  asset: ../../../../assets/models/tools/tape_measure/variants/robodojo_yellow_5m/v1/parameters.yaml
+  bounds_m:
+  - - -0.021482648327946663
+    - -0.032079730182886124
+    - -0.03938571736216545
+  - - 0.016963958740234375
+    - 0.06488923728466034
+    - 0.03170418739318848
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: glue_stick_robodojo_blue
+  category: office
+  asset: ../../../../assets/models/objects/glue_stick/variants/robodojo_blue/v1/parameters.yaml
+  bounds_m:
+  - - -0.018387319520115852
+    - -0.01822027936577797
+    - -0.06005588173866272
+  - - 0.018270816653966904
+    - 0.018376512452960014
+    - 0.059944115579128265
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: lotion_tube_robodojo_pink
+  category: toiletry
+  asset: ../../../../assets/models/objects/lotion_tube/variants/robodojo_pink/v1/parameters.yaml
+  bounds_m:
+  - - -0.03706418350338936
+    - -0.023201167583465576
+    - -0.09009319543838501
+  - - 0.036882054060697556
+    - 0.02338416501879692
+    - 0.08990680426359177
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: food_can_tomato_soup
+  category: food_package
+  asset: ../../../../assets/models/objects/food_can/variants/tomato_soup/v2/parameters.yaml
+  bounds_m:
+  - - -0.0371826495975256
+    - -0.038473550230264664
+    - 0.0
+  - - 0.0371826495975256
+    - 0.038473550230264664
+    - 0.09254187997430563
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: food_can_tuna_fish
+  category: food_package
+  asset: ../../../../assets/models/objects/food_can/variants/tuna_fish/v1/parameters.yaml
+  bounds_m:
+  - - -0.04587320052087307
+    - -0.04794500209391117
+    - 0.0
+  - - 0.04587320052087307
+    - 0.04794500209391117
+    - 0.031411479227244854
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: food_box_pudding
+  category: food_package
+  asset: ../../../../assets/models/objects/food_box/variants/pudding/v1/parameters.yaml
+  bounds_m:
+  - - -0.04893320053815842
+    - -0.04207419976592064
+    - 0.0
+  - - 0.04893320053815842
+    - 0.04207419976592064
+    - 0.10584055306389928
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: food_box_gelatin
+  category: food_package
+  asset: ../../../../assets/models/objects/food_box/variants/gelatin/v1/parameters.yaml
+  bounds_m:
+  - - -0.038681698963046074
+    - -0.03718185052275658
+    - 0.0
+  - - 0.038681698963046074
+    - 0.03718185052275658
+    - 0.08319178130477667
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: food_box_printed_carton_tabletop
+  category: food_package
+  asset: ../../../../assets/models/objects/food_box/variants/printed_carton_tabletop/v1/parameters.yaml
+  bounds_m:
+  - - -0.023209020300071215
+    - -0.022309111200138343
+    - 0.0
+  - - 0.023209020300071215
+    - 0.022309111200138343
+    - 0.04991507076631263
+  functional: true
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: toy_vehicle_tall_bus
+  category: toy
+  asset: ../../../../assets/models/objects/toy_vehicle/variants/tall_bus/v1/parameters.yaml
+  bounds_m:
+  - - -0.028141138493810114
+    - -0.017146499622250393
+    - -0.01599999999999999
+  - - 0.028141138493810117
+    - 0.017146499622250396
+    - 0.01599999999999999
+  functional: true
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: toy_vehicle_wide_car
+  category: toy
+  asset: ../../../../assets/models/objects/toy_vehicle/variants/wide_car/v1/parameters.yaml
+  bounds_m:
+  - - -0.025679612887420194
+    - -0.02085776198971109
+    - -0.016000000000000007
+  - - 0.02567961288742019
+    - 0.020857761989711086
+    - 0.016000000000000007
+  functional: true
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: toy_vehicle_tall_van
+  category: toy
+  asset: ../../../../assets/models/objects/toy_vehicle/variants/tall_van/v1/parameters.yaml
+  bounds_m:
+  - - -0.031073517575886122
+    - -0.014269261984957564
+    - -0.016
+  - - 0.031073517575886122
+    - 0.014269261984957562
+    - 0.016
+  functional: true
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: toy_car_robodojo_00000
+  category: toy
+  asset: ../../../../assets/models/objects/toy_car/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.03759479668230895
+    - -0.022982432655244238
+    - 0.0
+  - - 0.03759492592347791
+    - 0.022972980607759746
+    - 0.04267200082540512
+  functional: true
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: wooden_toy_robodojo_00000
+  category: toy
+  asset: ../../../../assets/models/objects/wooden_toy/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.021442183293402195
+    - -0.037800002843141556
+    - 0.0
+  - - 0.021442183293402195
+    - 0.037800002843141556
+    - 0.07108334824442863
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: desk_toy_robodojo_teddy
+  category: toy
+  asset: ../../../../assets/models/objects/desk_toy/variants/robodojo_teddy/v1/parameters.yaml
+  bounds_m:
+  - - -0.049679625779390335
+    - -0.0392422154545784
+    - -0.06299999356269836
+  - - 0.049679625779390335
+    - 0.0392422154545784
+    - 0.06299999356269836
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: desk_figurine_robodojo_hat_child
+  category: human_figure
+  asset: ../../../../assets/models/objects/desk_figurine/variants/robodojo_hat_child/v1/parameters.yaml
+  bounds_m:
+  - - -0.03377874940633774
+    - -0.028958208858966827
+    - -0.06000000052154064
+  - - 0.03377874940633774
+    - 0.028958208858966827
+    - 0.06000000052154064
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: seashell_robodojo_00000
+  category: ornament
+  asset: ../../../../assets/models/objects/seashell/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.04649621215183172
+    - -0.03540171940989711
+    - 0
+  - - 0.04649621215183172
+    - 0.03540171940989711
+    - 0.0452579088492885
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: book_polyhaven_cover_02
+  category: book
+  asset: ../../../../assets/models/objects/book/variants/polyhaven_cover_02/v2/parameters.yaml
+  bounds_m:
+  - - -0.06500000000000002
+    - -0.007499999999999994
+    - -0.05499999999999997
+  - - 0.065
+    - 0.007500000000000007
+    - 0.055000000000000014
+  functional: false
+  orientation_wxyz:
+  - 0.7071067811865476
+  - 0.7071067811865476
+  - 0
+  - 0
+- name: book_polyhaven_cover_07
+  category: book
+  asset: ../../../../assets/models/objects/book/variants/polyhaven_cover_07/v2/parameters.yaml
+  bounds_m:
+  - - -0.065
+    - -0.007500000000000018
+    - -0.075
+  - - 0.06500000000000002
+    - 0.007499999999999986
+    - 0.07500000000000001
+  functional: false
+  orientation_wxyz:
+  - 0.7071067811865476
+  - 0.7071067811865476
+  - 0
+  - 0
+- name: book_polyhaven_cover_13_shape02
+  category: book
+  asset: ../../../../assets/models/objects/book/variants/polyhaven_cover_13_shape02/v1/parameters.yaml
+  bounds_m:
+  - - -0.06500000000000002
+    - -0.007499999999999994
+    - -0.05499999999999997
+  - - 0.065
+    - 0.007500000000000007
+    - 0.055000000000000014
+  functional: false
+  orientation_wxyz:
+  - 0.7071067811865476
+  - 0.7071067811865476
+  - 0
+  - 0
+- name: drinking_cup_robodojo_yellow_desk
+  category: vessel
+  asset: ../../../../assets/models/containers/drinking_cup/variants/robodojo_yellow_desk/v1/parameters.yaml
+  bounds_m:
+  - - -0.03599999658763409
+    - -0.03599999658763409
+    - -0.035999998450279236
+  - - 0.03599999658763409
+    - 0.03599999658763409
+    - 0.035999998450279236
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: drinking_cup_ivory_blue
+  category: vessel
+  asset: ../../../../assets/models/containers/drinking_cup/variants/ivory_blue_dynamic/v1/parameters.yaml
+  bounds_m:
+  - - -0.057999998331069946
+    - -0.058000002056360245
+    - 0.0
+  - - 0.057999998331069946
+    - 0.057999998331069946
+    - 0.12050000002374872
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: mug_robodojo_00000
+  category: vessel
+  asset: ../../../../assets/models/objects/mug/variants/robodojo_00000/v1/parameters.yaml
+  bounds_m:
+  - - -0.0728253610432148
+    - -0.057741373777389526
+    - 0.0
+  - - 0.0728253610432148
+    - 0.057741373777389526
+    - 0.07467599585652351
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: bottle_profile_00005
+  category: vessel
+  asset: ../../../../assets/models/containers/bottle/variants/profile_00005/v4/parameters.yaml
+  bounds_m:
+  - - -0.031249999068677425
+    - -0.031249999068677425
+    - 0.0
+  - - 0.031249999068677425
+    - 0.031249999068677425
+    - 0.17400000244379044
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: bottle_profile_00022
+  category: vessel
+  asset: ../../../../assets/models/containers/bottle/variants/profile_00022/v3/parameters.yaml
+  bounds_m:
+  - - -0.03500000014901161
+    - -0.03500000201165676
+    - 0.0
+  - - 0.03500000014901161
+    - 0.03500000201165676
+    - 0.24000000208616257
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: bottle_profile_00025
+  category: vessel
+  asset: ../../../../assets/models/containers/bottle/variants/profile_00025/v3/parameters.yaml
+  bounds_m:
+  - - -0.03199999965727329
+    - -0.03199999965727329
+    - 0.0
+  - - 0.03199999965727329
+    - 0.03199999965727329
+    - 0.20400000363588333
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+- name: eraser_robodojo_tabletop
+  category: office
+  asset: ../../../../assets/models/objects/eraser/variants/robodojo_tabletop/v1/parameters.yaml
+  bounds_m:
+  - - -0.010319854132831097
+    - -0.007172989193350077
+    - 2.9103173801559024e-05
+  - - 0.010319854132831097
+    - 0.007172988262027502
+    - 0.042247574776411057
+  functional: false
+  orientation_wxyz:
+  - 1
+  - 0
+  - 0
+  - 0
+table_colliders:
+- /World/Workcell/TableSupport
+- /World/Workcell/table_slab/root/slab_collision

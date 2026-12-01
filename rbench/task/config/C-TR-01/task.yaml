@@ -1,0 +1,179 @@
+task_id: C-TR-01
+defaults:
+  scene: ../../../../assets/selected_user_work/transport/assets/scenes/warehouse/configs/c_tr_01_manufactured.yaml
+parameters:
+  required_dwell_s: 0.3
+  # USD wire-basket cavity, not the conservative 88 mm sampling region.
+  # Applicable only below its 98.4 mm-high rim; the physical opening stays 95.2 mm.
+  receiver_cavity:
+    half_size_m: [0.09824, 0.09824]
+    rim_bottom_m: 0.0984
+    # Allow the measured runtime AABB to differ slightly from the frozen
+    # cavity survey while retaining the physical support and height checks.
+    containment_tolerance_m: 0.001
+  belt_speed_m_s: 0.022
+  numbered_parcels: true
+  timed_parcel_intercept: true
+  parcel_asset_family: objects/numbered_parcel
+  parcel_count_range:
+  - 3
+  - 6
+randomization:
+  pickup_jitter_m:
+  - 0.006
+  - 0.015
+  box_jitter_m:
+  - 0.006
+  - 0.006
+  light_scale_range:
+  - 1.0
+  - 1.0
+  robot_jitter_m:
+  - 0.004
+  - 0.004
+  distractor_count_range:
+  - 0
+  - 0
+  background_styles:
+  - source
+  material_roughness_range: null
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position: [0, 0, 0.775]
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size: [0.4, 1.75, 0.025]
+    reuse_prim: true
+    contact_target: true
+- entity_id: receiver
+  role: container
+  position:
+  - -0.22
+  - -0.04
+  - 0.8
+  prim_path: /World/Task_receiver
+  asset: ../../../../assets/selected_user_work/transport/assets/models/containers/receptacle/variants/wire_basket_brushed_metal_ivory/v1/parameters.yaml
+expert:
+  steps:
+  - skill: wait
+    condition:
+      elapsed_s: 0.25
+    timeout_s: 1.0
+  - repeat:
+      selector: parcel_search
+      steps:
+      - skill: grasp
+        object_id: $object_id
+        settings:
+          align_held_object: true
+          transport_height_m: 1.15
+          retreat_height_m: 1.15
+          retreat_offset_xy_m:
+          - -0.06
+          - 0
+          lift_offset_xy_m:
+          - -0.15
+          - 0
+          release_duration_s: 1.0
+          approach_clearance_m: 0.08
+          pickup_prediction_limit_s: 0.1
+          route_intercept: true
+          gripper_yaw_rad: 0.0
+        support_id: conveyor
+      - repeat:
+          selector: parcel_inspection_faces
+          steps:
+          - skill: move_object
+            object_id: $object_id
+            position_m:
+            - -0.04
+            - 0.0
+            - 1.20
+            orientation_wxyz: $orientation_wxyz
+            tolerance_m: 0.012
+            orientation_tolerance_rad: 0.12
+            measured_pose_feedback: true
+            require_motion_complete: true
+            timeout_s: 10
+          - skill: wait
+            condition:
+              elapsed_s: 0.25
+            timeout_s: 1
+      - skill: place
+        object_id: $object_id
+        target_id: conveyor
+        settings:
+          align_held_object: true
+          held_offset_follows_rotation: true
+          transfer_alignment_tolerance_m: 0.003
+          placement_root_height_m: 0.11
+          require_precise_placement: true
+          placement_yaw_rad: 0.0
+          placement_tolerance_m: 0.003
+          placement_clearance_m: 0.003
+          transport_height_m: 1.15
+          retreat_height_m: 1.15
+          retreat_offset_xy_m:
+          - -0.06
+          - 0
+          lift_offset_xy_m:
+          - -0.15
+          - 0
+          release_duration_s: 1.0
+          approach_clearance_m: 0.08
+          pickup_prediction_limit_s: 0.1
+          route_intercept: true
+          gripper_yaw_rad: 0.0
+        target_query: parcel_search_destination
+
+overrides:
+  scene:
+    kind: warehouse
+  runtime:
+    max_env_steps: 32000
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+
+variants:
+  random: {}
+  six_review:
+    overrides: {}
+
+# Shared physical clutter; regions exclude the task manipulation corridors.
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../shared/clutter_pool.yaml
+  count:
+  - 4
+  - 6
+  regions:
+  - support: table_support
+    bounds_xy_m:
+    - - -0.36
+      - -0.8
+    - - -0.06
+      - -0.28
+    surface_z_m: 0.8
+  - support: table_support
+    bounds_xy_m:
+    - - -0.36
+      - 0.22
+    - - -0.06
+      - 0.78
+    surface_z_m: 0.8
+  - support: conveyor
+    bounds_xy_m:
+    - - 0.0
+      - 0.35
+    - - 0.22
+      - 0.85
+    surface_z_m: 0.84
+  reserved_xy_m:
+  - - - -0.7
+      - -0.2
+    - - -0.4
+      - 0.2

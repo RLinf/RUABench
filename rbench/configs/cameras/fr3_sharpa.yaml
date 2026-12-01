@@ -1,0 +1,7 @@
+# Wrist overlay only; shared main camera and wrist intrinsics remain unchanged.
+# Wave01 palm-local mount (75, 0, 40) mm; target (0, 0, 220) mm.
+# Derived from the pinned assembly; forward offset clears the larger wrist housing.
+wrist:
+  parent_frame: fr3_link7
+  position_m: [-0.04914392010181657, 0.04914392010181658, 0.182]
+  orientation_wxyz: [0.7687142369587255, 0.5124761579724839, 0.2122745750250593, 0.31841186253758946]
