@@ -1,0 +1,16 @@
+description: >
+  The workspace contains a closed refrigerator holding chilled drinks and food items beside a
+  delivery zone on the worktable. The robot's objective is to open the refrigerator door with
+  one arm, retrieve the requested drink and place it on the table with the other arm, and close
+  the door promptly so the remaining items stay cold.
+instructions:
+  - Open the refrigerator door with one arm, retrieve the requested drink and set it on the table with the other arm, and close the door promptly.
+  - Use one arm to hold open the fridge door while the other arm takes out the target drink and places it on the table, then shut the door to keep the rest cold.
+  - Coordinate both arms to open the refrigerator, deliver the requested drink onto the worktable, and close the door before the remaining food warms up.
+  - Pull open the refrigerator door with one arm, grasp and place the target drink on the delivery zone with the other, and close the door securely.
+  - Open the fridge with one arm, extract the requested beverage onto the table with the second arm, and close the door promptly so remaining items stay chilled.
+  - Hold the refrigerator door open with one gripper, take out the target drink and place it on the table with the other, and shut the door cleanly.
+  - Access the refrigerator using one arm, retrieve the requested drink to the tabletop with the other arm, and leave the refrigerator door closed.
+  - Swing open the refrigerator door with one arm, deliver the requested drink onto the table with the other, and close the door to preserve cold storage.
+  - Work with both arms to open the fridge door, remove the target drink to the table, and shut the door promptly while keeping other items safe.
+  - Open the refrigerator door with one arm, fetch the requested drink onto the table with the other, and close the door securely to keep the remaining food cold.

@@ -1,0 +1,286 @@
+task_id: C-BOWL-SETS
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/packing_conveyor.yaml
+parameters:
+  belt_speed_m_s: 0.012
+  departure_y_m: 0.65
+  required_dwell_s: 0.5
+  # Scaled v3 tray interior below the rim (27 mm above the tray origin), in meters.
+  tray_interior_outline_xy_m:
+  - [0.1090560, 0.0000000]
+  - [0.1090837, 0.0648980]
+  - [0.1087669, 0.0962288]
+  - [0.1049449, 0.1135287]
+  - [0.1043366, 0.1138635]
+  - [0.0876445, 0.1173703]
+  - [0.0000000, 0.1179114]
+  - [-0.0884075, 0.1173207]
+  - [-0.0971293, 0.1167853]
+  - [-0.1043717, 0.1139017]
+  - [-0.1048881, 0.1134673]
+  - [-0.1087679, 0.0962297]
+  - [-0.1091413, 0.0000000]
+  - [-0.1087786, -0.0962392]
+  - [-0.1047840, -0.1133547]
+  - [-0.1042469, -0.1137655]
+  - [-0.0968854, -0.1164920]
+  - [-0.0882008, -0.1170464]
+  - [-0.0547699, -0.1174543]
+  - [-0.0000000, -0.1177120]
+  - [0.0547804, -0.1174770]
+  - [0.0881969, -0.1170412]
+  - [0.0968889, -0.1164962]
+  - [0.1042142, -0.1137298]
+  - [0.1047696, -0.1133392]
+  - [0.1089034, -0.0963496]
+  bowl_feed_y_m:
+  - - 0.27
+    - 0.34
+  - - -0.05
+    - 0.02
+  - - -0.38
+    - -0.31
+  - - -0.71
+    - -0.64
+  tray_feed_y_m:
+  - - -0.98
+    - -0.9
+  - - -1.42
+    - -1.33
+  bowl_x_m:
+  - 0.085
+  - 0.115
+  tray_x_m:
+  - 0.096
+  - 0.104
+  bowl_yaw_rad:
+  - -0.12
+  - 0.12
+  pickup_ready_y_m: -0.39
+  tray_ready_y_m: -0.3
+entities:
+- entity_id: table_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.775
+  asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_table_support.yaml
+  parameters:
+    reuse_prim: true
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    contact_target: true
+    support_height_m: 0.025
+  prim_path: /World/Workcell/TableSupport
+- entity_id: table_slab_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.775
+  asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_table_support.yaml
+  parameters:
+    reuse_prim: true
+    contact_target: false
+    support_height_m: 0.025
+  prim_path: /World/Workcell/table_slab/root/slab_collision
+- entity_id: blue_small
+  role: movable
+  position:
+  - 0.1
+  - 0.44
+  - 0.8482
+  asset: ../../../../../assets/objects/containers/bowl/bowl_sort_blue_110/parameters.yaml
+  parameters:
+    report_loaded_contacts: true
+    simplify_concave_collider: flat_foot
+    solver_position_iteration_count: 2
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    support_contacts:
+    - table_support
+    - table_slab_support
+    - blue_tray
+    - cream_tray
+    - cream_large
+    - blue_large
+    - cream_small
+    - conveyor
+    robot_contact: true
+    collider_contacts: true
+- entity_id: cream_large
+  role: movable
+  position:
+  - 0.1
+  - 0.275
+  - 0.8482
+  asset: ../../../../../assets/objects/containers/bowl/bowl_sort_cream_160/parameters.yaml
+  parameters:
+    report_loaded_contacts: true
+    simplify_concave_collider: flat_foot
+    solver_position_iteration_count: 2
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    mesh_attachment_radius_m: 0.008
+    support_contacts:
+    - table_support
+    - table_slab_support
+    - blue_tray
+    - cream_tray
+    - blue_small
+    - blue_large
+    - cream_small
+    - conveyor
+    robot_contact: true
+    collider_contacts: true
+- entity_id: blue_large
+  role: movable
+  position:
+  - 0.1
+  - 0.11
+  - 0.8482
+  asset: ../../../../../assets/objects/containers/bowl/bowl_sort_blue_160/parameters.yaml
+  parameters:
+    report_loaded_contacts: true
+    simplify_concave_collider: flat_foot
+    solver_position_iteration_count: 2
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    support_contacts:
+    - table_support
+    - table_slab_support
+    - blue_tray
+    - cream_tray
+    - blue_small
+    - cream_large
+    - cream_small
+    - conveyor
+    robot_contact: true
+    collider_contacts: true
+- entity_id: cream_small
+  role: movable
+  position:
+  - 0.1
+  - -0.055
+  - 0.8482
+  asset: ../../../../../assets/objects/containers/bowl/bowl_sort_cream_110/parameters.yaml
+  parameters:
+    report_loaded_contacts: true
+    simplify_concave_collider: flat_foot
+    solver_position_iteration_count: 2
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    support_contacts:
+    - table_support
+    - table_slab_support
+    - blue_tray
+    - cream_tray
+    - blue_small
+    - cream_large
+    - blue_large
+    - conveyor
+    robot_contact: true
+    collider_contacts: true
+- entity_id: blue_tray
+  role: movable_container
+  position:
+  - 0.1
+  - -0.4
+  - 0.8435
+  asset: ../../../../../assets/scenes/workcells/warehouse/bowl_sets_packing/trays/blue/parameters.yaml
+  parameters:
+    collider_contacts: false
+    solver_position_iteration_count: 2
+    solver_velocity_iteration_count: 1
+    support_contacts:
+    - conveyor
+- entity_id: cream_tray
+  role: movable_container
+  position:
+  - 0.1
+  - -0.95
+  - 0.8435
+  asset: ../../../../../assets/scenes/workcells/warehouse/bowl_sets_packing/trays/cream/parameters.yaml
+  parameters:
+    collider_contacts: false
+    solver_position_iteration_count: 2
+    solver_velocity_iteration_count: 1
+    support_contacts:
+    - conveyor
+overrides:
+  rendering:
+    appearance:
+      independent_rng: true
+    settings:
+      enable_translucency: true
+      carb_settings:
+        /rtx/translucency/worldEps: 0.0001
+        /rtx/translucency/reflectAtAllBounce: false
+  scene:
+    kind: warehouse
+  runtime:
+    max_env_steps: 44000
+  robot:
+    solver_position_iteration_count: 12
+    solver_velocity_iteration_count: 1
+    motion:
+      attachment_spheres: 1024
+      compact_attachment_cover: true
+      trajectory_seeds: 2
+      trajectory_iterations: 100
+      goal_timeout_s: 180
+      startup_timeout_s: 900
+      settle_error_rad: 0.02
+  simulation:
+    contact_sensor: true
+    physx:
+      solver_type: 0
+      enable_ccd: false
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool:
+  - ../../../shared/clutter/dining.yaml
+  - ../../../shared/clutter/dining_single.yaml
+  - ../../../shared/clutter/parcel.yaml
+  - ../../../shared/clutter/default.yaml
+  count:
+  - 11
+  - 12
+  regions:
+  - support: table_slab_support
+    bounds_xy_m:
+    - - -0.39
+      - -0.32
+    - - -0.065
+      - 0.32
+    surface_z_m: 0.8
+    near: true
+  - support: table_support
+    bounds_xy_m:
+    - - -0.39
+      - -0.93
+    - - -0.065
+      - 0.93
+    surface_z_m: 0.8
+    near: true
+  - support: conveyor
+    bounds_xy_m:
+    - - -0.039
+      - -0.84
+    - - 0.239
+      - 0.8
+    surface_z_m: 0.84
+  reserved_xy_m: []
+  near_count:
+  - 6
+  - 7
+  minimum_categories: 4

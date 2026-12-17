@@ -1,0 +1,232 @@
+task_id: DX-JET-01
+defaults:
+  realtime_rendering: rendering/realtime_bimanual_sharpa.yaml
+  robot: robots/arx5_sharpa_dual.yaml
+  scene: ../../../../../assets/scenes/workcells/rust_pickling/configs/scene-v3.yaml
+parameters:
+  arm_ids: [left, right]
+  initial_head_m: 0.125
+  initial_head_range_m: [0.118, 0.134]
+  beaker_jitter_xy_m: [0.008, 0.014]
+  tank_area_m2: 0.00333262
+  tank_floor_local_z_m: 0.252
+  tank_orifice_local_z_m: 0.270
+  nozzle_tip_local_y_m: -0.140
+  effective_orifice_area_m2: 1.98e-5
+  plug_open_threshold_m: 0.016
+  plug_full_open_m: 0.032
+  plug_closed_threshold_m: 0.009
+  plug_opened_confirm_m: 0.026
+  beaker_inner_radius_m: 0.032
+  beaker_height_m: 0.105
+  beaker_floor_m: 0.004
+  catch_radius_m: 0.030
+  target_volume_ml: 200.0
+  target_min_ml: 190.0
+  target_max_ml: 215.0
+  max_volume_ml: 225.0
+  max_spill_ml: 55.0
+  min_range_shift_m: 0.045
+  settled_speed_m_s: 0.06
+  settled_max_z_m: 0.835
+  required_dwell_s: 1.25
+  visual_hz: 25
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position: [0.0, 0.0, 0.775]
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size: [0.40, 1.75, 0.025]
+    support_height_m: 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: water_tank
+  role: static
+  asset_id: dx_jet_tank
+  position: [0.16, 0.305, 0.800]
+  prim_path: /World/Task_water_tank
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-JET-01/props/water_tank.usda
+    half_size: [0.070, 0.145, 0.225]
+    contact_target: true
+    parts:
+    - {name: TankWater, collision: false}
+    - {name: TankMeniscus, collision: false}
+    - {name: JetStream, collision: false}
+    - {name: SplashRing, collision: false}
+    - {name: SpillPuddle, collision: false}
+- entity_id: orifice_plug
+  role: mechanism
+  asset_id: template/slider
+  kind: slider
+  position: [0.16, 0.183, 1.070]
+  prim_path: /World/Task_orifice_plug
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-JET-01/props/orifice_plug.usda
+    axis: [0.0, 0.0, 1.0]
+    travel_m: 0.046
+    initial_position_m: 0.0
+    mass_kg: 0.015
+    half_size: [0.019, 0.019]
+    inertia_diagonal_kg_m2: [1.2e-5, 1.2e-5, 1.2e-5]
+    joint_stiffness: 0.0
+    joint_damping: 2.5
+    effort_limit_n: 25.0
+    disable_sleep: true
+    handle_offset_m: [0.0, 0.0, 0.052]
+    physics_material: {static_friction: 1.8, dynamic_friction: 1.4, restitution: 0.0}
+- entity_id: coaster_pad
+  role: static
+  asset_id: dx_jet_coaster
+  position: [0.16, -0.24, 0.800]
+  prim_path: /World/Task_coaster_pad
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-JET-01/props/coaster_pad.usda
+    half_size: [0.0525, 0.0525, 0.006]
+    support_height_m: 0.012
+    contact_target: true
+- entity_id: catch_tray
+  role: static
+  asset_id: dx_jet_tray
+  position: [0.16, -0.02, 0.800]
+  prim_path: /World/Task_catch_tray
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-JET-01/props/catch_tray.usda
+    half_size: [0.0725, 0.140, 0.002]
+    support_height_m: 0.004
+    contact_target: true
+- entity_id: beaker
+  role: movable
+  asset_id: dx_jet_beaker
+  position: [0.16, -0.24, 0.812]
+  prim_path: /World/Task_beaker
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-JET-01/props/lab_beaker.usda
+    half_size: [0.037, 0.037, 0.0525]
+    mass_kg: 0.16
+    support_contacts: [coaster_pad, catch_tray, table_support]
+    physics_material: {static_friction: 1.8, dynamic_friction: 1.4, restitution: 0.0}
+    solver_position_iteration_count: 32
+    solver_velocity_iteration_count: 8
+    parts:
+    - {name: BeakerWater, collision: false}
+    - {name: BeakerMeniscus, collision: false}
+- entity_id: volume_display
+  role: static
+  asset_id: dx_jet_display
+  position: [0.14, 0.47, 0.800]
+  prim_path: /World/Task_volume_display
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-JET-01/props/volume_display.usda
+    half_size: [0.05, 0.115, 0.10]
+    initial_orientation_wxyz: [0.9781476, 0.0, 0.0, -0.2079117]
+    parts:
+    - {name: digit0_a, collision: false}
+    - {name: digit0_b, collision: false}
+    - {name: digit0_c, collision: false}
+    - {name: digit0_d, collision: false}
+    - {name: digit0_e, collision: false}
+    - {name: digit0_f, collision: false}
+    - {name: digit0_g, collision: false}
+    - {name: digit1_a, collision: false}
+    - {name: digit1_b, collision: false}
+    - {name: digit1_c, collision: false}
+    - {name: digit1_d, collision: false}
+    - {name: digit1_e, collision: false}
+    - {name: digit1_f, collision: false}
+    - {name: digit1_g, collision: false}
+    - {name: digit2_a, collision: false}
+    - {name: digit2_b, collision: false}
+    - {name: digit2_c, collision: false}
+    - {name: digit2_d, collision: false}
+    - {name: digit2_e, collision: false}
+    - {name: digit2_f, collision: false}
+    - {name: digit2_g, collision: false}
+    - {name: digit3_a, collision: false}
+    - {name: digit3_b, collision: false}
+    - {name: digit3_c, collision: false}
+    - {name: digit3_d, collision: false}
+    - {name: digit3_e, collision: false}
+    - {name: digit3_f, collision: false}
+    - {name: digit3_g, collision: false}
+    - {name: decimal, collision: false}
+    - {name: bar0, collision: false}
+    - {name: bar1, collision: false}
+    - {name: bar2, collision: false}
+    - {name: bar3, collision: false}
+    - {name: bar4, collision: false}
+    - {name: bar5, collision: false}
+    - {name: bar6, collision: false}
+    - {name: bar7, collision: false}
+    - {name: bar8, collision: false}
+    - {name: bar9, collision: false}
+overrides:
+  robot:
+    arms:
+      left:
+        # Keep the fingers clear of the tank wall and plug during reset.
+        initial_joint_positions: {joint2: 0.92}
+  scene:
+    kind: laboratory
+    imports:
+    - asset_path: ../../../../../assets/scenes/workcells/warehouse/closed/asset.usd
+      source_prim: /World/Workcell/workroom
+      prim_path: /World/Workcell/workroom
+      deactivate_prims:
+      - /World/Workcell/Room
+      - /World/Workcell/robot_pedestal
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/LeftArmPedestal
+      position: [-0.30, 0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/RightArmPedestal
+      position: [-0.30, -0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+  simulation:
+    contact_sensor: true
+    physx:
+      enable_ccd: false
+      enable_external_forces_every_iteration: false
+  runtime:
+    max_sim_time_s: 65.0
+    max_env_steps: 13000
+  rendering:
+    settings:
+      carb_settings:
+        /rtx/translucency/worldEps: 0.001
+        /rtx/translucency/reflectAtAllBounce: false
+variants:
+  random: {}
+
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../../../shared/clutter/laboratory.yaml
+  count:
+  - 3
+  - 5
+  regions:
+  - support: table_support
+    bounds_xy_m:
+    - - -0.12
+      - -1.02
+    - - 0.33
+      - -0.62
+    surface_z_m: 0.8
+  - support: table_support
+    bounds_xy_m:
+    - - -0.12
+      - 0.68
+    - - 0.33
+      - 1.06
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - - - -0.48
+      - -0.58
+    - - 0.45
+      - 0.64

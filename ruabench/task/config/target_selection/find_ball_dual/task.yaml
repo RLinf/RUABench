@@ -1,0 +1,184 @@
+task_id: B-CUP-SEARCH-01
+defaults:
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_process.yaml
+  robot: robots/arx5_dual.yaml
+  realtime_rendering: rendering/realtime_bimanual.yaml
+parameters:
+  required_dwell_s: 0.5
+  drive_damping_nm_s: 0.12
+  drive_torque_limit_nm: 0.025
+  angular_speed_rad_s: 0.06
+  angular_acceleration_rad_s2: 0.001
+  angular_acceleration_growth_rad_s3: 0.0
+  maximum_angular_speed_rad_s: 2.5
+  fail_ball_escape: true
+  clear_site_search_radius_m: 0.32
+  clear_site_task_palm_check: true
+  position_jitter_m:
+    bowl: [0.06, 0.14, 0]
+    pad0: [0.14, 0.14, 0]
+    pad1: [0.14, 0.14, 0]
+  placement_bounds:
+    table_xy_m:
+    - [-0.4, 0.4]
+    - [-1.75, 1.75]
+    robot_base_xy_m: [-0.3, 0]
+    max_reach_m: 0.62
+    pad_min_abs_y_m: 0.18
+    minimum_gap_m: 0.02
+    max_attempts: 512
+asset_pool:
+  turntable:
+    turntable_continuous_v3:
+      status: not_accepted
+      entities:
+        turntable:
+          asset: ../../../../../assets/objects/mechanisms/turntable/continuous/parameters.yaml
+          parameters:
+            replace_sdf_approximation: convexDecomposition
+  cup0:
+    search_cup_faceted_tumbler_v1:
+      status: not_accepted
+      entities:
+        cup0:
+          asset: ../../../../../assets/objects/containers/tumbler/faceted_inverted/parameters.yaml
+          parameters:
+            support_contacts: [turntable, pad0]
+            robot_contact: true
+            thin_attachment_radius_m: 0.012
+            replace_sdf_approximation: convexDecomposition
+            rigid_properties: {enable_ccd: false}
+          asset_choices: &id001 [../../../../../assets/objects/containers/tumbler/faceted_inverted/parameters.yaml,
+            ../../../../../assets/objects/containers/tumbler/ribbed_inverted/parameters.yaml, ../../../../../assets/objects/containers/tumbler/tapered_small_inverted/parameters.yaml,
+            ../../../../../assets/objects/containers/tumbler/tapered_large_inverted/parameters.yaml]
+  cup1:
+    search_cup_ceramic_handle_v1:
+      status: not_accepted
+      entities:
+        cup1:
+          asset: ../../../../../assets/objects/containers/tumbler/faceted_inverted/parameters.yaml
+          parameters:
+            support_contacts: [turntable, pad1]
+            robot_contact: true
+            thin_attachment_radius_m: 0.012
+            replace_sdf_approximation: convexDecomposition
+            rigid_properties: {enable_ccd: false}
+          asset_choices: *id001
+  ball:
+    ball_rubber_v2:
+      status: configuration_validated
+      entities:
+        ball:
+          asset: ../../../../../assets/objects/items/ball/rubber/parameters.yaml
+          parameters:
+            support_contacts: [turntable, bowl]
+            robot_contact: true
+            rigid_properties: {linear_damping: 0.0, angular_damping: 2.0}
+  pad0:
+    cup_coaster_cork_round_v1:
+      status: not_accepted
+      entities:
+        pad0: {asset: ../../../../../assets/objects/containers/cup_coaster/cork_round/parameters.yaml}
+  pad1:
+    cup_coaster_cork_round_v1:
+      status: not_accepted
+      entities:
+        pad1: {asset: ../../../../../assets/objects/containers/cup_coaster/cork_round/parameters.yaml}
+  bowl:
+    serving_bowl_deep_round_v1:
+      status: configuration_validated
+      entities:
+        bowl:
+          asset: ../../../../../assets/objects/containers/serving_bowl/deep_round/parameters.yaml
+          parameters:
+            replace_sdf_approximation: convexDecomposition
+          asset_choices: [../../../../../assets/objects/containers/serving_bowl/deep_round/parameters.yaml, ../../../../../assets/objects/containers/serving_bowl/plain_round/parameters.yaml,
+            ../../../../../assets/objects/containers/serving_bowl/shallow_round/parameters.yaml]
+entities:
+- entity_id: turntable
+  kind: hinge
+  role: mechanism
+  position: [0.03, 0, 0.835]
+- entity_id: cup0
+  role: movable
+  position: [0.03, -0.12, 0.849]
+- entity_id: cup1
+  role: movable
+  position: [0.03, 0.12, 0.849]
+- entity_id: ball
+  role: movable
+  position: [0.03, -0.095, 0.843]
+- entity_id: pad0
+  role: static
+  position: [-0.04, -0.34, 0.8]
+- entity_id: pad1
+  role: static
+  position: [-0.04, 0.34, 0.8]
+- entity_id: bowl
+  role: static
+  position: [-0.24, 0, 0.8]
+- entity_id: table_support
+  role: static
+  position: [0, 0, 0.75]
+  asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_table_support.yaml
+  prim_path: /World/Workcell/table_slab/root
+  parameters: {support_height_m: 0.05}
+appearance: {enabled: false}
+lighting: {enabled: false}
+distractors:
+  enabled: true
+  profile: interaction_clutter
+  pool: ../../../shared/clutter/default.yaml
+  count: [6, 8]
+overrides:
+  scene:
+    kind: home
+    imports:
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/LeftArmPedestal
+      position: [-0.3, -0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+      deactivate_prims: [/World/Workcell/robot_pedestal]
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/RightArmPedestal
+      position: [-0.3, 0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+  camera: {recording_warmup_renders: 40}
+  runtime: {max_env_steps: 18000}
+  simulation:
+    contact_sensor: true
+    physx:
+      enable_ccd: false
+      enable_external_forces_every_iteration: false
+  rendering:
+    settings:
+      enable_translucency: false
+  robot:
+    motion: {pose_position_tolerance_m: 0.0025, startup_timeout_s: 600, goal_timeout_s: 180, settle_error_rad: 0.02, ik_seeds: 32,
+      trajectory_seeds: 4, trajectory_iterations: 50, trajectory_time_scale: 1.0, attachment_spheres: 256}
+variants:
+  dual_panda:
+    parameters:
+      placement_bounds:
+        robot_base_xy_m: [-0.56, 0]
+        max_reach_m: 0.72
+    overrides:
+      scene:
+        imports:
+        - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+          prim_path: /World/DualMount
+          position: [-0.56, 0, 0]
+          scale: [1.15, 3.1, 1]
+          visual_only: true
+          deactivate_prims: [/World/Workcell/robot_pedestal]
+      robot:
+        arms:
+          right:
+            model: models/panda.yaml
+            position_m: [-0.56, -0.3, 0.852]
+          left:
+            model: models/panda.yaml
+            position_m: [-0.56, 0.3, 0.852]
+  random: {}

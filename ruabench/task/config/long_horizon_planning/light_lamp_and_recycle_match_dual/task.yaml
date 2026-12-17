@@ -1,0 +1,277 @@
+task_id: B-MATCH-LAMP-01
+defaults:
+  realtime_rendering: rendering/realtime_bimanual.yaml
+  robot: robots/arx5_dual.yaml
+parameters:
+  match_arm: right
+  box_arm: left
+  head_local_m:
+  - 0.05147837126255035
+  - -8.705258369625518e-09
+  - 0.0
+  striker_center_m:
+  - 0
+  - 0
+  - 0.04770052243113518
+  striker_half_xy_m:
+  - 0.06139999714851378
+  - 0.01870000057578087
+  strike_tolerance_m: 0.014
+  strike_distance_m: 0.012
+  strike_speed_min_m_s: 0.02
+  strike_speed_max_m_s: 0.8
+  match_burn_s: 18.0
+  flame_contact_dwell_s: 0.45
+  # The flame uses the lamp asset scaled by 0.65 and translated to the match head.
+  match_flame_offset_m: [0, 0, 0.0235]
+  match_flame_half_size_m: [0.00715, 0.00715, 0.01625]
+  wick_local_m:
+  - 0
+  - 0
+  - 0.11
+  wick_radius_m: 0.035
+  wick_dwell_s: 0.25
+  cup_inner_radius_m: 0.0705
+  cup_floor_m: 0.00298671901691705
+  cup_rim_m: 0.17997
+  settled_speed_m_s: 0.04
+  required_dwell_s: 0.5
+  lost_height_m: 0.65
+  box_hold_position_m:
+  - -0.01
+  - -0.12
+  - 0.92
+  release_height_m: 0.27
+  lift_height_m: 1.08
+  strike_press_m: 0.0015
+  strike_cooling_s: 2.0
+  lamp_flame_parts:
+  - Visuals/BlueFlame
+  - Visuals/FlameInner
+  strike_start_xy_m:
+  - -0.057
+  - 0.0155
+  strike_end_xy_m:
+  - -0.021
+  - 0.0155
+  storage_drawer_id: lower
+  drawer_ids:
+  - lower
+  - upper
+  drawer_open_m: 0.2
+  drawer_closed_m: 0.012
+  drawer_storage_bounds_m:
+  - - -0.113
+    - -0.098
+    - 0.05088
+  - - 0.113
+    - 0.098
+    - 0.16048
+  box_return_local_m:
+  - -0.049
+  - 0.0
+  - 0.11758
+  box_return_clearance_m: 0.018
+  box_return_side_offset_m:
+  - -0.21
+  - 0
+  - 0.03
+  strike_waypoints_rad:
+  - - -0.13271302071731003
+    - 1.1626417597322503
+    - 0.7755585935585729
+    - -0.9218779888336247
+    - -0.8521881448530848
+    - 1.1292679911772434
+  - - 0.00724863516289233
+    - 1.2287695801175775
+    - 0.8053177045247492
+    - -0.7408231025373947
+    - -0.8060946794700351
+    - 1.3251536471322602
+entities:
+- entity_id: table
+  role: static
+  asset_id: match_lamp/table
+  position:
+  - 0
+  - 0
+  - 0.775
+  parameters:
+    reuse_prim: true
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    support_height_m: 0.025
+- entity_id: match
+  role: movable
+  position:
+  - -0.01
+  - 0.48
+  - 0.8708805188941955
+  parameters:
+    grasp_arm_id: right
+    thin_attachment_radius_m: 0.004
+    grasp_offset_m: 0.0
+    support_contacts:
+    - matchbox
+    - lower
+    - table
+    initial_orientation_wxyz: &id001
+    - 0.7071067811865475
+    - 0
+    - 0
+    - 0.7071067811865475
+    grasp_arm_ids:
+    - left
+    - right
+  asset: ../../../../../assets/objects/items/match_plaggy/parameters.yaml
+- entity_id: matchbox
+  role: movable
+  position:
+  - 0.07
+  - 0.55
+  - 0.9105800035369396
+  parameters:
+    grasp_arm_id: left
+    grasp_offset_m: 0.0
+    support_contacts:
+    - lower
+    - table
+  asset: ../../../../../assets/objects/containers/matchbox_plaggy/parameters.yaml
+- entity_id: lamp
+  role: static
+  position:
+  - 0.14
+  - -0.2
+  - 0.8
+  asset:
+    ../../../../../assets/objects/containers/iron_oxygen_lamp/baseline_plain_ivory/parameters.yaml
+- entity_id: waste_cup
+  role: container
+  position:
+  - -0.02
+  - -0.45
+  - 0.8
+  parameters: {}
+  asset:
+    ../../../../../assets/objects/containers/laboratory_beaker/waste_receiver_clear_blue/parameters.yaml
+- entity_id: lower
+  role: mechanism
+  asset:
+    ../../../../../assets/objects/containers/iron_oxygen_drawer/raised_frame_block_smooth_satin_ivory/parameters.yaml
+  position:
+  - 0.06
+  - 0.53
+  - 0.815
+  parameters:
+    initial_orientation_wxyz: *id001
+    grasp_arm_id: left
+    planning_collision_groups:
+      grasp_support:
+      - floor
+      - instrument_deck
+- entity_id: upper
+  role: mechanism
+  asset:
+    ../../../../../assets/objects/containers/iron_oxygen_drawer/raised_frame_block_smooth_satin_ivory/parameters.yaml
+  position:
+  - 0.06
+  - 0.53
+  - 1.025
+  parameters:
+    initial_orientation_wxyz: *id001
+    grasp_arm_id: left
+overrides:
+  robot:
+    arms:
+      right:
+        gripper_effort_limit: 20.0
+        fixed_base_link: base_link
+        mount_contact_entities: []
+        actuators:
+          arm: {stiffness: 800.0, damping: 80.0, effort_limit_sim: 30.0}
+          gripper: {damping: 50.0, effort_limit_sim: 20.0}
+      left:
+        gripper_effort_limit: 20.0
+        fixed_base_link: base_link
+        mount_contact_entities: []
+        actuators:
+          arm: {stiffness: 800.0, damping: 80.0, effort_limit_sim: 30.0}
+          gripper: {damping: 50.0, effort_limit_sim: 20.0}
+    motion:
+      goal_timeout_s: 240
+      trajectory_iterations: 25
+      trajectory_seeds: 1
+      ik_seeds: 6
+      settle_error_rad: 0.015
+  simulation:
+    contact_sensor: true
+  runtime:
+    max_sim_time_s: 240
+  scene:
+    kind: laboratory
+    workcell_path: ../../../../../assets/scenes/workcells/rust_pickling/configs/dual_arx5_workcell.yaml
+    bindings:
+      table: table_support
+    imports:
+    - asset_path: ../../../../../assets/scenes/workcells/warehouse/closed/asset.usd
+      source_prim: /World/Workcell
+      disabled_graphs:
+      - table_frame
+      - table_slab
+      - robot_pedestal
+      - TableSupport
+      - Lighting
+      prim_path: /World/WarehouseRoom
+      room_shell: true
+      deactivate_prims:
+      - /World/Workcell/Room
+      - /World/Workcell/robot_pedestal
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/LeftArmPedestal
+      position: [-0.30, -0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/RightArmPedestal
+      position: [-0.30, 0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+  rendering:
+    settings:
+      carb_settings:
+        /rtx/translucency/worldEps: 0.001
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool:
+  - ../../../shared/clutter/thermal.yaml
+  - ../../../shared/clutter/laboratory.yaml
+  count:
+  - 6
+  - 6
+  minimum_categories: 3
+  regions:
+  - support: table
+    bounds_xy_m:
+    - - -0.3
+      - -1.0
+    - - 0.3
+      - -0.6
+    surface_z_m: 0.8
+  - support: table
+    bounds_xy_m:
+    - - -0.3
+      - 0.7
+    - - 0.3
+      - 1.1
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - - - -0.09
+      - 0
+    - - 0.21
+      - 0.76
+variants:
+  random: {}

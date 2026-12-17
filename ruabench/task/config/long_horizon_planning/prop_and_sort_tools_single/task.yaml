@@ -1,0 +1,1150 @@
+task_id: C-PROP-TOOL-SORT-01
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_process.yaml
+parameters:
+  staging_positions_m:
+  - - -0.22
+    - 0.26
+    - 0.8
+  - - -0.22
+    - 0.51
+    - 0.8
+  lid_parking_positions_m:
+  - - -0.192
+    - -0.6
+    - 0.8
+  - - -0.192
+    - -0.415
+    - 0.8
+  - - -0.192
+    - -0.225
+    - 0.8
+  - - -0.192
+    - 0.4365
+    - 0.8
+  - - -0.192
+    - 0.6125
+    - 0.8
+  banana_parking_position_m:
+  - -0.28
+  - 0.74
+  - 0.8
+  work_area_min_y_m: -0.25
+  work_area_max_y_m: 0.35
+  required_dwell_s: 1.0
+  carrier_speed_m_s: 0.006
+  lid_open_dwell_s: 0.5
+  prop_dwell_s: 2.0
+  inspection_dwell_s: 0.25
+  insertion_dwell_s: 0.5
+  source_xy_jitter_m:
+  - 0.035
+  - 0.004
+  source_min_x_shift_m: 0.031
+  source_yaw_jitter_deg: 5.0
+  table_bar_xy_jitter_m:
+  - 0.015
+  - 0.015
+  table_bar_yaw_jitter_deg: 12.0
+  carrier_xy_jitter_m:
+  - 0.002
+  - 0.002
+  carrier_yaw_jitter_deg: 1.0
+  shuffle_l_cases: true
+  preparation_deadline_y_m: 0.0
+  max_pickup_radius_m: 0.82
+  robot_base_xy_m:
+  - -0.6
+  - 0
+  lid_root_height_m: 0.052
+  banana_xy_offset_ranges_m:
+  - - -0.015
+    - 0.015
+  - - -0.004
+    - 0.006
+  banana_yaw_jitter_deg: 3.0
+  table_placement_clearance_m: 0.002
+  long_prop_grasp_half_size_xy_m: [0.06, 0.063]
+  table_sampling_regions:
+    long_prop:
+    - bounds_xy_m: &outer_left_middle [[-0.37, -0.505], [-0.32, -0.455]]
+      yaw_range_deg: [0, 0]
+    - bounds_xy_m: &outer_right_middle [[-0.37, 0.415], [-0.32, 0.465]]
+      yaw_range_deg: [0, 0]
+    short_prop:
+    - bounds_xy_m: &outer_left_far [[-0.37, -0.715], [-0.32, -0.665]]
+      yaw_range_deg: [-5, 5]
+    - bounds_xy_m: &outer_right_far [[-0.37, 0.535], [-0.32, 0.585]]
+      yaw_range_deg: [-5, 5]
+    - bounds_xy_m: &outer_left_near [[-0.37, -0.31], [-0.32, -0.26]]
+      yaw_range_deg: [-5, 5]
+    - bounds_xy_m: &outer_right_near [[-0.37, 0.245], [-0.32, 0.295]]
+      yaw_range_deg: [-5, 5]
+    table_tool:
+    - bounds_xy_m: *outer_left_near
+      yaw_range_deg: [-10, 10]
+    - bounds_xy_m: *outer_right_near
+      yaw_range_deg: [-10, 10]
+    - bounds_xy_m: *outer_left_middle
+      yaw_range_deg: [-10, 10]
+    - bounds_xy_m: *outer_right_middle
+      yaw_range_deg: [-10, 10]
+    - bounds_xy_m: *outer_left_far
+      yaw_range_deg: [-10, 10]
+    - bounds_xy_m: *outer_right_far
+      yaw_range_deg: [-10, 10]
+    table_bar_short:
+    - bounds_xy_m: *outer_left_near
+      yaw_range_deg: [-15, 15]
+    - bounds_xy_m: *outer_right_near
+      yaw_range_deg: [-15, 15]
+    - bounds_xy_m: *outer_left_middle
+      yaw_range_deg: [-15, 15]
+    - bounds_xy_m: *outer_right_middle
+      yaw_range_deg: [-15, 15]
+    - bounds_xy_m: *outer_left_far
+      yaw_range_deg: [-15, 15]
+    - bounds_xy_m: *outer_right_far
+      yaw_range_deg: [-15, 15]
+    table_bar_long:
+    - bounds_xy_m: *outer_left_near
+      yaw_range_deg: [-15, 15]
+    - bounds_xy_m: *outer_right_near
+      yaw_range_deg: [-15, 15]
+    - bounds_xy_m: *outer_left_middle
+      yaw_range_deg: [-15, 15]
+    - bounds_xy_m: *outer_right_middle
+      yaw_range_deg: [-15, 15]
+    - bounds_xy_m: *outer_left_far
+      yaw_range_deg: [-15, 15]
+    - bounds_xy_m: *outer_right_far
+      yaw_range_deg: [-15, 15]
+asset_pool:
+  combinations:
+    blue_screwdriver_blue_110:
+      status: configuration_validated
+      assets:
+        box: ../../../../../assets/objects/containers/toolbox/blue_steel_rolled_hinges/parameters.yaml
+        lid: ../../../../../assets/objects/mechanisms/toolbox_lid/blue_steel_rolled_hinges/parameters.yaml
+        table_tool: ../../../../../assets/objects/tools/tool_transfer_component/screwdriver/parameters.yaml
+      entities:
+        table_tool:
+          position:
+          - -0.31
+          - 0.24
+          - 0.8145
+    blue_wrench_blue_110:
+      status: configuration_validated
+      assets:
+        box: ../../../../../assets/objects/containers/toolbox/blue_steel_rolled_hinges/parameters.yaml
+        lid: ../../../../../assets/objects/mechanisms/toolbox_lid/blue_steel_rolled_hinges/parameters.yaml
+        table_tool: ../../../../../assets/objects/tools/tool_transfer_component/wrench/parameters.yaml
+      entities:
+        table_tool:
+          position:
+          - -0.31
+          - 0.24
+          - 0.8088
+    red_screwdriver_blue_110:
+      status: configuration_validated
+      assets:
+        box: ../../../../../assets/objects/containers/toolbox/deep_red_rolled_hinges/parameters.yaml
+        lid: ../../../../../assets/objects/mechanisms/toolbox_lid/deep_red_rolled_hinges/parameters.yaml
+        table_tool: ../../../../../assets/objects/tools/tool_transfer_component/screwdriver/parameters.yaml
+      entities:
+        table_tool:
+          position:
+          - -0.31
+          - 0.24
+          - 0.8145
+    red_wrench_blue_110:
+      status: configuration_validated
+      assets:
+        box: ../../../../../assets/objects/containers/toolbox/deep_red_rolled_hinges/parameters.yaml
+        lid: ../../../../../assets/objects/mechanisms/toolbox_lid/deep_red_rolled_hinges/parameters.yaml
+        table_tool: ../../../../../assets/objects/tools/tool_transfer_component/wrench/parameters.yaml
+      entities:
+        table_tool:
+          position:
+          - -0.31
+          - 0.24
+          - 0.8088
+    graphite_screwdriver_blue_110:
+      status: configuration_validated
+      assets:
+        box: ../../../../../assets/objects/containers/toolbox/graphite_rolled_hinges/parameters.yaml
+        lid: ../../../../../assets/objects/mechanisms/toolbox_lid/graphite_rolled_hinges/parameters.yaml
+        table_tool: ../../../../../assets/objects/tools/tool_transfer_component/screwdriver/parameters.yaml
+      entities:
+        table_tool:
+          position:
+          - -0.31
+          - 0.24
+          - 0.8145
+    graphite_wrench_blue_110:
+      status: configuration_validated
+      assets:
+        box: ../../../../../assets/objects/containers/toolbox/graphite_rolled_hinges/parameters.yaml
+        lid: ../../../../../assets/objects/mechanisms/toolbox_lid/graphite_rolled_hinges/parameters.yaml
+        table_tool: ../../../../../assets/objects/tools/tool_transfer_component/wrench/parameters.yaml
+      entities:
+        table_tool:
+          position:
+          - -0.31
+          - 0.24
+          - 0.8088
+entities:
+- asset_id: template/cuboid
+  entity_id: conveyor
+  parameters:
+    contact_target: true
+    direction:
+    - 0
+    - 1
+    - 0
+    half_size:
+    - 0.14
+    - 2.05
+    - 0.02
+    reuse_prim: true
+    speed_m_s: 0.006
+    support_height_m: 0.02
+  position:
+  - 0.1
+  - 0
+  - 0.82
+  role: conveyor
+- asset_id: template/cuboid
+  entity_id: table_support
+  parameters:
+    contact_target: true
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    reuse_prim: true
+    support_height_m: 0.025
+  position:
+  - 0
+  - 0
+  - 0.775
+  role: static
+- asset_id: template/cuboid
+  entity_id: belt_support
+  parameters:
+    contact_target: true
+    half_size:
+    - 0.14
+    - 2.05
+    - 0.02
+    reuse_prim: true
+    support_height_m: 0.02
+  position:
+  - 0.1
+  - 0
+  - 0.82
+  prim_path: /World/Workcell/conveyor/root/transport_surface
+  role: static
+- asset: ../../../../../assets/objects/containers/toolbox/blue_steel_rolled_hinges/parameters.yaml
+  entity_id: box
+  parameters:
+    contact_target: true
+    initial_orientation_wxyz:
+    - 0
+    - 0
+    - 0
+    - 1
+  position:
+  - -0.196
+  - 0
+  - 0.8
+  role: static
+- asset: ../../../../../assets/objects/mechanisms/toolbox_lid/blue_steel_rolled_hinges/parameters.yaml
+  entity_id: lid
+  kind: hinge
+  parameters:
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    initial_orientation_wxyz:
+    - 0
+    - 0
+    - 0
+    - 1
+    robot_contact: true
+    support_contacts:
+    - long_prop
+    - box
+    - insert0
+    - insert1
+    - insert2
+  position:
+  - -0.349
+  - 0
+  - 0.914
+  role: mechanism
+- asset: ../../../../../assets/objects/items/support_rod/straight_capped_long/parameters.yaml
+  entity_id: long_prop
+  parameters:
+    collider_contacts: false
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    grasp_local_offset_m:
+    - 0
+    - 0
+    - 0
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - -0.7071067811865476
+    - 0
+    - 0
+    rigid_properties:
+      enable_ccd: true
+    robot_contact: true
+    support_contacts:
+    - box
+    - lid
+    - table_support
+    - insert0
+    - insert1
+    - insert2
+    - carrier0
+    - carrier1
+    - carrier2
+    - carrier3
+    - carrier4
+  position:
+  - -0.33
+  - 0.52
+  - 0.8145
+  role: movable
+  asset_choices:
+  - ../../../../../assets/objects/items/support_rod/straight_capped_long/parameters.yaml
+  - ../../../../../assets/objects/items/support_rod/black_anodized_long/parameters.yaml
+  - ../../../../../assets/objects/items/support_rod/champagne_anodized_long/parameters.yaml
+- asset: ../../../../../assets/objects/items/support_rod/straight_capped_short/parameters.yaml
+  entity_id: short_prop
+  parameters:
+    collider_contacts: false
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    grasp_local_offset_m:
+    - 0
+    - 0
+    - 0
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - -0.7071067811865476
+    - 0
+    - 0
+    rigid_properties:
+      enable_ccd: true
+    robot_contact: true
+    support_contacts:
+    - box
+    - lid
+    - table_support
+    - insert0
+    - insert1
+    - insert2
+    - carrier0
+    - carrier1
+    - carrier2
+    - carrier3
+    - carrier4
+  position:
+  - -0.375
+  - 0.55
+  - 0.8145
+  role: movable
+  asset_choices:
+  - ../../../../../assets/objects/items/support_rod/straight_capped_short/parameters.yaml
+  - ../../../../../assets/objects/items/support_rod/black_anodized_short/parameters.yaml
+  - ../../../../../assets/objects/items/support_rod/champagne_anodized_short/parameters.yaml
+- asset: ../../../../../assets/tasks/C-PROP-TOOL-SORT-01/prop_tool_sort/whole_banana/parameters.yaml
+  entity_id: banana
+  parameters:
+    collider_contacts: false
+    allow_sleep: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    mesh_attachment_convex_cells: true
+    mesh_attachment_radius_m: 0.008
+    rigid_properties:
+      enable_ccd: false
+    robot_contact: true
+    support_contacts:
+    - table_support
+    - box
+    - lid
+    - belt_support
+    - carrier0
+    - carrier1
+    - carrier2
+    - carrier3
+    - carrier4
+    - part0
+    - part1
+    - part2
+    - insert0
+    - insert1
+    - insert2
+    - insert_banana
+  position:
+  - -0.18
+  - 0.025
+  - 0.90367117
+  role: movable
+- asset: ../../../../../assets/objects/items/assembly_piece/l_unequal/parameters.yaml
+  entity_id: part0
+  parameters:
+    collider_contacts: false
+    allow_sleep: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    grasp_local_offset_m:
+    - 0.02
+    - 0
+    - 0.035
+    initial_orientation_wxyz:
+    - 6.123233995736766e-17
+    - 0
+    - 0
+    - 1.0
+    rigid_properties:
+      enable_ccd: false
+    robot_contact: true
+    support_contacts:
+    - table_support
+    - box
+    - lid
+    - belt_support
+    - carrier0
+    - carrier1
+    - carrier2
+    - carrier3
+    - carrier4
+    - insert0
+    - insert1
+    - insert2
+  position:
+  - -0.178
+  - 0.08
+  - 0.8705
+  role: movable
+- asset: ../../../../../assets/objects/items/assembly_piece/l_equal/parameters.yaml
+  entity_id: part1
+  parameters:
+    collider_contacts: false
+    allow_sleep: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    grasp_local_offset_m:
+    - 0.044
+    - 0.04
+    - 0.035
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    rigid_properties:
+      enable_ccd: false
+    robot_contact: true
+    support_contacts:
+    - table_support
+    - box
+    - lid
+    - belt_support
+    - carrier0
+    - carrier1
+    - carrier2
+    - carrier3
+    - carrier4
+    - insert0
+    - insert1
+    - insert2
+  position:
+  - -0.27
+  - -0.06
+  - 0.8705
+  role: movable
+- asset: ../../../../../assets/objects/items/length_piece/blue_110/parameters.yaml
+  entity_id: part2
+  parameters:
+    collider_contacts: false
+    allow_sleep: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    grasp_local_offset_m:
+    - 0.035
+    - 0
+    - 0.035
+    initial_orientation_wxyz:
+    - 1.0
+    - 0
+    - 0
+    - 0.0
+    rigid_properties:
+      enable_ccd: false
+    robot_contact: true
+    support_contacts:
+    - table_support
+    - box
+    - lid
+    - belt_support
+    - carrier0
+    - carrier1
+    - carrier2
+    - carrier3
+    - carrier4
+    - insert0
+    - insert1
+    - insert2
+  position:
+  - -0.126
+  - -0.025
+  - 0.8705
+  role: movable
+- asset: ../../../../../assets/objects/items/length_piece/blue_65/parameters.yaml
+  entity_id: table_bar_short
+  asset_choices:
+  - ../../../../../assets/objects/items/length_piece/blue_65/parameters.yaml
+  - ../../../../../assets/objects/items/length_piece/graphite_65/parameters.yaml
+  - ../../../../../assets/objects/items/length_piece/green_65/parameters.yaml
+  - ../../../../../assets/objects/items/length_piece/orange_65/parameters.yaml
+  parameters:
+    collider_contacts: false
+    allow_sleep: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - 0.7071067811865476
+    rigid_properties:
+      enable_ccd: false
+    robot_contact: true
+    support_contacts:
+    - table_support
+    - insert0
+    - insert1
+    - insert2
+    - carrier0
+    - carrier1
+    - carrier2
+    - carrier3
+    - carrier4
+  position:
+  - -0.25
+  - 0.165
+  - 0.8185
+  role: movable
+- asset: ../../../../../assets/objects/items/length_piece/blue_160/parameters.yaml
+  entity_id: table_bar_long
+  asset_choices:
+  - ../../../../../assets/objects/items/length_piece/blue_160/parameters.yaml
+  - ../../../../../assets/objects/items/length_piece/graphite_160/parameters.yaml
+  - ../../../../../assets/objects/items/length_piece/green_160/parameters.yaml
+  - ../../../../../assets/objects/items/length_piece/orange_160/parameters.yaml
+  parameters:
+    collider_contacts: false
+    allow_sleep: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - 0.7071067811865476
+    rigid_properties:
+      enable_ccd: false
+    robot_contact: true
+    support_contacts:
+    - table_support
+    - insert0
+    - insert1
+    - insert2
+    - carrier0
+    - carrier1
+    - carrier2
+    - carrier3
+    - carrier4
+  position:
+  - -0.36
+  - 0.25
+  - 0.8185
+  role: movable
+- asset: ../../../../../assets/objects/tools/tool_transfer_component/screwdriver/parameters.yaml
+  entity_id: table_tool
+  parameters:
+    collider_contacts: false
+    allow_sleep: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - 0.7071067811865476
+    rigid_properties:
+      enable_ccd: false
+    robot_contact: true
+    support_contacts:
+    - table_support
+    - insert0
+    - insert1
+    - insert2
+    - carrier0
+    - carrier1
+    - carrier2
+    - carrier3
+    - carrier4
+  position:
+  - -0.31
+  - 0.24
+  - 0.8145
+  role: movable
+- asset: ../../../../../assets/tasks/C-PROP-TOOL-SORT-01/prop_tool_sort/l_carrier/parameters.yaml
+  entity_id: carrier0
+  parameters:
+    collider_contacts: false
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    robot_contact: true
+    support_contacts:
+    - belt_support
+    - insert0
+    - insert1
+    - insert2
+  position:
+  - 0.1
+  - -0.85
+  - 0.8485
+  role: movable_container
+  asset_choices:
+  - ../../../../../assets/tasks/C-PROP-TOOL-SORT-01/prop_tool_sort/l_carrier/parameters.yaml
+  - ../../../../../assets/tasks/C-PROP-TOOL-SORT-01/prop_tool_sort/l_carrier_slate_blue/parameters.yaml
+  - ../../../../../assets/tasks/C-PROP-TOOL-SORT-01/prop_tool_sort/l_carrier_sage/parameters.yaml
+  - ../../../../../assets/tasks/C-PROP-TOOL-SORT-01/prop_tool_sort/l_carrier_warm_gray/parameters.yaml
+  - ../../../../../assets/tasks/C-PROP-TOOL-SORT-01/prop_tool_sort/l_carrier_terracotta/parameters.yaml
+- asset: ../../../../../assets/objects/items/box_lid/oval_handle/parameters.yaml
+  entity_id: lid0
+  parameters:
+    collider_contacts: false
+    simplify_convex_parts: plate_keep_handle
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    robot_contact: true
+    support_contacts:
+    - carrier0
+    - table_support
+    - insert0
+    - insert1
+    - insert2
+  position:
+  - 0.1
+  - -0.85
+  - 0.9005
+  role: movable
+  asset_choices:
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_slate_blue/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_sage/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_warm_gray/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_terracotta/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_slate_blue/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_sage/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_warm_gray/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_terracotta/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+- asset: ../../../../../assets/tasks/C-PROP-TOOL-SORT-01/prop_tool_sort/l_equal_carrier/parameters.yaml
+  entity_id: carrier1
+  parameters:
+    collider_contacts: false
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    robot_contact: true
+    support_contacts:
+    - belt_support
+    - insert0
+    - insert1
+    - insert2
+  position:
+  - 0.1
+  - -1.12
+  - 0.8485
+  role: movable_container
+  asset_choices:
+  - ../../../../../assets/tasks/C-PROP-TOOL-SORT-01/prop_tool_sort/l_equal_carrier/parameters.yaml
+  - ../../../../../assets/tasks/C-PROP-TOOL-SORT-01/prop_tool_sort/l_equal_carrier_slate_blue/parameters.yaml
+  - ../../../../../assets/tasks/C-PROP-TOOL-SORT-01/prop_tool_sort/l_equal_carrier_sage/parameters.yaml
+  - ../../../../../assets/tasks/C-PROP-TOOL-SORT-01/prop_tool_sort/l_equal_carrier_warm_gray/parameters.yaml
+  - ../../../../../assets/tasks/C-PROP-TOOL-SORT-01/prop_tool_sort/l_equal_carrier_terracotta/parameters.yaml
+- asset: ../../../../../assets/objects/items/box_lid/oval_handle/parameters.yaml
+  entity_id: lid1
+  parameters:
+    collider_contacts: false
+    simplify_convex_parts: plate_keep_handle
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    robot_contact: true
+    support_contacts:
+    - carrier1
+    - table_support
+    - insert0
+    - insert1
+    - insert2
+  position:
+  - 0.1
+  - -1.12
+  - 0.9005
+  role: movable
+  asset_choices:
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_slate_blue/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_sage/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_warm_gray/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_terracotta/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_slate_blue/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_sage/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_warm_gray/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_terracotta/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+- asset: ../../../../../assets/objects/containers/sorting_carrier/length_110/parameters.yaml
+  entity_id: carrier2
+  asset_choices:
+  - ../../../../../assets/objects/containers/sorting_carrier/length_65/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/length_65_slate_blue/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/length_65_sage/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/length_65_warm_gray/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/length_65_terracotta/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/length_110/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/length_110_slate_blue/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/length_110_sage/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/length_110_warm_gray/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/length_110_terracotta/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/length_160/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/length_160_slate_blue/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/length_160_sage/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/length_160_warm_gray/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/length_160_terracotta/parameters.yaml
+  parameters:
+    collider_contacts: false
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    robot_contact: true
+    support_contacts:
+    - belt_support
+    - insert0
+    - insert1
+    - insert2
+  position:
+  - 0.1
+  - -1.3900000000000001
+  - 0.8485
+  role: movable_container
+- asset: ../../../../../assets/objects/items/box_lid/oval_handle/parameters.yaml
+  entity_id: lid2
+  parameters:
+    collider_contacts: false
+    simplify_convex_parts: plate_keep_handle
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    robot_contact: true
+    support_contacts:
+    - carrier2
+    - table_support
+    - insert0
+    - insert1
+    - insert2
+  position:
+  - 0.1
+  - -1.3900000000000001
+  - 0.9005
+  role: movable
+  asset_choices:
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_slate_blue/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_sage/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_warm_gray/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_terracotta/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_slate_blue/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_sage/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_warm_gray/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_terracotta/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+- asset: ../../../../../assets/objects/containers/sorting_carrier/solid/parameters.yaml
+  entity_id: carrier3
+  parameters:
+    collider_contacts: false
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    robot_contact: true
+    support_contacts:
+    - belt_support
+    - insert0
+    - insert1
+    - insert2
+  position:
+  - 0.1
+  - -1.6600000000000001
+  - 0.8485
+  role: movable_container
+  asset_choices:
+  - ../../../../../assets/objects/containers/sorting_carrier/solid/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/solid_slate_blue/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/solid_sage/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/solid_warm_gray/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/solid_terracotta/parameters.yaml
+- asset: ../../../../../assets/objects/items/box_lid/oval_handle/parameters.yaml
+  entity_id: lid3
+  parameters:
+    collider_contacts: false
+    simplify_convex_parts: plate_keep_handle
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    robot_contact: true
+    support_contacts:
+    - carrier3
+    - table_support
+    - insert0
+    - insert1
+    - insert2
+  position:
+  - 0.1
+  - -1.6600000000000001
+  - 0.9005
+  role: movable
+  asset_choices:
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_slate_blue/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_sage/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_warm_gray/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_terracotta/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_slate_blue/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_sage/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_warm_gray/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_terracotta/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+- asset: ../../../../../assets/objects/containers/sorting_carrier/solid/parameters.yaml
+  entity_id: carrier4
+  parameters:
+    collider_contacts: false
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    robot_contact: true
+    support_contacts:
+    - belt_support
+    - insert0
+    - insert1
+    - insert2
+  position:
+  - 0.1
+  - -1.9300000000000002
+  - 0.8485
+  role: movable_container
+  asset_choices:
+  - ../../../../../assets/objects/containers/sorting_carrier/solid/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/solid_slate_blue/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/solid_sage/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/solid_warm_gray/parameters.yaml
+  - ../../../../../assets/objects/containers/sorting_carrier/solid_terracotta/parameters.yaml
+- asset: ../../../../../assets/objects/items/box_lid/oval_handle/parameters.yaml
+  entity_id: lid4
+  parameters:
+    collider_contacts: false
+    simplify_convex_parts: plate_keep_handle
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    robot_contact: true
+    support_contacts:
+    - carrier4
+    - table_support
+    - insert0
+    - insert1
+    - insert2
+  position:
+  - 0.1
+  - -1.9300000000000002
+  - 0.9005
+  role: movable
+  asset_choices:
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_slate_blue/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_sage/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_warm_gray/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/oval_handle_terracotta/parameters.yaml
+    parameters:
+      handle_style: oval_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_slate_blue/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_sage/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_warm_gray/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+  - asset: ../../../../../assets/objects/items/box_lid/fin_handle_terracotta/parameters.yaml
+    parameters:
+      handle_style: fin_handle
+- asset: ../../../../../assets/tasks/C-PROP-TOOL-SORT-01/prop_tool_sort/low_foam/parameters.yaml
+  entity_id: insert0
+  parameters:
+    contact_target: true
+    initial_orientation_wxyz:
+    - 0
+    - 0
+    - 0
+    - 1
+  position:
+  - -0.185
+  - 0.08
+  - 0.8125
+  role: static
+- asset: ../../../../../assets/tasks/C-PROP-TOOL-SORT-01/prop_tool_sort/low_foam/parameters.yaml
+  entity_id: insert1
+  parameters:
+    contact_target: true
+    initial_orientation_wxyz:
+    - 0
+    - 0
+    - 0
+    - 1
+  position:
+  - -0.226
+  - -0.04
+  - 0.8125
+  role: static
+- asset: ../../../../../assets/tasks/C-PROP-TOOL-SORT-01/prop_tool_sort/low_foam/parameters.yaml
+  entity_id: insert2
+  parameters:
+    contact_target: true
+    initial_orientation_wxyz:
+    - 0
+    - 0
+    - 0
+    - 1
+  position:
+  - -0.126
+  - -0.025
+  - 0.8125
+  role: static
+- asset: ../../../../../assets/tasks/C-PROP-TOOL-SORT-01/prop_tool_sort/banana_support/parameters.yaml
+  entity_id: insert_banana
+  parameters:
+    contact_target: true
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+  position:
+  - -0.155
+  - 0.025
+  - 0.8125
+  role: static
+appearance:
+  enabled: false
+lighting:
+  enabled: true
+  intensity_scale:
+  - 1.0
+  - 1.0
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../../../shared/clutter/default.yaml
+  exclude_assets:
+  - food_can_tomato_soup
+  - food_can_tuna_fish
+  - food_box_pudding
+  - food_box_gelatin
+  - food_box_printed_carton_tabletop
+  - drinking_cup_ivory_blue
+  - bottle_profile_00005
+  - bottle_profile_00022
+  - bottle_profile_00025
+  count:
+  - 4
+  - 6
+  minimum_categories: 3
+  near_count:
+  - 2
+  - 3
+  regions:
+  - support: table_support
+    bounds_xy_m:
+    - - -0.38
+      - -1.14
+    - - -0.1
+      - -0.78
+    surface_z_m: 0.8
+    near: true
+  - support: table_support
+    bounds_xy_m:
+    - - -0.38
+      - 0.92
+    - - -0.1
+      - 1.27
+    surface_z_m: 0.8
+    near: true
+  - support: table_support
+    bounds_xy_m:
+    - - -0.38
+      - -1.65
+    - - -0.1
+      - -1.2
+    surface_z_m: 0.8
+    near: false
+  - support: table_support
+    bounds_xy_m:
+    - - -0.38
+      - 1.33
+    - - -0.1
+      - 1.65
+    surface_z_m: 0.8
+    near: false
+  reserved_xy_m: []
+overrides:
+  rendering:
+    settings:
+      enable_translucency: false
+  scene:
+    kind: warehouse
+    bindings:
+      table_support: table_support
+  robot:
+    solver_position_iteration_count: 12
+    solver_velocity_iteration_count: 1
+    position_m:
+    - -0.6
+    - 0
+    - 0.852
+  runtime:
+    max_env_steps: 120000
+  simulation:
+    contact_sensor: true
+    initial_settle_s: 0.5
+    physx:
+      enable_ccd: false
+  policy:
+    kind: none

@@ -1,0 +1,200 @@
+task_id: B-TOMATO-CONVEYOR-01
+defaults:
+  realtime_rendering: rendering/realtime_bimanual.yaml
+  robot: robots/arx5_dual.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_process.yaml
+parameters:
+  required_dwell_s: 0.35
+  conveyor_start_y_m: 0.34
+  conveyor_speed_m_s: 0.036
+  shears_withdraw_clearance_m: 0.075
+entities:
+- entity_id: tomato0
+  role: movable
+  position: [0.18719700, 0.02299700, 1.07002000]
+  asset_id: tomato_tomato0
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-TOMATO-PICK-01/tomato0.usda
+    mass_kg: 0.018
+    half_size: [0.018, 0.018, 0.018]
+    parts:
+    - {name: Skin/fruit, collision: false}
+    - {name: FruitStemSurface, collision: false}
+    - {name: CutRim, collision: true}
+    mutable_collision_parts: [CutRim]
+    robot_contact: true
+    support_contacts: [basket]
+    physics_material:
+      static_friction: 1.0
+      dynamic_friction: 0.85
+    releasable_connections:
+    - id: pedicel
+      other_entity: stem0
+      anchor_local_m: [0, 0, 0.023]
+- entity_id: stem0
+  role: movable
+  position: [0.18719700, 0.02299700, 1.09302000]
+  asset_id: tomato_stem0
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-TOMATO-PICK-01/stem0.usda
+    half_size: [0.0016, 0.0016, 0.006]
+    rigid_properties:
+      linear_damping: 0.02
+      angular_damping: 0.15
+- entity_id: tomato1
+  role: movable
+  position: [0.02248400, -0.01421100, 1.06001700]
+  asset_id: tomato_tomato1
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-TOMATO-PICK-01/tomato1.usda
+    mass_kg: 0.018
+    half_size: [0.018, 0.018, 0.018]
+    parts:
+    - {name: Skin/fruit, collision: false}
+    - {name: FruitStemSurface, collision: false}
+    - {name: CutRim, collision: true}
+    mutable_collision_parts: [CutRim]
+    robot_contact: true
+    support_contacts: [basket]
+    physics_material:
+      static_friction: 1.0
+      dynamic_friction: 0.85
+    releasable_connections:
+    - id: pedicel
+      other_entity: stem1
+      anchor_local_m: [0, 0, 0.023]
+- entity_id: stem1
+  role: movable
+  position: [0.02248400, -0.01421100, 1.08301700]
+  asset_id: tomato_stem1
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-TOMATO-PICK-01/stem1.usda
+    half_size: [0.0016, 0.0016, 0.006]
+    rigid_properties:
+      linear_damping: 0.02
+      angular_damping: 0.15
+- entity_id: tomato2
+  role: movable
+  position: [0.171142845, -0.034855652, 1.106500604]
+  asset_id: tomato_tomato2
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-TOMATO-PICK-01/tomato2.usda
+    mass_kg: 0.018
+    half_size: [0.018, 0.018, 0.018]
+    parts:
+    - {name: Skin/fruit, collision: false}
+    - {name: FruitStemSurface, collision: false}
+    - {name: CutRim, collision: true}
+    mutable_collision_parts: [CutRim]
+    robot_contact: true
+    support_contacts: [basket]
+    physics_material:
+      static_friction: 1.0
+      dynamic_friction: 0.85
+    releasable_connections:
+    - id: pedicel
+      other_entity: stem2
+      anchor_local_m: [0, 0, 0.023]
+- entity_id: stem2
+  role: movable
+  position: [0.171142845, -0.034855652, 1.129500604]
+  asset_id: tomato_stem2
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-TOMATO-PICK-01/stem2.usda
+    half_size: [0.0016, 0.0016, 0.006]
+    rigid_properties:
+      linear_damping: 0.02
+      angular_damping: 0.15
+- entity_id: planter
+  role: static
+  position: [0.10, 0.0, 0.821]
+  asset_id: artvip_tomato_planter_conveyor
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-TOMATO-CONVEYOR-01/planter_conveyor.usda
+    half_size: [0.081, 0.081, 0.053]
+    parts:
+    - {name: Body, collision: false}
+- entity_id: shoot
+  role: static
+  position: [0.10, 0.0, 0.821]
+  asset_id: tomato_shoot_bare
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-TOMATO-CONVEYOR-01/shoot_bare.usda
+    half_size: [0.17, 0.14, 0.39]
+    parts:
+    - {name: Body, collision: false}
+    - {name: Body/Twig0, collision: false}
+    - {name: Body/Twig1, collision: false}
+    - {name: Body/Twig2, collision: false}
+- entity_id: basket
+  role: static
+  position: [-0.145, -0.36, 0.80]
+  asset: ../../../../../assets/objects/containers/recovery_basket/launcher_yellow_open/parameters.yaml
+  parameters:
+    collider_contacts: true
+    contact_target: true
+    initial_orientation_wxyz: [0.7071067811865476, 0, 0, 0.7071067811865475]
+overrides:
+  scene:
+    kind: laboratory
+    workcell_path: ../../../../../assets/scenes/workcells/rust_pickling/configs/dual_arx5_workcell.yaml
+    imports:
+    - asset_path: ../../../../../assets/scenes/workcells/warehouse/closed/asset.usd
+      source_prim: /World/Workcell
+      disabled_graphs:
+      - table_frame
+      - table_slab
+      - robot_pedestal
+      - TableSupport
+      - Lighting
+      prim_path: /World/WarehouseRoom
+      room_shell: true
+      deactivate_prims:
+      - /World/Workcell/Room
+      - /World/Workcell/robot_pedestal
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/LeftArmPedestal
+      position: [-0.30, -0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/RightArmPedestal
+      position: [-0.30, 0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+    - asset_path: ../../../../../assets/objects/conveyors/wc_modular_conveyor_low_graphite/asset.usd
+      prim_path: /World/StandardConveyor
+      position: [0.125, 0.0, 0.781]
+      visual_only: true
+  simulation:
+    contact_sensor: true
+    physics_hz: 200
+    initial_settle_s: 0.0
+    physx:
+      enable_ccd: false
+  rendering:
+    settings:
+      enable_translucency: false
+  runtime:
+    max_sim_time_s: 30.0
+    parallel_physics_threads: 4
+  robot:
+    arms:
+      right:
+        initial_joint_positions: {joint1: -0.28, joint2: 0.72, joint3: 1.12, joint4: -0.4,
+          joint5: 0.0, joint6: 0.0, joint7: 0.0225, joint8: 0.0225}
+        collision_exclusions:
+        - [base_link, link2]
+        - [link3, link5]
+        - [link4, link6]
+        - [link5, link7]
+        - [link5, link8]
+        - [link7, link8]
+        actuators:
+          arm: {stiffness: 2500.0, damping: 250.0}
+          gripper: {damping: 120.0}
+      left: {model: models/arx5_harvest_shears.yaml}
+distractors:
+  enabled: false
+variants:
+  random: {}

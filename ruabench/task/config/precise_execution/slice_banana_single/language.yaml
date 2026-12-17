@@ -1,0 +1,19 @@
+description: >
+  The workspace contains a conveyor carrying a bowl with a banana, and a worktable with a cutting
+  board and a knife holder.
+  The robot's objective is to take the bowl off the conveyor and set it down securely on the
+  worktable, move the banana onto the board and cut it in half, return the knife, and return both
+  halves in the same bowl to the conveyor.
+
+
+instructions:
+  - Take the banana bowl off the conveyor and place it securely on the worktable, halve the banana on the cutting board, return the knife to its cradle, and return both halves in the original bowl to the conveyor.
+  - Retrieve the bowl from the moving belt and set it securely on the worktable, cut the banana in two on the chopping board, put the knife back in its holder, and return both pieces in the same bowl to the belt.
+  - Collect the conveyor bowl and put it securely on the worktable, slice the banana into two pieces on the cutting board, return the knife to its holder, and send both pieces in the original bowl back to the moving belt.
+  - Take the bowl off the belt and set it securely on the worktable, halve the banana on the chopping board, place the knife back in its cradle, and return both halves in the same bowl to the belt.
+  - Pick up the banana bowl from the conveyor and place it securely on the worktable, cut the banana in half on the cutting board, set the knife back in its holder, and return both halves in the original bowl to the conveyor.
+  - Retrieve the conveyor bowl and put it securely on the worktable, halve the banana on the chopping board, put the knife back in its holder, and return both halves in the original bowl to the moving belt.
+  - Collect the bowl from the belt and set it securely on the worktable, cut the banana in two on the cutting board, return the knife to its holder, and send both pieces in the same bowl back to the belt.
+  - Take the banana bowl off the moving belt and place it securely on the worktable, slice the banana into two pieces on the chopping board, set the knife back in its cradle, and return both pieces in the original bowl to the conveyor.
+  - Pick up the bowl from the belt and put it securely on the worktable, halve the banana on the cutting board, place the knife back in its holder, and return both halves in the same bowl to the moving belt.
+  - Retrieve the banana bowl from the conveyor and set it securely on the worktable, cut the banana in half on the chopping board, return the knife to its cradle, and send both halves in the original bowl back to the belt.

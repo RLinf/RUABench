@@ -1,0 +1,1 @@
+"""Shared wind shield geometry."""

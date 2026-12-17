@@ -1,0 +1,463 @@
+task_id: R-ELECTRORECOVERY-01
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_process.yaml
+parameters:
+  apparatus_layout:
+    left:
+    - entities: &wired_rig [knife_switch, dc_supply, cell, cathode, leads]
+      # Nominal world XY envelope of the authored USDs with orientations applied.
+      # Include both leads and the knife switch in its closed pose.
+      bounds_xy_m: &wired_bounds [[-0.320868, -0.415124], [0.223860, 0.361288]]
+      x_m: [-0.08, 0.01]
+      y_m: [-0.26, -0.18]
+    right:
+    - entities: *wired_rig
+      bounds_xy_m: *wired_bounds
+      x_m: [-0.08, 0.01]
+      y_m: [0.18, 0.26]
+  # Scale effective transport and partial currents together to shorten
+  # the live deposition while preserving the copper/nickel quality window.
+  process_config:
+    current_a: 0.30
+    exchange_l_s: 0.00009
+    cu_scale_a: 0.45
+    ni_scale_a: 0.060
+    h2_scale_a: 0.006
+  # Pass the vertical balance point and rest against the passive opening stop.
+  open_angle_rad: 1.5707963267948966
+  switch_upper_angle_rad: 1.9198621771937625
+  max_open_drift_rad: 0.017453292519943295
+  required_dwell_s: 2
+  visual_hz: 25
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    support_height_m: 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: knife_switch
+  kind: hinge
+  role: mechanism
+  position:
+  - -0.07829161544666434
+  - -0.28675655574969877
+  - 0.865
+  asset: ../../../../../assets/objects/mechanisms/electrorecovery_knife_switch/ribbed_base_crosshatch_forest/parameters.yaml
+  parameters:
+    initial_orientation_wxyz:
+    - 0.9100454599531311
+    - 0
+    - 0
+    - 0.4145084568723467
+- entity_id: dc_supply
+  role: static
+  position:
+  - -0.19930428525052973
+  - -0.07543704944008087
+  - 0.8
+  asset: ../../../../../assets/objects/tools/electrorecovery_dc_supply/side_ribs_crosshatch_forest/parameters.yaml
+  parameters:
+    initial_orientation_wxyz:
+    - 0.9100454599531311
+    - 0
+    - 0
+    - 0.4145084568723467
+- entity_id: cell
+  role: static
+  position:
+  - 0.016315546606981132
+  - 0.18763725205996817
+  - 0.8
+  asset: ../../../../../assets/objects/containers/electrorecovery_cell_fixture/side_clamps_crosshatch_forest/parameters.yaml
+  parameters:
+    initial_orientation_wxyz:
+    - 0.9100454599531311
+    - 0
+    - 0
+    - 0.4145084568723467
+- entity_id: cathode
+  role: static
+  position:
+  - 0.07145024678944052
+  - 0.25101047066049625
+  - 0.8
+  asset: ../../../../../assets/objects/items/electrorecovery_electrode_carrier/locating_wings_crosshatch_forest/parameters.yaml
+  parameters:
+    initial_orientation_wxyz:
+    - 0.9100454599531311
+    - 0
+    - 0
+    - 0.4145084568723467
+- entity_id: leads
+  role: static
+  position:
+  - -0.0020928645103151164
+  - 0.044594844361633496
+  - 0.8
+  asset: ../../../../../assets/objects/tools/electrorecovery_leads/fixed_red_black/parameters.yaml
+  parameters:
+    initial_orientation_wxyz:
+    - 0.9100454599531311
+    - 0
+    - 0
+    - 0.4145084568723467
+overrides:
+  rendering:
+    settings:
+      enable_translucency: true
+      carb_settings:
+        /app/useFabricSceneDelegate: false
+        /rtx/translucency/worldEps: 0.0001
+        /rtx/translucency/reflectAtAllBounce: false
+  scene:
+    kind: laboratory
+  runtime:
+    max_env_steps: 84000
+  simulation:
+    # Resolve hinge-stop velocity under the task-applied passive friction torque.
+    physx:
+      enable_external_forces_every_iteration: true
+      min_velocity_iteration_count: 2
+    contact_sensor: true
+    profile_timing: true
+  robot:
+    motion:
+      interpolation_dt_s: 0.02
+      ik_seeds: 12
+      trajectory_seeds: 2
+      trajectory_iterations: 25
+      max_attempts: 2
+      startup_timeout_s: 120.0
+      goal_timeout_s: 180
+      max_start_error_rad: 0.05
+      settle_error_rad: 0.005
+      gripper_settle_s: 0.35
+      attachment_spheres: 1024
+      trajectory_time_scale: 2.0
+
+variants:
+  design_01:
+    parameters:
+      apparatus_layout: null
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: knife_switch
+      kind: hinge
+      role: mechanism
+      position:
+      - -0.07829161544666434
+      - -0.28675655574969877
+      - 0.865
+      asset: ../../../../../assets/objects/mechanisms/electrorecovery_knife_switch/flatplate_smooth_satin_ivory/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+    - entity_id: dc_supply
+      role: static
+      position:
+      - -0.19930428525052973
+      - -0.07543704944008087
+      - 0.8
+      asset: ../../../../../assets/objects/tools/electrorecovery_dc_supply/flat_smooth_satin_ivory/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+    - entity_id: cell
+      role: static
+      position:
+      - 0.016315546606981132
+      - 0.18763725205996817
+      - 0.8
+      asset: ../../../../../assets/objects/containers/electrorecovery_cell_fixture/rim_frame_smooth_satin_ivory/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+    - entity_id: cathode
+      role: static
+      position:
+      - 0.07145024678944052
+      - 0.25101047066049625
+      - 0.8
+      asset: ../../../../../assets/objects/items/electrorecovery_electrode_carrier/shoulder_smooth_satin_ivory/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+    - entity_id: leads
+      role: static
+      position:
+      - -0.0020928645103151164
+      - 0.044594844361633496
+      - 0.8
+      asset: ../../../../../assets/objects/tools/electrorecovery_leads/fixed_red_black/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+  design_02:
+    parameters:
+      apparatus_layout: null
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: knife_switch
+      kind: hinge
+      role: mechanism
+      position:
+      - -0.07829161544666434
+      - -0.28675655574969877
+      - 0.865
+      asset: ../../../../../assets/objects/mechanisms/electrorecovery_knife_switch/rounded_plate_fine_grain_slate/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+    - entity_id: dc_supply
+      role: static
+      position:
+      - -0.19930428525052973
+      - -0.07543704944008087
+      - 0.8
+      asset: ../../../../../assets/objects/tools/electrorecovery_dc_supply/round_corner_fine_grain_slate/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+    - entity_id: cell
+      role: static
+      position:
+      - 0.016315546606981132
+      - 0.18763725205996817
+      - 0.8
+      asset: ../../../../../assets/objects/containers/electrorecovery_cell_fixture/side_posts_fine_grain_slate/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+    - entity_id: cathode
+      role: static
+      position:
+      - 0.07145024678944052
+      - 0.25101047066049625
+      - 0.8
+      asset: ../../../../../assets/objects/items/electrorecovery_electrode_carrier/annular_mount_fine_grain_slate/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+    - entity_id: leads
+      role: static
+      position:
+      - -0.0020928645103151164
+      - 0.044594844361633496
+      - 0.8
+      asset: ../../../../../assets/objects/tools/electrorecovery_leads/fixed_red_black/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+  design_03:
+    parameters:
+      apparatus_layout: null
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: knife_switch
+      kind: hinge
+      role: mechanism
+      position:
+      - -0.07829161544666434
+      - -0.28675655574969877
+      - 0.865
+      asset: ../../../../../assets/objects/mechanisms/electrorecovery_knife_switch/chamfer_plate_stipple_black/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+    - entity_id: dc_supply
+      role: static
+      position:
+      - -0.19930428525052973
+      - -0.07543704944008087
+      - 0.8
+      asset: ../../../../../assets/objects/tools/electrorecovery_dc_supply/stepped_shell_stipple_black/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+    - entity_id: cell
+      role: static
+      position:
+      - 0.016315546606981132
+      - 0.18763725205996817
+      - 0.8
+      asset: ../../../../../assets/objects/containers/electrorecovery_cell_fixture/rear_posts_stipple_black/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+    - entity_id: cathode
+      role: static
+      position:
+      - 0.07145024678944052
+      - 0.25101047066049625
+      - 0.8
+      asset: ../../../../../assets/objects/items/electrorecovery_electrode_carrier/twin_tabs_stipple_black/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+    - entity_id: leads
+      role: static
+      position:
+      - -0.0020928645103151164
+      - 0.044594844361633496
+      - 0.8
+      asset: ../../../../../assets/objects/tools/electrorecovery_leads/fixed_red_black/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+  design_04:
+    parameters:
+      apparatus_layout: null
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: knife_switch
+      kind: hinge
+      role: mechanism
+      position:
+      - -0.07829161544666434
+      - -0.28675655574969877
+      - 0.865
+      asset: ../../../../../assets/objects/mechanisms/electrorecovery_knife_switch/mount_ears_linear_mold_navy/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+    - entity_id: dc_supply
+      role: static
+      position:
+      - -0.19930428525052973
+      - -0.07543704944008087
+      - 0.8
+      asset: ../../../../../assets/objects/tools/electrorecovery_dc_supply/protective_corners_linear_mold_navy/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+    - entity_id: cell
+      role: static
+      position:
+      - 0.016315546606981132
+      - 0.18763725205996817
+      - 0.8
+      asset: ../../../../../assets/objects/containers/electrorecovery_cell_fixture/corner_posts_linear_mold_navy/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+    - entity_id: cathode
+      role: static
+      position:
+      - 0.07145024678944052
+      - 0.25101047066049625
+      - 0.8
+      asset: ../../../../../assets/objects/items/electrorecovery_electrode_carrier/split_mount_linear_mold_navy/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+    - entity_id: leads
+      role: static
+      position:
+      - -0.0020928645103151164
+      - 0.044594844361633496
+      - 0.8
+      asset: ../../../../../assets/objects/tools/electrorecovery_leads/fixed_red_black/parameters.yaml
+      parameters:
+        initial_orientation_wxyz:
+        - 0.9100454599531311
+        - 0
+        - 0
+        - 0.4145084568723467
+  design_05: {}
+
+# Seeded ordinary clutter; core manipulation and process cues are reserved.
+
+# Seeded mixed background props. Original task process and reserved workspace are unchanged.
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool:
+  - ../../../shared/clutter/electrical.yaml
+  - ../../../shared/clutter/laboratory.yaml
+  exclude_assets: [laboratory_beaker_tall_spout_clear_blue]
+  count: [4, 4]
+  minimum_categories: 3
+  main_view:
+    minimum_depth_span_m: 0.12
+    max_device_distance_m: 0.27
+    max_footprint_m: 0.13
+  regions:
+  - {support: table_support, bounds_xy_m: [[-0.29, -0.66], [0.33, 0.66]], surface_z_m: 0.8, near: true}
+  reserved_xy_m: []

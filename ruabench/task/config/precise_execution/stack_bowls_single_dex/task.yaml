@@ -1,0 +1,193 @@
+task_id: W-U02-DEX
+defaults:
+  robot: robots/fr3_sharpa.yaml
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse_assembly/configs/warehouse_process.yaml
+parameters:
+  required_dwell_s: 0.5
+  assembly_kind: nesting
+  carrier_speed_m_s: 0.009
+  departure_y_m: 0.65
+  start_after_s: 0
+  pickup_ready_y_m: -0.34
+  pickup_clearance_y_m: 0.04
+  receiver_x_m: [-0.23, -0.18]
+  receiver_y_m: [-0.29, -0.20]
+  # Early, middle, late bowl centers in arrival order on the +Y belt.
+  bowl_feed_y_m:
+  - [0.09, 0.15]
+  - [-0.47, -0.42]
+  - [-0.84, -0.77]
+  # Logical tabletop regions; no visible or physical staging trays.
+  staging_positions_xy_m:
+    part0: [-0.2, -0.62]
+    part1: [-0.16, 0.22]
+    part2: [-0.2, 0.49]
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: conveyor
+  role: conveyor
+  asset_id: template/cuboid
+  position:
+  - 0.1
+  - 0
+  - 0.82
+  parameters:
+    half_size:
+    - 0.14
+    - 2.05
+    - 0.02
+    reuse_prim: true
+    contact_target: true
+    speed_m_s: 0.0
+    direction:
+    - 0
+    - 1
+    - 0
+- entity_id: carrier5
+  role: movable
+  position:
+  - -0.2
+  - -0.25
+  - 0.801017
+  asset: ../../../../../assets/objects/containers/dishware/receiver/parameters.yaml
+  parameters:
+    rigid_properties:
+      kinematic_enabled: false
+- entity_id: part0
+  role: movable
+  position:
+  - 0.1
+  - 0.12
+  - 0.8482
+  asset: ../../../../../assets/objects/containers/dishware/bowl_140/parameters.yaml
+  parameters:
+    contact_point_targets: [carrier5]
+    support_contacts:
+    - table_support
+    - conveyor
+    - carrier5
+    - part1
+    - part2
+- entity_id: part1
+  role: movable
+  position:
+  - 0.1
+  - -0.36
+  - 0.8482
+  asset: ../../../../../assets/objects/containers/dishware/bowl_125/parameters.yaml
+  parameters:
+    support_contacts:
+    - table_support
+    - conveyor
+    - carrier5
+    - part0
+    - part2
+- entity_id: part2
+  role: movable
+  position:
+  - 0.1
+  - -0.84
+  - 0.8482
+  asset: ../../../../../assets/objects/containers/dishware/bowl_110/parameters.yaml
+  parameters:
+    support_contacts:
+    - table_support
+    - conveyor
+    - carrier5
+    - part0
+    - part1
+- entity_id: part3
+  role: movable
+  position:
+  - 0.1
+  - -0.12
+  - 0.8482
+  asset: ../../../../../assets/objects/containers/serving_plate/blue_ring_130/parameters.yaml
+  parameters:
+    support_contacts: []
+    passive_contacts: true
+    collider_contacts: false
+    robot_contact: false
+    simplify_convex_collider: true
+    # Keep the plate foot ring when building the hull so it rests flat on the belt.
+    simplify_convex_max_directions: 0
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.0
+- entity_id: part4
+  role: movable
+  position:
+  - 0.1
+  - -0.6
+  - 0.8482
+  asset: ../../../../../assets/objects/containers/dishware/mug_blue_bands/parameters.yaml
+  parameters:
+    support_contacts: []
+    passive_contacts: true
+    collider_contacts: false
+    robot_contact: false
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.0
+overrides:
+  scene:
+    kind: warehouse
+    bindings:
+      table_support: table_support
+  runtime:
+    max_env_steps: 22000
+  robot:
+    motion:
+      attachment_spheres: 2048
+      trajectory_seeds: 2
+      trajectory_iterations: 50
+      startup_timeout_s: 300
+      trajectory_time_scale: 1.5
+      goal_timeout_s: 600
+      settle_error_rad: 0.015
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+  rendering:
+    settings:
+      enable_translucency: false
+randomization:
+  pickup_jitter_m:
+  - 0.0
+  - 0.0
+variants:
+  random: {}
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../../../shared/clutter/default.yaml
+  count:
+  - 4
+  - 6
+  regions:
+  - support: conveyor
+    bounds_xy_m:
+    - [-0.04, -1.4]
+    - [0.24, 0.54]
+    surface_z_m: 0.84
+  reserved_xy_m: []

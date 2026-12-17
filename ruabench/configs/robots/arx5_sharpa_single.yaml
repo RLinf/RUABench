@@ -1,0 +1,8 @@
+# Single-arm ARX5 (X5A) + Sharpa Wave01 right dexterous hand (28 DoF).
+joint_control_hz: 200
+motion: {}
+arms:
+  arx5_sharpa_right:
+    model: models/arx5_sharpa_right.yaml
+    position_m: [-0.56, 0.0, 0.852]
+    orientation_wxyz: [1.0, 0.0, 0.0, 0.0]

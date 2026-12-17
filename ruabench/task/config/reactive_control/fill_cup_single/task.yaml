@@ -1,0 +1,1127 @@
+task_id: F-DEV-01
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_process.yaml
+parameters:
+  required_dwell_s: 0.5
+  process_kind: fill
+  work_ids:
+  - work0
+  destination_ids:
+  - dest0
+  source_ids:
+  - home
+  button_ids:
+  - button0
+  - button1
+  variant: 1
+  process_rate: 1
+  lid_id: lid
+  parking_id: park
+  visual_hz: 25
+  flow_origin_m:
+  - -0.255
+  - -0.45
+  - 1.214
+  station_id: station
+  catch_id: catch
+  catchsite_id: catchsite
+  delivery_scoring:
+    # Measured USD rim opening; metadata grasp regions are not cavity bounds.
+    receiver_half_size_m: [0.0952, 0.0952]
+    receiver_floor_m: 0.008
+    # Measured inner wall/rim sections. Above the open rim no wall exists.
+    receiver_sections:
+    - {min_z_m: 0.0064, max_z_m: 0.0984, half_size_m: [0.0976, 0.0976]}
+    - {min_z_m: 0.0984, max_z_m: 0.1064, half_size_m: [0.0952, 0.0952]}
+  water_dispenser:
+    flow_ml_s: 9.6
+    supply_ml: 288.0
+    target_ml: 200.0
+    minimum_ml: 176.0
+    maximum_ml: 208.0
+    overflow_ml: 240.0
+    stop_tail_s: 0.5
+randomization:
+  pickup_jitter_m: [0, 0]
+  dispenser_translation_xy_m: [0.01, 0.015]
+  cup_translation_xy_m: [0.02, 0.02]
+  receiver_translation_xy_m: [0.02, 0.02]
+  # Main camera: negative world Y is image-left; positive Y is image-right.
+  # Right side turns the whole device so its column stays away from the robot.
+  # Small independent orientation jitter is drawn after the position choices.
+  dispenser_yaw_jitter_rad: 0.08726646259971647
+  dispenser_layouts:
+  - name: camera_left
+    station_xy_m: [-0.235, -0.45]
+    receiver_xy_m: [-0.18, 0.2]
+  - name: camera_right
+    station_xy_m: [-0.255, 0.40]
+    yaw_rad: 2.6179938779914944
+    cup_transfer_height_m: 0.962
+    receiver_xy_m: [-0.18, -0.25]
+  # Chosen independently of the dispenser side; the mat follows the cup.
+  cup_positions_xy_m: [[0.12, -0.2], [0.12, 0.0]]
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    support_height_m: 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: dest0
+  role: container
+  position:
+  - -0.18
+  - 0.2
+  - 0.801
+  prim_path: /World/Task_dest0
+  asset: ../../../../../assets/objects/containers/receptacle/ribbed_tote_molded_polymer_ivory/parameters.yaml
+  parameters:
+    support_height_m: 0.008
+- entity_id: home
+  role: static
+  position:
+  - 0.12
+  - 0.2
+  - 0.805
+  prim_path: /World/Task_home
+  asset: ../../../../../assets/objects/furniture/contact_support_mat/quilted_pad_fine_rubber_ivory/parameters.yaml
+- entity_id: station
+  role: container
+  position:
+  - -0.255
+  - -0.45
+  - 0.8
+  prim_path: /World/Task_station
+  asset: ../../../../../assets/objects/furniture/water_dispenser/d4_side_molded_polymer_white/parameters.yaml
+  parameters:
+    usd_path: ../../../../../assets/objects/furniture/water_dispenser/task8_covered_controls/asset.usda
+    initial_subtree_poses:
+    - paths: [shell_control_leg]
+      translation_m: [0.105, 0, 0]
+      yaw_rad: 0
+- entity_id: work0
+  role: movable
+  position:
+  - 0.12
+  - 0.2
+  - 0.8618132733429446
+  prim_path: /World/Task_work0
+  asset: ../../../../../assets/objects/containers/transfer_beaker/200ml_tall_plain_clear_white/parameters.yaml
+  parameters:
+    support_contacts:
+    - home
+    - station
+    - dest0
+    solver_position_iteration_count: 64
+    solver_velocity_iteration_count: 16
+    robot_contact: true
+    collider_contacts: true
+- entity_id: flow_display
+  role: static
+  position:
+  - 0
+  - 0
+  - 0
+  prim_path: /World/Task_flow_display
+  asset: ../../../../../assets/objects/furniture/compound/parameters/compound_flow_display_5.yaml
+  parameters:
+    usd_path: ../../../../../assets/objects/furniture/compound/flow_display_0071/asset.usd
+- entity_id: button0
+  kind: slider
+  role: mechanism
+  position:
+  - -0.43
+  - -0.37
+  - 0.99
+  prim_path: /World/Task_button0
+  asset: ../../../../../assets/objects/mechanisms/pushbutton/square_molded_polymer_green/parameters.yaml
+- entity_id: button1
+  kind: slider
+  role: mechanism
+  position:
+  - -0.43
+  - -0.26
+  - 0.99
+  prim_path: /World/Task_button1
+  asset: ../../../../../assets/objects/mechanisms/pushbutton/square_molded_polymer_red/parameters.yaml
+overrides:
+  scene:
+    kind: home
+  rendering:
+    appearance:
+      independent_rng: true
+    background:
+      random: false
+    settings:
+      enable_translucency: true
+      carb_settings:
+        /rtx/translucency/worldEps: 0.0001
+        /rtx/translucency/reflectAtAllBounce: false
+  runtime:
+    max_env_steps: 18000
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+    physx:
+      min_velocity_iteration_count: 2
+      enable_external_forces_every_iteration: true
+  robot:
+    motion:
+      attachment_spheres: 2304
+      goal_timeout_s: 180
+      trajectory_iterations: 25
+      startup_timeout_s: 900
+      ik_seeds: 8
+      trajectory_seeds: 2
+      compact_attachment_cover: true
+variants:
+  continuous_legacy:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    parameters:
+      delivery_scoring: null
+      required_dwell_s: 0.5
+      process_kind: fill
+      work_ids:
+      - work0
+      destination_ids:
+      - dest0
+      source_ids: []
+      button_ids: []
+      variant: 1
+      process_rate: 1
+      lid_id: lid
+      parking_id: park
+      visual_hz: 25
+      flow_origin_m:
+      - 0.08
+      - -0.22
+      - 1.379
+      station_id: station
+      catch_id: catch
+      catchsite_id: catchsite
+      water_dispenser: null
+    entities:
+    - entity_id: dest0
+      role: container
+      position:
+      - -0.22
+      - -0.04
+      - 0.81
+      prim_path: /World/Task_dest0
+      asset: ../../../../../assets/objects/containers/open_box/parameters/open_box_box_a.yaml
+      parameters:
+        usd_path: ../../../../../assets/objects/containers/open_box/box_a_0007/asset.usd
+        half_size:
+        - 0.067
+        - 0.067
+    - entity_id: process_pad
+      role: static
+      position:
+      - 0.08
+      - -0.22
+      - 0.8005
+      prim_path: /World/Task_process_pad
+      asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_process_pad.yaml
+      parameters:
+        usd_path: ../../../../../assets/objects/furniture/cuboid/process_pad_0066/asset.usd
+        half_size:
+        - 0.06
+        - 0.06
+        - 0.001
+    - entity_id: work0
+      role: movable
+      position:
+      - 0.08
+      - -0.22
+      - 0.821
+      prim_path: /World/Task_work0
+      asset: ../../../../../assets/objects/items/compound/parameters/compound_work0_4.yaml
+      parameters:
+        usd_path: ../../../../../assets/objects/items/compound/work0_0067/asset.usd
+        half_size:
+        - 0.02
+        - 0.02
+        - 0.02
+        mass_kg: 0.07
+    - entity_id: column
+      role: static
+      position:
+      - 0.22
+      - -0.22
+      - 1.12
+      prim_path: /World/Task_column
+      asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_column.yaml
+      parameters:
+        usd_path: ../../../../../assets/objects/furniture/cuboid/column_0068/asset.usd
+        half_size:
+        - 0.015
+        - 0.025
+        - 0.32
+    - entity_id: arm
+      role: static
+      position:
+      - 0.15
+      - -0.22
+      - 1.43
+      prim_path: /World/Task_arm
+      asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_arm.yaml
+      parameters:
+        usd_path: ../../../../../assets/objects/furniture/cuboid/arm_0069/asset.usd
+        half_size:
+        - 0.07
+        - 0.015
+        - 0.015
+    - entity_id: nozzle
+      role: static
+      position:
+      - 0.08
+      - -0.22
+      - 1.405
+      prim_path: /World/Task_nozzle
+      asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_nozzle_2.yaml
+      parameters:
+        usd_path: ../../../../../assets/objects/furniture/cuboid/nozzle_0070/asset.usd
+        half_size:
+        - 0.008
+        - 0.008
+        - 0.025
+    - entity_id: flow_display
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_flow_display
+      asset: ../../../../../assets/objects/furniture/compound/parameters/compound_flow_display_5.yaml
+      parameters:
+        usd_path: ../../../../../assets/objects/furniture/compound/flow_display_0071/asset.usd
+        half_size:
+        - 0.01
+        - 0.01
+        - 0.01
+    overrides:
+      rendering:
+        appearance:
+          enabled: true
+        background:
+          random: false
+        settings:
+          carb_settings:
+            /rtx/translucency/worldEps: 0.0001
+      simulation:
+        contact_sensor: true
+        profile_timing: true
+        physx:
+          min_velocity_iteration_count: 0
+          enable_external_forces_every_iteration: true
+      robot:
+        motion:
+          attachment_spheres: 2048
+          goal_timeout_s: 180
+          trajectory_iterations: 25
+          startup_timeout_s: 120.0
+          ik_seeds: 12
+          trajectory_seeds: 2
+          compact_attachment_cover: false
+  dispenser_d1_box:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: dest0
+      role: container
+      position:
+      - -0.18
+      - 0.2
+      - 0.801
+      prim_path: /World/Task_dest0
+      asset: ../../../../../assets/objects/containers/receptacle/wire_basket_molded_polymer_ivory/parameters.yaml
+      parameters:
+        support_height_m: 0.008
+    - entity_id: home
+      role: static
+      position:
+      - 0.12
+      - 0.2
+      - 0.805
+      prim_path: /World/Task_home
+      asset: ../../../../../assets/objects/furniture/contact_support_mat/ribbed_pad_fine_rubber_ivory/parameters.yaml
+    - entity_id: station
+      role: container
+      position:
+      - 0.08
+      - -0.22
+      - 0.8
+      prim_path: /World/Task_station
+      asset: ../../../../../assets/objects/furniture/water_dispenser/d1_box_molded_polymer_white/parameters.yaml
+    - entity_id: work0
+      role: movable
+      position:
+      - 0.12
+      - 0.2
+      - 0.8325421433877895
+      prim_path: /World/Task_work0
+      asset: ../../../../../assets/objects/containers/transfer_beaker/25ml_low_spout_clear_white/parameters.yaml
+      parameters:
+        support_contacts:
+        - home
+        - station
+        - dest0
+    - entity_id: flow_display
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_flow_display
+      asset: ../../../../../assets/objects/furniture/compound/parameters/compound_flow_display_5.yaml
+      parameters:
+        usd_path: ../../../../../assets/objects/furniture/compound/flow_display_0071/asset.usd
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.14
+      - 0.99
+      prim_path: /World/Task_button0
+      asset: ../../../../../assets/objects/mechanisms/pushbutton/round_flat_molded_polymer_green/parameters.yaml
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.03
+      - 0.99
+      prim_path: /World/Task_button1
+      asset: ../../../../../assets/objects/mechanisms/pushbutton/round_flat_molded_polymer_red/parameters.yaml
+    parameters:
+      delivery_scoring: null
+      required_dwell_s: 0.5
+      process_kind: fill
+      work_ids:
+      - work0
+      destination_ids:
+      - dest0
+      source_ids:
+      - home
+      button_ids:
+      - button0
+      - button1
+      variant: 1
+      process_rate: 1
+      lid_id: lid
+      parking_id: park
+      visual_hz: 25
+      flow_origin_m:
+      - 0.08
+      - -0.22
+      - 1.214
+      station_id: station
+      catch_id: catch
+      catchsite_id: catchsite
+      water_dispenser:
+        flow_ml_s: 1.2
+        supply_ml: 36.0
+        target_ml: 25.0
+        minimum_ml: 22.0
+        maximum_ml: 26.0
+        overflow_ml: 30.0
+        stop_tail_s: 0.5
+    overrides:
+      rendering:
+        appearance:
+          enabled: true
+        background:
+          random: false
+        settings:
+          carb_settings:
+            /rtx/translucency/worldEps: 0.0001
+      simulation:
+        contact_sensor: true
+        profile_timing: true
+        physx:
+          min_velocity_iteration_count: 0
+          enable_external_forces_every_iteration: true
+      robot:
+        motion:
+          attachment_spheres: 2048
+          goal_timeout_s: 180
+          trajectory_iterations: 25
+          startup_timeout_s: 120.0
+          ik_seeds: 12
+          trajectory_seeds: 2
+          compact_attachment_cover: false
+  dispenser_d2_arch:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: dest0
+      role: container
+      position:
+      - -0.18
+      - 0.2
+      - 0.801
+      prim_path: /World/Task_dest0
+      asset: ../../../../../assets/objects/containers/receptacle/perforated_bin_molded_polymer_ivory/parameters.yaml
+      parameters:
+        support_height_m: 0.008
+    - entity_id: home
+      role: static
+      position:
+      - 0.12
+      - 0.2
+      - 0.805
+      prim_path: /World/Task_home
+      asset: ../../../../../assets/objects/furniture/contact_support_mat/grid_pad_fine_rubber_ivory/parameters.yaml
+    - entity_id: station
+      role: container
+      position:
+      - 0.08
+      - -0.22
+      - 0.8
+      prim_path: /World/Task_station
+      asset: ../../../../../assets/objects/furniture/water_dispenser/d2_arch_molded_polymer_white/parameters.yaml
+    - entity_id: work0
+      role: movable
+      position:
+      - 0.12
+      - 0.2
+      - 0.8325421433877895
+      prim_path: /World/Task_work0
+      asset: ../../../../../assets/objects/containers/transfer_beaker/25ml_low_plain_clear_white/parameters.yaml
+      parameters:
+        support_contacts:
+        - home
+        - station
+        - dest0
+    - entity_id: flow_display
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_flow_display
+      asset: ../../../../../assets/objects/furniture/compound/parameters/compound_flow_display_5.yaml
+      parameters:
+        usd_path: ../../../../../assets/objects/furniture/compound/flow_display_0071/asset.usd
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.14
+      - 0.99
+      prim_path: /World/Task_button0
+      asset: ../../../../../assets/objects/mechanisms/pushbutton/round_raised_molded_polymer_green/parameters.yaml
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.03
+      - 0.99
+      prim_path: /World/Task_button1
+      asset: ../../../../../assets/objects/mechanisms/pushbutton/round_raised_molded_polymer_red/parameters.yaml
+    parameters:
+      delivery_scoring: null
+      required_dwell_s: 0.5
+      process_kind: fill
+      work_ids:
+      - work0
+      destination_ids:
+      - dest0
+      source_ids:
+      - home
+      button_ids:
+      - button0
+      - button1
+      variant: 1
+      process_rate: 1
+      lid_id: lid
+      parking_id: park
+      visual_hz: 25
+      flow_origin_m:
+      - 0.08
+      - -0.22
+      - 1.214
+      station_id: station
+      catch_id: catch
+      catchsite_id: catchsite
+      water_dispenser:
+        flow_ml_s: 1.2
+        supply_ml: 36.0
+        target_ml: 25.0
+        minimum_ml: 22.0
+        maximum_ml: 26.0
+        overflow_ml: 30.0
+        stop_tail_s: 0.5
+    overrides:
+      rendering:
+        appearance:
+          enabled: true
+        background:
+          random: false
+        settings:
+          carb_settings:
+            /rtx/translucency/worldEps: 0.0001
+      simulation:
+        contact_sensor: true
+        profile_timing: true
+        physx:
+          min_velocity_iteration_count: 0
+          enable_external_forces_every_iteration: true
+      robot:
+        motion:
+          attachment_spheres: 2048
+          goal_timeout_s: 180
+          trajectory_iterations: 25
+          startup_timeout_s: 120.0
+          ik_seeds: 12
+          trajectory_seeds: 2
+          compact_attachment_cover: false
+  dispenser_d3_tower:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    parameters:
+      delivery_scoring: null
+      required_dwell_s: 5.0
+      process_kind: fill
+      work_ids:
+      - work0
+      destination_ids:
+      - dest0
+      source_ids:
+      - home
+      button_ids:
+      - button0
+      - button1
+      variant: 1
+      process_rate: 1
+      lid_id: lid
+      parking_id: park
+      visual_hz: 25
+      flow_origin_m:
+      - 0.08
+      - -0.22
+      - 1.214
+      station_id: station
+      catch_id: catch
+      catchsite_id: catchsite
+      water_dispenser:
+        flow_ml_s: 1.2
+        supply_ml: 36.0
+        target_ml: 25.0
+        minimum_ml: 22.0
+        maximum_ml: 26.0
+        overflow_ml: 30.0
+        stop_tail_s: 0.5
+    entities:
+    - entity_id: dest0
+      role: container
+      position:
+      - -0.18
+      - 0.2
+      - 0.801
+      prim_path: /World/Task_dest0
+      asset: ../../../../../assets/objects/containers/receptacle/rounded_tub_molded_polymer_ivory/parameters.yaml
+      parameters:
+        support_height_m: 0.008
+    - entity_id: home
+      role: static
+      position:
+      - 0.12
+      - 0.2
+      - 0.805
+      prim_path: /World/Task_home
+      asset: ../../../../../assets/objects/furniture/contact_support_mat/diamond_pad_fine_rubber_ivory/parameters.yaml
+    - entity_id: station
+      role: container
+      position:
+      - 0.08
+      - -0.22
+      - 0.8
+      prim_path: /World/Task_station
+      asset: ../../../../../assets/objects/furniture/water_dispenser/d3_tower_molded_polymer_white/parameters.yaml
+    - entity_id: work0
+      role: movable
+      position:
+      - 0.12
+      - 0.2
+      - 0.8359066366714722
+      prim_path: /World/Task_work0
+      asset: ../../../../../assets/objects/containers/transfer_beaker/25ml_tall_spout_clear_white/parameters.yaml
+      parameters:
+        support_contacts:
+        - home
+        - station
+        - dest0
+    - entity_id: flow_display
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_flow_display
+      asset: ../../../../../assets/objects/furniture/compound/parameters/compound_flow_display_5.yaml
+      parameters:
+        usd_path: ../../../../../assets/objects/furniture/compound/flow_display_0071/asset.usd
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.14
+      - 0.99
+      prim_path: /World/Task_button0
+      asset: ../../../../../assets/objects/mechanisms/pushbutton/mushroom_molded_polymer_green/parameters.yaml
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.03
+      - 0.99
+      prim_path: /World/Task_button1
+      asset: ../../../../../assets/objects/mechanisms/pushbutton/mushroom_molded_polymer_red/parameters.yaml
+    overrides:
+      rendering:
+        appearance:
+          enabled: true
+        background:
+          random: false
+        settings:
+          carb_settings:
+            /rtx/translucency/worldEps: 0.0001
+      simulation:
+        contact_sensor: true
+        profile_timing: true
+        physx:
+          min_velocity_iteration_count: 0
+          enable_external_forces_every_iteration: true
+      robot:
+        motion:
+          attachment_spheres: 2048
+          goal_timeout_s: 180
+          trajectory_iterations: 25
+          startup_timeout_s: 120.0
+          ik_seeds: 12
+          trajectory_seeds: 2
+          compact_attachment_cover: false
+  dispenser_d4_side:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: dest0
+      role: container
+      position:
+      - -0.18
+      - 0.2
+      - 0.801
+      prim_path: /World/Task_dest0
+      asset: ../../../../../assets/objects/containers/receptacle/ribbed_tote_molded_polymer_ivory/parameters.yaml
+      parameters:
+        support_height_m: 0.008
+    - entity_id: home
+      role: static
+      position:
+      - 0.12
+      - 0.2
+      - 0.805
+      prim_path: /World/Task_home
+      asset: ../../../../../assets/objects/furniture/contact_support_mat/quilted_pad_fine_rubber_ivory/parameters.yaml
+    - entity_id: station
+      role: container
+      position:
+      - 0.08
+      - -0.22
+      - 0.8
+      prim_path: /World/Task_station
+      asset: ../../../../../assets/objects/furniture/water_dispenser/d4_side_molded_polymer_white/parameters.yaml
+    - entity_id: work0
+      role: movable
+      position:
+      - 0.12
+      - 0.2
+      - 0.8359066366714722
+      prim_path: /World/Task_work0
+      asset: ../../../../../assets/objects/containers/transfer_beaker/25ml_tall_plain_clear_white/parameters.yaml
+      parameters:
+        support_contacts:
+        - home
+        - station
+        - dest0
+    - entity_id: flow_display
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_flow_display
+      asset: ../../../../../assets/objects/furniture/compound/parameters/compound_flow_display_5.yaml
+      parameters:
+        usd_path: ../../../../../assets/objects/furniture/compound/flow_display_0071/asset.usd
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.14
+      - 0.99
+      prim_path: /World/Task_button0
+      asset: ../../../../../assets/objects/mechanisms/pushbutton/square_molded_polymer_green/parameters.yaml
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.03
+      - 0.99
+      prim_path: /World/Task_button1
+      asset: ../../../../../assets/objects/mechanisms/pushbutton/square_molded_polymer_red/parameters.yaml
+    parameters:
+      delivery_scoring: null
+      required_dwell_s: 0.5
+      process_kind: fill
+      work_ids:
+      - work0
+      destination_ids:
+      - dest0
+      source_ids:
+      - home
+      button_ids:
+      - button0
+      - button1
+      variant: 1
+      process_rate: 1
+      lid_id: lid
+      parking_id: park
+      visual_hz: 25
+      flow_origin_m:
+      - 0.08
+      - -0.22
+      - 1.214
+      station_id: station
+      catch_id: catch
+      catchsite_id: catchsite
+      water_dispenser:
+        flow_ml_s: 1.2
+        supply_ml: 36.0
+        target_ml: 25.0
+        minimum_ml: 22.0
+        maximum_ml: 26.0
+        overflow_ml: 30.0
+        stop_tail_s: 0.5
+    overrides:
+      rendering:
+        appearance:
+          enabled: true
+        background:
+          random: false
+        settings:
+          carb_settings:
+            /rtx/translucency/worldEps: 0.0001
+      simulation:
+        contact_sensor: true
+        profile_timing: true
+        physx:
+          min_velocity_iteration_count: 0
+          enable_external_forces_every_iteration: true
+      robot:
+        motion:
+          attachment_spheres: 2048
+          goal_timeout_s: 180
+          trajectory_iterations: 25
+          startup_timeout_s: 120.0
+          ik_seeds: 12
+          trajectory_seeds: 2
+          compact_attachment_cover: false
+  dispenser_d5_bridge:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    entities:
+    - entity_id: dest0
+      role: container
+      position:
+      - -0.18
+      - 0.2
+      - 0.801
+      prim_path: /World/Task_dest0
+      asset: ../../../../../assets/objects/containers/receptacle/oval_basin_molded_polymer_ivory/parameters.yaml
+      parameters:
+        support_height_m: 0.0064
+    - entity_id: home
+      role: static
+      position:
+      - 0.12
+      - 0.2
+      - 0.805
+      prim_path: /World/Task_home
+      asset: ../../../../../assets/objects/furniture/contact_support_mat/bordered_pad_fine_rubber_ivory/parameters.yaml
+    - entity_id: station
+      role: container
+      position:
+      - 0.08
+      - -0.22
+      - 0.8
+      prim_path: /World/Task_station
+      asset: ../../../../../assets/objects/furniture/water_dispenser/d5_bridge_molded_polymer_white/parameters.yaml
+    - entity_id: work0
+      role: movable
+      position:
+      - 0.12
+      - 0.2
+      - 0.8330045663927865
+      prim_path: /World/Task_work0
+      asset: ../../../../../assets/objects/containers/transfer_beaker/25ml_heavy_wall_clear_white/parameters.yaml
+      parameters:
+        support_contacts:
+        - home
+        - station
+        - dest0
+    - entity_id: flow_display
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_flow_display
+      asset: ../../../../../assets/objects/furniture/compound/parameters/compound_flow_display_5.yaml
+      parameters:
+        usd_path: ../../../../../assets/objects/furniture/compound/flow_display_0071/asset.usd
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.14
+      - 0.99
+      prim_path: /World/Task_button0
+      asset: ../../../../../assets/objects/mechanisms/pushbutton/rectangular_molded_polymer_green/parameters.yaml
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.09499999999999999
+      - -0.03
+      - 0.99
+      prim_path: /World/Task_button1
+      asset: ../../../../../assets/objects/mechanisms/pushbutton/rectangular_molded_polymer_red/parameters.yaml
+    parameters:
+      delivery_scoring: null
+      required_dwell_s: 0.5
+      process_kind: fill
+      work_ids:
+      - work0
+      destination_ids:
+      - dest0
+      source_ids:
+      - home
+      button_ids:
+      - button0
+      - button1
+      variant: 1
+      process_rate: 1
+      lid_id: lid
+      parking_id: park
+      visual_hz: 25
+      flow_origin_m:
+      - 0.08
+      - -0.22
+      - 1.214
+      station_id: station
+      catch_id: catch
+      catchsite_id: catchsite
+      water_dispenser:
+        flow_ml_s: 1.2
+        supply_ml: 36.0
+        target_ml: 25.0
+        minimum_ml: 22.0
+        maximum_ml: 26.0
+        overflow_ml: 30.0
+        stop_tail_s: 0.5
+    overrides:
+      rendering:
+        appearance:
+          enabled: true
+        background:
+          random: false
+        settings:
+          carb_settings:
+            /rtx/translucency/worldEps: 0.0001
+      simulation:
+        contact_sensor: true
+        profile_timing: true
+        physx:
+          min_velocity_iteration_count: 0
+          enable_external_forces_every_iteration: true
+      robot:
+        motion:
+          attachment_spheres: 2048
+          goal_timeout_s: 180
+          trajectory_iterations: 25
+          startup_timeout_s: 120.0
+          ik_seeds: 12
+          trajectory_seeds: 2
+          compact_attachment_cover: false
+  random: {}
+  large_cup_200ml:
+    distractors:
+      enabled: false
+      reason: This legacy geometry profile retains its original uncluttered layout.
+    parameters:
+      water_dispenser:
+        flow_ml_s: 9.6
+        supply_ml: 288.0
+        target_ml: 200.0
+        minimum_ml: 176.0
+        maximum_ml: 208.0
+        overflow_ml: 240.0
+        stop_tail_s: 0.5
+      flow_origin_m:
+      - -0.27
+      - -0.45
+      - 1.214
+    entities:
+    - entity_id: dest0
+      role: container
+      position:
+      - -0.18
+      - 0.2
+      - 0.801
+      prim_path: /World/Task_dest0
+      asset: ../../../../../assets/objects/containers/receptacle/ribbed_tote_molded_polymer_ivory/parameters.yaml
+      parameters:
+        support_height_m: 0.008
+    - entity_id: home
+      role: static
+      position:
+      - 0.12
+      - 0.2
+      - 0.805
+      prim_path: /World/Task_home
+      asset: ../../../../../assets/objects/furniture/contact_support_mat/quilted_pad_fine_rubber_ivory/parameters.yaml
+    - entity_id: station
+      role: container
+      position:
+      - -0.27
+      - -0.45
+      - 0.8
+      prim_path: /World/Task_station
+      asset: ../../../../../assets/objects/furniture/water_dispenser/d4_side_molded_polymer_white/parameters.yaml
+    - entity_id: work0
+      role: movable
+      position:
+      - 0.12
+      - 0.2
+      - 0.8618132733429446
+      prim_path: /World/Task_work0
+      asset: ../../../../../assets/objects/containers/transfer_beaker/200ml_tall_plain_clear_white/parameters.yaml
+      parameters:
+        support_contacts:
+        - home
+        - station
+        - dest0
+        solver_position_iteration_count: 64
+        solver_velocity_iteration_count: 16
+        robot_contact: true
+        collider_contacts: true
+    - entity_id: flow_display
+      role: static
+      position:
+      - 0
+      - 0
+      - 0
+      prim_path: /World/Task_flow_display
+      asset: ../../../../../assets/objects/furniture/compound/parameters/compound_flow_display_5.yaml
+      parameters:
+        usd_path: ../../../../../assets/objects/furniture/compound/flow_display_0071/asset.usd
+    - entity_id: button0
+      kind: slider
+      role: mechanism
+      position:
+      - -0.445
+      - -0.37
+      - 0.99
+      prim_path: /World/Task_button0
+      asset: ../../../../../assets/objects/mechanisms/pushbutton/square_molded_polymer_green/parameters.yaml
+    - entity_id: button1
+      kind: slider
+      role: mechanism
+      position:
+      - -0.445
+      - -0.26
+      - 0.99
+      prim_path: /World/Task_button1
+      asset: ../../../../../assets/objects/mechanisms/pushbutton/square_molded_polymer_red/parameters.yaml
+    overrides:
+      rendering:
+        appearance:
+          enabled: false
+        background:
+          random: false
+        settings:
+          enable_ambient_occlusion: false
+          enable_translucency: true
+          carb_settings:
+            /rtx/translucency/worldEps: 0.0001
+            /rtx/translucency/reflectAtAllBounce: false
+      runtime:
+        max_env_steps: 18000
+      simulation:
+        contact_sensor: true
+        profile_timing: true
+        physx:
+          min_velocity_iteration_count: 2
+          enable_external_forces_every_iteration: true
+      robot:
+        motion:
+          attachment_spheres: 2304
+          goal_timeout_s: 180
+          trajectory_iterations: 25
+          startup_timeout_s: 900
+          ik_seeds: 8
+          trajectory_seeds: 2
+          compact_attachment_cover: true
+
+# Seeded ordinary clutter; core manipulation and process cues are reserved.
+
+# Seeded ordinary clutter; core manipulation and process cues are reserved.
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../../../shared/clutter/water.yaml
+  count:
+  - 2
+  - 5
+  regions:
+  - support: table_support
+    bounds_xy_m:
+    - - 0.27
+      - -0.55
+    - - 0.4
+      - 0.55
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - - - -0.75
+      - -0.65
+    - - 0.24
+      - 0.74

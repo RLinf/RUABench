@@ -1,0 +1,16 @@
+description: >
+  The workspace contains a row of upright books supported by a bookend, desk distractors, and a
+  flat placement area on the worktable. The robot's objective is to steady the adjacent books
+  with one arm, extract the target book from the row with the other arm without disturbing its
+  neighbors, and lay the target book flat on the table.
+instructions:
+  - Steady the neighboring books with one arm, extract the target book from the row with the other arm without disturbing its neighbors, and lay it flat on the table.
+  - Hold the adjacent books upright using one arm while pulling the target book clear of the shelf row and setting it flat on the worktable.
+  - Use one arm to brace the standing books and the other arm to slide out the target book and lay it flat on the table without toppling its neighbors.
+  - Support the adjacent books in the row, withdraw the requested book cleanly with the other arm, and place it flat on the tabletop.
+  - Coordinate both arms to protect the neighboring books, extract the target book smoothly, and lay it flat on the table while all remaining books stay upright.
+  - Brace the standing book row with one gripper, draw out the target book with the other, and lay it flat on the table without disturbing nearby books.
+  - Keep the adjacent books upright using one arm while extracting the target book from between them and placing it flat on the worktable.
+  - Guard the neighboring books from tipping, remove the target book cleanly with the second arm, and rest it flat on the tabletop.
+  - Stabilize the adjacent books with one arm, pull the target book out of the row with the other arm, and set it down flat on the table.
+  - Prevent the neighboring books from falling while extracting the target book from the row and laying it flat on the worktable.

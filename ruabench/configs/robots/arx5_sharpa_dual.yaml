@@ -1,0 +1,12 @@
+# Dual-arm ARX5 (X5A) + Sharpa Wave01 left/right dexterous hands (28 DoF per arm, 56 DoF total).
+joint_control_hz: 200
+motion: {}
+arms:
+  right:
+    model: models/arx5_sharpa_right.yaml
+    position_m: [-0.30, -0.24, 0.852]
+    orientation_wxyz: [1.0, 0.0, 0.0, 0.0]
+  left:
+    model: models/arx5_sharpa_left.yaml
+    position_m: [-0.30, 0.24, 0.852]
+    orientation_wxyz: [1.0, 0.0, 0.0, 0.0]

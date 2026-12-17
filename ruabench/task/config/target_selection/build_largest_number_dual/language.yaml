@@ -1,0 +1,16 @@
+description: >
+  The workspace contains four face-down digit tiles and three ordered number trays on the
+  worktable. The robot's objective is to turn over and inspect all four tiles before any
+  delivery, place three tiles in the trays to form the largest possible three-digit number, and
+  leave the unused tile resting on the table.
+instructions:
+  - Turn over and inspect all four digit tiles before delivering any tile, place three tiles in the trays to form the largest three-digit number, and leave the unused tile on the table.
+  - Flip and check every one of the four digit tiles first, then arrange the best three digits in the trays to make the largest number while leaving the spare tile on the table.
+  - Inspect all four face-down tiles before any tray delivery, seat three tiles in descending order to build the largest three-digit number, and keep the remaining tile on the table.
+  - Use both arms to reveal all four digit tiles first, place three into the ordered trays to maximize the three-digit number, and leave the fourth tile resting on the table.
+  - Reveal every digit tile before placing any in a tray, assemble the largest possible three-digit number across the three slots, and leave the spare tile on the worktable.
+  - Flip over all four tiles to read their digits first, then deliver the top three digits in order to form the largest three-digit number and leave the extra tile on the table.
+  - Check all four digit tiles before making any delivery, arrange three of them in the trays for the largest three-digit value, and keep the unused tile supported on the table.
+  - Coordinate both arms to inspect all four face-down tiles, place three tiles into the trays to create the highest three-digit number, and leave the spare tile on the table.
+  - Turn over all four tiles prior to any placement, put three tiles into the number trays to maximize the three-digit value, and leave the remaining tile on the table.
+  - Inspect all four digit tiles before delivering any tile to a tray, form the largest three-digit number with three tiles, and keep the unused tile resting on the table.

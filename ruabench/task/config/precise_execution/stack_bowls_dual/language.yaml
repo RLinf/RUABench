@@ -1,0 +1,16 @@
+description: >
+  The workspace contains a moving conveyor carrying three bowls of different sizes along with
+  distractor objects and a receiver tray on the worktable. The robot's objective is to collect
+  the three bowls with both arms and nest them by size in the receiver tray with the largest
+  bowl on the bottom.
+instructions:
+  - Collect the three bowls from the moving conveyor with both arms and nest them by size in the receiver tray with the largest bowl on the bottom.
+  - Pick the large, middle, and small bowls off the belt using both arms and stack them nested inside one another in the tray from largest to smallest.
+  - Coordinate both arms to retrieve all three bowls from the conveyor while ignoring distractors and nest them in the tray with the largest underneath.
+  - Take the three differently sized bowls from the moving belt and seat them nested cleanly in the receiver tray from largest at the bottom to smallest on top.
+  - Use both arms to gather the three bowls off the conveyor and nest them in size order inside the tabletop receiver tray.
+  - Retrieve the three passing bowls bimanually, ignore conveyor clutter, and nest them largest-to-smallest stably inside the receiver tray.
+  - Collect all three bowls from the moving belt with both arms and stack them nested by size in the tray with the biggest bowl at the base.
+  - Pick up the three conveyor bowls using both arms and nest them concentrically in the receiver tray from largest on the bottom to smallest on top.
+  - Ignore distractors on the belt, collect the three bowls with both arms, and leave them stably nested by size in the receiver tray.
+  - Gather the three bowls from the conveyor using both arms and nest them neatly in the receiver tray with the largest bowl underneath.

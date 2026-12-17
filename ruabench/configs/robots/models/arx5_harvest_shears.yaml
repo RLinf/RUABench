@@ -1,0 +1,76 @@
+# ARX5 (X5A) + RM65 single-actuator harvest shears hardware model.
+name: arx5_harvest_shears
+manager: harvest_shears
+usd_path: ../../../../assets/tasks/B-TOMATO-PICK-01/arx5_harvest_shears.usda
+planner_model: ../../../../assets/tasks/B-TOMATO-PICK-01/curobo_shears.yml
+wrist_camera: ../../cameras/arx5_wrist.yaml
+tool_frame: link6
+arm_joint_names:
+- joint1
+- joint2
+- joint3
+- joint4
+- joint5
+- joint6
+hand_joint_names:
+- shear_joint_l_1
+hand_joint_units: m
+gripper_max_width_m: 0.088
+open_hand_positions:
+- 0.044
+contact_links:
+- shear_left_blade
+- shear_right_blade
+contact_link_groups:
+  shear_left_blade: left
+  shear_right_blade: right
+body_paths:
+  shear_left_blade: shear_left_blade
+  shear_right_blade: shear_right_blade
+  link6: link6
+activate_contact_sensors: true
+fix_root_link: true
+enabled_self_collisions: true
+collision_exclusions:
+- - base_link
+  - link2
+- - link3
+  - link5
+- - link4
+  - link6
+initial_joint_positions:
+  joint1: 0.28
+  joint2: 0.72
+  joint3: 1.12
+  joint4: -0.4
+  joint5: 0.0
+  joint6: 0.0
+  shear_joint_l_1: -0.095
+  shear_joint_l_2: -0.095
+  shear_joint_l_3: 0.095
+  shear_joint_l_4: 0.1481
+  shear_joint_r_1: -0.095
+  shear_joint_r_2: -0.095
+  shear_joint_r_3: 0.095
+  shear_joint_r_4: 0.1481
+  shear_left_blade_joint: 0.1293
+  shear_right_blade_joint: -0.1293
+actuators:
+  arm:
+    joint_names_expr:
+    - joint1
+    - joint2
+    - joint3
+    - joint4
+    - joint5
+    - joint6
+    stiffness: 10000.0
+    damping: 1000.0
+    effort_limit_sim: 100.0
+  gripper:
+    joint_names_expr:
+    - shear_joint_l_1
+    stiffness: 8.0
+    damping: 0.12
+    effort_limit_sim: 0.6
+gripper_effort_limit: 0.6

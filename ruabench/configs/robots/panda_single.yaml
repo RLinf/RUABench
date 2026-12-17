@@ -1,0 +1,10 @@
+# Single-arm Franka Panda parallel-gripper robot.
+joint_control_hz: 200
+gripper_mode: binary
+gripper_step_m: 0.004
+motion: {}
+arms:
+  panda:
+    model: models/panda.yaml
+    position_m: [-0.56, 0.0, 0.852]
+    orientation_wxyz: [1.0, 0.0, 0.0, 0.0]

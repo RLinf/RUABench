@@ -1,0 +1,18 @@
+description: >
+  The workspace contains a continuously running conveyor carrying cartons, courier mailers, and
+  plush toys or figurines past a dual-arm sorting station with a tabletop reject bin in front of
+  the belt. The robot's objective is to keep the conveyor running, lift toys and figurines off
+  the belt and place them in the front reject bin, flip upside-down cartons and mailers so their
+  shipping labels face upward and return them to the belt, and leave parcels whose labels
+  already face upward untouched to pass downstream.
+instructions:
+  - Keep the conveyor running, pick up toys and figurines and place them in the front tabletop reject bin, flip upside-down cartons and mailers label-up back onto the belt, and leave already label-up parcels untouched.
+  - Without stopping the belt, lift plush toys and figurines off the conveyor and into the front reject bin, turn face-down cartons and courier mailers label side up and return them to the conveyor, and let already upright parcels pass unchanged.
+  - Route the moving items by picking up toys and figurines and placing them in the tabletop reject bin, flipping upside-down cartons and mailers label-up onto the belt, and leaving label-up parcels untouched.
+  - Keep the belt moving while lifting plush toys and figurines into the front reject bin, turning upside-down cartons and padded mailers so their shipping labels face upward on the conveyor, and letting upright parcels continue untouched.
+  - On the running belt, pick up toys and figurines and release them into the front tabletop bin, flip face-down cartons and mailers label side up back onto the conveyor, and leave already upright parcels unchanged.
+  - Maintain uninterrupted conveyor motion, lift plush toys and figurines off the belt and place them in the front reject bin, flip upside-down cartons and courier mailers label-up onto the belt, and allow already label-up parcels to pass without grasping them.
+  - Inspect the moving stream, pick up toys and figurines and put them in the reject bin in front of the belt, turn face-down cartons and mailers so their labels face upward on the running conveyor, and leave upright parcels untouched.
+  - While keeping the conveyor running, pick up plush toys and figurines and set them in the front reject bin, flip upside-down cartons and mailers label side up and release them back onto the belt, and let label-up parcels pass unchanged.
+  - Lift toys and figurines off the conveyor and place them in the front tabletop reject bin, flip face-down cartons and courier mailers label-up onto the running belt, and leave parcels that already have upward-facing labels untouched.
+  - Use both arms along the running belt to pick up toys and figurines for the front reject bin, turn upside-down cartons and mailers label side up on the conveyor, and let already label-up parcels pass downstream untouched.

@@ -1,0 +1,18 @@
+# Task 33
+description: >
+  The workspace contains an electrolysis cell with a growing copper deposit and a knife switch with
+  an insulated handle.
+  The robot's objective is to let enough copper deposit without excessive nickel impurities, then
+  open the knife switch and leave it open.
+
+instructions:
+  - Let enough copper deposit, then open the knife switch and leave it open.
+  - Allow sufficient copper to deposit in the cell, then pull the knife switch open and leave it open.
+  - Open the knife switch by its insulated handle once enough copper has deposited, and leave it open.
+  - Open the knife switch after enough copper has deposited, then release it so it stays open.
+  - Let sufficient copper build up in the cell, then open the switch and leave it open.
+  - Pull the knife switch open once enough copper has deposited, and leave it open.
+  - Use the insulated handle to open the knife switch after sufficient copper deposits, and leave it open.
+  - Allow enough copper to form in the cell, then open the knife switch and release it so it stays open.
+  - Open the knife switch and leave it open once sufficient copper has deposited.
+  - Let enough copper deposit in the cell, then pull the knife switch open and release it so it stays open.

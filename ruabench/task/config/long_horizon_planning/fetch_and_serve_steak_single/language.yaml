@@ -1,0 +1,17 @@
+description: >
+  The workspace contains a glass-front cold cabinet holding a steak on a prep tray
+  alongside other food, an empty skillet, a spatula, and a serving plate. The
+  robot's objective is to take out the tray, close the cabinet promptly to keep the
+  remaining food cold, slide the steak into the skillet, sear one side, and serve it
+  on the plate with the spatula.
+instructions:
+  - Take out the prep tray, close the cabinet promptly to keep the remaining food cold, slide the steak into the skillet, sear one side, and serve it on the serving plate with the spatula.
+  - Remove the prep tray, shut the cabinet promptly to keep the other food cold, tip the steak into the pan, sear one side, and plate it on the serving plate using the spatula.
+  - Retrieve the steak tray, close the fridge promptly to keep the remaining food chilled, slide the steak into the empty skillet, cook one side, and place it on the plate with the spatula.
+  - Bring out the prep tray, shut the fridge promptly to keep the other food chilled, tip the steak into the empty pan, sear one side, and serve it on the plate using the spatula.
+  - Lift out the steak tray, close the cold cabinet promptly to keep the remaining food cold, slide the steak into the pan, cook one side, and plate it on the serving dish with the spatula.
+  - Pull out the prep tray, shut the cold cabinet promptly to keep the other food cold, tip the steak into the skillet, sear one side, and set it on the serving plate using the spatula.
+  - Take out the steak tray, close the cabinet door promptly to keep the remaining food chilled, slide the steak into the empty skillet, cook one side, and serve it on the serving dish with the spatula.
+  - Remove the steak tray, shut the cabinet door promptly to keep the other food chilled, tip the steak into the empty pan, sear one side, and place it on the serving plate using the spatula.
+  - Retrieve the prep tray, close the fridge door promptly to keep the remaining food cold, slide the steak into the skillet, cook one side, and plate it on the plate with the spatula.
+  - Bring out the steak tray, shut the fridge door promptly to keep the other food cold, tip the steak into the pan, sear one side, and set it on the plate using the spatula.

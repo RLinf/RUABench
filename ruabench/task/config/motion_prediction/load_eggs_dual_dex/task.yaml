@@ -1,0 +1,122 @@
+# Pack unmarked eggs into the moving pulp tray and place red-labeled rejects in the gray bin. Finish before the cart passes the workcell.
+task_id: DX-EGG-01
+defaults:
+  realtime_rendering: rendering/realtime_bimanual_sharpa.yaml
+  robot: robots/arx5_sharpa_dual.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/dual_arx5_tabletop.yaml
+parameters:
+  egg_ids: [egg_0, egg_1, egg_2, egg_3, egg_4]
+  carton_id: carton
+  reject_id: reject_bin
+  supply_id: supply_bin
+  labeled_count: 2
+  carrier_speed_m_s: 0.004
+  window_exit_y_m: 0.15
+  cup_radius_m: 0.015
+  reject_inner_half_m: [0.05, 0.05]
+  reject_top_m: 0.09
+  settle_speed_m_s: 0.03
+  # Success, which also ends the episode, needs every egg in place and at rest for this long.
+  required_dwell_s: 5.0
+  lost_height_m: 0.8
+  # A hand lifting an egg this far out of its supply cup scores the pick.
+  pick_lift_m: 0.03
+  # Scored 0: a finger pressing an egg harder than crush_force_n for crush_hold_s crushes it (the
+  # brief spike of seating a pinched egg in a cup does not); a carton trailing its own pace by more
+  # than carton_lag_m was held back by a hand.
+  crush_force_n: 50.0
+  crush_hold_s: 0.15
+  carton_lag_m: 0.02
+  # The six cups of the 2x3 supply tray; each episode puts the five eggs in five of them at random.
+  supply_cells:
+  - [-0.03, -0.34, 0.895]
+  - [0.03, -0.34, 0.895]
+  - [-0.03, -0.28, 0.895]
+  - [0.03, -0.28, 0.895]
+  - [-0.03, -0.22, 0.895]
+  - [0.03, -0.22, 0.895]
+entities:
+- entity_id: worktop
+  role: static
+  asset_id: dx_worktop
+  position: [0.146, 0, 0.825]
+  parameters:
+    usd_path: ../../../../../assets/tasks/shared/dexterous/worktop.usda
+    half_size: [0.284, 0.52, 0.025]
+    contact_target: true
+# 2x3 pulp supply tray (60 mm cup pitch) on the right-arm side, next to where the carrier starts.
+- entity_id: supply_bin
+  role: static
+  position: [0.0, -0.28, 0.85]
+  asset: ../../../../../assets/tasks/DX-EGG-01/dx_egg_supply/parameters.yaml
+# Five eggs, big end up; sample() puts them in five random supply cups (see supply_cells).
+- entity_id: egg_0
+  role: movable
+  position: [-0.03, -0.34, 0.895]
+  asset: ../../../../../assets/tasks/DX-EGG-01/dx_egg/parameters.yaml
+  parameters: &egg_physics
+    allow_sleep: true
+    solver_position_iteration_count: 8
+    solver_velocity_iteration_count: 2
+    rigid_properties: {enable_ccd: false}
+- entity_id: egg_1
+  role: movable
+  position: [0.03, -0.34, 0.895]
+  asset: ../../../../../assets/tasks/DX-EGG-01/dx_egg/parameters.yaml
+  parameters: *egg_physics
+- entity_id: egg_2
+  role: movable
+  position: [-0.03, -0.28, 0.895]
+  asset: ../../../../../assets/tasks/DX-EGG-01/dx_egg/parameters.yaml
+  parameters: *egg_physics
+- entity_id: egg_3
+  role: movable
+  position: [0.03, -0.28, 0.895]
+  asset: ../../../../../assets/tasks/DX-EGG-01/dx_egg/parameters.yaml
+  parameters: *egg_physics
+- entity_id: egg_4
+  role: movable
+  position: [-0.03, -0.22, 0.895]
+  asset: ../../../../../assets/tasks/DX-EGG-01/dx_egg/parameters.yaml
+  parameters: *egg_physics
+# Gray reject box beside the supply tray, 15 cm past its +Y end: a hand turned on its side to
+# seat an egg in the tray reaches about that far.
+- entity_id: reject_bin
+  role: static
+  position: [0.0, 0.0, 0.85]
+  asset: ../../../../../assets/tasks/DX-EGG-01/dx_egg_reject/parameters.yaml
+# Rail along the front of the work area; the 2x5 carton sits 0.02 m above the carrier origin.
+- entity_id: carton
+  role: mechanism
+  position: [0.20, -0.38, 0.85]
+  asset: ../../../../../assets/tasks/DX-EGG-01/dx_egg_carrier/parameters.yaml
+  parameters:
+    disable_sleep: true
+overrides:
+  scene:
+    kind: home
+  simulation:
+    contact_sensor: true
+    physx:
+      enable_ccd: false
+      enable_external_forces_every_iteration: false
+  rendering:
+    settings:
+      enable_translucency: false
+  runtime:
+    max_sim_time_s: 240.0
+    max_env_steps: 48000
+    parallel_physics_threads: 4
+variants:
+  random: {}
+  fast:
+    parameters:
+      carrier_speed_m_s: 0.006
+  busy:
+    parameters:
+      labeled_count: 3
+      carrier_speed_m_s: 0.005
+
+distractors:
+  enabled: false
+  reason: Supply tray, reject box, and moving egg-carton rail occupy the dexterous workspace.

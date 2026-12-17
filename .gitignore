@@ -1,0 +1,30 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv*/
+.ruff_cache/
+build/
+dist/
+logs/
+outputs/
+.env
+.env.*
+*.mp4
+*.npz
+
+# Local simulator artifacts and downloaded assets
+MUJOCO_LOG.TXT
+.DS_Store
+._*
+/assets
+.cache/
+/external_assets/
+
+# Documentation assets referenced by README
+/docs/*
+!/docs/readme_assets/
+!/docs/readme_assets/**
+
+# Filesystem metadata remains ignored after documentation allowlists.
+._*
+.DS_Store

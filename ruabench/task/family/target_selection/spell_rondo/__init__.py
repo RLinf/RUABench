@@ -1,0 +1,1 @@
+"""Shared feed task implementation."""

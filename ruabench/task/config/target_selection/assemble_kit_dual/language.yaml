@@ -1,0 +1,16 @@
+description: >
+  The workspace contains an order display, candidate connectors and washers on the worktable,
+  and a moving conveyor carrying a two-compartment kit box. The robot's objective is to read the
+  displayed work order and place the requested connector and washer into their corresponding
+  compartments of the moving box.
+instructions:
+  - Read the work order on the display and pack the requested connector and washer into their matching compartments of the moving box.
+  - Check the order screen, pick the specified connector and washer from the worktable, and place each into its designated compartment on the conveyor.
+  - Follow the displayed work order by grasping the requested connector and washer with both arms and placing them into the correct box compartments.
+  - Inspect the screen for the required parts, collect the matching connector and washer, and deliver both into the proper slots of the passing kit box.
+  - Use the displayed order to select the right connector and washer and place each part neatly into its compartment in the moving box.
+  - Identify the ordered connector and washer on the display and coordinate both arms to pack both into their assigned compartments of the traveling box.
+  - Match the work order on the screen by picking the requested connector and washer from the table and setting them into the moving two-compartment box.
+  - Read the order screen and deliver the specified connector and washer into the corresponding compartments of the passing kit box.
+  - Select the connector and washer shown on the order display and place each into its designated compartment as the box moves along the belt.
+  - Fulfill the displayed kit order by placing the required connector and washer into their respective compartments of the conveyor box.

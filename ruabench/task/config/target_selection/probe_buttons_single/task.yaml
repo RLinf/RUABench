@@ -1,0 +1,464 @@
+# Clean split: existing models with native sampling; rand inherits this file.
+task_id: W-U12
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_process.yaml
+parameters:
+  required_dwell_s: 0.5
+  reception:
+    # Both v2 color variants share this collider. Its curved, flared walls
+    # cannot be represented by the narrower bottom rectangle at every height.
+    collision_mesh: objects/containers/routing_bin/yellow/asset.usd
+    # Legacy nominal inner dimensions; native scoring uses the collider above.
+    inner_half_size_m: [0.0877, 0.0720]
+    floor_m: 0.0044
+    ball_radius_m: 0.014
+    rim_m: 0.022
+    contact_tolerance_m: 0.001
+  capture:
+    # Mesh receivers require continuous geometric contact for final landing.
+    required_support_s: 0.1
+    # Flat-floor force fallback only; sloped-wall contact uses the mesh tolerance.
+    landing_tolerance_m: 0.003
+    maximum_vertical_speed_m_s: 0.08
+  mechanism_kind: route
+  probe_mapping: true
+  release_s: 30.0
+  probe_release_delay_s: 5.0
+  drop_position:
+  - 0.17
+  - 0.1
+  - 1.5
+asset_pool:
+  buttons:
+    native_button_colors:
+      status: configuration_validated
+      task:
+        randomization:
+          button_colors:
+          - - 0.65
+            - 0.035
+            - 0.025
+          - - 0.025
+            - 0.2
+            - 0.65
+          - - 0.035
+            - 0.45
+            - 0.08
+          - - 0.4
+            - 0.035
+            - 0.6
+          - - 0.85
+            - 0.23
+            - 0.015
+asset_aliases:
+  current:
+    buttons: native_button_colors
+entities:
+- entity_id: track
+  role: static
+  position:
+  - -0.04000000000000001
+  - 0
+  - 0.865
+  asset: ../../../../../assets/objects/mechanisms/ball_sorting_track/embodiedgen_aluminium/parameters.yaml
+  parameters:
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+  asset_choices:
+  - ../../../../../assets/objects/mechanisms/ball_sorting_track/embodiedgen_aluminium/parameters.yaml
+  - ../../../../../assets/objects/mechanisms/ball_sorting_track/embodiedgen_ivory_channel/parameters.yaml
+- entity_id: diverter
+  kind: hinge
+  role: mechanism
+  position:
+  - 0.065
+  - 0
+  - 0.922
+  asset: ../../../../../assets/objects/mechanisms/routing_diverter/embodiedgen_vane/parameters.yaml
+  parameters:
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+- entity_id: release_gate
+  kind: slider
+  role: mechanism
+  position:
+  - -0.28
+  - 0
+  - 0.972
+  asset: ../../../../../assets/objects/mechanisms/routing_gate/machined_slide/parameters.yaml
+  parameters:
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+- entity_id: button0
+  kind: slider
+  role: mechanism
+  position:
+  - -0.1
+  - 0.29
+  - 0.845
+  asset: ../../../../../assets/objects/mechanisms/routing_button/unlabeled/parameters.yaml
+- entity_id: button1
+  kind: slider
+  role: mechanism
+  position:
+  - -0.1
+  - -0.29
+  - 0.845
+  asset: ../../../../../assets/objects/mechanisms/routing_button/unlabeled/parameters.yaml
+- entity_id: slot0
+  role: static
+  position:
+  - 0.34
+  - -0.215
+  - 0.8
+  asset: ../../../../../assets/objects/containers/routing_bin/yellow/parameters.yaml
+  parameters:
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+- entity_id: slot1
+  role: static
+  position:
+  - 0.34
+  - 0.215
+  - 0.8
+  asset: ../../../../../assets/objects/containers/routing_bin/blue/parameters.yaml
+  parameters:
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+- entity_id: ball
+  role: movable
+  position:
+  - -0.32
+  - 0
+  - 0.9605404372745501
+  asset: ../../../../../assets/objects/items/routing_ball/robodojo_sphere/parameters.yaml
+  parameters:
+    robot_contact: true
+    collider_contacts: true
+    indirect_robot_contact: true
+- entity_id: table_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.775
+  asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_table_support.yaml
+  parameters:
+    reuse_prim: true
+    contact_target: true
+- entity_id: clutter_mouse
+  role: movable
+  position: [0, 0, 0.80060]
+  asset: ../../../../../assets/objects/items/computer_mouse/robodojo_00006/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    desk_clutter_placement:
+      bounds_m: [[-0.05575298623934139, -0.03074240638393649, -7.662514155662437e-05], [0.05581412779989434, 0.030743876948890855, 0.03687937750841187]]
+      poses: [upright]
+- entity_id: clutter_stapler
+  role: movable
+  position: [0, 0, 0.80050]
+  asset: ../../../../../assets/objects/items/stapler/robodojo_00000/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    desk_clutter_placement:
+      bounds_m: [[-0.08682507276535034, -0.02474270761013031, 0.0], [0.08682507276535034, 0.02474270761013031, 0.10475807264447212]]
+      poses: [upright, side]
+- entity_id: clutter_tape_measure
+  role: movable
+  position: [0, 0, 0.80120]
+  asset: ../../../../../assets/objects/items/tape_measure/robodojo_00000/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    desk_clutter_placement:
+      bounds_m: [[-0.03100873422796249, -0.030812502750471784, -0.000697707998141169], [0.031160597128374525, 0.030661205507785585, 0.032155193447712546]]
+      poses: [upright, side]
+- entity_id: clutter_game
+  role: movable
+  position: [0, 0, 0.80050]
+  asset: ../../../../../assets/objects/items/game_machine/robodojo_00000/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    desk_clutter_placement:
+      bounds_m: [[-0.030040552839636803, -0.0323500003866362, -3.484720014783793e-18], [0.030040552839636803, 0.03235000038663619, 0.022939727993583583]]
+      poses: [upright]
+- entity_id: clutter_car
+  role: movable
+  position: [0, 0, 0.80050]
+  asset: ../../../../../assets/objects/items/toy_car/robodojo_00000/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    desk_clutter_placement:
+      bounds_m: [[-0.03759479668230895, -0.022982432655244238, 0.0], [0.03759492592347791, 0.022972980607759746, 0.04267200082540512]]
+      poses: [upright]
+- entity_id: clutter_corrector
+  role: movable
+  position: [0, 0, 0.80530]
+  asset: ../../../../../assets/objects/items/correction_tape/compact/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    desk_clutter_placement:
+      bounds_m: [[-0.028800000250339512, -0.012081511691212654, -0.004845079034566879], [0.02880000025033951, 0.012081511691212654, 0.004845079034566879]]
+      poses: [upright]
+- entity_id: clutter_marker
+  role: movable
+  position: [0, 0, 0.80470]
+  asset: ../../../../../assets/objects/items/pen/marker_low/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    desk_clutter_placement:
+      bounds_m: [[-0.03565612503202496, -0.005101546540106761, -0.004247608495217453], [0.03565612503202496, 0.005101546540106761, 0.004247608495217453]]
+      poses: [upright]
+- entity_id: clutter_tape
+  role: movable
+  position: [0, 0, 0.81350]
+  asset: ../../../../../assets/objects/items/adhesive_tape/robodojo_tabletop/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    desk_clutter_placement:
+      bounds_m: [[-0.030031658709049225, -0.029970401898026466, -0.012997466139495373], [0.029968341812491417, 0.030029579997062683, 0.012933834455907345]]
+      poses: [upright]
+- entity_id: clutter_teddy
+  role: movable
+  position: [0, 0, 0.86350]
+  asset: ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    desk_clutter_placement:
+      bounds_m: [[-0.049679625779390335, -0.0392422154545784, -0.06299999356269836], [0.049679625779390335, 0.0392422154545784, 0.06299999356269836]]
+      poses: [upright, side]
+- entity_id: clutter_figure
+  role: movable
+  position: [0, 0, 0.86050]
+  asset: ../../../../../assets/objects/items/desk_figurine/robodojo_hat_child/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    desk_clutter_placement:
+      bounds_m: [[-0.03377874940633774, -0.028958208858966827, -0.06000000052154064], [0.03377874940633774, 0.028958208858966827, 0.06000000052154064]]
+      poses: [upright, side]
+- entity_id: clutter_camera
+  role: movable
+  position: [0, 0, 0.80050]
+  asset: ../../../../../assets/objects/items/action_camera/robodojo_00000/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    desk_clutter_placement:
+      bounds_m: [[-0.03255461775179383, -0.017707708987549784, -8.211636537178157e-06], [0.032537357215133234, 0.017712950307520677, 0.046335430221086785]]
+      poses: [upright, side]
+- entity_id: clutter_can
+  role: movable
+  position: [0, 0, 0.87350]
+  asset: ../../../../../assets/objects/containers/drink_can/robodojo_energy_desk/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    desk_clutter_placement:
+      bounds_m: [[-0.029000001028180122, -0.029000001028180122, -0.0729999989271164], [0.029000001028180122, 0.029000001028180122, 0.0729999989271164]]
+      poses: [upright, side]
+- entity_id: clutter_bottle
+  role: movable
+  position: [0, 0, 0.85660]
+  asset: ../../../../../assets/objects/containers/soda_bottle/recovery_tea/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    desk_clutter_placement:
+      bounds_m: [[-0.017600000192970033, -0.017600000192970033, -0.05610000221580269], [0.017600000192970033, 0.017600000192970033, 0.05610000221580269]]
+      poses: [upright, side]
+- entity_id: clutter_cup_yellow
+  role: movable
+  position: [0, 0, 0.83650]
+  asset: ../../../../../assets/objects/containers/drinking_cup/robodojo_yellow_desk/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    desk_clutter_placement:
+      bounds_m: [[-0.03599999658763409, -0.03599999658763409, -0.035999998450279236], [0.03599999658763409, 0.03599999658763409, 0.035999998450279236]]
+      poses: [upright, side, inverted]
+- entity_id: clutter_cup_orange
+  role: movable
+  position: [0, 0, 0.82510]
+  asset: ../../../../../assets/objects/containers/tumbler/tapered_compact/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    desk_clutter_placement:
+      bounds_m: [[-0.022628000006079667, -0.023119195946252377, -0.02460879429737958], [0.023030400089919575, 0.02286640738626717, 0.02459600584087043]]
+      poses: [upright, side, inverted]
+layout:
+  pickup:
+    offset_m:
+      x:
+      - -0.0
+      - 0.0
+      y:
+      - -0.0
+      - 0.0
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: false
+  reason: Disable generic clutter injection; this task uses its native tabletop distractor pool in entities.
+overrides:
+  runtime:
+    max_env_steps: 22000
+  rendering:
+    settings:
+      enable_translucency: false
+  simulation:
+    contact_sensor: true
+  scene:
+    kind: warehouse
+    bindings:
+      table_support: table_support
+variants:
+  random: {}

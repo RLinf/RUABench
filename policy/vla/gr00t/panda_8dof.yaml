@@ -1,0 +1,6 @@
+# GR00T N1.7 single-arm Panda contract (20 Hz, 16-step chunk).
+contract:
+  embodiment: panda_gripper
+  control_hz: 20
+  execute_steps: 16
+  clip_gripper_width: true

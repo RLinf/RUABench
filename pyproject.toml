@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ruabench-robotics"
+version = "0.2.0"
+description = "Time-sensitive robotic tasks in Isaac Sim and Isaac Lab"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+    "omegaconf==2.3.0",
+    "PyYAML>=6.0.2,<7",
+    "scipy>=1.11,<2",
+    "numpy>=1.26,<3",
+    "opencv-python-headless==4.11.0.86",
+    "imageio>=2.34,<3",
+    "imageio-ffmpeg>=0.5,<1",
+]
+
+[project.optional-dependencies]
+process-acceleration = ["numba>=0.59,<1"]
+label-up = ["python-fcl>=0.7,<0.8"]
+assets = ["PyYAML>=6,<7"]
+open-assets = ["usd-core>=25.5,<26", "trimesh>=4,<5", "shapely>=2,<3", "mapbox-earcut>=2,<3"]
+usd = ["usd-core>=25.5,<26", "Pillow>=10.1,<13"]
+
+[project.scripts]
+ruabench = "ruabench.runner.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ruabench*", "policy", "policy.common", "policy.vla*", "policy.wam*", "policy.agent*"]
+
+[tool.setuptools.package-data]
+"policy.vla.pi05" = ["*.yaml", "*.sh"]
+"policy.vla.gr00t" = ["*.sh", "*.yaml"]
+"policy.wam.fastwam" = ["*.yaml"]
+"ruabench" = [
+    "configs/*.yaml",
+    "configs/cameras/*.yaml",
+    "configs/rendering/*.yaml",
+    "configs/robots/*.yaml",
+    "configs/robots/models/*.yaml",
+]
+"ruabench.core.native" = ["*.cpp"]
+"ruabench.task" = [
+    "catalogue.json",
+    "config/*/*/*.yaml",
+    "shared/clutter/*.yaml",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "RUF013", "UP006"]
+ignore = ["E501"]

@@ -1,0 +1,26 @@
+# Shared external and wrist views for all catalogue tasks and variants.
+# --camera enables both streams; --no-camera disables both.
+enabled: true
+# Optical-axis depth in meters; shared RGB/depth timestamps and camera views.
+depth: false
+view: agent
+width: 640
+height: 480
+frequency_hz: 20
+# Render the reset scene before t=0 recording. This does not step physics.
+recording_warmup_renders: 0
+position_m: [1.35, 0.0, 1.55]
+orientation_wxyz: null
+vertical_fov_degrees: 42.0
+target_m: [-0.15, 0.0, 1.05]
+up_vector:
+- 0
+- 0
+- 1
+wrist:
+  enabled: true
+  parent_frame: panda_hand
+  # Keep the optical center ahead of the palm to avoid hand occlusion.
+  position_m: [0.055, 0.0, 0.025]
+  orientation_wxyz: [0.0, 0.7071067811865476, 0.7071067811865476, 0.0]
+  vertical_fov_degrees: 110.0

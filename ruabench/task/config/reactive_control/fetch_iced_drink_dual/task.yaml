@@ -1,0 +1,764 @@
+task_id: COLD-RETRIEVE-DUAL-01
+defaults:
+  realtime_rendering: rendering/realtime_bimanual.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_process.yaml
+  robot: robots/arx5_dual.yaml
+parameters:
+  decoy_layout:
+    item_count:
+    - 5
+    - 6
+    table_z_m: 0.8
+    spawn_clearance_m: 0.0005
+    x_bounds_m:
+    - -0.38
+    - 0.3
+    y_bounds_m:
+    - -0.53
+    - 0.5
+    central_x_bounds_m:
+    - -0.1
+    - 0.12
+    central_y_bounds_m:
+    - -0.2
+    - 0.04
+    central_size_limits_m:
+    - 0.22
+    - 0.24
+    object_clearance_m: 0.02
+    door_clearance_m: 0.015
+    door_sweep_step_rad: 0.025
+    door_reach_m: 0.408
+  target_id: food0
+  retained_ids:
+  - food1
+  - food2
+  - food3
+  initial_temperature_c: 4
+  ambient_temperature_c: 22
+  temperature_limit_c: 10
+  warming_time_constant_s: 240
+  cooling_time_constant_s: 180
+  required_dwell_s: 0.5
+  retained_asset_ids:
+  - food1
+  - food2
+  door_ids:
+  - cold_door
+  door_open_angle_rad: 0.14
+  door_closed_angle_rad: 0.006
+  pickup_approach_offset_m:
+  - 0
+  - -0.045
+  - 0.01
+  thermal_display_offset_m:
+  - 0.08
+  - 0
+  - 0.4
+  retained_unique_assets: true
+  door_robot_id: left
+  retrieve_robot_id: right
+  door_access_angle_rad: 1.6929693744344996
+  cabinet_food_rotation_rad: -0.17453292519943295
+  decoy_reference_cabinet_y_offset_m: -0.1
+asset_pool:
+  cabinet:
+    cold_cabinet_mini_glass_charcoal_v2:
+      status: configuration_validated
+      entities:
+        cabinet:
+          role: static
+          position:
+          - 0.03
+          - 0.51
+          - 0.855
+          asset: ../../../../../assets/objects/containers/cold_cabinet/mini_glass_charcoal/parameters.yaml
+          parameters:
+            initial_orientation_wxyz:
+            - 0.9914448613738104
+            - 0.0
+            - 0.0
+            - 0.13052619222005157
+        cold_door:
+          role: mechanism
+          position:
+          - -0.1258966403916691
+          - 0.3036187084191239
+          - 1.055
+          asset: ../../../../../assets/objects/mechanisms/cabinet_door/mini_glass_charcoal/parameters.yaml
+          parameters:
+            initial_orientation_wxyz:
+            - 0.9914448613738104
+            - 0.0
+            - 0.0
+            - 0.13052619222005157
+    cold_cabinet_mini_opaque_white_v2:
+      status: configuration_validated
+      entities:
+        cabinet:
+          role: static
+          position:
+          - 0.03
+          - 0.51
+          - 0.855
+          asset: ../../../../../assets/objects/containers/cold_cabinet/mini_opaque_white/parameters.yaml
+          parameters:
+            initial_orientation_wxyz:
+            - 0.9914448613738104
+            - 0.0
+            - 0.0
+            - 0.13052619222005157
+        cold_door:
+          role: mechanism
+          position:
+          - -0.1258966403916691
+          - 0.3036187084191239
+          - 1.055
+          asset: ../../../../../assets/objects/mechanisms/cabinet_door/mini_opaque_white/parameters.yaml
+          parameters:
+            initial_orientation_wxyz:
+            - 0.9914448613738104
+            - 0.0
+            - 0.0
+            - 0.13052619222005157
+  food0:
+    chilled_food_robodojo_cola_v2:
+      status: configuration_validated
+      entities:
+        food0:
+          role: movable
+          position:
+          - 0.07437491748277343
+          - 0.22483768236115176
+          - 0.9435
+          asset: ../../../../../assets/objects/items/chilled_food/robodojo_cola/parameters.yaml
+          parameters:
+            support_contacts:
+            - cabinet
+            - delivery
+            initial_orientation_wxyz:
+            - 1
+            - 0
+            - 0
+            - 0
+            grasp_local_offset_m:
+            - 0
+            - 0
+            - 0
+            collider_contacts: false
+            solver_position_iteration_count: 4
+            solver_velocity_iteration_count: 1
+            rigid_properties:
+              enable_ccd: false
+            simplify_convex_collider: true
+          asset_choices:
+          - ../../../../../assets/objects/items/chilled_food/robodojo_cola/parameters.yaml
+          - ../../../../../assets/objects/items/chilled_food/robodojo_green_soda/parameters.yaml
+          - ../../../../../assets/objects/items/chilled_food/robodojo_bottled_juice/parameters.yaml
+    chilled_food_robodojo_bottled_juice_v2:
+      status: configuration_validated
+      entities:
+        food0:
+          role: movable
+          position:
+          - 0.07437491748277343
+          - 0.22483768236115176
+          - 0.9435
+          asset: ../../../../../assets/objects/items/chilled_food/robodojo_bottled_juice/parameters.yaml
+          parameters:
+            support_contacts:
+            - cabinet
+            - delivery
+            initial_orientation_wxyz:
+            - 1
+            - 0
+            - 0
+            - 0
+            grasp_local_offset_m:
+            - 0
+            - 0
+            - 0
+            collider_contacts: false
+            solver_position_iteration_count: 4
+            solver_velocity_iteration_count: 1
+            rigid_properties:
+              enable_ccd: false
+            simplify_convex_collider: true
+      requires:
+        cabinet:
+        - cold_cabinet_mini_glass_charcoal_v2
+    chilled_food_robodojo_green_soda_v2:
+      status: configuration_validated
+      entities:
+        food0:
+          role: movable
+          position:
+          - 0.07437491748277343
+          - 0.22483768236115176
+          - 0.9435
+          asset: ../../../../../assets/objects/items/chilled_food/robodojo_green_soda/parameters.yaml
+          parameters:
+            support_contacts:
+            - cabinet
+            - delivery
+            initial_orientation_wxyz:
+            - 1
+            - 0
+            - 0
+            - 0
+            grasp_local_offset_m:
+            - 0
+            - 0
+            - 0
+            collider_contacts: false
+            solver_position_iteration_count: 4
+            solver_velocity_iteration_count: 1
+            rigid_properties:
+              enable_ccd: false
+            simplify_convex_collider: true
+      requires:
+        cabinet:
+        - cold_cabinet_mini_glass_charcoal_v2
+asset_aliases:
+  current:
+    cabinet: cold_cabinet_mini_glass_charcoal_v2
+    food0: chilled_food_robodojo_cola_v2
+  bottled_juice:
+    cabinet: cold_cabinet_mini_glass_charcoal_v2
+    food0: chilled_food_robodojo_bottled_juice_v2
+  green_soda:
+    cabinet: cold_cabinet_mini_glass_charcoal_v2
+    food0: chilled_food_robodojo_green_soda_v2
+  mini_opaque_white:
+    cabinet: cold_cabinet_mini_opaque_white_v2
+    food0: chilled_food_robodojo_cola_v2
+entities:
+- entity_id: cabinet
+  role: static
+  position:
+  - 0.03
+  - 0.51
+  - 0.855
+  asset: ../../../../../assets/objects/containers/cold_cabinet/mini_glass_charcoal/parameters.yaml
+  parameters:
+    initial_orientation_wxyz:
+    - 0.9914448613738104
+    - 0.0
+    - 0.0
+    - 0.13052619222005157
+- entity_id: cold_door
+  kind: hinge
+  role: mechanism
+  position:
+  - -0.1258966403916691
+  - 0.3036187084191239
+  - 1.055
+  asset: ../../../../../assets/objects/mechanisms/cabinet_door/mini_glass_charcoal/parameters.yaml
+  parameters:
+    initial_orientation_wxyz:
+    - 0.9914448613738104
+    - 0.0
+    - 0.0
+    - 0.13052619222005157
+- entity_id: food0
+  role: movable
+  position:
+  - 0.07437491748277343
+  - 0.22483768236115176
+  - 0.9435
+  asset: ../../../../../assets/objects/items/chilled_food/robodojo_cola/parameters.yaml
+  parameters:
+    support_contacts:
+    - cabinet
+    - delivery
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    grasp_local_offset_m:
+    - 0
+    - 0
+    - 0
+    collider_contacts: false
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    simplify_convex_collider: true
+  asset_choices:
+  - ../../../../../assets/objects/items/chilled_food/robodojo_cola/parameters.yaml
+  - ../../../../../assets/objects/items/chilled_food/robodojo_green_soda/parameters.yaml
+  - ../../../../../assets/objects/items/chilled_food/robodojo_bottled_juice/parameters.yaml
+- entity_id: food1
+  role: movable
+  position:
+  - -0.02531893909125808
+  - 0.17834967356967485
+  - 0.8968944138884545
+  asset: ../../../../../assets/objects/items/chilled_food/robodojo_yogurt/parameters.yaml
+  parameters:
+    support_contacts:
+    - cabinet
+    - delivery
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    grasp_local_offset_m:
+    - 0
+    - 0
+    - 0
+    collider_contacts: false
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    simplify_convex_collider: true
+  asset_choices: &id001
+  - ../../../../../assets/objects/items/chilled_food/robodojo_yogurt/parameters.yaml
+  - ../../../../../assets/objects/items/chilled_food/robodojo_dessert_cup/parameters.yaml
+  - ../../../../../assets/objects/items/chilled_food/robodojo_egg/parameters.yaml
+  - ../../../../../assets/objects/items/chilled_food/robodojo_kiwi/parameters.yaml
+  - ../../../../../assets/objects/items/chilled_food/robodojo_pepper/parameters.yaml
+- entity_id: food2
+  role: movable
+  position:
+  - 0.17406877405680493
+  - 0.2713256911526287
+  - 0.9035
+  asset: ../../../../../assets/objects/items/chilled_food/robodojo_dessert_cup/parameters.yaml
+  parameters:
+    support_contacts:
+    - cabinet
+    - delivery
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    grasp_local_offset_m:
+    - 0
+    - 0
+    - 0
+    collider_contacts: false
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    simplify_convex_collider: true
+  asset_choices: *id001
+- entity_id: food3
+  role: movable
+  position:
+  - 0.08
+  - 0.34
+  - 0.9
+  asset: ../../../../../assets/objects/items/chilled_food/robodojo_yogurt/parameters.yaml
+  parameters:
+    support_contacts:
+    - cabinet
+    - delivery
+    collider_contacts: false
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    simplify_convex_collider: true
+  asset_choices: *id001
+- entity_id: delivery
+  role: static
+  position:
+  - -0.26
+  - -0.43
+  - 0.8
+  asset: ../../../../../assets/objects/furniture/delivery_mat/robodojo_neoprene/parameters.yaml
+- entity_id: table_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Source_table_visual
+  asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_table_support.yaml
+  parameters:
+    half_size:
+    - 0.4
+    - 0.6
+    - 0.025
+- entity_id: thermal_display
+  role: static
+  position:
+  - 0
+  - 0
+  - 0
+  asset: ../../../../../assets/objects/furniture/temperature_display/cold_storage/parameters.yaml
+- entity_id: decoy_bottle0
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.9
+  asset: ../../../../../assets/objects/items/chilled_food/robodojo_cola/parameters.yaml
+  asset_choices:
+  - ../../../../../assets/objects/items/chilled_food/robodojo_cola/parameters.yaml
+  - ../../../../../assets/objects/items/chilled_food/robodojo_green_soda/parameters.yaml
+  - ../../../../../assets/objects/items/chilled_food/robodojo_bottled_juice/parameters.yaml
+  parameters:
+    robot_contact: false
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+    passive_contacts: true
+    solver_position_iteration_count: 1
+    collider_contacts: false
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    simplify_convex_collider: true
+    solver_velocity_iteration_count: 1
+    allow_sleep: true
+- entity_id: decoy_item0
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.9
+  asset: ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+  asset_choices: &id002
+  - ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+  - ../../../../../assets/objects/items/desk_figurine/robodojo_hat_child/parameters.yaml
+  - ../../../../../assets/objects/containers/drink_can/robodojo_energy_desk/parameters.yaml
+  - ../../../../../assets/objects/containers/drinking_cup/robodojo_yellow_desk/parameters.yaml
+  - ../../../../../assets/objects/items/adhesive_tape/robodojo_tabletop/parameters.yaml
+  - ../../../../../assets/objects/items/track_obstacle/robodojo_juice_carton_tabletop/parameters.yaml
+  - ../../../../../assets/objects/tools/wrench/robodojo_adjustable/parameters.yaml
+  - ../../../../../assets/objects/tools/wrench/robodojo_chrome_adjustable/parameters.yaml
+  - ../../../../../assets/objects/items/book/polyhaven_cover_07/parameters.yaml
+  - ../../../../../assets/objects/items/book/polyhaven_cover_24/parameters.yaml
+  parameters:
+    robot_contact: false
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+    passive_contacts: true
+    solver_position_iteration_count: 1
+    collider_contacts: false
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    simplify_convex_collider: true
+    solver_velocity_iteration_count: 1
+    allow_sleep: true
+- entity_id: decoy_item1
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.9
+  asset: ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+  asset_choices: *id002
+  parameters:
+    robot_contact: false
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+    passive_contacts: true
+    solver_position_iteration_count: 1
+    collider_contacts: false
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    simplify_convex_collider: true
+    solver_velocity_iteration_count: 1
+    allow_sleep: true
+- entity_id: decoy_item2
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.9
+  asset: ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+  asset_choices: *id002
+  parameters:
+    robot_contact: false
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+    passive_contacts: true
+    solver_position_iteration_count: 1
+    collider_contacts: false
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    simplify_convex_collider: true
+    solver_velocity_iteration_count: 1
+    allow_sleep: true
+- entity_id: decoy_item3
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.9
+  asset: ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+  asset_choices: *id002
+  parameters:
+    robot_contact: false
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+    passive_contacts: true
+    solver_position_iteration_count: 1
+    collider_contacts: false
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    simplify_convex_collider: true
+    solver_velocity_iteration_count: 1
+    allow_sleep: true
+- entity_id: decoy_item4
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.9
+  asset: ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+  asset_choices: *id002
+  parameters:
+    robot_contact: false
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+    passive_contacts: true
+    solver_position_iteration_count: 1
+    collider_contacts: false
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    simplify_convex_collider: true
+    solver_velocity_iteration_count: 1
+    allow_sleep: true
+- entity_id: decoy_item5
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.9
+  asset: ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+  asset_choices: *id002
+  parameters:
+    robot_contact: false
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+    passive_contacts: true
+    solver_position_iteration_count: 1
+    collider_contacts: false
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    simplify_convex_collider: true
+    solver_velocity_iteration_count: 1
+    allow_sleep: true
+- entity_id: decoy_center0
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.9
+  asset: ../../../../../assets/objects/items/adhesive_tape/robodojo_tabletop/parameters.yaml
+  parameters:
+    robot_contact: false
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+    passive_contacts: true
+    solver_position_iteration_count: 1
+    collider_contacts: false
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    simplify_convex_collider: true
+    solver_velocity_iteration_count: 1
+    allow_sleep: true
+layout:
+  pickup:
+    offset_m:
+      x:
+      - -0.02
+      - 0.02
+      y:
+      - -0.019
+      - 0.019
+  native:
+    randomization:
+      food_yaw_jitter_rad: 0.4
+      food_slots_m:
+      - - -0.105
+        - -0.095
+        - 0.014
+      - - 0
+        - -0.095
+        - 0.014
+      - - 0.105
+        - -0.095
+        - 0.014
+      - - -0.105
+        - -0.039
+        - 0.014
+      - - 0
+        - -0.039
+        - 0.014
+      - - 0.105
+        - -0.039
+        - 0.014
+      food_slot_depth_ranges_m:
+      - - 0.035
+        - 0.073
+      - - 0.035
+        - 0.073
+      - - 0.035
+        - 0.073
+      - - 0.1
+        - 0.12
+      - - 0.1
+        - 0.12
+      - - 0.1
+        - 0.12
+      target_slot_x_ranges_m:
+      - - -0.09
+        - -0.05
+      - - -0.02
+        - 0.02
+      - - 0.035
+        - 0.075
+      - - -0.09
+        - -0.05
+      - - -0.02
+        - 0.02
+      - - 0.075
+        - 0.115
+      target_slot_ids:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      target_depth_m: null
+      cabinet_jitter_m:
+      - 0.005
+      - 0.005
+      delivery_jitter_m:
+      - 0.08
+      - 0.06
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: false
+  reason: Use existing distractors because additional placement regions are unavailable.
+overrides:
+  runtime:
+    max_env_steps: 48000
+  simulation:
+    contact_sensor: true
+    physx:
+      enable_ccd: false
+      enable_external_forces_every_iteration: false
+  rendering:
+    settings:
+      enable_translucency: false
+  robot:
+    motion:
+      nearby_ik: false
+      startup_timeout_s: 600
+      goal_timeout_s: 600
+      trajectory_seeds: 1
+      trajectory_iterations: 50
+      settle_error_rad: 0.02
+      attachment_spheres: 256
+      trajectory_time_scale: 1.0
+  scene:
+    kind: home
+    bindings:
+      table_support: table_support
+    imports:
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/LeftArmPedestal
+      position:
+      - -0.3
+      - -0.24
+      - 0.0
+      scale:
+      - 0.72
+      - 0.72
+      - 1.0
+      visual_only: true
+      deactivate_prims:
+      - /World/Workcell/robot_pedestal
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/RightArmPedestal
+      position:
+      - -0.3
+      - 0.24
+      - 0.0
+      scale:
+      - 0.72
+      - 0.72
+      - 1.0
+      visual_only: true
+variants:
+  dual_panda:
+    overrides:
+      robot:
+        motion:
+          nearby_ik: true
+          collision_sphere_padding_m:
+            panda_link3: 0.01
+            panda_link5: 0.015
+            panda_hand: 0.005
+        arms:
+          right:
+            model: models/panda.yaml
+            position_m: [-0.56, -0.35, 0.852]
+          left:
+            model: models/panda.yaml
+            position_m: [-0.56, 0.46, 0.852]
+      scene:
+        imports:
+        - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+          prim_path: /World/LeftPandaBase
+          position:
+          - -0.56
+          - -0.35
+          - 0
+          scale:
+          - 1
+          - 1
+          - 1
+          visual_only: true
+          deactivate_prims:
+          - /World/Workcell/robot_pedestal
+        - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+          prim_path: /World/RightPandaBase
+          position:
+          - -0.56
+          - 0.46
+          - 0
+          scale:
+          - 1
+          - 1
+          - 1
+          visual_only: true
+  random: {}

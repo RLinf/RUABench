@@ -1,0 +1,201 @@
+# B-KIT-COMPLETE-01: Dual-ARX5 moving-conveyor box inspection, kitting, and lid closing.
+# A W-U14-style display screen shows the required matching kit pair (e.g. yellow
+# screw + yellow nut for size L, or blue screw + blue nut for size S).
+# Left arm opens and holds the lid via its standard centered top U-handle while right
+# arm pre-positions in parallel; right arm picks the missing complementary part and
+# places it inside in a single smooth arc while left arm tracks the 38 mm/s belt;
+# right arm smoothly retreats and left arm closes the lid cleanly.
+task_id: B-KIT-COMPLETE-01
+defaults:
+  realtime_rendering: rendering/realtime_bimanual.yaml
+  robot: robots/arx5_dual.yaml
+parameters:
+  support_arm: right
+  pick_arm: left
+  box_id: box
+  lid_id: lid
+  kit_part_id: kit_part
+  spare_ids: [screw_s, screw_l, washer_s, washer_l]
+  # Box-frame (x, y) of the part already in the box and of the part to add.
+  kit_slot_box_m: [0.055, -0.05]
+  fill_slot_box_m: [-0.055, -0.04]
+  # Table (x, y) slots; the seed decides which spare lies in which slot.
+  spare_slots_m:
+  - [-0.28, 0.38]
+  - [-0.28, 0.52]
+  - [-0.17, 0.38]
+  - [-0.17, 0.52]
+  table_height_m: 0.8
+  interior_half_size_m: [0.125, 0.105]
+  floor_height_m: 0.0125
+  rim_height_m: 0.114
+  lid_open_angle_rad: 0.80
+  lid_closed_angle_rad: 0.18
+  lid_follow_lookahead_s: 1.40
+  reveal_dwell_s: 0.15
+  spare_move_tolerance_m: 0.03
+  settled_speed_m_s: 0.05
+  lost_height_m: 0.65
+  place_clearance_m: 0.06
+  place_clearance_by_kind_m: {screw: 0.080, washer: 0.095}
+  required_dwell_s: 0.5
+  belt_speed_m_s: 0.038
+  conveyor_id: conveyor
+  reach_y_m: [-0.42, 0.50]
+  window_s: 28.0
+  minimum_travel_m: 0.15
+  require_lid_support: false
+entities:
+- entity_id: table
+  role: static
+  asset_id: kit_complete/table
+  position: [0, 0, 0.775]
+  parameters:
+    reuse_prim: true
+    half_size: [0.4, 1.75, 0.025]
+    support_height_m: 0.025
+- entity_id: order_screen
+  role: static
+  position: [-0.24, -0.60, 0.80]
+  asset: ../../../../../assets/tasks/B-KIT-COMPLETE-01/kit_screen/parameters.yaml
+  parameters:
+    initial_orientation_wxyz: [1, 0, 0, 0]
+- entity_id: box
+  role: movable_container
+  position: [0.1, -0.36, 0.842]
+  asset: ../../../../../assets/tasks/B-KIT-COMPLETE-01/kit_conveyor/box/parameters.yaml
+  parameters:
+    initial_orientation_wxyz: [0.7071067811865476, 0, 0, -0.7071067811865476]
+    support_contacts: [conveyor]
+    robot_contact: true
+    rigid_properties:
+      enable_ccd: false
+- entity_id: lid
+  kind: hinge
+  role: mechanism
+  position: [0.1, -0.513, 0.956]
+  asset: ../../../../../assets/tasks/B-KIT-COMPLETE-01/kit_box/lid/parameters.yaml
+  parameters:
+    hinge_parent: box
+    grasp_arm_id: right
+    initial_orientation_wxyz: [0.7071067811865476, 0, 0, -0.7071067811865476]
+    handle_offset_m: [-0.265, -0.033, 0.078]
+- entity_id: kit_part
+  role: movable
+  position: [-0.25, -0.055, 0.83]
+  asset: ../../../../../assets/tasks/B-KIT-COMPLETE-01/kit_parts/screw_s/parameters.yaml
+  parameters:
+    support_contacts: [box]
+    robot_contact: true
+    rigid_properties:
+      enable_ccd: false
+- entity_id: screw_s
+  role: movable
+  position: [-0.3, 0.3, 0.817]
+  asset: ../../../../../assets/tasks/B-KIT-COMPLETE-01/kit_parts/screw_s/parameters.yaml
+  parameters: &spare
+    grasp_arm_id: left
+    support_contacts: [table, box]
+    robot_contact: true
+    rigid_properties:
+      enable_ccd: false
+- entity_id: screw_l
+  role: movable
+  position: [-0.3, 0.42, 0.822]
+  asset: ../../../../../assets/tasks/B-KIT-COMPLETE-01/kit_parts/screw_l/parameters.yaml
+  parameters: *spare
+- entity_id: washer_s
+  role: movable
+  position: [-0.16, 0.3, 0.809]
+  asset: ../../../../../assets/tasks/B-KIT-COMPLETE-01/kit_parts/washer_s/parameters.yaml
+  parameters: *spare
+- entity_id: washer_l
+  role: movable
+  position: [-0.16, 0.42, 0.81]
+  asset: ../../../../../assets/tasks/B-KIT-COMPLETE-01/kit_parts/washer_l/parameters.yaml
+  parameters: *spare
+overrides:
+  robot:
+    arms:
+      right:
+        fixed_base_link: base_link
+        mount_contact_entities: []
+        actuators:
+          arm: {stiffness: 800.0, damping: 80.0, effort_limit_sim: 30.0}
+          gripper: {stiffness: 3000.0, damping: 50.0}
+      left:
+        fixed_base_link: base_link
+        mount_contact_entities: []
+        actuators:
+          arm: {stiffness: 800.0, damping: 80.0, effort_limit_sim: 30.0}
+          gripper: {stiffness: 4000.0, damping: 80.0}
+    motion:
+      goal_timeout_s: 120
+      trajectory_iterations: 100
+      trajectory_seeds: 2
+      ik_seeds: 12
+      interpolation_dt_s: 0.01
+      settle_error_rad: 0.025
+      gripper_settle_s: 0.15
+      nearby_ik: true
+  simulation:
+    contact_sensor: true
+    physx:
+      solver_type: 1
+      min_position_iteration_count: 4
+      min_velocity_iteration_count: 1
+      enable_ccd: false
+      enable_external_forces_every_iteration: true
+  rendering:
+    settings:
+      enable_translucency: false
+  runtime:
+    max_sim_time_s: 180.0
+  camera:
+    wrist:
+      enabled: true
+      vertical_fov_degrees: 110.0
+  scene:
+    kind: warehouse
+    workcell_path: ../../../../../assets/tasks/B-KIT-COMPLETE-01/kit_conveyor/workcell/workcell_warehouse.yaml
+    bindings:
+      table: table_support
+    entities:
+    - entity_id: conveyor
+      role: conveyor
+      asset_id: template/cuboid
+      position:
+      - 0.1
+      - 0.0
+      - 0.8200000000000001
+      parameters:
+        half_size:
+        - 0.14000000059604645
+        - 2.049999952316284
+        - 0.019999999552965164
+        reuse_prim: true
+        speed_m_s: 0.022
+        direction:
+        - 0
+        - 1
+        - 0
+        contact_geometry: triangle_mesh
+    imports:
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/LeftArmPedestal
+      position: [-0.30, -0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+      deactivate_prims:
+      - /World/Workcell/robot_pedestal
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/RightArmPedestal
+      position: [-0.30, 0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+variants:
+  random: {}
+
+distractors:
+  enabled: false
+  reason: Candidate spare parts and moving kit conveyor define the tabletop layout.

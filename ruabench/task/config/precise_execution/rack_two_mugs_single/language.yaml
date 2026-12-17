@@ -1,0 +1,17 @@
+# Task 46
+description: >
+  The workspace contains a moving conveyor carrying two mugs sequentially and a fixed mug
+  rack with hooks for hanging them by their handles. The robot's objective is to pick up
+  each mug before it leaves the workspace in arrival order, hang the mugs in that same
+  order by their handles on different hooks, and leave them hanging securely.
+instructions:
+  - Pick up the mugs from the moving belt in arrival order and hang them by their handles in the same order on separate hooks.
+  - Lift the mugs off the conveyor in the order they arrive and hang them in that same order, one mug per hook.
+  - Pick the leading mug off the belt before the trailing mug, and hang the leading mug first as well, using one hook per mug.
+  - Follow the conveyor arrival order for both pickup and hanging, with each mug handle on its own hook.
+  - Retrieve each mug before it leaves the belt and follow the arrival order for both retrieval and hanging on distinct hooks.
+  - Take the front mug off the belt before the rear one and make the front mug the first to hang, with the mugs on different hooks.
+  - Rescue the two moving mugs in arrival order and use that order again when suspending them from separate hooks by their handles.
+  - Use the order the mugs arrive to decide both which to lift first and which to hang first, leaving them on separate hooks.
+  - Pick the mugs off the belt in sequence and follow the same sequence when hanging their handles on different rack pegs.
+  - Catch the leading mug before the trailing mug and hang it before the trailing mug, with each resting on its own rack hook.

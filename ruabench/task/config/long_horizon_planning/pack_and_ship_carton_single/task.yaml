@@ -1,0 +1,412 @@
+task_id: CARTON-SHIP-01
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/packing_conveyor.yaml
+parameters:
+  panel_ids:
+  - east
+  - west
+  - north
+  - south
+  belt_speed_m_s: 0.0025
+  shipping_y_m: 0.25
+  required_dwell_s: 2.0
+  packing_dwell_s: 0.2
+  closed_angle_tolerance_rad: 0.2617993877991494
+  closed_rate_tolerance_rad_s: 0.08
+  fold:
+    step_rad: 0.3
+    radius_m: 0.06
+    surface_clearance_m: 0.013
+    finger_offset_m: 0.043
+    approach_m: 0.06
+    retreat_m: 0.12
+  packing:
+    object_ids:
+    - cargo0
+    - cargo1
+    - cargo2
+    - cargo3
+    carton_yaw_rad: 1.5707963267948966
+    position_jitter_m: 0.008
+    yaw_jitter_rad: 3.141592653589793
+    slots_local_m: {}
+    pickup_region_xy_m:
+    # Keep the rotated cargo footprint at least 1 cm inside the tabletop.
+    - - -0.39
+      - -0.19
+    - - -0.49
+      - 0.02
+    pickup_gap_m: 0.04
+    pickup_min_radius_m: 0.28
+    low_pickup_min_radius_m: 0.33
+    symmetric_placement_yaw: true
+asset_pool:
+  carton:
+    carton3:
+      status: configuration_validated
+      entities:
+        base:
+          role: movable
+          position:
+          - -0.295
+          - 0.32
+          - 0.805
+          asset: ../../../../../assets/objects/items/shipping_carton/artvip_packing_tall/parameters.yaml
+          prim_path: /World/ClosingCarton/Asset/E_body_1
+          parameters:
+            solver_position_iteration_count: 64
+            solver_velocity_iteration_count: 16
+            support_contacts:
+            - table_support
+            - tray
+            grasp_entity: north
+            thin_attachment_radius_by_collider_m:
+              PackingCollision/floor: 0.006
+        east:
+          role: movable
+          position:
+          - -0.295
+          - 0.4809166235262652
+          - 0.9940313456050054
+          asset: ../../../../../assets/objects/items/shipping_carton/artvip_packing_tall/recipes/east.yaml
+          prim_path: /World/ClosingCarton/Asset/E_leaves_2_3
+          parameters:
+            solver_position_iteration_count: 64
+            solver_velocity_iteration_count: 16
+            support_contacts:
+            - table_support
+            - tray
+        west:
+          role: movable
+          position:
+          - -0.295
+          - 0.1591149836034542
+          - 0.9940313456050054
+          asset: ../../../../../assets/objects/items/shipping_carton/artvip_packing_tall/recipes/west.yaml
+          prim_path: /World/ClosingCarton/Asset/E_leaves_4_5
+          parameters:
+            solver_position_iteration_count: 64
+            solver_velocity_iteration_count: 16
+            support_contacts:
+            - table_support
+            - tray
+        north:
+          role: movable
+          position:
+          - -0.39252287407230574
+          - 0.32
+          - 1.0000313456050054
+          asset: ../../../../../assets/objects/items/shipping_carton/artvip_packing_tall/recipes/north.yaml
+          prim_path: /World/ClosingCarton/Asset/E_leaves_1_2
+          parameters:
+            solver_position_iteration_count: 64
+            solver_velocity_iteration_count: 16
+            support_contacts:
+            - table_support
+            - tray
+        south:
+          role: movable
+          position:
+          - -0.19749160318864722
+          - 0.32
+          - 1.0000313456050054
+          asset: ../../../../../assets/objects/items/shipping_carton/artvip_packing_tall/recipes/south.yaml
+          prim_path: /World/ClosingCarton/Asset/E_leaves_3_4
+          parameters:
+            solver_position_iteration_count: 64
+            solver_velocity_iteration_count: 16
+            support_contacts:
+            - table_support
+            - tray
+      overrides:
+        scene:
+          imports:
+          - asset_path: ../../../../../assets/objects/items/shipping_carton/artvip_packing_tall/asset.usd
+            prim_path: /World/ClosingCarton
+            position_entity: base
+      parameters:
+        packing:
+          slots_local_m:
+            cargo0:
+            - -0.056
+            - 0.044
+            - 0
+            cargo1:
+            - 0.096
+            - 0.042
+            - 0
+            cargo2:
+            - -0.018
+            - -0.032
+            - 0
+            cargo3:
+            - 0.104
+            - -0.042
+            - 0
+          slot_yaw_rad:
+            cargo0: 0
+            cargo1: 0
+            cargo2: 0
+            cargo3: 0
+  cargo1:
+    figurine:
+      status: configuration_validated
+      entities:
+        cargo1:
+          asset: ../../../../../assets/objects/items/figurine/robodojo_00000/parameters.yaml
+    owl:
+      status: configuration_validated
+      entities:
+        cargo1:
+          asset: ../../../../../assets/objects/items/owl/robodojo_00000/parameters.yaml
+    seashell:
+      status: configuration_validated
+      entities:
+        cargo1:
+          asset: ../../../../../assets/objects/items/seashell/robodojo_00000/parameters.yaml
+  cargo3:
+    wooden_toy:
+      status: configuration_validated
+      entities:
+        cargo3:
+          asset: ../../../../../assets/objects/items/wooden_toy/robodojo_00000/parameters.yaml
+    game_machine:
+      status: configuration_validated
+      entities:
+        cargo3:
+          asset: ../../../../../assets/objects/items/game_machine/robodojo_00000/parameters.yaml
+    tape_measure:
+      status: configuration_validated
+      entities:
+        cargo3:
+          asset: ../../../../../assets/objects/items/tape_measure/robodojo_00000/parameters.yaml
+    toy_car:
+      status: configuration_validated
+      entities:
+        cargo3:
+          asset: ../../../../../assets/objects/items/toy_car/robodojo_00000/parameters.yaml
+  cargo2:
+    upright:
+      status: configuration_validated
+      entities:
+        cargo2:
+          asset: ../../../../../assets/objects/items/spray_can/robodojo_00000/parameters.yaml
+    side:
+      status: configuration_validated
+      entities:
+        cargo2:
+          asset: ../../../../../assets/objects/items/spray_can/robodojo_00000_side/parameters.yaml
+    action_camera:
+      status: configuration_validated
+      entities:
+        cargo2:
+          asset: ../../../../../assets/objects/items/action_camera/robodojo_00000/parameters.yaml
+  tray:
+    blue:
+      status: configuration_validated
+      entities:
+        tray:
+          asset: ../../../../../assets/objects/containers/shipping_tray/robodojo_packing/parameters.yaml
+    white:
+      status: configuration_validated
+      entities:
+        tray:
+          asset: ../../../../../assets/objects/containers/shipping_tray/robodojo_packing_white/parameters.yaml
+  cargo0:
+    stapler:
+      status: configuration_validated
+      entities:
+        cargo0:
+          asset: ../../../../../assets/objects/items/stapler/robodojo_00000/parameters.yaml
+    mouse_00006:
+      status: configuration_validated
+      entities:
+        cargo0:
+          asset: ../../../../../assets/objects/items/computer_mouse/robodojo_00006/parameters.yaml
+asset_aliases:
+  carton3:
+    carton: carton3
+entities:
+- entity_id: table_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.775
+  asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_table_support.yaml
+  parameters:
+    reuse_prim: true
+    half_size:
+    - 0.4
+    - 0.6
+    - 0.025
+    contact_target: true
+    support_height_m: 0.025
+  prim_path: /World/Workcell/TableSupport
+- entity_id: tray
+  role: movable_container
+  position:
+  - 0.081
+  - -0.4
+  - 0.846
+  asset: ../../../../../assets/objects/containers/shipping_tray/robodojo_packing/parameters.yaml
+- entity_id: base
+  role: movable
+  position:
+  - -0.295
+  - 0.32
+  - 0.805
+  asset: ../../../../../assets/objects/items/shipping_carton/artvip_packing/parameters.yaml
+  prim_path: /World/ClosingCarton/Asset/E_body_1
+  parameters:
+    solver_position_iteration_count: 64
+    solver_velocity_iteration_count: 16
+    support_contacts:
+    - table_support
+    - tray
+    grasp_entity: north
+    thin_attachment_radius_by_collider_m:
+      PackingCollision/floor: 0.006
+- entity_id: east
+  role: movable
+  position:
+  - -0.2644909450421904
+  - 0.48045891997403567
+  - 0.9598712366986173
+  asset: ../../../../../assets/objects/items/shipping_carton/artvip_packing/recipes/east.yaml
+  prim_path: /World/ClosingCarton/Asset/E_leaves_3_4
+  parameters:
+    solver_position_iteration_count: 64
+    solver_velocity_iteration_count: 16
+    support_contacts:
+    - table_support
+    - tray
+- entity_id: west
+  role: movable
+  position:
+  - -0.30826659577070176
+  - 0.1595003205771416
+  - 0.9598712366986173
+  asset: ../../../../../assets/objects/items/shipping_carton/artvip_packing/recipes/west.yaml
+  prim_path: /World/ClosingCarton/Asset/E_leaves_2_3
+  parameters:
+    solver_position_iteration_count: 64
+    solver_velocity_iteration_count: 16
+    support_contacts:
+    - table_support
+    - tray
+- entity_id: north
+  role: movable
+  position:
+  - -0.424995320849744
+  - 0.3349551523433286
+  - 0.9658712366986173
+  asset: ../../../../../assets/objects/items/shipping_carton/artvip_packing/recipes/north.yaml
+  prim_path: /World/ClosingCarton/Asset/E_leaves_1_2
+  parameters:
+    solver_position_iteration_count: 64
+    solver_velocity_iteration_count: 16
+    support_contacts:
+    - table_support
+    - tray
+- entity_id: south
+  role: movable
+  position:
+  - -0.1650188544765379
+  - 0.30511199734059347
+  - 0.9658712366986173
+  asset: ../../../../../assets/objects/items/shipping_carton/artvip_packing/recipes/south.yaml
+  prim_path: /World/ClosingCarton/Asset/E_leaves_4_5
+  parameters:
+    solver_position_iteration_count: 64
+    solver_velocity_iteration_count: 16
+    support_contacts:
+    - table_support
+    - tray
+- entity_id: cargo0
+  role: movable
+  position:
+  - -0.29
+  - -0.23
+  - 0.805
+  asset: ../../../../../assets/objects/items/stapler/robodojo_00000/parameters.yaml
+- entity_id: cargo1
+  role: movable
+  position:
+  - -0.215
+  - -0.08
+  - 0.805
+  asset: ../../../../../assets/objects/items/figurine/robodojo_00000/parameters.yaml
+- entity_id: cargo2
+  role: movable
+  position:
+  - -0.215
+  - 0.005
+  - 0.805
+  asset: ../../../../../assets/objects/items/spray_can/robodojo_00000/parameters.yaml
+- entity_id: cargo3
+  role: movable
+  position:
+  - -0.215
+  - -0.4
+  - 0.805
+  asset: ../../../../../assets/objects/items/wooden_toy/robodojo_00000/parameters.yaml
+layout:
+  native:
+    randomization:
+      carton_jitter_m:
+      - 0.004
+      - 0.015
+      tray_jitter_m: 0.004
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../../../shared/clutter/parcel.yaml
+  count: [2, 4]
+  minimum_categories: 2
+  regions:
+  - support: conveyor
+    # Spawn downstream of the tray's entire shipping corridor. The belt ends
+    # at Y=2.05 m, leaving room for 0.75 m of travel in a full 300-second episode.
+    bounds_xy_m: [[-0.09, 0.82], [0.29, 1.22]]
+    surface_z_m: 0.84
+  reserved_xy_m:
+  - [[-0.13, -0.73], [0.33, 0.75]]
+overrides:
+  runtime:
+    max_env_steps: 60000
+  scene:
+    kind: warehouse
+    conveyor_width_m: 0.42
+    imports:
+    - asset_path: ../../../../../assets/objects/items/shipping_carton/artvip_packing/asset.usd
+      prim_path: /World/ClosingCarton
+      position_entity: base
+  rendering:
+    settings:
+      enable_translucency: false
+  simulation:
+    contact_sensor: true
+    physx:
+      enable_ccd: true
+      min_velocity_iteration_count: 2
+      enable_external_forces_every_iteration: true
+  robot:
+    motion:
+      startup_timeout_s: 900
+      # Dense held-carton collision checks can require a second planning attempt.
+      # Offline planning pauses simulation; this changes wall time only.
+      goal_timeout_s: 300
+      attachment_spheres: 2304
+      settle_error_rad: 0.02
+      trajectory_iterations: 100
+      ik_seeds: 8
+      trajectory_seeds: 2
+      compact_attachment_cover: true
+variants:
+  random: {}

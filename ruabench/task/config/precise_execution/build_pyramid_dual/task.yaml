@@ -1,0 +1,1800 @@
+task_id: B-LEGO-PYRAMID-CONVEYOR-01
+defaults:
+  realtime_rendering: rendering/realtime_bimanual.yaml
+  robot: robots/arx5_dual.yaml
+parameters:
+  required_dwell_s: 0.5
+entities:
+- entity_id: table
+  role: static
+  asset_id: match_lamp/table
+  position:
+  - 0
+  - 0
+  - 0.775
+  parameters:
+    reuse_prim: true
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    support_height_m: 0.025
+- entity_id: assembly_locators
+  role: static
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/bricks/locators.yaml
+  position:
+  - -0.145
+  - 0.0
+  - 0.8
+  parameters:
+    contact_target: true
+- entity_id: screen
+  role: static
+  position:
+  - -0.34
+  - 0
+  - 0.8
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/screen.yaml
+  parameters:
+    simplify_convex_collider: true
+- entity_id: feed
+  role: conveyor
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/through_belt_preload.yaml
+  position:
+  - 0.234
+  - -0.044
+  - 0.817
+  parameters:
+    reuse_prim: false
+    contact_target: true
+    visible: false
+    speed_m_s: 0.01
+    direction:
+    - 0
+    - 1
+    - 0
+    mixed_stock: true
+    retry_lost_placement: true
+    compliant_carry: true
+    carry_transport_only: true
+    wide_stock: false
+    fixed_preload: true
+    stock_spacing_m: 0.095
+    stock_x_range_m:
+    - 0.154
+    - 0.176
+    first_pass_only: true
+    single_set_only: true
+    restrict_belt_neighbors: true
+    infeed_y_m: -1.43
+    parallel_assembly_layers:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    # Place red1 before its neighbor red2, as in the successful assembly.
+    - 1
+    - 2
+    - 3
+    - 3
+    - 4
+    - 4
+    - 5
+    moving_pick_windows_m:
+      right:
+      - -0.55
+      - 0.025
+      left:
+      - -0.025
+      - 0.55
+    damped_carry_kinds:
+    - black
+# Measure both grippers and every named support for assembly pieces. The
+# additional whole-arm force channels are unused by LEGO's predicates.
+- entity_id: yellow2
+  role: movable
+  position:
+  - 0.17487676363325313
+  - -0.75
+  - 0.82583
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/bricks/yellow.yaml
+  parameters:
+    support_contacts: [table, feed, red2, red4, red3]
+    rigid_properties:
+      angular_damping: 2.0
+      linear_damping: 0.4
+      enable_ccd: false
+    initial_orientation_wxyz:
+    - 0.9999999199839891
+    - 0.0
+    - 0.0
+    - 0.00040004001721433705
+    robot_contact: false
+    grasp_arm_id: left
+    conveyor_stock: true
+    stock_x: 0.17487676363325313
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - -0.13
+    - -1.47
+    - 0.8048000000000001
+    pyramid_kind: yellow
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 4
+    collider_contacts: false
+- entity_id: black1
+  role: movable
+  position:
+  - 0.15418394441402708
+  # Start 140 mm upstream (between red1 -0.94 and red3 -1.08) to give right arm full interception lead after yellow2.
+  - -1.01
+  - 0.82583
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/bricks/black.yaml
+  parameters:
+    support_contacts: [table, feed, yellow1, yellow2, assembly_locators]
+    rigid_properties:
+      angular_damping: 2.0
+      linear_damping: 0.4
+      enable_ccd: false
+    initial_orientation_wxyz:
+    - 0.9999613478857591
+    - 0.0
+    - 0.0
+    - -0.008792197364474707
+    robot_contact: false
+    grasp_arm_id: left
+    conveyor_stock: true
+    stock_x: 0.15418394441402708
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - -0.092
+    - -1.47
+    - 0.8048000000000001
+    pyramid_kind: black
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 4
+    collider_contacts: false
+- entity_id: red2
+  role: movable
+  position:
+  - 0.162
+  - -0.3500000000000001
+  - 0.82583
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/bricks/red.yaml
+  parameters:
+    support_contacts: [table, feed, blue4, blue2, assembly_locators]
+    rigid_properties:
+      angular_damping: 2.0
+      linear_damping: 0.4
+      enable_ccd: false
+    initial_orientation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    robot_contact: false
+    grasp_arm_id: left
+    conveyor_stock: true
+    stock_x: 0.162
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - -0.054000000000000006
+    - -1.47
+    - 0.8048000000000001
+    pyramid_kind: red
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 4
+    collider_contacts: false
+- entity_id: blue1
+  role: movable
+  position:
+  - 0.15460897262451131
+  - -0.46
+  - 0.82583
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/bricks/blue.yaml
+  parameters:
+    support_contacts: [table, assembly_locators, feed, yellow1, black1]
+    rigid_properties:
+      angular_damping: 2.0
+      linear_damping: 0.4
+      enable_ccd: false
+    initial_orientation_wxyz:
+    - 0.9999655778096032
+    - 0.0
+    - 0.0
+    - -0.008297179997232656
+    robot_contact: false
+    grasp_arm_id: right
+    conveyor_stock: true
+    stock_x: 0.15460897262451131
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - -0.016000000000000014
+    - -1.47
+    - 0.8048000000000001
+    pyramid_kind: blue
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 4
+    collider_contacts: false
+- entity_id: red1
+  role: movable
+  position:
+  - 0.16499724036821092
+  - -0.94
+  - 0.82583
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/bricks/red.yaml
+  parameters:
+    support_contacts: [table, feed, blue4, blue1, blue3]
+    rigid_properties:
+      angular_damping: 2.0
+      linear_damping: 0.4
+      enable_ccd: false
+    initial_orientation_wxyz:
+    - 0.9999492535748483
+    - 0.0
+    - 0.0
+    - -0.010074238189743675
+    robot_contact: false
+    grasp_arm_id: right
+    conveyor_stock: true
+    stock_x: 0.16499724036821092
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.021999999999999992
+    - -1.47
+    - 0.8048000000000001
+    pyramid_kind: red
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 4
+    collider_contacts: false
+- entity_id: blue3
+  role: movable
+  position:
+  - 0.115
+  - -0.5900000000000001
+  - 0.82583
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/bricks/blue.yaml
+  parameters:
+    support_contacts: [table, assembly_locators, feed, yellow1, black1]
+    rigid_properties:
+      angular_damping: 2.0
+      linear_damping: 0.4
+      enable_ccd: false
+    initial_orientation_wxyz:
+    - 0.9999592062878131
+    - 0.0
+    - 0.0
+    - -0.009032483614532738
+    robot_contact: false
+    grasp_arm_id: right
+    conveyor_stock: true
+    stock_x: 0.115
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.06
+    - -1.47
+    - 0.8048000000000001
+    pyramid_kind: blue
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 4
+    collider_contacts: false
+- entity_id: blue6
+  role: movable
+  position:
+  - 0.15474110597558177
+  - -0.01999999999999999
+  - 0.82583
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/bricks/blue.yaml
+  parameters:
+    support_contacts: [table, assembly_locators, feed, yellow1, black1]
+    rigid_properties:
+      angular_damping: 2.0
+      linear_damping: 0.4
+      enable_ccd: false
+    initial_orientation_wxyz:
+    - 0.9999706996897207
+    - 0.0
+    - 0.0
+    - 0.007655048141601293
+    robot_contact: false
+    grasp_arm_id: left
+    conveyor_stock: true
+    stock_x: 0.15474110597558177
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - -0.13
+    - -1.512
+    - 0.8048000000000001
+    pyramid_kind: blue
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 4
+    collider_contacts: false
+- entity_id: blue5
+  role: movable
+  position:
+  - 0.115
+  - -0.73
+  - 0.82583
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/bricks/blue.yaml
+  parameters:
+    support_contacts: [table, assembly_locators, feed, yellow1, black1]
+    rigid_properties:
+      angular_damping: 2.0
+      linear_damping: 0.4
+      enable_ccd: false
+    initial_orientation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    robot_contact: false
+    grasp_arm_id: right
+    conveyor_stock: true
+    stock_x: 0.115
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - -0.092
+    - -1.512
+    - 0.8048000000000001
+    pyramid_kind: blue
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 4
+    collider_contacts: false
+- entity_id: blue4
+  role: movable
+  position:
+  - 0.156
+  - -0.16999999999999998
+  - 0.82583
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/bricks/blue.yaml
+  parameters:
+    support_contacts: [table, assembly_locators, feed, yellow1, black1]
+    rigid_properties:
+      angular_damping: 2.0
+      linear_damping: 0.4
+      enable_ccd: false
+    initial_orientation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    robot_contact: false
+    grasp_arm_id: left
+    conveyor_stock: true
+    stock_x: 0.156
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - -0.054000000000000006
+    - -1.512
+    - 0.8048000000000001
+    pyramid_kind: blue
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 4
+    collider_contacts: false
+- entity_id: red3
+  role: movable
+  position:
+  - 0.165
+  - -1.08
+  - 0.82583
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/bricks/red.yaml
+  parameters:
+    support_contacts: [table, feed, blue3, blue5, assembly_locators]
+    rigid_properties:
+      angular_damping: 2.0
+      linear_damping: 0.4
+      enable_ccd: false
+    initial_orientation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    robot_contact: false
+    grasp_arm_id: right
+    conveyor_stock: true
+    stock_x: 0.165
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - -0.016000000000000014
+    - -1.512
+    - 0.8048000000000001
+    pyramid_kind: red
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 4
+    collider_contacts: false
+- entity_id: yellow1
+  role: movable
+  position:
+  - 0.17339109870890781
+  - -1.27
+  - 0.82583
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/bricks/yellow.yaml
+  parameters:
+    support_contacts: [table, feed, red2, red1, red3]
+    rigid_properties:
+      angular_damping: 2.0
+      linear_damping: 0.4
+      enable_ccd: false
+    initial_orientation_wxyz:
+    - 0.9999749990426542
+    - 0.0
+    - 0.0
+    - 0.007071159002855856
+    robot_contact: false
+    grasp_arm_id: right
+    conveyor_stock: true
+    stock_x: 0.17339109870890781
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.021999999999999992
+    - -1.512
+    - 0.8048000000000001
+    pyramid_kind: yellow
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 4
+    collider_contacts: false
+- entity_id: red4
+  role: movable
+  position:
+  - 0.181
+  - -0.5700000000000001
+  - 0.82583
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/bricks/red.yaml
+  parameters:
+    support_contacts: [table, feed, blue2, blue6, blue5]
+    rigid_properties:
+      angular_damping: 2.0
+      linear_damping: 0.4
+      enable_ccd: false
+    initial_orientation_wxyz:
+    - 0.9999685137143695
+    - 0.0
+    - 0.0
+    - 0.007935463431637636
+    robot_contact: false
+    grasp_arm_id: left
+    conveyor_stock: true
+    stock_x: 0.181
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.06
+    - -1.512
+    - 0.8048000000000001
+    pyramid_kind: red
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 4
+    collider_contacts: false
+- entity_id: blue2
+  role: movable
+  position:
+  - 0.16660584446454163
+  - 0.12000000000000001
+  - 0.82583
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/bricks/blue.yaml
+  parameters:
+    support_contacts: [table, assembly_locators, feed, yellow1, black1]
+    rigid_properties:
+      angular_damping: 2.0
+      linear_damping: 0.4
+      enable_ccd: false
+    initial_orientation_wxyz:
+    - 0.9999875049541408
+    - 0.0
+    - 0.0
+    - -0.004998993457921702
+    robot_contact: false
+    grasp_arm_id: left
+    conveyor_stock: true
+    stock_x: 0.16660584446454163
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - -0.13
+    - -1.554
+    - 0.8048000000000001
+    pyramid_kind: blue
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 4
+    collider_contacts: false
+- entity_id: mixed_25
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/elbow_connector.yaml
+  position:
+  - 0.174
+  - 0.6300000000000001
+  - 0.8250299999999999
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.174
+    stock_half_z: 0.004
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - -0.092
+    - -1.554
+    - 0.804
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0.0
+    - 0.0
+    - -0.7071067811865476
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: mixed_09
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/wheel.yaml
+  position:
+  - 0.137
+  - 0.405
+  - 0.8260299999999999
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.116
+    stock_half_z: 0.005
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - -0.054000000000000006
+    - -1.554
+    - 0.805
+    initial_orientation_wxyz:
+    - 0.9999472426086032
+    - 0.0
+    - 0.0
+    - -0.010271903399625967
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: mixed_30
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/blue2x2.yaml
+  position:
+  - 0.174
+  - 1.0899999999999999
+  - 0.82583
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.174
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - -0.016000000000000014
+    - -1.554
+    - 0.8048000000000001
+    initial_orientation_wxyz:
+    - 0.9999858488595101
+    - 0.0
+    - 0.0
+    - 0.0053199699928535805
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: mixed_24
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/perforated_plate.yaml
+  position:
+  - 0.181
+  - 0.94
+  - 0.82583
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.181
+    stock_half_z: 0.0048000000000000004
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.021999999999999992
+    - -1.554
+    - 0.8048000000000001
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0.0
+    - 0.0
+    - 0.7071067811865476
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: mixed_34
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/telescope.yaml
+  position:
+  - 0.15
+  - 0.255
+  - 0.8242299999999999
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.174
+    stock_half_z: 0.0032
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.06
+    - -1.554
+    - 0.8032
+    initial_orientation_wxyz:
+    - 0.9999168568588312
+    - 0.0
+    - 0.0
+    - 0.012894935810445705
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: mixed_33
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/curved_slope.yaml
+  position:
+  - 0.116
+  - 0.81
+  - 0.8242300121959999
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.116
+    stock_half_z: 0.0032000121960000004
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - -0.13
+    - -1.596
+    - 0.803200012196
+    initial_orientation_wxyz:
+    - 0.9999450700810252
+    - 0.0
+    - 0.0
+    - -0.01048126045157006
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: mixed_31
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/frog.yaml
+  position: &id001
+  - -0.092
+  - -1.596
+  - 0.8045180000000001
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.116
+    stock_half_z: 0.004518
+    stock_first_s: 135.0
+    stock_on_belt: false
+    stock_park: *id001
+    # Resting pose in storage. The feeder samples a new orientation on entry.
+    initial_orientation_wxyz:
+    - 0.699241793
+    - -0.152597022
+    - 0.069874844
+    - -0.694904721
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    allow_sleep: true
+    simplify_convex_collider: true
+- entity_id: mixed_08
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/spindle.yaml
+  position: &id002
+  - -0.054000000000000006
+  - -1.596
+  - 0.8027984252
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.174
+    stock_half_z: 0.0027984252
+    stock_first_s: 147.0
+    stock_on_belt: false
+    stock_park: *id002
+    initial_orientation_wxyz:
+    - 0.9999668795931502
+    - 0.0
+    - 0.0
+    - -0.008138778577784608
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    allow_sleep: true
+    simplify_convex_collider: true
+- entity_id: mixed_06
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/grille.yaml
+  position: &id003
+  - -0.016000000000000014
+  - -1.596
+  - 0.8016000000000001
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.116
+    stock_half_z: 0.0016
+    stock_first_s: 159.0
+    stock_on_belt: false
+    stock_park: *id003
+    initial_orientation_wxyz:
+    - 0.9999829991134186
+    - 0.0
+    - 0.0
+    - -0.0058310791567872415
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    allow_sleep: true
+    simplify_convex_collider: true
+- entity_id: mixed_27
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/gear_16.yaml
+  position: &id004
+  - 0.021999999999999992
+  - -1.596
+  - 0.804
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.174
+    stock_half_z: 0.004
+    stock_first_s: 171.0
+    stock_on_belt: false
+    stock_park: *id004
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0.0
+    - 0.0
+    - 0.7071067811865476
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    allow_sleep: true
+    simplify_convex_collider: true
+- entity_id: mixed_32
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/gem.yaml
+  position: &id005
+  - 0.06
+  - -1.596
+  - 0.804
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.116
+    stock_half_z: 0.004
+    stock_first_s: 183.0
+    stock_on_belt: false
+    stock_park: *id005
+    # Resting pose in storage. The feeder samples a new orientation on entry.
+    initial_orientation_wxyz:
+    - 0.969569712
+    - 0.158843512
+    - -0.182463297
+    - 0.037556066
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    allow_sleep: true
+    simplify_convex_collider: true
+- entity_id: mixed_21
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/black4.yaml
+  position: &id006
+  - -0.13
+  - -1.638
+  - 0.8048000000000001
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.174
+    stock_half_z: 0.0048
+    stock_first_s: 195.0
+    stock_on_belt: false
+    stock_park: *id006
+    initial_orientation_wxyz:
+    - 0.9999979304667532
+    - 0.0
+    - 0.0
+    - -0.0020344685327089895
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    allow_sleep: true
+    simplify_convex_collider: true
+- entity_id: outer_01
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/vent_dish.yaml
+  position:
+  - 0.2750631403874025
+  - -1.1127581025401885
+  - 0.8250299999999999
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.2750631403874025
+    stock_half_z: 0.004
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.078
+    - 1.54
+    - 0.804
+    initial_orientation_wxyz:
+    - 0.8647164893189877
+    - 0.0
+    - 0.0
+    - -0.5022602842151119
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_31
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/gear_16.yaml
+  position:
+  - 0.3094668784365513
+  - -1.0794004836622089
+  - 0.8250299999999999
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.3094668784365513
+    stock_half_z: 0.004
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.36
+    - 1.6840000000000002
+    - 0.804
+    initial_orientation_wxyz:
+    - 0.9846351848155492
+    - 0.0
+    - 0.0
+    - 0.1746240327768467
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_03
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/treasure_chest.yaml
+  position:
+  - 0.25974433843236855
+  - -0.9337087541658069
+  - 0.82783
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.25974433843236855
+    stock_half_z: 0.0068000000000000005
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.17200000000000001
+    - 1.54
+    - 0.8068000000000001
+    initial_orientation_wxyz:
+    - 0.9874883372233748
+    - 0.0
+    - 0.0
+    - -0.15769205385121482
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_11
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/shovel.yaml
+  position:
+  - 0.30633757859342187
+  - -0.8750832721137243
+  - 0.8239747999999999
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.30633757859342187
+    stock_half_z: 0.0029448
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.17200000000000001
+    - 1.588
+    - 0.8029448
+    initial_orientation_wxyz:
+    - 0.31273602637991044
+    - 0.0
+    - 0.0
+    - 0.9498400801209139
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_22
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/parrot.yaml
+  position:
+  - 0.26795381907323146
+  - -0.7342317189561057
+  - 0.82573
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.26795381907323146
+    stock_half_z: 0.0047
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.31300000000000006
+    - 1.6360000000000001
+    - 0.8047000000000001
+    initial_orientation_wxyz:
+    - 0.6809287189327703
+    - 0.0
+    - 0.0
+    - -0.7323496977077115
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_07
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/tyre.yaml
+  position:
+  - 0.31377477615753246
+  - -0.7059862251645316
+  - 0.8270299999999999
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.31377477615753246
+    stock_half_z: 0.006
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.36
+    - 1.54
+    - 0.806
+    initial_orientation_wxyz:
+    - 0.9655641615770375
+    - 0.0
+    - 0.0
+    - -0.2601650435358919
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_05
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/beam.yaml
+  position:
+  - 0.2590524574253252
+  - -0.5802754636943822
+  - 0.82463
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.2590524574253252
+    stock_half_z: 0.0036000000000000003
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.266
+    - 1.54
+    - 0.8036000000000001
+    initial_orientation_wxyz:
+    - 0.6573758684114421
+    - 0.0
+    - 0.0
+    - 0.7535628491574556
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_15
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/violet4.yaml
+  position:
+  - 0.3234010859290709
+  - -0.5320118561885783
+  - 0.82583
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.3234010859290709
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.36
+    - 1.588
+    - 0.8048000000000001
+    initial_orientation_wxyz:
+    - 0.41590502506056604
+    - 0.0
+    - 0.0
+    - 0.9094080547968387
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_57
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/gear_12.yaml
+  position:
+  - 0.226
+  - -0.419
+  - 0.8250299999999999
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.26115732141363385
+    stock_half_z: 0.004
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.078
+    - 1.8760000000000001
+    - 0.804
+    initial_orientation_wxyz:
+    - 0.9264747604720259
+    - 0.0
+    - 0.0
+    - -0.37635690269782807
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_44
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/yellow2x2.yaml
+  position:
+  - 0.3079383059118292
+  - -0.39322995454029264
+  - 0.82583
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.3079383059118292
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.219
+    - 1.78
+    - 0.8048000000000001
+    initial_orientation_wxyz:
+    - 0.831983057452592
+    - 0.0
+    - 0.0
+    - 0.5548010383117871
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_45
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/blue2x2.yaml
+  position:
+  - 0.2769875906070937
+  - -0.23084662634180728
+  - 0.82583
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.2769875906070937
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.266
+    - 1.78
+    - 0.8048000000000001
+    initial_orientation_wxyz:
+    - 0.8553091080234089
+    - 0.0
+    - 0.0
+    - 0.5181180654370204
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_24
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/parrot.yaml
+  position:
+  - 0.227
+  - -0.18
+  - 0.82573
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.3163148474287912
+    stock_half_z: 0.0047
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.031
+    - 1.6840000000000002
+    - 0.8047000000000001
+    initial_orientation_wxyz:
+    - 0.6809287189327703
+    - 0.0
+    - 0.0
+    - -0.7323496977077115
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_02
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/treasure_chest.yaml
+  position:
+  - 0.228
+  - -0.053
+  - 0.82783
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.2689269183201364
+    stock_half_z: 0.0068000000000000005
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.125
+    - 1.54
+    - 0.8068000000000001
+    initial_orientation_wxyz:
+    - 0.9874883372233748
+    - 0.0
+    - 0.0
+    - -0.15769205385121482
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_49
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/yellow2x2.yaml
+  position:
+  - 0.3319201692975743
+  - -0.025573485321987922
+  - 0.82583
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.3319201692975743
+    stock_half_z: 0.0048
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.078
+    - 1.828
+    - 0.8048000000000001
+    initial_orientation_wxyz:
+    - 0.831983057452592
+    - 0.0
+    - 0.0
+    - 0.5548010383117871
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_27
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/window_frame.yaml
+  position:
+  - 0.26278875090754866
+  - 0.0972293033229688
+  - 0.8250299999999999
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.26278875090754866
+    stock_half_z: 0.004
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.17200000000000001
+    - 1.6840000000000002
+    - 0.804
+    initial_orientation_wxyz:
+    - 0.8217045585718018
+    - 0.0
+    - 0.0
+    - 0.5699136938364618
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_28
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/window_frame.yaml
+  position:
+  - 0.3147489236385468
+  - 0.16830266165086288
+  - 0.8250299999999999
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.3147489236385468
+    stock_half_z: 0.004
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.219
+    - 1.6840000000000002
+    - 0.804
+    initial_orientation_wxyz:
+    - 0.8217045585718018
+    - 0.0
+    - 0.0
+    - 0.5699136938364618
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_12
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/shovel.yaml
+  position:
+  - 0.264281206860851
+  - 0.29256236990264906
+  - 0.8239747999999999
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.264281206860851
+    stock_half_z: 0.0029448
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.219
+    - 1.588
+    - 0.8029448
+    initial_orientation_wxyz:
+    - 0.31273602637991044
+    - 0.0
+    - 0.0
+    - 0.9498400801209139
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_18
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/perforated_plate.yaml
+  position:
+  - 0.3333098070918219
+  - 0.3208518949994275
+  - 0.82583
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.3333098070918219
+    stock_half_z: 0.0048000000000000004
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.125
+    - 1.6360000000000001
+    - 0.8048000000000001
+    initial_orientation_wxyz:
+    - 0.4046551576160472
+    - 0.0
+    - 0.0
+    - 0.914469356192285
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_00
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/vent_dish.yaml
+  position:
+  - 0.2670796868188986
+  - 0.47869584158394485
+  - 0.8250299999999999
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.2670796868188986
+    stock_half_z: 0.004
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.031
+    - 1.54
+    - 0.804
+    initial_orientation_wxyz:
+    - 0.8647164893189877
+    - 0.0
+    - 0.0
+    - -0.5022602842151119
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_38
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/ring_tile.yaml
+  position:
+  - 0.31413612529377005
+  - 0.5166289669017124
+  - 0.82263
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.31413612529377005
+    stock_half_z: 0.0016
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.31300000000000006
+    - 1.732
+    - 0.8016000000000001
+    initial_orientation_wxyz:
+    - 0.15502297872697318
+    - 0.0
+    - 0.0
+    - 0.9879108644339408
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_40
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/curved_slope.yaml
+  position:
+  - 0.26201864586699586
+  - 0.6218924905154344
+  - 0.8242300121959999
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.26201864586699586
+    stock_half_z: 0.0032000121960000004
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.031
+    - 1.78
+    - 0.803200012196
+    initial_orientation_wxyz:
+    - 0.2762359563828984
+    - 0.0
+    - 0.0
+    - -0.9610898482458471
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_29
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/handlebar.yaml
+  position:
+  - 0.33856318317255946
+  - 0.6596335883211129
+  - 0.8246298954
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.33856318317255946
+    stock_half_z: 0.0035998954000000002
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.266
+    - 1.6840000000000002
+    - 0.8035998954000001
+    initial_orientation_wxyz:
+    - 0.7034358022723132
+    - 0.0
+    - 0.0
+    - -0.710758800213903
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_56
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/gear_12.yaml
+  position:
+  - 0.27358723055932704
+  - 0.7870202075637724
+  - 0.8250299999999999
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.27358723055932704
+    stock_half_z: 0.004
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.031
+    - 1.8760000000000001
+    - 0.804
+    initial_orientation_wxyz:
+    - 0.9264747604720259
+    - 0.0
+    - 0.0
+    - -0.37635690269782807
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_34
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/barrel.yaml
+  position:
+  - 0.3257971796227332
+  - 0.8499210834981796
+  - 0.82903020218048
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.3257971796227332
+    stock_half_z: 0.008000202180480002
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.125
+    - 1.732
+    - 0.8080002021804801
+    initial_orientation_wxyz:
+    - 0.25250913333533676
+    - 0.0
+    - 0.0
+    - 0.9675945109301919
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+- entity_id: outer_35
+  role: movable
+  asset: ../../../../../assets/tasks/B-LEGO-PYRAMID-CONVEYOR-01/feed/ldraw/barrel.yaml
+  position:
+  - 0.27353474470896844
+  - 0.975417619175305
+  - 0.82903020218048
+  parameters:
+    support_contacts: []
+    conveyor_stock: true
+    stock_x: 0.27353474470896844
+    stock_half_z: 0.008000202180480002
+    stock_first_s: 0.0
+    stock_on_belt: true
+    stock_park:
+    - 0.17200000000000001
+    - 1.732
+    - 0.8080002021804801
+    initial_orientation_wxyz:
+    - 0.25250913333533676
+    - 0.0
+    - 0.0
+    - 0.9675945109301919
+    outer_stock: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    collider_contacts: false
+    robot_contact: false
+    passive_contacts: true
+    simplify_convex_collider: true
+overrides:
+  robot:
+    arms:
+      right:
+        gripper_effort_limit: 20.0
+        fixed_base_link: base_link
+        mount_contact_entities: [table, 'fixture:table_slab']
+        actuators:
+          arm: {stiffness: 800.0, damping: 80.0, effort_limit_sim: 30.0}
+          gripper: {damping: 50.0, effort_limit_sim: 20.0}
+      left:
+        gripper_effort_limit: 20.0
+        fixed_base_link: base_link
+        mount_contact_entities: [table, 'fixture:table_slab']
+        actuators:
+          arm: {stiffness: 800.0, damping: 80.0, effort_limit_sim: 30.0}
+          gripper: {damping: 50.0, effort_limit_sim: 20.0}
+    motion:
+      startup_timeout_s: 600
+      goal_timeout_s: 180
+      trajectory_iterations: 50
+      nearby_ik: true
+      trajectory_seeds: 4
+      ik_seeds: 16
+      settle_error_rad: 0.02
+      pose_position_tolerance_m: 0.0012
+  simulation:
+    contact_sensor: true
+    physics_hz: 200
+    initial_settle_s: 0.23
+    physx:
+      enable_ccd: false
+  rendering:
+    settings:
+      enable_translucency: false
+  runtime:
+    max_sim_time_s: 240
+  scene:
+    kind: laboratory
+    disable_workcell_decor_colliders: true
+    workcell_path: ../../../../../assets/scenes/workcells/rust_pickling/configs/dual_arx5_workcell.yaml
+    bindings:
+      table: table_support
+    imports:
+    - asset_path: ../../../../../assets/scenes/workcells/warehouse/closed/asset.usd
+      source_prim: /World/Workcell
+      disabled_graphs:
+      - table_frame
+      - table_slab
+      - robot_pedestal
+      - TableSupport
+      - Lighting
+      prim_path: /World/WarehouseRoom
+      room_shell: true
+      visual_only: true
+      deactivate_prims:
+      - /World/Workcell/Room
+      - /World/Workcell/robot_pedestal
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/LeftArmPedestal
+      position: [-0.30, -0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/RightArmPedestal
+      position: [-0.30, 0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+    - asset_path: ../../../../../assets/objects/conveyors/wc_modular_conveyor_low_graphite/asset.usd
+      prim_path: /World/StandardConveyor
+      position: [0.234, 0.0, 0.781]
+      visual_only: true
+distractors:
+  enabled: false
+variants:
+  random: {}

@@ -1,0 +1,205 @@
+task_id: W-U08-DUAL
+defaults:
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/task49_conveyor_portable.yaml
+  robot: robots/arx5_dual.yaml
+  realtime_rendering: rendering/realtime_bimanual.yaml
+parameters:
+  required_dwell_s: 0.5
+  assembly_kind: stamp
+  carrier_speed_m_s: 0.009
+  departure_y_m: 0.65
+  start_after_s: 0
+  stamp_variant: S04
+  press_dwell_s: 0.25
+  lift_clearance_m: 0.04
+  lift_dwell_s: 0.25
+  target_xy_extent_m: [0.072, 0.041]
+  target_size_xy_m: [0.056, 0.056]
+  paper_count: 5
+  prestamped_count: 3
+  paper_spacing_m: 0.22
+  first_paper_y_m: -0.235
+  paper_asset: assets/objects/mechanisms/stamp_documents/s02_contact_area/parameters.yaml
+  clutter_assets:
+  - {kind: box_juice, category: boxes, asset: assets/objects/items/track_obstacle/robodojo_juice_carton_tabletop/parameters.yaml}
+  - {kind: measure_yellow, category: measuring, asset: assets/objects/tools/tape_measure/robodojo_tabletop/parameters.yaml}
+  - {kind: measure_b, category: measuring, asset: assets/objects/tools/tape_measure/robodojo_yellow_5m/parameters.yaml}
+  - {kind: compass, category: measuring, asset: assets/objects/tools/drawing_compass/robodojo_metal/parameters.yaml}
+  - {kind: tape_roll, category: tape, asset: assets/objects/items/adhesive_tape/robodojo_tabletop/parameters.yaml}
+  - {kind: tape_dispenser, category: tape, asset: assets/objects/tools/tape_dispenser/robodojo_desktop/parameters.yaml}
+  - {kind: clip, category: clamping, asset: assets/objects/tools/binder_clip/robodojo_tabletop/parameters.yaml}
+  - {kind: pliers, category: clamping, asset: assets/objects/tools/pliers/robodojo_yellow_handle/parameters.yaml}
+  - {kind: eraser, category: stationery, asset: assets/objects/items/eraser/robodojo_tabletop/parameters.yaml}
+  - {kind: correction_tape, category: stationery, asset: assets/objects/tools/correction_tape/robodojo_clear/parameters.yaml}
+  - {kind: glue, category: bottled, asset: assets/objects/items/glue_stick/robodojo_blue/parameters.yaml}
+  - {kind: lotion, category: bottled, asset: assets/objects/items/lotion_tube/robodojo_pink/parameters.yaml}
+  clutter_count: [4, 6]
+  max_ink_outside_fraction: 0.1
+  dual_stamps: true
+entities:
+- entity_id: part0
+  role: movable
+  position: [-0.1, 0.24, 0.81]
+  asset: ../../../../../assets/objects/items/embodiedgen_stamp/s04/parameters.yaml
+  parameters:
+    support_contacts: [carrier0]
+    robot_contact: false
+    collider_contacts: false
+    grasp_arm_id: left
+    allow_sleep: true
+    contact_offset_m: 0.0006
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 4
+    prune_recessed_colliders_z_window_m: [0.0019, 0.0085]
+    rigid_properties: {enable_ccd: false, linear_damping: 0.05, angular_damping: 0.05}
+  prim_path: /World/Assembly/part0
+- entity_id: carrier0
+  kind: slider
+  role: mechanism
+  position: [0.13, -0.235, 0.845]
+  asset: ../../../../../assets/objects/mechanisms/stamp_documents/s02_contact_area/parameters.yaml
+  parameters:
+    collider_contacts: true
+    robot_contact: false
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    excluded_entity_collisions: [conveyor]
+  prim_path: /World/Assembly/carrier0
+- entity_id: part1
+  role: movable
+  position: [-0.1, -0.24, 0.81]
+  asset: ../../../../../assets/objects/items/embodiedgen_stamp/s04/parameters.yaml
+  parameters:
+    support_contacts: [carrier0]
+    robot_contact: false
+    collider_contacts: false
+    grasp_arm_id: right
+    allow_sleep: true
+    contact_offset_m: 0.0006
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 4
+    prune_recessed_colliders_z_window_m: [0.0019, 0.0085]
+    rigid_properties: {enable_ccd: false, linear_damping: 0.05, angular_damping: 0.05}
+  prim_path: /World/Assembly/part1
+layout:
+  pickup:
+    offset_m:
+      x: [-0.0, 0.0]
+      y: [-0.0, 0.0]
+  native:
+    randomization:
+      pickup_region_xy_m: [-0.34, -0.1, -0.55, 0.55]
+appearance: {enabled: false}
+lighting: {enabled: false}
+distractors: {enabled: false, reason: Use existing distractors because additional placement regions are unavailable.}
+overrides:
+  scene:
+    kind: warehouse
+    imports:
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/Objects/left_pedestal
+      position: [-0.3, 0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+      deactivate_prims: [/World/Workcell/robot_pedestal]
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/Objects/right_pedestal
+      position: [-0.3, -0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+  runtime: {max_env_steps: 36000}
+  robot:
+    motion: {attachment_spheres: 3072, trajectory_seeds: 1, trajectory_iterations: 100, goal_timeout_s: 60, startup_timeout_s: 480,
+      ik_seeds: 16, nearby_ik: true, settle_error_rad: 0.012}
+    arms:
+      left:
+        actuators:
+          gripper: {stiffness: 4000.0, damping: 200.0}
+      right:
+        actuators:
+          gripper: {stiffness: 4000.0, damping: 200.0}
+  simulation: {contact_sensor: true, profile_timing: true}
+variants:
+  panda:
+    entities:
+    - entity_id: part0
+      role: movable
+      position: [-0.243, 0.43, 0.81]
+      asset: ../../../../../assets/objects/items/embodiedgen_stamp/s04/parameters.yaml
+      parameters:
+        support_contacts: [carrier0]
+        robot_contact: false
+        collider_contacts: false
+        grasp_arm_id: left
+        allow_sleep: true
+        contact_offset_m: 0.0006
+        solver_position_iteration_count: 4
+        solver_velocity_iteration_count: 1
+        prune_recessed_colliders_z_window_m: [0.0019, 0.0085]
+        rigid_properties: {enable_ccd: false, linear_damping: 0.05, angular_damping: 0.05}
+      prim_path: /World/Assembly/part0
+    - entity_id: carrier0
+      kind: slider
+      role: mechanism
+      position: [0.13, -0.235, 0.845]
+      asset: ../../../../../assets/objects/mechanisms/stamp_documents/s02_contact_area/parameters.yaml
+      parameters:
+        collider_contacts: true
+        robot_contact: false
+        solver_position_iteration_count: 4
+        solver_velocity_iteration_count: 1
+        excluded_entity_collisions: [conveyor, left_pedestal, right_pedestal]
+      prim_path: /World/Assembly/carrier0
+    - entity_id: left_pedestal
+      role: static
+      asset_id: template/compound
+      position: [-0.485, 0.18, 0]
+      parameters:
+        half_size: [0.145, 0.145, 0.429]
+        usd_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+        reuse_prim: true
+      prim_path: /World/Objects/left_pedestal
+    - entity_id: right_pedestal
+      role: static
+      asset_id: template/compound
+      position: [-0.485, -0.18, 0]
+      parameters:
+        half_size: [0.145, 0.145, 0.429]
+        usd_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+        reuse_prim: true
+      prim_path: /World/Objects/right_pedestal
+    - entity_id: part1
+      role: movable
+      position: [-0.243, -0.43, 0.81]
+      asset: ../../../../../assets/objects/items/embodiedgen_stamp/s04/parameters.yaml
+      parameters:
+        support_contacts: [carrier0]
+        robot_contact: false
+        collider_contacts: false
+        grasp_arm_id: right
+        allow_sleep: true
+        contact_offset_m: 0.0006
+        solver_position_iteration_count: 4
+        solver_velocity_iteration_count: 1
+        prune_recessed_colliders_z_window_m: [0.0019, 0.0085]
+        rigid_properties: {enable_ccd: false, linear_damping: 0.05, angular_damping: 0.05}
+      prim_path: /World/Assembly/part1
+    overrides:
+      scene:
+        imports:
+        - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+          prim_path: /World/Objects/left_pedestal
+          position_entity: left_pedestal
+          deactivate_prims: [/World/Workcell/robot_pedestal]
+        - {asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd, prim_path: /World/Objects/right_pedestal,
+          position_entity: right_pedestal}
+      robot:
+        gripper_mode: incremental_position
+        gripper_step_m: 0.016
+        arms:
+          left:
+            model: models/panda.yaml
+            position_m: [-0.485, 0.18, 0.852]
+          right:
+            model: models/panda.yaml
+            position_m: [-0.485, -0.18, 0.852]

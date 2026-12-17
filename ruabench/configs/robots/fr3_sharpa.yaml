@@ -1,0 +1,9 @@
+# Single-arm FR3 + Sharpa Wave01 right dexterous hand (direct joint control by default).
+joint_control_hz: 200
+motion:
+  device: null
+arms:
+  panda:
+    model: models/fr3_sharpa.yaml
+    position_m: [-0.56, 0.0, 0.852]
+    orientation_wxyz: [1.0, 0.0, 0.0, 0.0]

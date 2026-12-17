@@ -1,0 +1,16 @@
+description: >
+  The workspace contains a bridge workpiece on a stand and a continuously rotating turntable
+  fitted with two alignment pins. The robot's objective is to lift the bridge with both arms,
+  align and seat it onto the two rotating pins without stalling the turntable, and release it
+  cleanly.
+instructions:
+  - Lift the bridge with both arms, align it with the two pins on the rotating turntable, seat it fully, and release it cleanly.
+  - Grasp both ends of the bridge, track the spinning turntable pins, lower the bridge onto both pins without stalling the disk, and let go.
+  - Coordinate both arms to raise the bridge, match the rotation of the two turntable pins, fit the bridge smoothly onto the pins, and release.
+  - Pick up the bridge bimanually, synchronize with the turning turntable, seat both holes onto the pins, and withdraw both grippers once seated.
+  - Use both arms to carry the bridge over the rotating turntable, engage it cleanly onto the two moving pins, and release it without slowing the disk.
+  - Lift the bridge workpiece off its rest, align it in motion with the two rotating pins, push it down until seated, and let go cleanly.
+  - Synchronize both arms with the continuously turning turntable, seat the bridge onto both alignment pins, and release it stably.
+  - Carry the bridge with both arms, match the rotating pin poses on the turntable, insert the bridge fully, and open both grippers cleanly.
+  - Hoist the bridge bimanually, fit it onto the pair of spinning turntable pins while keeping the turntable turning, and release once seated.
+  - Align the lifted bridge with the two moving pins on the rotating disk, seat it securely with both arms, and release without stalling the turntable.

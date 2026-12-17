@@ -1,0 +1,16 @@
+# Task 23
+description: >
+  The workspace contains a self-closing toolbox with a wrench, movable support props,
+  and a delivery tray. The robot's objective is to use a prop to hold the toolbox lid
+  open, retrieve the wrench from the toolbox, and place it in the delivery tray.
+instructions:
+  - Use a prop to hold the toolbox lid open, retrieve the wrench from the toolbox, and place it in the delivery tray.
+  - Prop the toolbox lid open with a support, take the wrench out of the toolbox, and set it in the delivery tray.
+  - Wedge a support under the toolbox lid, take the wrench from the toolbox, and put it in the delivery tray.
+  - Brace the toolbox lid open with a prop, pull the wrench out of the toolbox, and place it in the delivery tray.
+  - Keep the toolbox lid open with a support, take the wrench from the toolbox, and place it in the delivery tray.
+  - Hold the toolbox lid open with a prop, fetch the wrench from the toolbox, and set it in the delivery tray.
+  - Prop the toolbox lid open, extract the wrench from the toolbox, and put it in the delivery tray.
+  - Wedge a prop under the toolbox lid, retrieve the wrench from the toolbox, and set it down in the delivery tray.
+  - Brace the toolbox lid open with a support, pick up the wrench from the toolbox, and set it down in the delivery tray.
+  - Use a support to prop the toolbox lid open, take the wrench out of the toolbox, and put it in the delivery tray.

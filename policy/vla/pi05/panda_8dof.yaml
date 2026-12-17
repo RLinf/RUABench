@@ -1,0 +1,6 @@
+# OpenPI single-arm Panda contract (20 Hz, 50-step chunk).
+contract:
+  embodiment: panda_gripper
+  control_hz: 20
+  execute_steps: 50
+  clip_gripper_width: true

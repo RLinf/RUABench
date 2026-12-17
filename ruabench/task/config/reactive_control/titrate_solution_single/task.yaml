@@ -1,0 +1,248 @@
+task_id: L-TITRATE-01
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_process.yaml
+parameters:
+  required_dwell_s: 0.5
+  visual_hz: 100
+  process_config:
+    acid_concentration_mol_l: 0.003
+    base_concentration_mol_l: 0.1
+    head_offset_m: 0.12
+    initial_burette_ml: 10
+    column_inner_radius_m: 0.005
+    max_flow_ml_s: 0.4
+    drop_volume_ml: 0.025
+    nozzle_drain_delay_s: 0.12
+  max_closed_speed_rad_s: 0.05
+  release_contact_n: 0.1
+  release_distance_m: 0.08
+  valve_friction_nm: 0.008
+  valve_inertia_kg_m2: 4.0e-06
+randomization:
+  # Translate and yaw the stand, stopcock and receiving beaker as one assembly.
+  assembly_offsets_m:
+  - entities: [burette, valve, receiver]
+    placement: tabletop
+    support: table_support
+    clearance_m: 0.04
+    # Measured union of stand, valve and receiver across all five styles.
+    footprint_xy_m: [[-0.111, -0.171], [0.041, 0.116]]
+    # Keep the complete tall fixture inside the shared main-camera frustum.
+    # Nominal centre (0.07, -0.02) with ±5 cm XY proposals.
+    x_m: [0.02, 0.12]
+    y_m: [-0.07, 0.03]
+    yaw_deg: [-15, 15]
+    # Panda home collision-sphere envelope at fixture height, plus 10 mm.
+    reserved_xy_m: [[[-0.37, -0.112], [-0.075, 0.142]]]
+  receiver_initial_ml_range:
+  - 75
+  - 125
+entities:
+- &table_support
+  entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    support_height_m: 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: burette
+  role: static
+  position:
+  - 0.225
+  - -0.23
+  - 0.8
+  asset: ../../../../../assets/objects/containers/burette_fixture/slab_foot_smooth_satin_ivory/parameters.yaml
+- entity_id: valve
+  kind: hinge
+  role: mechanism
+  position:
+  - 0.225
+  - -0.23
+  - 1.0
+  asset: ../../../../../assets/objects/mechanisms/burette_stopcock/round_body_smooth_satin_navy/parameters.yaml
+- entity_id: receiver
+  role: movable
+  position:
+  - 0.225
+  - -0.23
+  - 0.801
+  asset: ../../../../../assets/objects/containers/pipetting_beaker/200ml_low_spout_clear_white/parameters.yaml
+  parameters:
+    mass_kg: 0.2
+    rigid_properties:
+      create_body: true
+      enable_ccd: true
+overrides:
+  scene:
+    kind: laboratory
+  runtime:
+    max_env_steps: 48000
+  simulation:
+    physx:
+      enable_ccd: true
+    contact_sensor: true
+    profile_timing: true
+  robot:
+    gripper_mode: binary
+    motion:
+      interpolation_dt_s: 0.02
+      ik_seeds: 12
+      trajectory_seeds: 2
+      trajectory_iterations: 25
+      max_attempts: 2
+      startup_timeout_s: 600
+      goal_timeout_s: 180
+      attachment_spheres: 1024
+      trajectory_time_scale: 2.0
+  rendering:
+    settings:
+      enable_translucency: true
+      carb_settings:
+        /rtx/translucency/worldEps: 0.0001
+        /rtx/translucency/reflectAtAllBounce: false
+variants:
+  design_heavy_wall:
+    entities:
+    - *table_support
+    - entity_id: burette
+      role: static
+      position:
+      - 0.225
+      - -0.23
+      - 0.8
+      asset: ../../../../../assets/objects/containers/burette_fixture/braced_foot_crosshatch_forest/parameters.yaml
+    - entity_id: valve
+      kind: hinge
+      role: mechanism
+      position:
+      - 0.225
+      - -0.23
+      - 1.0
+      asset: ../../../../../assets/objects/mechanisms/burette_stopcock/flanged_body_crosshatch_forest/parameters.yaml
+    - entity_id: receiver
+      role: movable
+      position:
+      - 0.225
+      - -0.23
+      - 0.801
+      asset: ../../../../../assets/objects/containers/pipetting_beaker/200ml_heavy_wall_clear_orange/parameters.yaml
+      parameters:
+        mass_kg: 0.2
+        rigid_properties:
+          create_body: true
+          enable_ccd: true
+  design_low_plain:
+    entities:
+    - *table_support
+    - entity_id: burette
+      role: static
+      position:
+      - 0.225
+      - -0.23
+      - 0.8
+      asset: ../../../../../assets/objects/containers/burette_fixture/rounded_foot_fine_grain_slate/parameters.yaml
+    - entity_id: valve
+      kind: hinge
+      role: mechanism
+      position:
+      - 0.225
+      - -0.23
+      - 1.0
+      asset: ../../../../../assets/objects/mechanisms/burette_stopcock/flat_body_fine_grain_slate/parameters.yaml
+    - entity_id: receiver
+      role: movable
+      position:
+      - 0.225
+      - -0.23
+      - 0.801
+      asset: ../../../../../assets/objects/containers/pipetting_beaker/200ml_low_plain_clear_graphite/parameters.yaml
+      parameters:
+        mass_kg: 0.2
+        rigid_properties:
+          create_body: true
+          enable_ccd: true
+  design_low_spout: {}
+  design_tall_plain:
+    entities:
+    - *table_support
+    - entity_id: burette
+      role: static
+      position:
+      - 0.225
+      - -0.23
+      - 0.8
+      asset: ../../../../../assets/objects/containers/burette_fixture/twin_rail_linear_mold_navy/parameters.yaml
+    - entity_id: valve
+      kind: hinge
+      role: mechanism
+      position:
+      - 0.225
+      - -0.23
+      - 1.0
+      asset: ../../../../../assets/objects/mechanisms/burette_stopcock/collared_body_linear_mold_navy/parameters.yaml
+    - entity_id: receiver
+      role: movable
+      position:
+      - 0.225
+      - -0.23
+      - 0.801
+      asset: ../../../../../assets/objects/containers/pipetting_beaker/200ml_tall_plain_clear_green/parameters.yaml
+      parameters:
+        mass_kg: 0.2
+        rigid_properties:
+          create_body: true
+          enable_ccd: true
+  design_tall_spout:
+    entities:
+    - *table_support
+    - entity_id: burette
+      role: static
+      position:
+      - 0.225
+      - -0.23
+      - 0.8
+      asset: ../../../../../assets/objects/containers/burette_fixture/stepped_foot_stipple_black/parameters.yaml
+    - entity_id: valve
+      kind: hinge
+      role: mechanism
+      position:
+      - 0.225
+      - -0.23
+      - 1.0
+      asset: ../../../../../assets/objects/mechanisms/burette_stopcock/octagonal_body_stipple_black/parameters.yaml
+    - entity_id: receiver
+      role: movable
+      position:
+      - 0.225
+      - -0.23
+      - 0.801
+      asset: ../../../../../assets/objects/containers/pipetting_beaker/200ml_tall_spout_clear_blue/parameters.yaml
+      parameters:
+        mass_kg: 0.2
+        rigid_properties:
+          create_body: true
+          enable_ccd: true
+  one_pass: {}
+  random: {}
+# Sample props over the table; the task reserves the sampled apparatus and approach.
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../../../shared/clutter/laboratory.yaml
+  count: [4, 6]
+  regions:
+  - support: table_support
+    bounds_xy_m: [[-0.36, -1.71], [0.36, 1.71]]
+    surface_z_m: 0.8
+  reserved_xy_m: []

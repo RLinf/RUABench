@@ -1,0 +1,16 @@
+description: >
+  The workspace contains a moving conveyor carrying a closed kit box that holds one part, a kit
+  screen, and candidate spare parts on the worktable. The robot's objective is to open the
+  moving kit box, identify and grasp the missing matching part, place it into the box, and close
+  and release the lid.
+instructions:
+  - Open the moving kit box, inspect which matching piece is missing, place the needed spare part inside, and close the lid cleanly.
+  - Unlatch the passing kit box on the conveyor, check its contents, pick the matching missing part from the table, put it in the box, and shut the lid.
+  - Lift the lid of the moving box, identify the missing component, transfer the correct spare piece into the box, and close and release the lid.
+  - Open the traveling kit box, inspect the part already inside, add the matching replacement piece from the workbench, and close the box.
+  - Track the conveyor kit box, open it to see what is missing, seat the required spare part inside, and leave the lid closed and released.
+  - Coordinate both arms to open the moving kit box, fetch the needed matching spare part, insert it into the box, and close the lid.
+  - Inspect the contents of the moving box after opening its lid, place the missing matching component inside, and shut the lid without leaving hands on it.
+  - Open the box riding the belt, choose the spare part that completes the kit, place it inside the box, and close the cover securely.
+  - Reveal the interior of the conveyor kit box, add the matching missing piece from the table, and close and release the completed kit.
+  - Use both arms to open the passing kit box, insert the missing matching part, and leave the completed box closed on the conveyor.

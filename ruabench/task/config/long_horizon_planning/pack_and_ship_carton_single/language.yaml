@@ -1,0 +1,16 @@
+# Task 22
+description: >
+  The workspace contains four designated items, a carton with four folding flaps, and a
+  moving shipping tray. The robot's objective is to pack all four items into the carton,
+  close all four flaps, and set it on the moving shipping tray.
+instructions:
+  - Pack all four items into the carton, close all four flaps, and set it on the moving shipping tray.
+  - Put all four items in the carton, then fold shut the flaps and load it onto the shipping tray.
+  - Load the four items into the carton, close the flaps, and set it on the moving tray.
+  - Place all four items in the carton, fold shut the flaps, then transfer it to the shipping tray.
+  - Fill the carton with all four items, close all flaps, and finally set it on the tray.
+  - Put all four items into the carton, fold the flaps shut, and place it on the moving tray.
+  - Pack the four items in the carton, then close the flaps before setting it on the tray.
+  - Drop all four items in the carton, shut all four flaps, and put it on the shipping tray.
+  - Arrange the four items into the carton, close the flaps, and deliver it onto the moving tray.
+  - Place all four items into the carton, finishing with flaps closed and it on the tray.

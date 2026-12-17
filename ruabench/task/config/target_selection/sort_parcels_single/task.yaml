@@ -1,0 +1,734 @@
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse_transport/configs/carton_scene.yaml
+entities:
+- entity_id: red
+  role: movable
+  asset: ../../../../../assets/objects/items/shipping_carton/polyprops_kraft_red_flat_large/parameters.yaml
+  position:
+  - 0.18
+  - -0.04999999999999999
+  - 0.8693
+  parameters:
+    grasp_local_offset_m:
+    - 0
+    - 0
+    - 0.0375
+- entity_id: blue
+  role: movable
+  asset: ../../../../../assets/objects/items/mailing_tube/kraft_blue_horizontal_long/parameters.yaml
+  position:
+  - 0.18
+  - -0.55
+  - 0.871865
+  parameters:
+    grasp_local_offset_m:
+    - -0.07
+    - 0
+    - 0.040065
+- entity_id: red2
+  role: movable
+  asset: ../../../../../assets/objects/items/shipping_carton/polyprops_kraft_red_flat_large/parameters.yaml
+  position:
+  - 0.18
+  - -1.05
+  - 0.8693
+  parameters:
+    grasp_local_offset_m:
+    - 0
+    - 0
+    - 0.0375
+- entity_id: blue2
+  role: movable
+  asset: ../../../../../assets/objects/items/mailing_tube/kraft_blue_horizontal_long/parameters.yaml
+  position:
+  - 0.18
+  - -1.55
+  - 0.871865
+  parameters:
+    grasp_local_offset_m:
+    - -0.07
+    - 0
+    - 0.040065
+- entity_id: box_a
+  role: movable_container
+  asset: ../../../../../assets/objects/containers/reception_basket/task1_mint_horizontal_large/parameters.yaml
+  position:
+  - -0.295
+  - 0.4
+  - 0.8
+  parameters: {}
+- entity_id: box_b
+  role: movable_container
+  asset: ../../../../../assets/objects/containers/reception_basket/task1_mint_horizontal_large/parameters.yaml
+  position:
+  - -0.295
+  - -0.4
+  - 0.8
+  parameters: {}
+- entity_id: table_support
+  role: static
+  position:
+  - -0.02
+  - 0
+  - 0.775
+  asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_table_support.yaml
+  parameters:
+    reuse_prim: true
+    contact_target: true
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+- entity_id: outer0
+  role: movable_container
+  position:
+  - 0.18
+  - -0.13
+  - 0.844
+  asset: ../../../../../assets/objects/containers/inspection_carton/task1_access_open/parameters.yaml
+- entity_id: outer1
+  role: movable_container
+  position:
+  - 0.18
+  - -0.56
+  - 0.844
+  asset: ../../../../../assets/objects/containers/inspection_carton/task1_access_open/parameters.yaml
+- entity_id: outer2
+  role: movable_container
+  position:
+  - 0.18
+  - -0.99
+  - 0.844
+  asset: ../../../../../assets/objects/containers/inspection_carton/task1_access_open/parameters.yaml
+- entity_id: outer3
+  role: movable_container
+  position:
+  - 0.18
+  - -1.42
+  - 0.844
+  asset: ../../../../../assets/objects/containers/inspection_carton/task1_access_open/parameters.yaml
+- entity_id: outer4
+  role: movable_container
+  position:
+  - 0.18
+  - -1.85
+  - 0.844
+  asset: ../../../../../assets/objects/containers/inspection_carton/task1_access_half_open/parameters.yaml
+overrides:
+  runtime:
+    max_env_steps: 32000
+  rendering:
+    settings:
+      enable_translucency: false
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+  scene:
+    kind: warehouse
+    bindings:
+      table_support: table_support
+parameters:
+  belt_speed_m_s: 0.022
+  required_dwell_s: 0.3
+  # Source wall rim, excluding the taller open flaps. Flap contacts still count.
+  source_rim_height_m: 0.102
+  timed_carton_intercept: true
+  sort_goals:
+  - - red
+    - box_a
+  - - blue
+    - box_b
+  - - red2
+    - box_a
+  - - blue2
+    - box_b
+  carton_distribution:
+    carton_ids:
+    - outer0
+    - outer1
+    - outer2
+    - outer3
+    - outer4
+    max_per_carton: 3
+    slot_spacing_m: 0.085
+    position_jitter_m:
+    - 0.003
+    - 0.002
+randomization:
+  pickup_jitter_m:
+  - 0
+  - 0
+task_id: C-TR-02
+variants:
+  basket_fit_probe:
+    distractors:
+      enabled: false
+      reason: Historical diagnostic layout; background regions are adapted to the
+        default workcell.
+    entities:
+    - entity_id: red
+      role: movable
+      asset: ../../../../../assets/objects/items/shipping_carton/polyprops_kraft_red_flat_large/parameters.yaml
+      position:
+      - -0.325
+      - 0.4
+      - 0.864125
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.0375
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: blue
+      role: movable
+      asset: ../../../../../assets/objects/items/mailing_tube/kraft_blue_horizontal_long/parameters.yaml
+      position:
+      - -0.325
+      - -0.4
+      - 0.8666900000000001
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.040065
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: red2
+      role: movable
+      asset: ../../../../../assets/objects/items/shipping_carton/polyprops_kraft_red_flat_large/parameters.yaml
+      position:
+      - -0.255
+      - 0.4
+      - 0.864125
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.0375
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: blue2
+      role: movable
+      asset: ../../../../../assets/objects/items/mailing_tube/kraft_blue_horizontal_long/parameters.yaml
+      position:
+      - -0.255
+      - -0.4
+      - 0.8666900000000001
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.040065
+        initial_orientation_wxyz:
+        - 0.7071067811865476
+        - 0
+        - 0
+        - 0.7071067811865476
+    - entity_id: box_a
+      role: movable_container
+      asset: ../../../../../assets/objects/containers/reception_basket/task1_mint_horizontal/parameters.yaml
+      position:
+      - -0.29
+      - 0.4
+      - 0.8
+      parameters: {}
+    - entity_id: box_b
+      role: movable_container
+      asset: ../../../../../assets/objects/containers/reception_basket/task1_mint_horizontal/parameters.yaml
+      position:
+      - -0.29
+      - -0.4
+      - 0.8
+      parameters: {}
+    - entity_id: table_support
+      role: static
+      position:
+      - 0
+      - 0
+      - 0.775
+      asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_table_support.yaml
+      parameters:
+        reuse_prim: true
+        contact_target: true
+    overrides:
+      policy:
+        kind: none
+    parameters:
+      timed_carton_intercept: false
+      carton_distribution: null
+  carton_diagnostic:
+    distractors:
+      enabled: false
+      reason: Historical diagnostic layout; background regions are adapted to the
+        default workcell.
+    entities:
+    - asset: ../../../../../assets/objects/items/inspection_cube/polyprops_kraft_65/parameters.yaml
+      entity_id: red
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.05
+      position:
+      - 0.1
+      - 0.15000000000000002
+      - 0.88
+      role: movable
+    - asset: ../../../../../assets/objects/items/inspection_cube/polyprops_kraft_65/parameters.yaml
+      entity_id: blue
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.05
+      position:
+      - 0.1
+      - -0.5
+      - 0.88
+      role: movable
+    - asset: ../../../../../assets/objects/containers/reception_basket/mint_280/parameters.yaml
+      entity_id: box_a
+      parameters: {}
+      position:
+      - -0.43
+      - 0.33
+      - 0.8
+      prim_path: /World/Task_box_a
+      role: container
+    - asset: ../../../../../assets/objects/containers/reception_basket/mint_280/parameters.yaml
+      entity_id: box_b
+      parameters: {}
+      position:
+      - -0.43
+      - -0.33
+      - 0.8
+      prim_path: /World/Task_box_b
+      role: container
+    - entity_id: outer0
+      role: movable_container
+      position:
+      - 0.1
+      - 0.15000000000000002
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_low_open/parameters.yaml
+    - entity_id: outer1
+      role: movable_container
+      position:
+      - 0.1
+      - -0.5
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_low_half_open/parameters.yaml
+    - entity_id: outer2
+      role: movable_container
+      position:
+      - 0.1
+      - -1.15
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_low_open/parameters.yaml
+    overrides:
+      runtime:
+        max_env_steps: 24000
+    parameters:
+      sort_goals:
+      - - red
+        - box_a
+      - - blue
+        - box_b
+      carton_distribution: null
+  multibox_inner_slot:
+    distractors:
+      enabled: false
+      reason: Historical diagnostic layout; background regions are adapted to the
+        default workcell.
+    entities:
+    - entity_id: red
+      role: movable
+      asset: ../../../../../assets/objects/items/shipping_carton/polyprops_kraft_red_flat_large/parameters.yaml
+      position:
+      - 0.18
+      - -0.04999999999999999
+      - 0.8693
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.0375
+    - entity_id: blue
+      role: movable
+      asset: ../../../../../assets/objects/items/mailing_tube/kraft_blue_horizontal_long/parameters.yaml
+      position:
+      - 0.18
+      - -0.55
+      - 0.871865
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.040065
+    - entity_id: red2
+      role: movable
+      asset: ../../../../../assets/objects/items/shipping_carton/polyprops_kraft_red_flat_large/parameters.yaml
+      position:
+      - 0.18
+      - -1.05
+      - 0.8693
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.0375
+    - entity_id: blue2
+      role: movable
+      asset: ../../../../../assets/objects/items/mailing_tube/kraft_blue_horizontal_long/parameters.yaml
+      position:
+      - 0.18
+      - -1.55
+      - 0.871865
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.040065
+    - entity_id: box_a
+      role: movable_container
+      asset: ../../../../../assets/objects/containers/reception_basket/task1_mint_horizontal/parameters.yaml
+      position:
+      - -0.29
+      - 0.4
+      - 0.8
+      parameters: {}
+    - entity_id: box_b
+      role: movable_container
+      asset: ../../../../../assets/objects/containers/reception_basket/task1_mint_horizontal/parameters.yaml
+      position:
+      - -0.29
+      - -0.4
+      - 0.8
+      parameters: {}
+    - entity_id: table_support
+      role: static
+      position:
+      - 0
+      - 0
+      - 0.775
+      asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_table_support.yaml
+      parameters:
+        reuse_prim: true
+        contact_target: true
+    - entity_id: outer0
+      role: movable_container
+      position:
+      - 0.18
+      - -0.04999999999999999
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_compact_open/parameters.yaml
+    - entity_id: outer1
+      role: movable_container
+      position:
+      - 0.18
+      - -0.55
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_compact_open/parameters.yaml
+    - entity_id: outer2
+      role: movable_container
+      position:
+      - 0.18
+      - -1.05
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_compact_open/parameters.yaml
+    - entity_id: outer3
+      role: movable_container
+      position:
+      - 0.18
+      - -1.55
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_compact_open/parameters.yaml
+    - entity_id: outer4
+      role: movable_container
+      position:
+      - 0.18
+      - 0.44999999999999996
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_compact_half_open/parameters.yaml
+    parameters:
+      carton_distribution: null
+  multibox_lower_release:
+    distractors:
+      enabled: false
+      reason: Historical diagnostic layout; background regions are adapted to the
+        default workcell.
+    entities:
+    - entity_id: red
+      role: movable
+      asset: ../../../../../assets/objects/items/shipping_carton/polyprops_kraft_red_flat_large/parameters.yaml
+      position:
+      - 0.18
+      - -0.04999999999999999
+      - 0.8693
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.0375
+    - entity_id: blue
+      role: movable
+      asset: ../../../../../assets/objects/items/mailing_tube/kraft_blue_horizontal_long/parameters.yaml
+      position:
+      - 0.18
+      - -0.55
+      - 0.871865
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.040065
+    - entity_id: red2
+      role: movable
+      asset: ../../../../../assets/objects/items/shipping_carton/polyprops_kraft_red_flat_large/parameters.yaml
+      position:
+      - 0.18
+      - -1.05
+      - 0.8693
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.0375
+    - entity_id: blue2
+      role: movable
+      asset: ../../../../../assets/objects/items/mailing_tube/kraft_blue_horizontal_long/parameters.yaml
+      position:
+      - 0.18
+      - -1.55
+      - 0.871865
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.040065
+    - entity_id: box_a
+      role: movable_container
+      asset: ../../../../../assets/objects/containers/reception_basket/task1_mint_horizontal/parameters.yaml
+      position:
+      - -0.29
+      - 0.4
+      - 0.8
+      parameters: {}
+    - entity_id: box_b
+      role: movable_container
+      asset: ../../../../../assets/objects/containers/reception_basket/task1_mint_horizontal/parameters.yaml
+      position:
+      - -0.29
+      - -0.4
+      - 0.8
+      parameters: {}
+    - entity_id: table_support
+      role: static
+      position:
+      - 0
+      - 0
+      - 0.775
+      asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_table_support.yaml
+      parameters:
+        reuse_prim: true
+        contact_target: true
+    - entity_id: outer0
+      role: movable_container
+      position:
+      - 0.18
+      - -0.04999999999999999
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_compact_open/parameters.yaml
+    - entity_id: outer1
+      role: movable_container
+      position:
+      - 0.18
+      - -0.55
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_compact_open/parameters.yaml
+    - entity_id: outer2
+      role: movable_container
+      position:
+      - 0.18
+      - -1.05
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_compact_open/parameters.yaml
+    - entity_id: outer3
+      role: movable_container
+      position:
+      - 0.18
+      - -1.55
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_compact_open/parameters.yaml
+    - entity_id: outer4
+      role: movable_container
+      position:
+      - 0.18
+      - 0.44999999999999996
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_compact_half_open/parameters.yaml
+    parameters:
+      carton_distribution: null
+  multibox_probe:
+    distractors:
+      enabled: false
+      reason: Historical diagnostic layout; background regions are adapted to the
+        default workcell.
+    entities:
+    - entity_id: red
+      role: movable
+      asset: ../../../../../assets/objects/items/shipping_carton/polyprops_kraft_red_flat_large/parameters.yaml
+      position:
+      - 0.18
+      - -0.04999999999999999
+      - 0.8693
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.0375
+    - entity_id: blue
+      role: movable
+      asset: ../../../../../assets/objects/items/mailing_tube/kraft_blue_horizontal_long/parameters.yaml
+      position:
+      - 0.18
+      - -0.55
+      - 0.871865
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.040065
+    - entity_id: red2
+      role: movable
+      asset: ../../../../../assets/objects/items/shipping_carton/polyprops_kraft_red_flat_large/parameters.yaml
+      position:
+      - 0.18
+      - -1.05
+      - 0.8693
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.0375
+    - entity_id: blue2
+      role: movable
+      asset: ../../../../../assets/objects/items/mailing_tube/kraft_blue_horizontal_long/parameters.yaml
+      position:
+      - 0.18
+      - -1.55
+      - 0.871865
+      parameters:
+        grasp_local_offset_m:
+        - 0
+        - 0
+        - 0.040065
+    - entity_id: box_a
+      role: movable_container
+      asset: ../../../../../assets/objects/containers/reception_basket/task1_mint_horizontal/parameters.yaml
+      position:
+      - -0.29
+      - 0.4
+      - 0.8
+      parameters: {}
+    - entity_id: box_b
+      role: movable_container
+      asset: ../../../../../assets/objects/containers/reception_basket/task1_mint_horizontal/parameters.yaml
+      position:
+      - -0.29
+      - -0.4
+      - 0.8
+      parameters: {}
+    - entity_id: table_support
+      role: static
+      position:
+      - 0
+      - 0
+      - 0.775
+      asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_table_support.yaml
+      parameters:
+        reuse_prim: true
+        contact_target: true
+    - entity_id: outer0
+      role: movable_container
+      position:
+      - 0.18
+      - -0.04999999999999999
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_compact_open/parameters.yaml
+    - entity_id: outer1
+      role: movable_container
+      position:
+      - 0.18
+      - -0.55
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_compact_open/parameters.yaml
+    - entity_id: outer2
+      role: movable_container
+      position:
+      - 0.18
+      - -1.05
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_compact_open/parameters.yaml
+    - entity_id: outer3
+      role: movable_container
+      position:
+      - 0.18
+      - -1.55
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_compact_open/parameters.yaml
+    - entity_id: outer4
+      role: movable_container
+      position:
+      - 0.18
+      - 0.44999999999999996
+      - 0.844
+      asset: ../../../../../assets/objects/containers/inspection_carton/task1_compact_half_open/parameters.yaml
+    parameters:
+      carton_distribution: null
+  multibox_wide_receivers:
+    parameters:
+      carton_distribution: null
+  random:
+    randomization:
+      pickup_jitter_m:
+      - 0.006
+      - 0.015
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../../../shared/clutter/default.yaml
+  count:
+  - 4
+  - 6
+  regions:
+  - support: table_support
+    bounds_xy_m:
+    - - -0.38
+      - -1.65
+    - - -0.06
+      - -0.70
+    surface_z_m: 0.8
+  - support: table_support
+    bounds_xy_m:
+    - - -0.38
+      - 0.70
+    - - -0.06
+      - 1.65
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - - - -0.7
+      - -0.2
+    - - -0.4
+      - 0.2

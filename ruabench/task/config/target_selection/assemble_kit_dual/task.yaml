@@ -1,0 +1,214 @@
+# B-ORDER-KIT-01: Dual-arm work-order kitting on a 48 mm/s warehouse conveyor (Task 10).
+# A two-compartment box emerges briskly from the upstream hood; once its work order
+# activates on the station display screen, the left arm sweeps the matching flanged
+# connector (tri / sq / cir) into the upstream compartment while the right arm sweeps
+# the matching washer (S / L) into the downstream compartment in smooth parallel motion
+# before the box exits the station.
+task_id: B-ORDER-KIT-01
+defaults:
+  realtime_rendering: rendering/realtime_bimanual.yaml
+  robot: robots/arx5_dual.yaml
+parameters:
+  connector_arm: right
+  washer_arm: left
+  box_id: box
+  hood_id: infeed_hood
+  screen_id: order_screen
+  conveyor_id: conveyor
+  connector_ids: [conn_tri, conn_sq, conn_cir]
+  washer_ids: [washer_s, washer_l]
+  connector_slots_m:
+  - [-0.15, -0.39]
+  - [-0.27, -0.46]
+  - [-0.15, -0.51]
+  washer_slots_m:
+  - [-0.15, 0.39]
+  - [-0.27, 0.46]
+  - [-0.15, 0.51]
+  slot_jitter_m: 0.006
+  min_slot_separation_m: 0.105
+  # Box-local coordinates (with box yaw = -90 deg: +X_local is upstream -Y_world,
+  # -X_local is downstream +Y_world, -Y_local is robot-side -X_world).
+  connector_slot_box_m: [0.068, -0.045]
+  washer_slot_box_m: [-0.068, -0.045]
+  connector_x_bounds_m: [0.003, 0.125]
+  washer_x_bounds_m: [-0.125, -0.003]
+  interior_half_y_m: 0.105
+  table_height_m: 0.80
+  floor_height_m: 0.0125
+  rim_height_m: 0.114
+  belt_speed_m_s: 0.048
+  reach_y_m: [-0.62, 0.56]
+  reveal_y_m: -0.38
+  washer_ready_y_m: -0.22
+  reveal_dwell_s: 0.10
+  window_s: 32.0
+  minimum_travel_m: 0.25
+  spare_move_tolerance_m: 0.030
+  settled_speed_m_s: 0.05
+  lost_height_m: 0.65
+  place_clearance_m: 0.085
+  place_clearance_by_role_m:
+    connector: 0.085
+    washer: 0.105
+  above_rim_clearance_m: 0.035
+  required_dwell_s: 0.50
+entities:
+- entity_id: table
+  role: static
+  asset_id: order_kit/table
+  position: [0.0, 0.0, 0.775]
+  parameters:
+    reuse_prim: true
+    half_size: [0.4, 1.75, 0.025]
+    support_height_m: 0.025
+- entity_id: infeed_hood
+  role: static
+  position: [0.10, -0.68, 0.840]
+  asset: ../../../../../assets/tasks/B-ORDER-KIT-01/order_kit/infeed_hood/parameters.yaml
+- entity_id: order_screen
+  role: static
+  position: [-0.23, 0.0, 0.80]
+  asset: ../../../../../assets/tasks/B-ORDER-KIT-01/order_kit/order_screen/parameters.yaml
+  parameters:
+    initial_orientation_wxyz: [1.0, 0.0, 0.0, 0.0]
+    scale: [0.82, 0.82, 0.82]
+    half_size: [0.086, 0.123, 0.085]
+- entity_id: box
+  role: movable_container
+  position: [0.10, -0.56, 0.842]
+  asset: ../../../../../assets/tasks/B-ORDER-KIT-01/order_kit/boxes/box_tri_s/parameters.yaml
+  asset_choices:
+  - ../../../../../assets/tasks/B-ORDER-KIT-01/order_kit/boxes/box_tri_s/parameters.yaml
+  - ../../../../../assets/tasks/B-ORDER-KIT-01/order_kit/boxes/box_tri_l/parameters.yaml
+  - ../../../../../assets/tasks/B-ORDER-KIT-01/order_kit/boxes/box_sq_s/parameters.yaml
+  - ../../../../../assets/tasks/B-ORDER-KIT-01/order_kit/boxes/box_sq_l/parameters.yaml
+  - ../../../../../assets/tasks/B-ORDER-KIT-01/order_kit/boxes/box_cir_s/parameters.yaml
+  - ../../../../../assets/tasks/B-ORDER-KIT-01/order_kit/boxes/box_cir_l/parameters.yaml
+  parameters:
+    initial_orientation_wxyz: [0.7071067811865476, 0.0, 0.0, -0.7071067811865476]
+    support_contacts: [conveyor]
+    robot_contact: true
+    rigid_properties:
+      enable_ccd: false
+- entity_id: conn_tri
+  role: movable
+  position: [-0.27, -0.32, 0.820]
+  asset: ../../../../../assets/tasks/B-ORDER-KIT-01/order_kit/connectors/conn_tri/parameters.yaml
+  parameters: &left_spare
+    grasp_arm_id: right
+    support_contacts: [table, box]
+    robot_contact: true
+    rigid_properties:
+      enable_ccd: false
+- entity_id: conn_sq
+  role: movable
+  position: [-0.27, -0.45, 0.820]
+  asset: ../../../../../assets/tasks/B-ORDER-KIT-01/order_kit/connectors/conn_sq/parameters.yaml
+  parameters: *left_spare
+- entity_id: conn_cir
+  role: movable
+  position: [-0.15, -0.38, 0.820]
+  asset: ../../../../../assets/tasks/B-ORDER-KIT-01/order_kit/connectors/conn_cir/parameters.yaml
+  parameters: *left_spare
+- entity_id: washer_s
+  role: movable
+  position: [-0.26, 0.37, 0.809]
+  asset: ../../../../../assets/tasks/B-KIT-COMPLETE-01/kit_parts/washer_s/parameters.yaml
+  parameters: &right_spare
+    grasp_arm_id: left
+    support_contacts: [table, box]
+    robot_contact: true
+    rigid_properties:
+      enable_ccd: false
+- entity_id: washer_l
+  role: movable
+  position: [-0.26, 0.50, 0.810]
+  asset: ../../../../../assets/tasks/B-KIT-COMPLETE-01/kit_parts/washer_l/parameters.yaml
+  parameters: *right_spare
+overrides:
+  robot:
+    arms:
+      right:
+        gripper_effort_limit: 20.0
+        fixed_base_link: base_link
+        mount_contact_entities: []
+        actuators:
+          arm: {stiffness: 800.0, damping: 80.0, effort_limit_sim: 30.0}
+          gripper: {damping: 50.0, effort_limit_sim: 20.0}
+      left:
+        gripper_effort_limit: 20.0
+        fixed_base_link: base_link
+        mount_contact_entities: []
+        actuators:
+          arm: {stiffness: 800.0, damping: 80.0, effort_limit_sim: 30.0}
+          gripper: {damping: 50.0, effort_limit_sim: 20.0}
+    motion:
+      goal_timeout_s: 120
+      trajectory_iterations: 100
+      trajectory_seeds: 4
+      ik_seeds: 24
+      settle_error_rad: 0.025
+      gripper_settle_s: 0.15
+      interpolation_dt_s: 0.01
+      nearby_ik: true
+  simulation:
+    contact_sensor: true
+    physx:
+      solver_type: 1
+      min_position_iteration_count: 4
+      min_velocity_iteration_count: 1
+      enable_ccd: false
+      enable_external_forces_every_iteration: false
+  rendering:
+    settings:
+      enable_translucency: false
+  runtime:
+    max_sim_time_s: 120.0
+  camera:
+    wrist:
+      enabled: true
+  scene:
+    kind: warehouse
+    workcell_path: ../../../../../assets/tasks/B-KIT-COMPLETE-01/kit_conveyor/workcell/workcell_warehouse.yaml
+    bindings:
+      table: table_support
+    entities:
+    - entity_id: conveyor
+      role: conveyor
+      asset_id: template/cuboid
+      position:
+      - 0.1
+      - 0.0
+      - 0.8200000000000001
+      parameters:
+        half_size:
+        - 0.14000000059604645
+        - 2.049999952316284
+        - 0.019999999552965164
+        reuse_prim: true
+        speed_m_s: 0.022
+        direction:
+        - 0
+        - 1
+        - 0
+        contact_geometry: triangle_mesh
+    imports:
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/LeftArmPedestal
+      position: [-0.30, -0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+      deactivate_prims:
+      - /World/Workcell/robot_pedestal
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/RightArmPedestal
+      position: [-0.30, 0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+variants:
+  random: {}
+
+distractors:
+  enabled: false
+  reason: Order display, candidate connectors/washers, and moving kit belt occupy the worktable.

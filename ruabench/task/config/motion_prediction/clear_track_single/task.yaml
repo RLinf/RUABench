@@ -1,0 +1,688 @@
+task_id: TRACK-CLEAR-01
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_process.yaml
+parameters:
+  required_dwell_s: 0.5
+  center_xy_m:
+  - 0
+  - 0
+  track_radius_m: 0.2
+  drive_speed_m_s: 0.013
+  drive_force_limit_n: 0.25
+  required_laps: 1
+  obstacle_placement:
+    min_arc_gap_m: 0.1
+    obstacle_ids:
+    - obstacle0
+    - obstacle1
+    - obstacle2
+    - obstacle3
+    - obstacle4
+    - obstacle5
+    - obstacle6
+    - obstacle7
+    slot_arc_ranges_m:
+    - - 0.18
+      - 0.2
+    - - 0.28
+      - 0.3
+    - - 0.38
+      - 0.4
+    - - 0.48
+      - 0.5
+    - - 0.61
+      - 0.63
+    - - 0.74
+      - 0.76
+    - - 0.87
+      - 0.89
+    - - 1.0
+      - 1.02
+    shuffle: true
+    high_count_range:
+    - 3
+    - 4
+    random_yaw: true
+    side_place_ids:
+    - obstacle0
+    - obstacle1
+    - obstacle2
+    minimum_high_height_m: 0.028
+    manipulation_settings:
+      grasp:
+        obstacle4:
+          pre_grasp_width_m: 0.05
+          release_width_m: 0.05
+          close_duration_s: 0.6
+          close_ramp_s: 0.25
+          grasp_stable_dwell_s: 0.0
+          monitor_held_object: true
+          closed_grasp_width_m: 0.022
+      place:
+        obstacle3:
+          placement_root_height_m: 0.023596708438937644
+        obstacle4:
+          placement_root_height_m: 0.044000000365078465
+          pre_grasp_width_m: 0.05
+          release_width_m: 0.05
+          closed_grasp_width_m: 0.022
+    side_place_variants:
+    - tall_van
+    - tall_bus
+    - robodojo_gift_carton
+    distinct_low_families: true
+    recovery_minimum_y_m: 0.3
+    grasp_opening_clearance_m: 0.02
+    minimize_grasp_width: true
+    reach_grasp_yaw_from_m: 0.64
+    center_unreserved_grid: true
+    recovery_reach_yaw_families:
+    - toy_vehicle
+    - track_obstacle
+    - tumbler
+    - bottle
+  recovery_gap_m: 0.02
+  recovery_row_gap_m: 0.025
+  pass_under_height_m: 0.01
+  support_contact_grace_s: 0.02
+  recovery_reserved_offsets_m:
+    obstacle4:
+    - -0.11
+    - 0
+  recovery_grid_center_xy_m:
+  - 0.06
+  - 0
+asset_pool:
+  cart:
+    current:
+      status: not_accepted
+      entities:
+        obstacle0:
+          role: movable
+          position:
+          - -0.005839904460257763
+          - 0.19991472060830104
+          - 0.835
+          asset: ../../../../../assets/objects/items/toy_vehicle/tall_bus/parameters.yaml
+          parameters:
+            solver_position_iteration_count: 4
+            solver_velocity_iteration_count: 1
+            collider_contacts: false
+            simplify_convex_collider: true
+            rigid_properties:
+              enable_ccd: false
+            support_contacts:
+            - track
+            - recovery
+            robot_contact: true
+          asset_choices: &id001
+          - ../../../../../assets/objects/items/toy_vehicle/tall_van/parameters.yaml
+          - ../../../../../assets/objects/items/toy_vehicle/tall_bus/parameters.yaml
+          - ../../../../../assets/objects/items/toy_vehicle/wide_car/parameters.yaml
+        obstacle1:
+          role: movable
+          position:
+          - -0.022430505387010975
+          - -0.1987382007266929
+          - 0.835
+          asset: ../../../../../assets/objects/items/track_obstacle/robodojo_juice_carton/parameters.yaml
+          parameters:
+            solver_position_iteration_count: 4
+            solver_velocity_iteration_count: 1
+            collider_contacts: false
+            simplify_convex_collider: true
+            rigid_properties:
+              enable_ccd: false
+            support_contacts:
+            - track
+            - recovery
+            robot_contact: true
+          asset_choices: &id002
+          - ../../../../../assets/objects/items/track_obstacle/robodojo_juice_carton/parameters.yaml
+          - ../../../../../assets/objects/items/track_obstacle/robodojo_cereal_carton/parameters.yaml
+          - ../../../../../assets/objects/items/track_obstacle/robodojo_gift_carton/parameters.yaml
+        recovery:
+          role: static
+          position:
+          - -0.16
+          - 0.43
+          - 0.8
+          asset: ../../../../../assets/objects/containers/storage_box/wide_white/parameters.yaml
+          parameters:
+            contact_target: true
+            collider_contacts: false
+            replace_sdf_approximation: convexDecomposition
+            simplify_concave_collider: flat_foot
+          asset_choices: &id003
+          - ../../../../../assets/objects/containers/storage_box/wide_white/parameters.yaml
+          - ../../../../../assets/objects/containers/storage_box/open_rectangular/parameters.yaml
+          - ../../../../../assets/objects/containers/storage_box/plastic_recovery/parameters.yaml
+    car_red:
+      status: not_accepted
+      entities:
+        obstacle0:
+          role: movable
+          position:
+          - -0.005839904460257763
+          - 0.19991472060830104
+          - 0.835
+          asset: ../../../../../assets/objects/items/toy_vehicle/tall_van/parameters.yaml
+          parameters:
+            solver_position_iteration_count: 4
+            solver_velocity_iteration_count: 1
+            collider_contacts: false
+            simplify_convex_collider: true
+            rigid_properties:
+              enable_ccd: false
+            support_contacts:
+            - track
+            - recovery
+            robot_contact: true
+          asset_choices: *id001
+        obstacle1:
+          role: movable
+          position:
+          - -0.022430505387010975
+          - -0.1987382007266929
+          - 0.835
+          asset: ../../../../../assets/objects/items/track_obstacle/robodojo_juice_carton/parameters.yaml
+          parameters:
+            solver_position_iteration_count: 4
+            solver_velocity_iteration_count: 1
+            collider_contacts: false
+            simplify_convex_collider: true
+            rigid_properties:
+              enable_ccd: false
+            support_contacts:
+            - track
+            - recovery
+            robot_contact: true
+          asset_choices: *id002
+        recovery:
+          role: static
+          position:
+          - -0.16
+          - 0.43
+          - 0.8
+          asset: ../../../../../assets/objects/containers/storage_box/wide_white/parameters.yaml
+          parameters:
+            contact_target: true
+            collider_contacts: false
+            replace_sdf_approximation: convexDecomposition
+            simplify_concave_collider: flat_foot
+          asset_choices: *id003
+    taxi_large:
+      status: not_accepted
+      entities:
+        obstacle0:
+          role: movable
+          position:
+          - -0.005839904460257763
+          - 0.19991472060830104
+          - 0.835
+          asset: ../../../../../assets/objects/items/toy_vehicle/tall_van/parameters.yaml
+          parameters:
+            solver_position_iteration_count: 4
+            solver_velocity_iteration_count: 1
+            collider_contacts: false
+            simplify_convex_collider: true
+            rigid_properties:
+              enable_ccd: false
+            support_contacts:
+            - track
+            - recovery
+            robot_contact: true
+          asset_choices: *id001
+        obstacle1:
+          role: movable
+          position:
+          - -0.022430505387010975
+          - -0.1987382007266929
+          - 0.835
+          asset: ../../../../../assets/objects/items/track_obstacle/robodojo_juice_carton/parameters.yaml
+          parameters:
+            solver_position_iteration_count: 4
+            solver_velocity_iteration_count: 1
+            collider_contacts: false
+            simplify_convex_collider: true
+            rigid_properties:
+              enable_ccd: false
+            support_contacts:
+            - track
+            - recovery
+            robot_contact: true
+          asset_choices: *id002
+        recovery:
+          role: static
+          position:
+          - -0.16
+          - 0.43
+          - 0.8
+          asset: ../../../../../assets/objects/containers/storage_box/wide_white/parameters.yaml
+          parameters:
+            contact_target: true
+            collider_contacts: false
+            replace_sdf_approximation: convexDecomposition
+            simplify_concave_collider: flat_foot
+          asset_choices: *id003
+    van_blue:
+      status: not_accepted
+      entities:
+        obstacle0:
+          role: movable
+          position:
+          - -0.005839904460257763
+          - 0.19991472060830104
+          - 0.835
+          asset: ../../../../../assets/objects/items/toy_vehicle/tall_van/parameters.yaml
+          parameters:
+            solver_position_iteration_count: 4
+            solver_velocity_iteration_count: 1
+            collider_contacts: false
+            simplify_convex_collider: true
+            rigid_properties:
+              enable_ccd: false
+            support_contacts:
+            - track
+            - recovery
+            robot_contact: true
+          asset_choices: *id001
+        obstacle1:
+          role: movable
+          position:
+          - -0.022430505387010975
+          - -0.1987382007266929
+          - 0.835
+          asset: ../../../../../assets/objects/items/track_obstacle/robodojo_juice_carton/parameters.yaml
+          parameters:
+            solver_position_iteration_count: 4
+            solver_velocity_iteration_count: 1
+            collider_contacts: false
+            simplify_convex_collider: true
+            rigid_properties:
+              enable_ccd: false
+            support_contacts:
+            - track
+            - recovery
+            robot_contact: true
+          asset_choices: *id002
+        recovery:
+          role: static
+          position:
+          - -0.16
+          - 0.43
+          - 0.8
+          asset: ../../../../../assets/objects/containers/storage_box/wide_white/parameters.yaml
+          parameters:
+            contact_target: true
+            collider_contacts: false
+            replace_sdf_approximation: convexDecomposition
+            simplify_concave_collider: flat_foot
+          asset_choices: *id003
+asset_aliases:
+  current:
+    cart: current
+  car_red:
+    cart: car_red
+  taxi_large:
+    cart: taxi_large
+  van_blue:
+    cart: van_blue
+entities:
+- entity_id: table_support
+  role: static
+  position: [0, 0, 0.775]
+  asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_table_support.yaml
+  parameters:
+    reuse_prim: true
+    contact_target: true
+- entity_id: track
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.8
+  asset: ../../../../../assets/objects/furniture/patrol_track/oval/parameters.yaml
+  parameters:
+    contact_target: true
+    collider_contacts: false
+    disable_visual_mesh_colliders: true
+- entity_id: recovery
+  role: static
+  position:
+  - -0.16
+  - 0.4
+  - 0.8
+  asset: ../../../../../assets/objects/containers/storage_box/wide_white/parameters.yaml
+  parameters:
+    contact_target: true
+    collider_contacts: false
+    replace_sdf_approximation: convexDecomposition
+    simplify_concave_collider: flat_foot
+  asset_choices: *id003
+- entity_id: obstacle0
+  role: movable
+  position:
+  - -0.005839904460257763
+  - 0.19991472060830104
+  - 0.835
+  asset: ../../../../../assets/objects/items/toy_vehicle/tall_bus/parameters.yaml
+  parameters:
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    collider_contacts: false
+    simplify_convex_collider: true
+    rigid_properties:
+      enable_ccd: false
+    support_contacts:
+    - track
+    - recovery
+    robot_contact: true
+  asset_choices: *id001
+- entity_id: obstacle1
+  role: movable
+  position:
+  - -0.022430505387010975
+  - -0.1987382007266929
+  - 0.835
+  asset: ../../../../../assets/objects/items/track_obstacle/robodojo_juice_carton/parameters.yaml
+  parameters:
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    collider_contacts: false
+    simplify_convex_collider: true
+    rigid_properties:
+      enable_ccd: false
+    support_contacts:
+    - track
+    - recovery
+    robot_contact: true
+  asset_choices: *id002
+- entity_id: cart
+  role: movable
+  position:
+  - 0.2
+  - 0
+  - 0.883
+  prim_path: /World/TrackCart/Asset/cart
+  asset: ../../../../../assets/objects/mechanisms/patrol_train/wheeled/parameters.yaml
+  parameters:
+    refresh_batched_wrench_pose: true
+    solver_position_iteration_count: 8
+    solver_velocity_iteration_count: 1
+    collider_contacts: false
+    rigid_properties:
+      enable_ccd: false
+    support_contacts:
+    - obstacle0
+    - obstacle1
+    robot_contact: true
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - 0.7071067811865476
+- entity_id: wheel0
+  role: movable
+  position:
+  - 0.275
+  - -0.035
+  - 0.868
+  prim_path: /World/TrackCart/Asset/wheel0
+  asset: ../../../../../assets/objects/mechanisms/patrol_train/wheeled/recipes/wheel0.yaml
+  parameters:
+    solver_position_iteration_count: 8
+    solver_velocity_iteration_count: 1
+    collider_contacts: false
+    rigid_properties:
+      enable_ccd: false
+    support_contacts:
+    - track
+    - obstacle0
+    - obstacle1
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - 0.7071067811865476
+- entity_id: wheel1
+  role: movable
+  position:
+  - 0.125
+  - -0.035
+  - 0.868
+  prim_path: /World/TrackCart/Asset/wheel1
+  asset: ../../../../../assets/objects/mechanisms/patrol_train/wheeled/recipes/wheel1.yaml
+  parameters:
+    solver_position_iteration_count: 8
+    solver_velocity_iteration_count: 1
+    collider_contacts: false
+    rigid_properties:
+      enable_ccd: false
+    support_contacts:
+    - track
+    - obstacle0
+    - obstacle1
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - 0.7071067811865476
+- entity_id: wheel2
+  role: movable
+  position:
+  - 0.275
+  - 0.035
+  - 0.868
+  prim_path: /World/TrackCart/Asset/wheel2
+  asset: ../../../../../assets/objects/mechanisms/patrol_train/wheeled/recipes/wheel2.yaml
+  parameters:
+    solver_position_iteration_count: 8
+    solver_velocity_iteration_count: 1
+    collider_contacts: false
+    rigid_properties:
+      enable_ccd: false
+    support_contacts:
+    - track
+    - obstacle0
+    - obstacle1
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - 0.7071067811865476
+- entity_id: wheel3
+  role: movable
+  position:
+  - 0.125
+  - 0.035
+  - 0.868
+  prim_path: /World/TrackCart/Asset/wheel3
+  asset: ../../../../../assets/objects/mechanisms/patrol_train/wheeled/recipes/wheel3.yaml
+  parameters:
+    solver_position_iteration_count: 8
+    solver_velocity_iteration_count: 1
+    collider_contacts: false
+    rigid_properties:
+      enable_ccd: false
+    support_contacts:
+    - track
+    - obstacle0
+    - obstacle1
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - 0.7071067811865476
+- entity_id: obstacle2
+  role: movable
+  position:
+  - -0.022430505387010975
+  - -0.1987382007266929
+  - 0.835
+  asset: ../../../../../assets/objects/items/track_obstacle/robodojo_juice_carton/parameters.yaml
+  parameters:
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    collider_contacts: false
+    simplify_convex_collider: true
+    rigid_properties:
+      enable_ccd: false
+    support_contacts:
+    - track
+    - recovery
+    robot_contact: true
+  asset_choices:
+  - ../../../../../assets/objects/items/track_obstacle/robodojo_juice_carton/parameters.yaml
+  - ../../../../../assets/objects/items/track_obstacle/robodojo_cereal_carton/parameters.yaml
+  - ../../../../../assets/objects/items/track_obstacle/robodojo_gift_carton/parameters.yaml
+- entity_id: obstacle3
+  role: movable
+  position:
+  - -0.022430505387010975
+  - -0.1987382007266929
+  - 0.835
+  asset: ../../../../../assets/objects/containers/tumbler/compact/parameters.yaml
+  parameters:
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    collider_contacts: false
+    simplify_convex_collider: true
+    rigid_properties:
+      enable_ccd: false
+    support_contacts:
+    - track
+    - recovery
+    robot_contact: true
+  asset_choices:
+  - ../../../../../assets/objects/containers/tumbler/compact/parameters.yaml
+  - ../../../../../assets/objects/containers/tumbler/faceted_compact/parameters.yaml
+  - ../../../../../assets/objects/containers/tumbler/tapered_compact/parameters.yaml
+- entity_id: obstacle4
+  role: movable
+  position:
+  - -0.022430505387010975
+  - -0.1987382007266929
+  - 0.835
+  asset: ../../../../../assets/objects/containers/bottle/compact/parameters.yaml
+  parameters:
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    collider_contacts: false
+    simplify_convex_collider: true
+    rigid_properties:
+      enable_ccd: false
+    support_contacts:
+    - track
+    - recovery
+    robot_contact: true
+  asset_choices:
+  - ../../../../../assets/objects/containers/bottle/compact/parameters.yaml
+  - ../../../../../assets/objects/containers/bottle/tall_neck_compact/parameters.yaml
+- entity_id: obstacle5
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8242
+  asset: ../../../../../assets/objects/items/toy_car/wooden_miniature/parameters.yaml
+  parameters:
+    robot_contact: true
+    support_contacts:
+    - track
+    - recovery
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    collider_contacts: false
+    simplify_convex_collider: true
+    rigid_properties:
+      enable_ccd: false
+  asset_choices:
+  - ../../../../../assets/objects/items/toy_car/wooden_miniature/parameters.yaml
+  - ../../../../../assets/objects/items/toy_car/miniature_bus/parameters.yaml
+  - ../../../../../assets/objects/items/toy_car/miniature_roadster/parameters.yaml
+- entity_id: obstacle6
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8242
+  asset: ../../../../../assets/objects/items/eraser/wrapped_low/parameters.yaml
+  parameters:
+    robot_contact: true
+    support_contacts:
+    - track
+    - recovery
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    collider_contacts: false
+    simplify_convex_collider: true
+    rigid_properties:
+      enable_ccd: false
+  asset_choices:
+  - ../../../../../assets/objects/items/eraser/wrapped_low/parameters.yaml
+  - ../../../../../assets/objects/items/pen/capped_low/parameters.yaml
+  - ../../../../../assets/objects/items/pen/clip_low/parameters.yaml
+  - ../../../../../assets/objects/items/pen/marker_low/parameters.yaml
+- entity_id: obstacle7
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8242
+  asset: ../../../../../assets/objects/items/correction_tape/compact/parameters.yaml
+  parameters:
+    robot_contact: true
+    support_contacts:
+    - track
+    - recovery
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    collider_contacts: false
+    simplify_convex_collider: true
+    rigid_properties:
+      enable_ccd: false
+  asset_choices:
+  - ../../../../../assets/objects/items/correction_tape/compact/parameters.yaml
+  - ../../../../../assets/objects/items/pen/capped_low/parameters.yaml
+  - ../../../../../assets/objects/items/pen/clip_low/parameters.yaml
+  - ../../../../../assets/objects/items/pen/marker_low/parameters.yaml
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: false
+  reason: Keep task-native distractors; extra clutter regions are not adapted.
+overrides:
+  camera:
+    recording_warmup_renders: 40
+  runtime:
+    max_env_steps: 36000
+  rendering:
+    settings:
+      enable_translucency: false
+  simulation:
+    contact_sensor: true
+    physx:
+      enable_ccd: false
+  robot:
+    motion:
+      startup_timeout_s: 300
+      goal_timeout_s: 35
+      settle_error_rad: 0.02
+      pose_position_tolerance_m: 0.0005
+      trajectory_iterations: 25
+      trajectory_time_scale: 1.0
+      attachment_spheres: 1024
+  scene:
+    kind: home
+    bindings:
+      table_support: table_support
+    imports:
+    - asset_path: ../../../../../assets/objects/mechanisms/patrol_train/wheeled/asset.usd
+      prim_path: /World/TrackCart
+
+variants:
+  random: {}

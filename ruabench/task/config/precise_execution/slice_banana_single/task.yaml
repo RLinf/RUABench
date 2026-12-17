@@ -1,0 +1,328 @@
+task_id: W-U01
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse_assembly/configs/warehouse_process.yaml
+parameters:
+  episode_layout:
+    fixture_x_m: [-0.27, -0.19]
+    table_edge_margin_m: 0.035
+    belt_edge_margin_m: 0.005
+    fixture_abs_y_m: [0.23, 0.60]
+    board_yaw_deg: 30
+    knife_yaw_deg: 40
+    bowl_y_m: [-0.42, -0.16]
+    bowl_yaw_deg: 35
+    parking_x_m: -0.24
+    parking_offset_m: 0.29
+    parking_radius_m: 0.105
+  belt_speed_m_s: 0.009
+  required_dwell_s: 0.5
+  plate_parking_xy_m:
+  - -0.28
+  - -0.52
+  return_plate_choose_gap: true
+  return_plate_xy_m:
+  - 0.1
+  - -0.2
+entities:
+- entity_id: conveyor
+  role: conveyor
+  asset_id: template/cuboid
+  position:
+  - 0.1
+  - 0
+  - 0.82
+  parameters:
+    half_size:
+    - 0.14
+    - 2.05
+    - 0.02
+    reuse_prim: true
+    contact_target: true
+    speed_m_s: 0.0
+    direction:
+    - 0
+    - 1
+    - 0
+# These declarations read the existing rail colliders without changing their physics.
+- entity_id: conveyor_rail_left
+  role: static
+  asset_id: template/cuboid
+  position: [-0.055, 0, 0.825]
+  prim_path: /World/Workcell/conveyor/root/rail_left_collision
+  parameters:
+    reuse_prim: true
+    half_size: [0.01, 2.05, 0.035]
+- entity_id: conveyor_rail_right
+  role: static
+  asset_id: template/cuboid
+  position: [0.255, 0, 0.825]
+  prim_path: /World/Workcell/conveyor/root/rail_right_collision
+  parameters:
+    reuse_prim: true
+    half_size: [0.01, 2.05, 0.035]
+- entity_id: table_support
+  role: static
+  asset_id: template/cube
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    reuse_prim: true
+    support_height_m: 0.025
+    contact_target: true
+- entity_id: plate
+  role: movable
+  asset: ../../../../../assets/objects/containers/bowl/diameter_200/parameters.yaml
+  position:
+  - 0.1
+  - -0.29
+  - 0.842
+  parameters:
+    collider_contacts: false
+    robot_contact: true
+    mass_kg: 0.5
+    # The bottom 0.25 mm of the bowl collision mesh fits within a 41 mm radius.
+    belt_base_radius_m: 0.041
+    carry_supported_objects: true
+    solver_position_iteration_count: 8
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    support_contacts:
+    - conveyor
+    - table_support
+    - conveyor_rail_left
+    - conveyor_rail_right
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - 0.7071067811865476
+- entity_id: infeed_plate
+  role: movable
+  asset: ../../../../../assets/objects/containers/serving_plate/blue_ring_130/parameters.yaml
+  position:
+  - 0.1
+  - -0.65
+  - 0.845
+  parameters:
+    passive_contacts: true
+    collider_contacts: false
+    support_contacts: []
+    simplify_concave_collider: flat_foot
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.0
+- entity_id: outfeed_plate
+  role: movable
+  asset: ../../../../../assets/objects/containers/serving_plate/blue_ring_130/parameters.yaml
+  position:
+  - 0.1
+  - 0.08
+  - 0.845
+  parameters:
+    passive_contacts: true
+    collider_contacts: false
+    support_contacts: []
+    simplify_concave_collider: flat_foot
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.0
+- entity_id: apple0
+  role: movable
+  asset: ../../../../../assets/objects/items/apple/robocasa_1/parameters.yaml
+  position:
+  - 0.1
+  - -0.65
+  - 0.884829587
+  parameters:
+    passive_contacts: true
+    collider_contacts: false
+    support_contacts: []
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.0
+- entity_id: apple1
+  role: movable
+  asset: ../../../../../assets/objects/items/apple/robocasa_1/parameters.yaml
+  position:
+  - 0.1
+  - 0.08
+  - 0.884829587
+  parameters:
+    passive_contacts: true
+    collider_contacts: false
+    support_contacts: []
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.0
+- entity_id: banana_left
+  role: movable
+  asset: ../../../../../assets/objects/items/banana/robocasa_large_two_piece_left/parameters.yaml
+  position:
+  - 0.043724555894732474
+  - -0.27568402705714107
+  - 0.9402486214741677
+  parameters:
+    collider_contacts: false
+    robot_contact: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    support_contacts:
+    - plate
+    - cutting_board
+    carry_jointed_links: true
+    rigid_properties:
+      linear_damping: 0.05
+      angular_damping: 0.05
+    releasable_connections:
+    - id: cut_seam
+      other_entity: banana_right
+      anchor_local_m:
+      - 0.05627544410526753
+      - 0.034959027057141066
+      - 8.013937622308732e-06
+    mesh_attachment_radius_m: 0.0054
+- entity_id: banana_right
+  role: movable
+  asset: ../../../../../assets/objects/items/banana/robocasa_large_two_piece_right/parameters.yaml
+  position:
+  - 0.14834955638507383
+  - -0.2697885199077427
+  - 0.9404127978115885
+  parameters:
+    mesh_attachment_radius_m: 0.0054
+    plate_center_offset_m:
+    - 0.05834955638507382
+    - 0.055211480092257265
+    - 0.00015616239979863167
+    collider_contacts: false
+    robot_contact: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    support_contacts:
+    - plate
+    - cutting_board
+    carry_jointed_links: true
+    rigid_properties:
+      linear_damping: 0.05
+      angular_damping: 0.05
+- entity_id: cutting_board
+  role: movable
+  asset: ../../../../../assets/objects/fixtures/cutting_board/robocasa_0/parameters.yaml
+  position:
+  - -0.28
+  - -0.3
+  - 0.8095
+  parameters:
+    rigid_properties:
+      kinematic_enabled: false
+    # Bounds of the flat top of Collision_0_001/Cube_002 in the board frame.
+    top_bounds_xy_m:
+    - [-0.075161, -0.142066]
+    - [0.075486, 0.141582]
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - 0.7071067811865476
+- entity_id: knife_rack
+  role: movable
+  asset: ../../../../../assets/objects/containers/utensil_rest/knife_upright_cradle/parameters.yaml
+  position:
+  - -0.28
+  - 0.22
+  - 0.8
+  parameters:
+    rigid_properties:
+      kinematic_enabled: false
+    # Center X, half length, half gap, and floor Z. Handle slot first, blade slot second.
+    slots_m:
+    - [-0.095, 0.006, 0.012, 0.075]
+    - [0.065, 0.006, 0.004, 0.075]
+- entity_id: knife
+  role: movable
+  asset: ../../../../../assets/objects/tools/knife/robocasa_22_grip/parameters.yaml
+  position:
+  - -0.28
+  - 0.22
+  - 0.895
+  parameters:
+    collider_contacts: true
+    robot_contact: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    grasp_local_offset_m:
+    - -0.065
+    - 0
+    - 0.008
+    support_contacts:
+    - knife_rack
+    - cutting_board
+    - banana_left
+    - banana_right
+    - table_support
+    max_contact_data_count_per_prim: 256
+overrides:
+  runtime:
+    max_env_steps: 24000
+  simulation:
+    contact_sensor: true
+    device: cpu
+    profile_timing: true
+  rendering:
+    settings:
+      enable_translucency: false
+  robot:
+    motion:
+      settle_error_rad: 0.015
+      attachment_spheres: 4096
+      startup_timeout_s: 600.0
+      goal_timeout_s: 180
+      ik_seeds: 64
+      trajectory_seeds: 1
+      trajectory_iterations: 50
+  scene:
+    kind: warehouse
+    bindings:
+      table_support: table_support
+randomization: {}
+
+variants:
+  random: {}
+
+# Shared physical clutter; regions exclude the task manipulation corridors.
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../../../shared/clutter/default.yaml
+  count: [4, 6]
+  near_count: [2, 3]
+  regions:
+  - {support: table_support, bounds_xy_m: [[-0.39, -0.91], [-0.075, -0.32]], surface_z_m: 0.8, near: true}
+  - {support: table_support, bounds_xy_m: [[-0.39, 0.32], [-0.075, 0.91]], surface_z_m: 0.8, near: true}
+  - {support: table_support, bounds_xy_m: [[-0.39, -1.40], [-0.075, -0.92]], surface_z_m: 0.8}
+  - {support: table_support, bounds_xy_m: [[-0.39, 0.92], [-0.075, 1.40]], surface_z_m: 0.8}
+  reserved_xy_m: []

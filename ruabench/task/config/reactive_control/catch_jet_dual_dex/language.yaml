@@ -1,0 +1,16 @@
+description: >
+  The workspace contains a plugged water tank with a side nozzle, a movable beaker, and a return
+  pad on the work surface. The robot's objective is to unplug the nozzle, hold and track the
+  beaker beneath the shifting water jet until the target volume is caught without spilling,
+  replug the tank, and return the upright beaker to the return pad.
+instructions:
+  - Open the plug with the left hand and track the jet with the right-hand beaker until it holds 200 mL, then replug the tank and return the beaker.
+  - Use the left hand to pull the plug and the right hand to collect 200 mL by following the changing jet, then seal the opening and put the beaker back.
+  - Catch 200 mL with the right-hand beaker as the jet moves inward, using the left hand to open and reclose the plug before returning the beaker.
+  - Pull the plug with the left hand and follow the shrinking jet with the beaker in the right hand, then seal the tank and return the beaker with 200 mL.
+  - Hold the beaker in your right hand, open the side plug with your left, and catch 200 mL with little spill before closing the plug and returning the beaker.
+  - Collect 200 mL from the changing stream with your right hand while your left hand handles the plug, then stop the jet and return the beaker.
+  - Keep the right-hand beaker under the moving stream until it holds 200 mL, then close the left-hand plug and place the beaker back on its pad.
+  - Use both hands to catch 200 mL with minimal spill by operating the plug with the left and following the jet with the right, then return the closed setup and beaker to rest.
+  - Track the falling jet until the right-hand beaker holds 200 mL while the left hand operates the plug, then reclose it and return the beaker.
+  - Follow the jet with the beaker in the right hand and fill it to 200 mL without excessive spill, then reinsert the plug with the left hand and put the beaker back.

@@ -1,0 +1,218 @@
+task_id: BALL-REFLECT-01
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_process.yaml
+parameters:
+  required_dwell_s: 0.6
+  release_start_s: 55.0
+  ball_id: ball0
+asset_pool:
+  ball0:
+    current:
+      status: configuration_validated
+      entities:
+        ball0:
+          role: movable
+          position:
+          - -0.15
+          - 0.16
+          - 0.9413770262642714
+          asset: ../../../../../assets/objects/items/ball/robodojo_baseball_rebound/parameters.yaml
+          parameters:
+            support_contacts:
+            - ramp
+            - reflector
+            - collector
+            robot_contact: true
+            solver_position_iteration_count: 2
+            solver_velocity_iteration_count: 1
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - -0.7071067811865476
+          asset_choices:
+          - ../../../../../assets/objects/items/ball/robodojo_baseball_rebound/parameters.yaml
+          - ../../../../../assets/objects/items/ball/robodojo_sphere_rebound/parameters.yaml
+    ball_baseball:
+      status: configuration_validated
+      entities:
+        ball0:
+          role: movable
+          position:
+          - -0.15
+          - 0.16
+          - 0.9413770262642714
+          asset: ../../../../../assets/objects/items/ball/robodojo_baseball_rebound/parameters.yaml
+          parameters:
+            support_contacts:
+            - ramp
+            - reflector
+            - collector
+            robot_contact: true
+            solver_position_iteration_count: 2
+            solver_velocity_iteration_count: 1
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - -0.7071067811865476
+    ball_sphere:
+      status: configuration_validated
+      entities:
+        ball0:
+          role: movable
+          position:
+          - -0.15
+          - 0.16
+          - 0.9413770262642714
+          asset: ../../../../../assets/objects/items/ball/robodojo_sphere_rebound/parameters.yaml
+          parameters:
+            support_contacts:
+            - ramp
+            - reflector
+            - collector
+            robot_contact: true
+            solver_position_iteration_count: 2
+            solver_velocity_iteration_count: 1
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - -0.7071067811865476
+asset_aliases:
+  current:
+    ball0: current
+  ball_baseball:
+    ball0: ball_baseball
+  ball_sphere:
+    ball0: ball_sphere
+entities:
+- entity_id: ramp
+  role: static
+  position:
+  - -0.15
+  - 0.15
+  - 0.913
+  asset: ../../../../../assets/objects/furniture/ball_ramp/single/parameters.yaml
+  parameters:
+    collider_contacts: false
+- entity_id: reflector
+  role: movable
+  position:
+  - -0.05
+  - 0.36
+  - 0.8
+  asset: ../../../../../assets/objects/items/rebound_board/width_medium/parameters.yaml
+  parameters:
+    support_contacts:
+    - table_support
+    robot_contact: true
+    solver_position_iteration_count: 2
+    solver_velocity_iteration_count: 1
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+  asset_choices:
+  - ../../../../../assets/objects/items/rebound_board/width_small/parameters.yaml
+  - ../../../../../assets/objects/items/rebound_board/width_medium/parameters.yaml
+  - ../../../../../assets/objects/items/rebound_board/width_large/parameters.yaml
+- entity_id: collector
+  role: static
+  position:
+  - 0.2
+  - -0.19
+  - 0.8
+  asset: ../../../../../assets/objects/containers/ball_basket/wire/parameters.yaml
+  parameters:
+    collider_contacts: false
+- entity_id: ball0
+  role: movable
+  position:
+  - -0.15
+  - 0.16
+  - 0.9413770262642714
+  asset: ../../../../../assets/objects/items/ball/robodojo_baseball_rebound/parameters.yaml
+  parameters:
+    support_contacts:
+    - ramp
+    - reflector
+    - collector
+    robot_contact: true
+    solver_position_iteration_count: 2
+    solver_velocity_iteration_count: 1
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+  asset_choices:
+  - ../../../../../assets/objects/items/ball/robodojo_baseball_rebound/parameters.yaml
+  - ../../../../../assets/objects/items/ball/robodojo_sphere_rebound/parameters.yaml
+- entity_id: gate0
+  kind: slider
+  role: mechanism
+  position:
+  - -0.15
+  - 0.134
+  - 0.9213770262642714
+  asset: ../../../../../assets/objects/mechanisms/ball_gate/single/parameters.yaml
+  parameters:
+    collider_contacts: false
+- entity_id: table_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.75
+  asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_table_support.yaml
+  prim_path: /World/Workcell/table_slab/root
+  parameters:
+    support_height_m: 0.05
+layout:
+  objects:
+    ball0:
+      offset_m:
+        x:
+        - -0.002
+        - 0.002
+        y:
+        - -0.002
+        - 0.002
+        z:
+        - -0.0
+        - 0.0
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: true
+  profile: interaction_clutter
+  pool: ../../../shared/clutter/ball_reflect.yaml
+  count:
+  - 5
+  - 7
+overrides:
+  scene:
+    kind: home
+  runtime:
+    max_env_steps: 19000
+  simulation:
+    contact_sensor: true
+  rendering:
+    settings:
+      enable_translucency: false
+  robot:
+    motion:
+      startup_timeout_s: 600
+      goal_timeout_s: 35
+      settle_error_rad: 0.02
+      trajectory_seeds: 2
+      trajectory_iterations: 50
+      trajectory_time_scale: 1.5
+      attachment_spheres: 1024
+variants:
+  random: {}

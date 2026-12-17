@@ -1,0 +1,285 @@
+task_id: DX-PETRI-01
+defaults:
+  realtime_rendering: rendering/realtime_bimanual_sharpa.yaml
+  robot: robots/arx5_sharpa_dual.yaml
+  scene: ../../../../../assets/scenes/workcells/rust_pickling/configs/scene-v3.yaml
+parameters:
+  arm_ids: [left, right]
+  bottle_id: agar_bottle
+  coaster_id: bottle_coaster
+  monitor_id: agar_monitor
+  flow_display_id: flow_display
+  dish_ids: [petri_dish_0, petri_dish_1, petri_dish_2]
+  lid_ids: [petri_lid_0, petri_lid_1, petri_lid_2]
+  bottle_jitter_xy_m: [0.010, 0.014]
+  # Thermal ODE parameters (1st-order Newton cooling toward ambient vs 45.0 C gelation threshold)
+  initial_temp_c: 63.0
+  initial_temp_range_c: [61.5, 65.5]
+  ambient_temp_c: 22.0
+  gelation_temp_c: 45.0
+  cooling_rate_s: 0.0205
+  # Bottle cavity & pouring parameters (ruabench.task.shared.liquids)
+  bottle_initial_ml: 78.0
+  bottle_inner_radius_m: 0.0205
+  bottle_inner_height_m: 0.136
+  bottle_spout_local_m: [0.0, 0.0196, 0.152]
+  pour_rate_tau_s: 0.55
+  max_pour_rate_ml_s: 20.0
+  # Petri dish geometry & target fill band
+  dish_inner_radius_m: 0.0390
+  dish_floor_z_local_m: 0.0046
+  dish_rim_z_local_m: 0.0190
+  target_volume_min_ml: 18.0
+  target_volume_max_ml: 28.0
+  target_volume_nominal_ml: 22.5
+  max_spill_ml: 3.5
+  # Aseptic lid clamshell corner-crack & 3D ray-vs-lid occlusion rules
+  lid_radius_m: 0.0470
+  lid_skirt_height_m: 0.0055
+  lid_closed_z_m: 0.8205
+  lid_closed_max_tilt_deg: 6.0
+  lid_closed_max_dz_m: 0.008
+  lid_closed_max_dxy_m: 0.015
+  slit_min_tilt_deg: 18.0
+  slit_max_tilt_deg: 52.0
+  slit_min_dz_m: 0.010
+  slit_max_dz_m: 0.042
+  slit_max_dxy_m: 0.030
+  slit_max_hinge_dz_m: 0.016
+  slit_min_spout_dot: 0.30
+  removal_max_tilt_deg: 65.0
+  removal_max_dz_m: 0.060
+  removal_max_dxy_m: 0.052
+  removal_max_hinge_dz_m: 0.030
+  max_post_fill_open_s: 3.5
+  bottle_drop_z_m: 0.72
+  lid_drop_z_m: 0.72
+  visual_hz: 25
+  required_dwell_s: 0.5
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position: [0.0, 0.0, 0.775]
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size: [0.40, 1.75, 0.025]
+    support_height_m: 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: bottle_coaster
+  role: static
+  asset_id: dx_petri_coaster
+  position: [0.140, -0.340, 0.800]
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-PETRI-01/props/bottle_coaster.usda
+    half_size: [0.044, 0.044, 0.003]
+    contact_target: true
+- entity_id: agar_bottle
+  role: movable
+  asset_id: dx_petri_bottle
+  position: [0.140, -0.340, 0.8065]
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-PETRI-01/props/agar_bottle.usda
+    half_size: [0.037, 0.037, 0.076]
+    mass_kg: 0.135
+    robot_contact: true
+    support_contacts: [bottle_coaster, table_support]
+    physics_material: {static_friction: 2.5, dynamic_friction: 2.1, restitution: 0.0}
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 1
+    parts:
+    - {name: BottleAgar, collision: false}
+- entity_id: petri_dish_0
+  role: static
+  asset_id: dx_petri_dish
+  position: [0.140, 0.145, 0.800]
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-PETRI-01/props/petri_dish.usda
+    half_size: [0.046, 0.046, 0.010]
+    contact_target: true
+    parts:
+    - {name: AgarLiquid, collision: false}
+- entity_id: petri_dish_1
+  role: static
+  asset_id: dx_petri_dish
+  position: [0.140, 0.000, 0.800]
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-PETRI-01/props/petri_dish.usda
+    half_size: [0.046, 0.046, 0.010]
+    contact_target: true
+    parts:
+    - {name: AgarLiquid, collision: false}
+- entity_id: petri_dish_2
+  role: static
+  asset_id: dx_petri_dish
+  position: [0.140, -0.145, 0.800]
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-PETRI-01/props/petri_dish.usda
+    half_size: [0.046, 0.046, 0.010]
+    contact_target: true
+    parts:
+    - {name: AgarLiquid, collision: false}
+- entity_id: petri_lid_0
+  role: movable
+  asset_id: dx_petri_lid
+  position: [0.140, 0.145, 0.8205]
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-PETRI-01/props/petri_lid.usda
+    half_size: [0.048, 0.048, 0.007]
+    mass_kg: 0.025
+    robot_contact: true
+    support_contacts: [petri_dish_0, table_support]
+    physics_material: {static_friction: 2.5, dynamic_friction: 2.1, restitution: 0.0}
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 1
+- entity_id: petri_lid_1
+  role: movable
+  asset_id: dx_petri_lid
+  position: [0.140, 0.000, 0.8205]
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-PETRI-01/props/petri_lid.usda
+    half_size: [0.048, 0.048, 0.007]
+    mass_kg: 0.025
+    robot_contact: true
+    support_contacts: [petri_dish_1, table_support]
+    physics_material: {static_friction: 2.5, dynamic_friction: 2.1, restitution: 0.0}
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 1
+- entity_id: petri_lid_2
+  role: movable
+  asset_id: dx_petri_lid
+  position: [0.140, -0.145, 0.8205]
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-PETRI-01/props/petri_lid.usda
+    half_size: [0.048, 0.048, 0.007]
+    mass_kg: 0.025
+    robot_contact: true
+    support_contacts: [petri_dish_2, table_support]
+    physics_material: {static_friction: 2.5, dynamic_friction: 2.1, restitution: 0.0}
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 1
+- entity_id: flow_display
+  role: static
+  asset_id: dx_petri_flow_display
+  position: [0.0, 0.0, 0.0]
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-PETRI-01/props/flow_display.usda
+    half_size: [0.02, 0.02, 0.02]
+    parts:
+    - {name: Stream, collision: false}
+    - {name: Drop0, collision: false}
+    - {name: Drop1, collision: false}
+    - {name: Drop2, collision: false}
+    - {name: Drop3, collision: false}
+    - {name: Drop4, collision: false}
+    - {name: Drop5, collision: false}
+    - {name: SpillPatch, collision: false}
+- entity_id: agar_monitor
+  role: static
+  asset_id: dx_petri_monitor
+  position: [0.020, 0.430, 0.800]
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-PETRI-01/props/agar_monitor.usda
+    half_size: [0.06, 0.13, 0.13]
+    initial_orientation_wxyz: [0.98480775, 0.0, 0.0, -0.17364818]
+    parts:
+    - {name: digit0_a, collision: false}
+    - {name: digit0_b, collision: false}
+    - {name: digit0_c, collision: false}
+    - {name: digit0_d, collision: false}
+    - {name: digit0_e, collision: false}
+    - {name: digit0_f, collision: false}
+    - {name: digit0_g, collision: false}
+    - {name: digit1_a, collision: false}
+    - {name: digit1_b, collision: false}
+    - {name: digit1_c, collision: false}
+    - {name: digit1_d, collision: false}
+    - {name: digit1_e, collision: false}
+    - {name: digit1_f, collision: false}
+    - {name: digit1_g, collision: false}
+    - {name: digit2_a, collision: false}
+    - {name: digit2_b, collision: false}
+    - {name: digit2_c, collision: false}
+    - {name: digit2_d, collision: false}
+    - {name: digit2_e, collision: false}
+    - {name: digit2_f, collision: false}
+    - {name: digit2_g, collision: false}
+    - {name: decimal_pt, collision: false}
+    - {name: bar0, collision: false}
+    - {name: bar1, collision: false}
+    - {name: bar2, collision: false}
+    - {name: bar3, collision: false}
+    - {name: bar4, collision: false}
+    - {name: bar5, collision: false}
+    - {name: bar6, collision: false}
+    - {name: bar7, collision: false}
+    - {name: bar8, collision: false}
+    - {name: bar9, collision: false}
+    - {name: dish_ind_0, collision: false}
+    - {name: dish_ind_1, collision: false}
+    - {name: dish_ind_2, collision: false}
+overrides:
+  scene:
+    kind: laboratory
+    sources: null
+    workcell_path: ../../../../../assets/scenes/workcells/rust_pickling/configs/dual_arx5_workcell.yaml
+    imports:
+    - asset_path: ../../../../../assets/scenes/workcells/warehouse/closed/asset.usd
+      source_prim: /World/Workcell/workroom
+      prim_path: /World/Workcell/workroom
+      deactivate_prims:
+      - /World/Workcell/Room
+      - /World/Workcell/robot_pedestal
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/LeftArmPedestal
+      position: [-0.30, 0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/RightArmPedestal
+      position: [-0.30, -0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: true
+  rendering:
+    settings:
+      carb_settings:
+        /rtx/translucency/worldEps: 0.001
+        /rtx/translucency/reflectAtAllBounce: false
+  simulation:
+    contact_sensor: true
+    physx:
+      enable_ccd: false
+      enable_external_forces_every_iteration: false
+  runtime:
+    max_sim_time_s: 50.0
+variants:
+  random: {}
+
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../../../shared/clutter/laboratory.yaml
+  count:
+  - 3
+  - 5
+  regions:
+  - support: table_support
+    bounds_xy_m:
+    - - -0.12
+      - -1.02
+    - - 0.33
+      - -0.62
+    surface_z_m: 0.8
+  - support: table_support
+    bounds_xy_m:
+    - - -0.12
+      - 0.64
+    - - 0.33
+      - 1.04
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - - - -0.48
+      - -0.58
+    - - 0.45
+      - 0.60

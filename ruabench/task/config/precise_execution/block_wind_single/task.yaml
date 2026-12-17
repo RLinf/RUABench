@@ -1,0 +1,734 @@
+task_id: WIND-SHIELD-01
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_process.yaml
+parameters:
+  required_dwell_s: 2.0
+  wind_start_s: 40.0
+  ball_displacement_limit_m: 0.0
+  ball_ids:
+  - ball0
+  - ball1
+  table_bounds_xy_m:
+  - -0.398
+  - 0.398
+  - -0.598
+  - 0.598
+  floor_z_m: 0.8
+  wind_field:
+    speed_m_s: 2.2
+    length_m: 1.4
+    spread: 0.25
+    decay_length_m: 2.0
+    air_density_kg_m3: 1.225
+    drag_coefficient: 0.47
+  ball_spawn:
+    distance_m:
+    - 0.44
+    - 0.64
+    lateral_m:
+    - -0.066
+    - 0.066
+    clearance_m: 0.006
+    minimum_lateral_separation_m: 0.13
+    small_shield_separation_margin_m: 0.005
+  position_jitter_m:
+    fan:
+    - 0.025
+    - 0.025
+    - 0
+  panel_spawn:
+    region_xy_m:
+    - -0.34
+    - 0.16
+    - -0.53
+    - 0.48
+    common_half_xy_m:
+    - 0.056
+    - 0.15
+    table_bounds_xy_m:
+    - -0.398
+    - 0.398
+    - -0.598
+    - 0.598
+    robot_base_xy_m:
+    - -0.56
+    - 0
+    max_pickup_radius_m: 0.75
+    yaw_degrees: 30
+asset_pool:
+  fan:
+    desk_fan_artvip_wood_grille_v2:
+      status: configuration_validated
+      entities:
+        fan:
+          asset: ../../../../../assets/objects/mechanisms/desk_fan/artvip_wood_grille/parameters.yaml
+          parameters:
+            fan_rotor_pivot_m: [0.0023499988, -0.0012999997, 0.0102999993]
+    desk_fan_artvip_wood_cylinder_flush_guard_v1:
+      status: configuration_validated
+      entities:
+        fan:
+          asset: ../../../../../assets/objects/mechanisms/desk_fan/artvip_wood_cylinder_flush_guard/parameters.yaml
+          parameters:
+            fan_rotor_pivot_m: [0.0000500008, -0.0244499985, -0.0019500032]
+  balls:
+    ball_robodojo_baseball_wind_v4:
+      status: configuration_validated
+      entities:
+        ball0:
+          asset: ../../../../../assets/objects/items/ball/robodojo_baseball_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+        ball1:
+          asset: ../../../../../assets/objects/items/ball/robodojo_baseball_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+    balls_baseball_sphere_wind_v1:
+      status: configuration_validated
+      entities:
+        ball0:
+          asset: ../../../../../assets/objects/items/ball/robodojo_baseball_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+        ball1:
+          asset: ../../../../../assets/objects/items/ball/robodojo_sphere_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+    balls_baseball_soccer_wind_v1:
+      status: configuration_validated
+      entities:
+        ball0:
+          asset: ../../../../../assets/objects/items/ball/robodojo_baseball_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+        ball1:
+          asset: ../../../../../assets/objects/items/ball/ycb_mini_soccer_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+    balls_baseball_tennis_wind_v1:
+      status: configuration_validated
+      entities:
+        ball0:
+          asset: ../../../../../assets/objects/items/ball/robodojo_baseball_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+        ball1:
+          asset: ../../../../../assets/objects/items/ball/ycb_mini_tennis_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+    balls_sphere_baseball_wind_v1:
+      status: configuration_validated
+      entities:
+        ball0:
+          asset: ../../../../../assets/objects/items/ball/robodojo_sphere_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+        ball1:
+          asset: ../../../../../assets/objects/items/ball/robodojo_baseball_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+    ball_robodojo_sphere_wind_v2:
+      status: configuration_validated
+      entities:
+        ball0:
+          asset: ../../../../../assets/objects/items/ball/robodojo_sphere_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+        ball1:
+          asset: ../../../../../assets/objects/items/ball/robodojo_sphere_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+      requires:
+        fan:
+        - desk_fan_artvip_wood_grille_v2
+    balls_sphere_soccer_wind_v1:
+      status: configuration_validated
+      entities:
+        ball0:
+          asset: ../../../../../assets/objects/items/ball/robodojo_sphere_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+        ball1:
+          asset: ../../../../../assets/objects/items/ball/ycb_mini_soccer_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+    balls_sphere_tennis_wind_v1:
+      status: configuration_validated
+      entities:
+        ball0:
+          asset: ../../../../../assets/objects/items/ball/robodojo_sphere_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+        ball1:
+          asset: ../../../../../assets/objects/items/ball/ycb_mini_tennis_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+    balls_soccer_baseball_wind_v1:
+      status: configuration_validated
+      entities:
+        ball0:
+          asset: ../../../../../assets/objects/items/ball/ycb_mini_soccer_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+        ball1:
+          asset: ../../../../../assets/objects/items/ball/robodojo_baseball_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+    balls_soccer_sphere_wind_v1:
+      status: configuration_validated
+      entities:
+        ball0:
+          asset: ../../../../../assets/objects/items/ball/ycb_mini_soccer_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+        ball1:
+          asset: ../../../../../assets/objects/items/ball/robodojo_sphere_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+    balls_soccer_soccer_wind_v1:
+      status: configuration_validated
+      entities:
+        ball0:
+          asset: ../../../../../assets/objects/items/ball/ycb_mini_soccer_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+        ball1:
+          asset: ../../../../../assets/objects/items/ball/ycb_mini_soccer_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+    balls_soccer_tennis_wind_v1:
+      status: configuration_validated
+      entities:
+        ball0:
+          asset: ../../../../../assets/objects/items/ball/ycb_mini_soccer_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+        ball1:
+          asset: ../../../../../assets/objects/items/ball/ycb_mini_tennis_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+    balls_tennis_baseball_wind_v1:
+      status: configuration_validated
+      entities:
+        ball0:
+          asset: ../../../../../assets/objects/items/ball/ycb_mini_tennis_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+        ball1:
+          asset: ../../../../../assets/objects/items/ball/robodojo_baseball_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+    balls_tennis_sphere_wind_v1:
+      status: configuration_validated
+      entities:
+        ball0:
+          asset: ../../../../../assets/objects/items/ball/ycb_mini_tennis_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+        ball1:
+          asset: ../../../../../assets/objects/items/ball/robodojo_sphere_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+    balls_tennis_soccer_wind_v1:
+      status: configuration_validated
+      entities:
+        ball0:
+          asset: ../../../../../assets/objects/items/ball/ycb_mini_tennis_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+        ball1:
+          asset: ../../../../../assets/objects/items/ball/ycb_mini_soccer_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+    balls_tennis_tennis_wind_v1:
+      status: configuration_validated
+      entities:
+        ball0:
+          asset: ../../../../../assets/objects/items/ball/ycb_mini_tennis_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+        ball1:
+          asset: ../../../../../assets/objects/items/ball/ycb_mini_tennis_wind/parameters.yaml
+          parameters:
+            support_contacts:
+            - shield
+            robot_contact: true
+  shield:
+    woven_screen:
+      status: configuration_validated
+      entities:
+        shield:
+          asset: ../../../../../assets/objects/items/wind_screen/freestanding/parameters.yaml
+          parameters:
+            support_contacts:
+            - table_support
+            - ball0
+            - ball1
+            robot_contact: true
+    curved_solid_panel:
+      status: configuration_validated
+      entities:
+        shield:
+          asset: ../../../../../assets/objects/items/rebound_board/curved/parameters.yaml
+          parameters:
+            support_contacts:
+            - table_support
+            - ball0
+            - ball1
+            robot_contact: true
+            # The two support feet also block wind near the tabletop.
+            wind_blocking_boxes_m:
+            - - [-0.006, -0.085, 0.012]
+              - [0.006, 0.085, 0.12]
+            - - [-0.056, -0.07, 0.0]
+              - [0.013, -0.054, 0.027]
+            - - [-0.056, 0.054, 0.0]
+              - [0.013, 0.07, 0.027]
+asset_aliases:
+  current:
+    fan: desk_fan_artvip_wood_grille_v2
+    balls: ball_robodojo_baseball_wind_v4
+    shield: woven_screen
+  ball_sphere:
+    fan: desk_fan_artvip_wood_grille_v2
+    balls: ball_robodojo_sphere_wind_v2
+    shield: woven_screen
+  fan_wood:
+    fan: desk_fan_artvip_wood_cylinder_flush_guard_v1
+    balls: ball_robodojo_baseball_wind_v4
+    shield: curved_solid_panel
+  ball_soccer_tennis:
+    fan: desk_fan_artvip_wood_cylinder_flush_guard_v1
+    balls: balls_soccer_tennis_wind_v1
+    shield: woven_screen
+entities:
+- entity_id: shield
+  role: movable
+  position:
+  - -0.05
+  - 0.42
+  - 0.8
+  asset: ../../../../../assets/objects/items/wind_screen/freestanding/parameters.yaml
+  parameters:
+    support_contacts:
+    - table_support
+    - ball0
+    - ball1
+    robot_contact: true
+    collider_contacts: true
+- entity_id: ball0
+  role: movable
+  position:
+  - 0.1425829158352272
+  - 0.19379512871678325
+  - 0.818
+  asset: ../../../../../assets/objects/items/ball/robodojo_baseball_wind/parameters.yaml
+  parameters:
+    support_contacts:
+    - shield
+    robot_contact: true
+    max_contact_data_count_per_prim: 64
+- entity_id: ball1
+  role: movable
+  position:
+  - 0.05741708416477281
+  - 0.24620487128321675
+  - 0.818
+  asset: ../../../../../assets/objects/items/ball/robodojo_baseball_wind/parameters.yaml
+  parameters:
+    support_contacts:
+    - shield
+    robot_contact: true
+    max_contact_data_count_per_prim: 64
+- entity_id: fan
+  role: movable
+  position:
+  - -0.15
+  - -0.3
+  - 0.8
+  asset: ../../../../../assets/objects/mechanisms/desk_fan/artvip_wood_grille/parameters.yaml
+- entity_id: table_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.75
+  asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_table_support.yaml
+  prim_path: /World/Workcell/table_slab/root
+  parameters:
+    support_height_m: 0.05
+- entity_id: clutter_mouse
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8006
+  asset: ../../../../../assets/objects/items/computer_mouse/robodojo_00006/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: clutter_stapler
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8005
+  asset: ../../../../../assets/objects/items/stapler/robodojo_00000/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: clutter_tape_measure
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8012
+  asset: ../../../../../assets/objects/items/tape_measure/robodojo_00000/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: clutter_game
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8005
+  asset: ../../../../../assets/objects/items/game_machine/robodojo_00000/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: clutter_car
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8005
+  asset: ../../../../../assets/objects/items/toy_car/robodojo_00000/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: clutter_corrector
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8053
+  asset: ../../../../../assets/objects/items/correction_tape/compact/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: clutter_marker
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8047
+  asset: ../../../../../assets/objects/items/pen/marker_low/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: clutter_tape
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8135
+  asset: ../../../../../assets/objects/items/adhesive_tape/robodojo_tabletop/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: clutter_teddy
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8635
+  asset: ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: clutter_figure
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8605
+  asset: ../../../../../assets/objects/items/desk_figurine/robodojo_hat_child/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: clutter_camera
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8005
+  asset: ../../../../../assets/objects/items/action_camera/robodojo_00000/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: clutter_can
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8735
+  asset: ../../../../../assets/objects/containers/drink_can/robodojo_energy_desk/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: clutter_bottle
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8566
+  asset: ../../../../../assets/objects/containers/soda_bottle/recovery_tea/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: clutter_cup_yellow
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8365
+  asset: ../../../../../assets/objects/containers/drinking_cup/robodojo_yellow_desk/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: clutter_cup_orange
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.8251
+  asset: ../../../../../assets/objects/containers/tumbler/tapered_compact/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: small_shield
+  role: movable
+  position:
+  - -0.25
+  - 0.15
+  - 0.8
+  asset: ../../../../../assets/objects/items/wind_screen/compact_solid/parameters.yaml
+  parameters:
+    robot_contact: true
+    support_contacts:
+    - table_support
+    - ball0
+    - ball1
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: false
+  reason: Task-local seeded physical distractors are sampled with manipulation and
+    wind clearances.
+overrides:
+  scene:
+    kind: home
+  runtime:
+    max_env_steps: 24000
+  rendering:
+    settings:
+      enable_translucency: false
+  simulation:
+    contact_sensor: true
+  robot:
+    motion:
+      startup_timeout_s: 600
+      goal_timeout_s: 120
+      settle_error_rad: 0.02
+      trajectory_iterations: 25
+      trajectory_time_scale: 1.5
+      attachment_spheres: 1024
+
+variants:
+  random: {}

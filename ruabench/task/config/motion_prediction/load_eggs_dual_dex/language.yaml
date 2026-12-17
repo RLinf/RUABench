@@ -1,0 +1,17 @@
+description: >
+  The workspace contains a supply tray holding upright eggs, some marked with a red reject
+  sticker, a gray reject box beside the tray, and an empty egg carton riding past on a rail
+  without stopping. The robot's objective is to seat every plain egg in a cup of the moving
+  carton and place every stickered egg into the gray reject box, leaving all eggs released and
+  undamaged before the carton exits.
+instructions:
+  - Load every plain egg into a cup of the moving carton and place every red-stickered egg into the gray reject box, leaving all eggs released.
+  - Sort the eggs from the supply tray by seating unmarked eggs in the passing carton and culling stickered eggs into the gray box before the carton exits.
+  - Use both dexterous hands to pack plain eggs into the traveling carton cups and drop red-stickered rejects into the gray box without crushing any egg.
+  - Pick each egg gently from the supply tray, seat unmarked eggs in the moving carton, and place stickered rejects in the gray reject box.
+  - Pack all plain eggs into the rail-mounted egg carton and move all red-stickered eggs into the gray reject box, releasing every egg cleanly.
+  - Transfer unmarked eggs into the cups of the moving carton and cull every egg with a red sticker into the gray box without stopping the carton.
+  - Handle every egg gently with both hands, placing plain eggs into the passing carton cups and stickered eggs into the gray reject box.
+  - Separate good eggs from stickered rejects by seating plain eggs in the moving carton and setting red-stickered eggs in the gray box at rest.
+  - Place each unmarked egg into a cup of the passing egg carton and put each red-stickered egg into the gray reject box before the carton leaves.
+  - Pack the plain eggs into the moving carton and cull the red-stickered eggs into the gray box, finishing with every egg undamaged and let go.

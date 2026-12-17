@@ -1,0 +1,16 @@
+description: >
+  The workspace contains a moving conveyor carrying uppercase letter tiles along with
+  distractors and a target assembly area on the worktable. The robot's objective is to collect
+  the required letter tiles with both arms and arrange them from left to right on the table to
+  spell RONDO.
+instructions:
+  - Collect the required uppercase letter tiles from the conveyor with both arms and arrange them from left to right on the table to spell RONDO.
+  - Pick the letters R, O, N, D, and O off the moving belt using both arms and place them in order on the table to spell RONDO.
+  - Coordinate both arms to retrieve the target letter blocks from the conveyor while ignoring distractors and line them up to form RONDO.
+  - Gather the five required letter tiles from the moving conveyor and set them in left-to-right order on the worktable to spell RONDO.
+  - Use both arms together to select the letters of RONDO from the passing belt and arrange them sequentially across the assembly area.
+  - Pick the uppercase letters needed to spell RONDO from the conveyor and place them cleanly in order from left to right on the table.
+  - Retrieve the five RONDO tiles off the moving belt with both arms and align them in exact left-to-right sequence on the tabletop.
+  - Select the required letter blocks from the conveyor stream and arrange them in order on the table so they read RONDO from left to right.
+  - Collect the letters R, O, N, D, and O from the moving belt bimanually and lay them out in order on the table to spell RONDO.
+  - Assemble the word RONDO from left to right on the table by picking the matching uppercase letter tiles from the moving conveyor with both arms.

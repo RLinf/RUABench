@@ -1,0 +1,16 @@
+# Task 21
+description: >
+  The workspace contains a mini fridge containing one bottled drink and other food, with
+  a mat outside. The robot's objective is to retrieve the bottled drink from the fridge, place
+  it on the mat, and close the fridge promptly to keep the remaining food cold.
+instructions:
+  - Retrieve the bottled drink from the fridge, place it on the mat, and close the fridge promptly to keep the remaining food cold.
+  - Remove the bottled drink from the fridge, set it on the mat, then shut the fridge to keep the food cold.
+  - Take the bottled drink from the fridge and put it on the mat before closing the fridge promptly.
+  - Grab the bottled drink from the fridge, carry it to the mat, and shut the fridge right away.
+  - Extract the bottled drink from the fridge, place it on the mat, and finally close the fridge promptly.
+  - Fetch the bottled drink from the fridge, then put it on the mat and close the fridge to keep food cold.
+  - Get the bottled drink from the fridge, transfer it to the mat, then promptly shut the fridge.
+  - Take the bottled drink from the fridge, set it down on the mat, and close the fridge right away.
+  - Pull the bottled drink out of the fridge, place it on the mat, and promptly close the fridge.
+  - Retrieve the bottled drink from the fridge and put it on the mat, finishing by closing the fridge promptly.

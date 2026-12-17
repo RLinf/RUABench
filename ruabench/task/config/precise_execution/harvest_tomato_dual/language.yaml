@@ -1,0 +1,17 @@
+description: >
+  The workspace contains a tabletop conveyor moving a potted tomato plant at constant speed past
+  a dual-arm station equipped with harvest shears and a tabletop collection basket. The robot's
+  objective is to track the moving plant, hold the ripe red tomato gently with the right arm, cut
+  its pedicel with the left shears, withdraw the shears, and place the undamaged tomato into
+  the basket.
+instructions:
+  - Track the bare tomato plant moving along the conveyor, hold the ripe red tomato gently with the right arm, cut its stem with the left shears, and place it into the basket.
+  - Follow the moving tomato plant on the conveyor, grip the ripe red fruit without bruising it, sever its pedicel with the left shears, and drop the fruit into the yellow basket.
+  - Use the right gripper to support the ripe red tomato on the moving conveyor plant while the left shears cut its pedicel, then deliver the fruit to the tabletop basket.
+  - Harvest the ripe red tomato from the leafless plant gliding along the conveyor by holding it gently with the right arm, cutting the stem with the left shears, and placing it in the basket.
+  - Coordinate both arms on the moving conveyor plant to hold the ripe red tomato, snip its pedicel cleanly, withdraw the shears, and set the fruit into the basket.
+  - Track the conveyor-fed tomato plant with both arms, hold the red fruit gently in the right gripper, cut its stem with the left shears, and release it undamaged into the basket.
+  - Gently grasp the ripe red tomato as the leafless plant moves along the conveyor, cut the pedicel with the left shears, retract the shears, and put the tomato in the basket.
+  - Hold the ripe red tomato steady on the moving conveyor plant with the right arm, sever the connecting stem using the left shears, and deposit the fruit into the yellow basket.
+  - Follow the bare tomato plant across the conveyor, support the red tomato with the right gripper, cut its pedicel with the left shears, and place the undamaged fruit in the basket.
+  - Use the dual arms to harvest the ripe red tomato from the moving leafless plant without bruising it, withdraw the shears clear, and drop the tomato into the tabletop basket.

@@ -1,0 +1,146 @@
+task_id: B-ROT-INSERT-01
+defaults:
+  realtime_rendering: rendering/realtime_bimanual.yaml
+  robot: robots/arx5_dual.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_process.yaml
+parameters:
+  angular_speed_rad_s: 0.07
+  angular_speed_range_rad_s: [0.060, 0.085]
+  board_jitter_x_m: [-0.024, 0.008]
+  board_jitter_y_m: [-0.032, 0.032]
+  turntable_initial_angle_range_rad: [0.45, 1.35]
+  drive_damping_nm_s: 0.20
+  drive_torque_limit_nm: 0.08
+  required_dwell_s: 0.55
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position: [0.0, 0.0, 0.775]
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size: [0.40, 1.75, 0.025]
+    support_height_m: 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: turntable
+  kind: hinge
+  role: mechanism
+  asset_id: rotating_insert_turntable
+  position: [0.100, 0, 0.835]
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-ROT-INSERT-01/turntable_pinned.usda
+    axis: [0, 0, 1]
+    angle_limits_rad: [-1000000, 1000000]
+    initial_angle_rad: 0.91
+    joint_stiffness: 0
+    joint_damping: 0
+    effort_limit_nm: 0.10
+    mass_kg: 1
+    half_size: [0.17, 0.17]
+    support_height_m: 0.012
+- entity_id: board
+  role: movable
+  asset_id: rotating_insert_board
+  position: [-0.115, 0, 0.887]
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-ROT-INSERT-01/board.usda
+    initial_orientation_wxyz: [0.7071067811865476, 0, 0, 0.7071067811865476]
+    half_size: [0.12, 0.03, 0.006]
+    mass_kg: 0.16
+    support_contacts: [board_rest, turntable]
+    robot_contact: true
+    grasp_arm_id: right
+    grasp_arm_ids: [left, right]
+    physics_material:
+      static_friction: 0.8
+      dynamic_friction: 0.7
+- entity_id: board_rest
+  role: static
+  asset_id: rotating_insert_board_rest
+  position: [-0.115, 0, 0.8405]
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-ROT-INSERT-01/board_rest_shared.usda
+    half_size: [0.02, 0.038, 0.0405]
+    support_height_m: 0.0405
+overrides:
+  scene:
+    kind: warehouse
+    sources:
+    imports:
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/LeftArmPedestal
+      position: [-0.30, -0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: false
+      deactivate_prims:
+      - /World/Workcell/robot_pedestal
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/RightArmPedestal
+      position: [-0.30, 0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: false
+  camera:
+    wrist:
+      enabled: true
+  simulation:
+    contact_sensor: true
+  rendering:
+    settings:
+      enable_translucency: false
+  runtime:
+    max_sim_time_s: 15.0
+  robot:
+    arms:
+      right:
+        collision_exclusions:
+        - [base_link, link2]
+        - [link3, link5]
+        - [link4, link6]
+        - [link5, link7]
+        - [link5, link8]
+        - [link7, link8]
+      left:
+        collision_exclusions:
+        - [base_link, link2]
+        - [link3, link5]
+        - [link4, link6]
+        - [link5, link7]
+        - [link5, link8]
+        - [link7, link8]
+variants:
+  random: {}
+  seated_probe:
+    parameters:
+      probe_offset_m: 0.0
+  offset_probe:
+    parameters:
+      probe_offset_m: 0.012
+
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../../../shared/clutter/default.yaml
+  count:
+  - 3
+  - 5
+  regions:
+  - support: table_support
+    bounds_xy_m:
+    - - -0.12
+      - -1.06
+    - - 0.33
+      - -0.66
+    surface_z_m: 0.8
+  - support: table_support
+    bounds_xy_m:
+    - - -0.12
+      - 0.66
+    - - 0.33
+      - 1.06
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - - - -0.48
+      - -0.60
+    - - 0.45
+      - 0.60

@@ -1,0 +1,15 @@
+description: >
+  The workspace contains goods on a table, a carton, a moving delivery tray, and a laptop showing a changing order.
+  The robot's objective is to pack the carton to match the latest screen order, return cancelled items, and deliver the closed carton to the moving tray.
+
+instructions:
+  - Pack the carton to match the latest screen order, return cancelled items, and deliver the closed carton to the moving tray.
+  - Load the shipping box to match the current displayed order, put back cancelled goods, and transfer the closed box onto the moving tray.
+  - Fill the carton to match the latest laptop order, return cancelled items, and place the closed carton on the moving delivery tray.
+  - Pack the shipping box to match the current screen order, put back cancelled goods, and move the closed box onto the moving tray.
+  - Load the carton to match the latest displayed order, return cancelled items, and set the closed carton on the moving tray.
+  - Fill the shipping box to match the current laptop order, put back cancelled goods, and deliver the closed box to the moving tray.
+  - Pack the carton to match the latest screen order, return cancelled items, and transfer the closed carton onto the moving delivery tray.
+  - Load the shipping box to match the current displayed order, put back cancelled goods, and place the closed box on the moving tray.
+  - Fill the carton to match the latest laptop order, return cancelled items, and move the closed carton onto the moving tray.
+  - Pack the shipping box to match the current screen order, put back cancelled goods, and set the closed box on the moving delivery tray.

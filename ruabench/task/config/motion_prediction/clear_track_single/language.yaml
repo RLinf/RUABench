@@ -1,0 +1,17 @@
+# Task 27
+description: >
+  The workspace contains a moving train, a circular track with obstacles, and
+  a recovery box. The robot's objective is to put the obstacles that block the
+  train into the recovery box so the train completes one collision-free lap on
+  its own.
+instructions:
+  - Put the obstacles that block the train in the recovery box.
+  - Move the obstacles the train cannot pass over into the recovery box.
+  - Place the obstacles blocking the train into the recovery box.
+  - Clear the train's path by putting the obstacles that block it in the recovery box.
+  - Collect the obstacles the train cannot get past in the recovery box.
+  - Pick up the obstacles that block the train and put them in the recovery box.
+  - Move the obstacles blocking the train's path into the recovery box so the train can pass safely.
+  - Remove the obstacles the train cannot clear and place them in the recovery box.
+  - Put any obstacles that would block the train into the recovery box.
+  - Clear the obstacles blocking the train from the track into the recovery box.

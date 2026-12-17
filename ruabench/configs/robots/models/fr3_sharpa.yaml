@@ -1,0 +1,271 @@
+# FR3 arm + official Sharpa Wave01 right dexterous hand (7 arm + 22 hand = 29 DoF).
+name: fr3_sharpa
+end_effector_type: dexterous_hand
+tactile_feedback: true
+usd_path: ../../../../assets/robots/fr3_sharpa/FR3_Sharpa_right.usd
+planner_model: ../../../../assets/robots/fr3_sharpa/curobo.yaml
+wrist_camera: ../../cameras/fr3_sharpa_wrist.yaml
+tool_frame: right_hand_C_MC
+arm_joint_names:
+- fr3_joint1
+- fr3_joint2
+- fr3_joint3
+- fr3_joint4
+- fr3_joint5
+- fr3_joint6
+- fr3_joint7
+hand_joint_names:
+- right_index_MCP_FE
+- right_index_MCP_AA
+- right_index_PIP
+- right_index_DIP
+- right_middle_MCP_FE
+- right_middle_MCP_AA
+- right_middle_PIP
+- right_middle_DIP
+- right_ring_MCP_FE
+- right_ring_MCP_AA
+- right_ring_PIP
+- right_ring_DIP
+- right_pinky_CMC
+- right_pinky_MCP_FE
+- right_pinky_MCP_AA
+- right_pinky_PIP
+- right_pinky_DIP
+- right_thumb_CMC_FE
+- right_thumb_CMC_AA
+- right_thumb_MCP_FE
+- right_thumb_MCP_AA
+- right_thumb_IP
+hand_joint_units: rad
+gripper_max_width_m: null
+open_hand_positions:
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+contact_links:
+- right_hand_wrist
+- right_hand_C_MC
+- right_index_MCP_VL
+- right_index_PP
+- right_index_MP
+- right_index_DP
+- right_index_elastomer
+- right_middle_MCP_VL
+- right_middle_PP
+- right_middle_MP
+- right_middle_DP
+- right_middle_elastomer
+- right_ring_MCP_VL
+- right_ring_PP
+- right_ring_MP
+- right_ring_DP
+- right_ring_elastomer
+- right_pinky_MC
+- right_pinky_MCP_VL
+- right_pinky_PP
+- right_pinky_MP
+- right_pinky_DP
+- right_pinky_elastomer
+- right_thumb_MC
+- right_thumb_PP
+- right_thumb_DP
+- right_thumb_elastomer
+contact_link_groups:
+  right_hand_wrist: palm
+  right_hand_C_MC: palm
+  right_index_MCP_VL: index
+  right_index_PP: index
+  right_index_MP: index
+  right_index_DP: index
+  right_index_elastomer: index
+  right_middle_MCP_VL: middle
+  right_middle_PP: middle
+  right_middle_MP: middle
+  right_middle_DP: middle
+  right_middle_elastomer: middle
+  right_ring_MCP_VL: ring
+  right_ring_PP: ring
+  right_ring_MP: ring
+  right_ring_DP: ring
+  right_ring_elastomer: ring
+  right_pinky_MC: pinky
+  right_pinky_MCP_VL: pinky
+  right_pinky_PP: pinky
+  right_pinky_MP: pinky
+  right_pinky_DP: pinky
+  right_pinky_elastomer: pinky
+  right_thumb_MC: thumb
+  right_thumb_PP: thumb
+  right_thumb_DP: thumb
+  right_thumb_elastomer: thumb
+body_paths:
+  right_hand_wrist: sharpa_hand/right_hand_wrist
+  right_hand_C_MC: sharpa_hand/right_hand_C_MC
+  right_index_MCP_VL: sharpa_hand/right_index_MCP_VL
+  right_index_PP: sharpa_hand/right_index_PP
+  right_index_MP: sharpa_hand/right_index_MP
+  right_index_DP: sharpa_hand/right_index_DP
+  right_index_elastomer: sharpa_hand/right_index_elastomer
+  right_middle_MCP_VL: sharpa_hand/right_middle_MCP_VL
+  right_middle_PP: sharpa_hand/right_middle_PP
+  right_middle_MP: sharpa_hand/right_middle_MP
+  right_middle_DP: sharpa_hand/right_middle_DP
+  right_middle_elastomer: sharpa_hand/right_middle_elastomer
+  right_ring_MCP_VL: sharpa_hand/right_ring_MCP_VL
+  right_ring_PP: sharpa_hand/right_ring_PP
+  right_ring_MP: sharpa_hand/right_ring_MP
+  right_ring_DP: sharpa_hand/right_ring_DP
+  right_ring_elastomer: sharpa_hand/right_ring_elastomer
+  right_pinky_MC: sharpa_hand/right_pinky_MC
+  right_pinky_MCP_VL: sharpa_hand/right_pinky_MCP_VL
+  right_pinky_PP: sharpa_hand/right_pinky_PP
+  right_pinky_MP: sharpa_hand/right_pinky_MP
+  right_pinky_DP: sharpa_hand/right_pinky_DP
+  right_pinky_elastomer: sharpa_hand/right_pinky_elastomer
+  right_thumb_MC: sharpa_hand/right_thumb_MC
+  right_thumb_PP: sharpa_hand/right_thumb_PP
+  right_thumb_DP: sharpa_hand/right_thumb_DP
+  right_thumb_elastomer: sharpa_hand/right_thumb_elastomer
+  fr3_link0: fr3_link0
+  fr3_link1: fr3_link1
+  fr3_link2: fr3_link2
+  fr3_link3: fr3_link3
+  fr3_link4: fr3_link4
+  fr3_link5: fr3_link5
+  fr3_link6: fr3_link6
+  fr3_link7: fr3_link7
+activate_contact_sensors: true
+enabled_self_collisions: true
+solver_position_iteration_count: 16
+solver_velocity_iteration_count: 1
+collision_exclusions:
+- - sharpa_hand/right_hand_wrist
+  - sharpa_hand/right_hand_C_MC
+- - sharpa_hand/right_index_MP
+  - sharpa_hand/right_index_elastomer
+- - sharpa_hand/right_middle_MP
+  - sharpa_hand/right_middle_elastomer
+- - sharpa_hand/right_ring_MP
+  - sharpa_hand/right_ring_elastomer
+- - sharpa_hand/right_pinky_MP
+  - sharpa_hand/right_pinky_elastomer
+- - sharpa_hand/right_thumb_PP
+  - sharpa_hand/right_thumb_elastomer
+initial_joint_positions:
+  fr3_joint1: 0.0
+  fr3_joint2: 0.0
+  fr3_joint3: 0.0
+  fr3_joint4: -2.007128639793479
+  fr3_joint5: 0.0
+  fr3_joint6: 2.007128639793479
+  fr3_joint7: -2.356194490192345
+  right_index_MCP_FE: 0.0
+  right_index_MCP_AA: 0.0
+  right_index_PIP: 0.0
+  right_index_DIP: 0.0
+  right_middle_MCP_FE: 0.0
+  right_middle_MCP_AA: 0.0
+  right_middle_PIP: 0.0
+  right_middle_DIP: 0.0
+  right_ring_MCP_FE: 0.0
+  right_ring_MCP_AA: 0.0
+  right_ring_PIP: 0.0
+  right_ring_DIP: 0.0
+  right_pinky_CMC: 0.0
+  right_pinky_MCP_FE: 0.0
+  right_pinky_MCP_AA: 0.0
+  right_pinky_PIP: 0.0
+  right_pinky_DIP: 0.0
+  right_thumb_CMC_FE: 0.0
+  right_thumb_CMC_AA: 0.0
+  right_thumb_MCP_FE: 0.0
+  right_thumb_MCP_AA: 0.0
+  right_thumb_IP: 0.0
+actuators:
+  arm:
+    joint_names_expr:
+    - fr3_joint1
+    - fr3_joint2
+    - fr3_joint3
+    - fr3_joint4
+    - fr3_joint5
+    - fr3_joint6
+    - fr3_joint7
+    stiffness: null
+    damping: null
+  hand_dip:
+    joint_names_expr:
+    - right_(index|middle|ring|pinky)_DIP
+    stiffness: 0.904127
+    damping: 0.031513
+    effort_limit_sim: 0.189369
+    armature: 0.00042
+    friction: 0.000418
+  hand_pip_ip:
+    joint_names_expr:
+    - right_((index|middle|ring|pinky)_PIP|thumb_IP)
+    stiffness: 0.907565
+    damping: 0.039992
+    effort_limit_sim: 0.638
+    armature: 0.00061
+    friction: 0.02476
+  hand_mcp_fe:
+    joint_names_expr:
+    - right_(index|middle|ring|pinky|thumb)_MCP_FE
+    stiffness: 4.760019
+    damping: 0.183003
+    effort_limit_sim: 1.864
+    armature: 0.00265
+    friction: 0.104
+  hand_mcp_aa:
+    joint_names_expr:
+    - right_(index|middle|ring|pinky|thumb)_MCP_AA
+    stiffness: 6.621673
+    damping: 0.207984
+    effort_limit_sim: 1.864
+    armature: 0.00265
+    friction: 0.104
+  hand_pinky_cmc:
+    joint_names_expr:
+    - right_pinky_CMC
+    stiffness: 1.380255
+    damping: 0.039248
+    effort_limit_sim: 0.5285
+    armature: 0.00012
+    friction: 0.013
+  hand_thumb_cmc_fe:
+    joint_names_expr:
+    - right_thumb_CMC_FE
+    stiffness: 6.954562
+    damping: 0.240986
+    effort_limit_sim: 3.3
+    armature: 0.0032
+    friction: 0.132
+  hand_thumb_cmc_aa:
+    joint_names_expr:
+    - right_thumb_CMC_AA
+    stiffness: 13.200948
+    damping: 0.45164
+    effort_limit_sim: 3.3
+    armature: 0.0032
+    friction: 0.132

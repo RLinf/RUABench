@@ -1,0 +1,468 @@
+task_id: C-STEAK-SERVICE
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_process.yaml
+parameters:
+  target_id: steak
+  retained_ids: [food1, food2, food3]
+  initial_temperature_c: 4
+  ambient_temperature_c: 22
+  temperature_limit_c: 10
+  warming_time_constant_s: 240
+  cooling_time_constant_s: 180
+  door_ids: [cold_door]
+  door_open_angle_rad: 0.14
+  door_closed_angle_rad: 0.05
+  required_dwell_s: 0.5
+  hotplate_temperature_c: 175
+  heating_time_constant_s: 6
+  cooking_scale: 3800
+  cooked_range: [0.55, 1.25]
+  burn_limit: 1.35
+  table_contact_dwell_s: 0.10
+  steak_tray_jitter_xy_m: [0.008, 0.012]
+  steak_tray_yaw_jitter_deg: 15
+  tray_access_angle_rad: 1.18
+  tray_grasp_clearance_m: 0.035
+  tabletop:
+    # World XY bounds of the shared workcell and candidate anchor positions.
+    support_xy_m: [[-0.4, -1.75], [0.4, 1.75]]
+    ranges_xy_m:
+      cabinet: [[-0.15, -0.06], [0.37, 0.46]]
+      hotplate: [[0.06, 0.18], [-0.33, -0.17]]
+      plate: [[0.13, 0.24], [-0.09, 0.12]]
+      tool_pad: [[-0.19, -0.035], [-0.50, -0.38]]
+    # XY envelopes measured from the referenced USD collision parts.
+    footprints_xy_m:
+      cabinet: [[[-0.212, -0.156], [0.210, 0.150]]]
+      cold_door: [[[0, -0.028], [0.408, 0.010]], [[0.378, -0.069], [0.398, -0.028]]]
+      hotplate: [[[-0.151, -0.134], [0.143, 0.133]], [[-0.320, -0.030], [-0.151, 0.014]]]
+    edge_margin_m: 0.02
+    clearance_m: 0.01
+  upper_shelf:
+    bounds_xy_m: [[-0.189, -0.116], [0.189, 0.106]]
+    height_m: 0.287
+    ceiling_m: 0.385
+  physical_serving_geometry:
+    food_outline:
+    - [-0.0399946, -0.0]
+    - [-0.039802, -0.0027957]
+    - [-0.0392261, -0.0055645]
+    - [-0.0382724, -0.0082797]
+    - [-0.0369502, -0.0109151]
+    - [-0.0352721, -0.0134454]
+    - [-0.0332543, -0.0158463]
+    - [-0.0309162, -0.0180945]
+    - [-0.0282804, -0.0201685]
+    - [-0.0253723, -0.0220482]
+    - [-0.0222198, -0.0237156]
+    - [-0.0188533, -0.0251546]
+    - [-0.0153053, -0.0263514]
+    - [-0.0116098, -0.0272944]
+    - [-0.0078026, -0.0279745]
+    - [-0.0039202, -0.0283852]
+    - [0.0, -0.0285226]
+    - [0.0039202, -0.0283852]
+    - [0.0078026, -0.0279745]
+    - [0.0116098, -0.0272944]
+    - [0.0153053, -0.0263514]
+    - [0.0188533, -0.0251546]
+    - [0.0222198, -0.0237156]
+    - [0.0253723, -0.0220482]
+    - [0.0282804, -0.0201685]
+    - [0.0309162, -0.0180945]
+    - [0.0332543, -0.0158463]
+    - [0.0352721, -0.0134454]
+    - [0.0369502, -0.0109151]
+    - [0.0382724, -0.0082797]
+    - [0.0392261, -0.0055645]
+    - [0.039802, -0.0027957]
+    - [0.0399946, 0.0]
+    - [0.039802, 0.0027957]
+    - [0.0392261, 0.0055645]
+    - [0.0382724, 0.0082797]
+    - [0.0369502, 0.0109151]
+    - [0.0352721, 0.0134454]
+    - [0.0332543, 0.0158463]
+    - [0.0309162, 0.0180945]
+    - [0.0282804, 0.0201685]
+    - [0.0253723, 0.0220482]
+    - [0.0222198, 0.0237156]
+    - [0.0188533, 0.0251546]
+    - [0.0153053, 0.0263514]
+    - [0.0116098, 0.0272944]
+    - [0.0078026, 0.0279745]
+    - [0.0039202, 0.0283852]
+    - [0.0, 0.0285226]
+    - [-0.0039202, 0.0283852]
+    - [-0.0078026, 0.0279745]
+    - [-0.0116098, 0.0272944]
+    - [-0.0153053, 0.0263514]
+    - [-0.0188533, 0.0251546]
+    - [-0.0222198, 0.0237156]
+    - [-0.0253723, 0.0220482]
+    - [-0.0282804, 0.0201685]
+    - [-0.0309162, 0.0180945]
+    - [-0.0332543, 0.0158463]
+    - [-0.0352721, 0.0134454]
+    - [-0.0369502, 0.0109151]
+    - [-0.0382724, 0.0082797]
+    - [-0.0392261, 0.0055645]
+    - [-0.039802, 0.0027957]
+    plate_outline:
+    - [-0.0930598, -0.076378]
+    - [-0.0929024, -0.080923]
+    - [-0.0926839, -0.0841361]
+    - [-0.0923107, -0.0872461]
+    - [-0.0916302, -0.0894935]
+    - [-0.0905223, -0.0910034]
+    - [-0.08931, -0.0918866]
+    - [-0.087921, -0.092455]
+    - [-0.0870914, -0.092677]
+    - [-0.0859251, -0.0929148]
+    - [-0.0806302, -0.0934268]
+    - [-0.0659938, -0.093468]
+    - [0.0716811, -0.0937979]
+    - [0.0796612, -0.0937553]
+    - [0.0845684, -0.0935155]
+    - [0.0864983, -0.0933368]
+    - [0.0888137, -0.0930076]
+    - [0.091123, -0.0917361]
+    - [0.0920227, -0.0903959]
+    - [0.0927986, -0.0862976]
+    - [0.0930584, -0.0814282]
+    - [0.093123, -0.0767753]
+    - [0.0931698, -0.0715079]
+    - [0.0929402, 0.07329]
+    - [0.0928962, 0.0813148]
+    - [0.0926179, 0.0847065]
+    - [0.0924509, 0.0866467]
+    - [0.0919388, 0.0890454]
+    - [0.0914797, 0.0899416]
+    - [0.0904378, 0.0916976]
+    - [0.0894928, 0.0925155]
+    - [0.0888969, 0.0928852]
+    - [0.087255, 0.0934351]
+    - [0.0840062, 0.0939203]
+    - [0.0784412, 0.0941299]
+    - [0.0740144, 0.0942021]
+    - [-0.0706907, 0.0938481]
+    - [-0.0762371, 0.093767]
+    - [-0.0811038, 0.0936557]
+    - [-0.0852227, 0.0934234]
+    - [-0.0887959, 0.0926715]
+    - [-0.0899416, 0.0921327]
+    - [-0.0906309, 0.0914179]
+    - [-0.0913292, 0.0906371]
+    - [-0.0919959, 0.0893244]
+    - [-0.0922942, 0.0882041]
+    - [-0.0926887, 0.085855]
+    - [-0.0930309, 0.0795588]
+    - [-0.0930344, 0.0727533]
+# Keep the glass cabinet, skillet, tray and spatula compatible.
+# The round alternative uses its own measured collision silhouette for serving.
+asset_pool:
+  combinations:
+    square_porcelain:
+      status: configuration_validated
+      assets:
+        plate: ../../../../../assets/objects/containers/serving_plate/white_porcelain_square/parameters.yaml
+    round_smooth:
+      status: configuration_validated
+      assets:
+        plate: ../../../../../assets/objects/containers/serving_plate/round_smooth_contact/parameters.yaml
+      parameters:
+        physical_serving_geometry:
+          plate_outline:
+          - [-0.094, 0.0]
+          - [-0.09379874, -0.00614789]
+          - [-0.09319582, -0.01226946]
+          - [-0.09219382, -0.01833849]
+          - [-0.09079703, -0.02432899]
+          - [-0.08901143, -0.03021531]
+          - [-0.08684468, -0.03597224]
+          - [-0.08430604, -0.04157514]
+          - [-0.08140638, -0.047]
+          - [-0.07815814, -0.0522236]
+          - [-0.07457522, -0.05722357]
+          - [-0.07067294, -0.06197851]
+          - [-0.06646804, -0.06646804]
+          - [-0.06197851, -0.07067294]
+          - [-0.05722357, -0.07457522]
+          - [-0.0522236, -0.07815814]
+          - [-0.047, -0.08140638]
+          - [-0.04157514, -0.08430604]
+          - [-0.03597224, -0.08684468]
+          - [-0.03021531, -0.08901143]
+          - [-0.02432899, -0.09079703]
+          - [-0.01833849, -0.09219382]
+          - [-0.01226946, -0.09319582]
+          - [-0.00614789, -0.09379874]
+          - [-0.0, -0.094]
+          - [0.00614789, -0.09379874]
+          - [0.01226946, -0.09319582]
+          - [0.01833849, -0.09219382]
+          - [0.02432899, -0.09079703]
+          - [0.03021531, -0.08901143]
+          - [0.03597224, -0.08684468]
+          - [0.04157514, -0.08430604]
+          - [0.047, -0.08140638]
+          - [0.0522236, -0.07815814]
+          - [0.05722357, -0.07457522]
+          - [0.06197851, -0.07067294]
+          - [0.06646804, -0.06646804]
+          - [0.07067294, -0.06197851]
+          - [0.07457522, -0.05722357]
+          - [0.07815814, -0.0522236]
+          - [0.08140638, -0.047]
+          - [0.08430604, -0.04157514]
+          - [0.08684468, -0.03597224]
+          - [0.08901143, -0.03021531]
+          - [0.09079703, -0.02432899]
+          - [0.09219382, -0.01833849]
+          - [0.09319582, -0.01226946]
+          - [0.09379874, -0.00614789]
+          - [0.094, 0.0]
+          - [0.09379874, 0.00614789]
+          - [0.09319582, 0.01226946]
+          - [0.09219382, 0.01833849]
+          - [0.09079703, 0.02432899]
+          - [0.08901143, 0.03021531]
+          - [0.08684468, 0.03597224]
+          - [0.08430604, 0.04157514]
+          - [0.08140638, 0.047]
+          - [0.07815814, 0.0522236]
+          - [0.07457522, 0.05722357]
+          - [0.07067294, 0.06197851]
+          - [0.06646804, 0.06646804]
+          - [0.06197851, 0.07067294]
+          - [0.05722357, 0.07457522]
+          - [0.0522236, 0.07815814]
+          - [0.047, 0.08140638]
+          - [0.04157514, 0.08430604]
+          - [0.03597224, 0.08684468]
+          - [0.03021531, 0.08901143]
+          - [0.02432899, 0.09079703]
+          - [0.01833849, 0.09219382]
+          - [0.01226946, 0.09319582]
+          - [0.00614789, 0.09379874]
+          - [0.0, 0.094]
+          - [-0.00614789, 0.09379874]
+          - [-0.01226946, 0.09319582]
+          - [-0.01833849, 0.09219382]
+          - [-0.02432899, 0.09079703]
+          - [-0.03021531, 0.08901143]
+          - [-0.03597224, 0.08684468]
+          - [-0.04157514, 0.08430604]
+          - [-0.047, 0.08140638]
+          - [-0.0522236, 0.07815814]
+          - [-0.05722357, 0.07457522]
+          - [-0.06197851, 0.07067294]
+          - [-0.06646804, 0.06646804]
+          - [-0.07067294, 0.06197851]
+          - [-0.07457522, 0.05722357]
+          - [-0.07815814, 0.0522236]
+          - [-0.08140638, 0.047]
+          - [-0.08430604, 0.04157514]
+          - [-0.08684468, 0.03597224]
+          - [-0.08901143, 0.03021531]
+          - [-0.09079703, 0.02432899]
+          - [-0.09219382, 0.01833849]
+          - [-0.09319582, 0.01226946]
+          - [-0.09379874, 0.00614789]
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position: [0, 0, 0.775]
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size: [0.4, 1.75, 0.025]
+    reuse_prim: true
+    contact_target: true
+- entity_id: cabinet
+  role: static
+  position: [-0.105, 0.435, 0.855]
+  asset: ../../../../../assets/objects/containers/cold_cabinet/mini_glass_charcoal/parameters.yaml
+  parameters:
+    initial_orientation_wxyz: &cabinet_rotation [1, 0, 0, 0]
+    collider_contacts: false
+    replace_sdf_approximation: convexDecomposition
+- entity_id: cold_door
+  kind: hinge
+  role: mechanism
+  position: [-0.309, 0.276, 1.055]
+  asset: ../../../../../assets/objects/mechanisms/cabinet_door/mini_glass_charcoal/parameters.yaml
+  parameters:
+    initial_orientation_wxyz: *cabinet_rotation
+- entity_id: thermal_display
+  role: static
+  position: [-0.185, 0.435, 1.255]
+  asset: ../../../../../assets/objects/furniture/temperature_display/cold_storage/parameters.yaml
+  parameters:
+    initial_orientation_wxyz: *cabinet_rotation
+    collider_contacts: false
+    simplify_convex_collider: true
+- entity_id: hotplate
+  role: static
+  position: [0.13, -0.246, 0.8]
+  asset: ../../../../../assets/objects/mechanisms/griddle/skillet_proportional_separate_fixed/parameters.yaml
+  parameters:
+    collider_contacts: false
+    replace_sdf_approximation: convexDecomposition
+    simplify_concave_collider: flat_foot
+- entity_id: prep_tray
+  role: movable_container
+  position: [-0.18, 0.395, 0.872]
+  asset: ../../../../../assets/objects/containers/shipping_tray/letter_order_white/parameters.yaml
+  parameters:
+    support_contacts: [cabinet, table_support]
+    robot_contact: true
+    carry_supported_objects: true
+    forbid_carried_robot_contact: true
+- entity_id: steak
+  role: movable
+  position: [-0.18, 0.395, 0.877]
+  asset: ../../../../../assets/objects/items/steak/regular_cut_thermal/parameters.yaml
+  parameters:
+    support_contacts: [prep_tray, hotplate, spatula, plate]
+    robot_contact: true
+    collider_contacts: true
+    simplify_convex_collider: true
+    simplify_convex_max_directions: 128
+    planning_contact_group: body
+    planning_collision_groups:
+      body:
+      - geometry
+      - SimplifiedColliders
+- entity_id: spatula
+  role: movable
+  position: [-0.1023027516734124, -0.47442578026922086, 0.8947602619124443]
+  asset: ../../../../../assets/objects/tools/spatula/slotted_steel_red/parameters.yaml
+  parameters:
+    support_contacts: [tool_pad]
+    robot_contact: true
+    carry_supported_objects: true
+    collider_contacts: true
+    solver_position_iteration_count: 128
+- entity_id: tool_pad
+  role: static
+  position: [-0.10, -0.475, 0.8]
+  asset: ../../../../../assets/objects/containers/utensil_rest/raised_open_cradle/parameters.yaml
+  parameters:
+    collider_contacts: false
+    replace_sdf_approximation: convexDecomposition
+- entity_id: plate
+  role: static
+  position: [0.20, 0.02, 0.8]
+  asset: ../../../../../assets/objects/containers/serving_plate/white_porcelain_square/parameters.yaml
+  parameters:
+    collider_contacts: false
+    replace_sdf_approximation: convexDecomposition
+    simplify_concave_collider: flat_foot
+- entity_id: food1
+  role: movable
+  position: [-0.022, 0.355, 0.895]
+  asset: ../../../../../assets/objects/items/chilled_food/robodojo_yogurt/parameters.yaml
+  parameters:
+    support_contacts: [cabinet]
+    robot_contact: false
+    collider_contacts: false
+    simplify_convex_collider: true
+    solver_position_iteration_count: 2
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+  # Pool shared by all three retained food slots.
+  asset_choices:
+  - ../../../../../assets/objects/items/chilled_food/robodojo_yogurt/parameters.yaml
+  - ../../../../../assets/objects/items/chilled_food/robodojo_dessert_cup/parameters.yaml
+  - ../../../../../assets/objects/items/chilled_food/robodojo_egg/parameters.yaml
+  - ../../../../../assets/objects/items/chilled_food/robodojo_kiwi/parameters.yaml
+  - ../../../../../assets/objects/items/chilled_food/robodojo_pepper/parameters.yaml
+- entity_id: food2
+  role: movable
+  position: [-0.035, 0.49, 0.89]
+  asset: ../../../../../assets/objects/items/chilled_food/robodojo_egg/parameters.yaml
+  parameters:
+    support_contacts: [cabinet]
+    robot_contact: false
+    collider_contacts: false
+    simplify_convex_collider: true
+    solver_position_iteration_count: 2
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: food3
+  role: movable
+  position: [0.036, 0.49, 0.875]
+  asset: ../../../../../assets/objects/items/chilled_food/robodojo_kiwi/parameters.yaml
+  parameters:
+    support_contacts: [cabinet]
+    robot_contact: false
+    collider_contacts: false
+    simplify_convex_collider: true
+    solver_position_iteration_count: 2
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+appearance:
+  enabled: false
+lighting:
+  enabled: true
+  # Retain the seeded draws so object placement stays reproducible.
+  intensity_scale: [1.0, 1.0]
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../../../shared/clutter/default.yaml
+  # Avoid dense multipart imports in the robot planning world.
+  exclude_assets: [food_can_tomato_soup, food_can_tuna_fish, food_box_pudding, food_box_gelatin, food_box_printed_carton_tabletop, drinking_cup_ivory_blue, bottle_profile_00005, bottle_profile_00022, bottle_profile_00025]
+  count: [4, 6]
+  minimum_categories: 3
+  near_count: [2, 3]
+  regions:
+  - support: table_support
+    bounds_xy_m: [[-0.36, -0.92], [0.36, -0.56]]
+    surface_z_m: 0.8
+    near: true
+  - support: table_support
+    bounds_xy_m: [[-0.36, 0.57], [0.36, 0.94]]
+    surface_z_m: 0.8
+    near: true
+  - support: table_support
+    bounds_xy_m: [[-0.36, -1.3], [0.36, -0.96]]
+    surface_z_m: 0.8
+    near: false
+  - support: table_support
+    bounds_xy_m: [[-0.36, 0.98], [0.36, 1.3]]
+    surface_z_m: 0.8
+    near: false
+  # Episode-dependent swept workspaces are added by the task.
+  reserved_xy_m: []
+overrides:
+  scene:
+    kind: warehouse
+    bindings:
+      table_support: table_support
+  runtime:
+    max_env_steps: 24000
+  rendering:
+    settings:
+      enable_translucency: true
+      # Keep physical lighting; avoid the extra AO imprint on moving food/supports.
+      enable_ambient_occlusion: false
+      carb_settings:
+        # Avoid glass refraction masking the nearby tray rim and gripper pads.
+        /rtx/translucency/worldEps: 0.001
+        /rtx/translucency/reflectAtAllBounce: false
+  simulation:
+    contact_sensor: true
+    physx:
+      enable_ccd: true
+  policy:
+    kind: none
+  robot:
+    motion:
+      attachment_spheres: 2048
+      goal_timeout_s: 16

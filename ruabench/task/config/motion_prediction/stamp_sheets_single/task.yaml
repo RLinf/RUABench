@@ -1,0 +1,175 @@
+task_id: W-U08
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/task49_conveyor_portable.yaml
+parameters:
+  required_dwell_s: 0.5
+  assembly_kind: stamp
+  carrier_speed_m_s: 0.009
+  departure_y_m: 0.65
+  start_after_s: 0
+  stamp_variant: S02
+  press_dwell_s: 0.25
+  lift_clearance_m: 0.04
+  lift_dwell_s: 0.25
+  target_xy_extent_m:
+  - 0.072
+  - 0.041
+  target_size_xy_m:
+  - 0.056
+  - 0.056
+  paper_count: 5
+  prestamped_count: 3
+  paper_spacing_m: 0.22
+  first_paper_y_m: -0.235
+  paper_asset: assets/objects/mechanisms/stamp_documents/s02_contact_area/parameters.yaml
+  clutter_assets:
+  - kind: box_juice
+    category: boxes
+    asset: assets/objects/items/track_obstacle/robodojo_juice_carton_tabletop/parameters.yaml
+  - kind: measure_yellow
+    category: measuring
+    asset: assets/objects/tools/tape_measure/robodojo_tabletop/parameters.yaml
+  - kind: measure_b
+    category: measuring
+    asset: assets/objects/tools/tape_measure/robodojo_yellow_5m/parameters.yaml
+  - kind: compass
+    category: measuring
+    asset: assets/objects/tools/drawing_compass/robodojo_metal/parameters.yaml
+  - kind: tape_roll
+    category: tape
+    asset: assets/objects/items/adhesive_tape/robodojo_tabletop/parameters.yaml
+  - kind: tape_dispenser
+    category: tape
+    asset: assets/objects/tools/tape_dispenser/robodojo_desktop/parameters.yaml
+  - kind: clip
+    category: clamping
+    asset: assets/objects/tools/binder_clip/robodojo_tabletop/parameters.yaml
+  - kind: pliers
+    category: clamping
+    asset: assets/objects/tools/pliers/robodojo_yellow_handle/parameters.yaml
+  - kind: eraser
+    category: stationery
+    asset: assets/objects/items/eraser/robodojo_tabletop/parameters.yaml
+  - kind: correction_tape
+    category: stationery
+    asset: assets/objects/tools/correction_tape/robodojo_clear/parameters.yaml
+  - kind: glue
+    category: bottled
+    asset: assets/objects/items/glue_stick/robodojo_blue/parameters.yaml
+  - kind: lotion
+    category: bottled
+    asset: assets/objects/items/lotion_tube/robodojo_pink/parameters.yaml
+  clutter_count:
+  - 4
+  - 6
+  max_ink_outside_fraction: 0.1
+asset_pool:
+  part0:
+    S02:
+      status: configuration_validated
+      assets:
+        part0: ../../../../../assets/objects/items/embodiedgen_stamp/s02/parameters.yaml
+      parameters:
+        stamp_variant: S02
+    S04:
+      status: configuration_validated
+      assets:
+        part0: ../../../../../assets/objects/items/embodiedgen_stamp/s04/parameters.yaml
+      parameters:
+        stamp_variant: S04
+    S05:
+      status: configuration_validated
+      assets:
+        part0: ../../../../../assets/objects/items/embodiedgen_stamp/s05/parameters.yaml
+      parameters:
+        stamp_variant: S05
+asset_aliases:
+  current:
+    part0: S02
+  s04:
+    part0: S04
+  s05:
+    part0: S05
+entities:
+- entity_id: part0
+  role: movable
+  position:
+  - -0.15
+  - 0
+  - 0.81
+  asset: ../../../../../assets/objects/items/embodiedgen_stamp/s02/parameters.yaml
+  parameters:
+    support_contacts:
+    - carrier0
+    robot_contact: true
+    collider_contacts: true
+    allow_sleep: true
+    prune_recessed_colliders_z_window_m: [0.0019, 0.0085]
+    solver_position_iteration_count: 6
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+  prim_path: /World/Assembly/part0
+- entity_id: carrier0
+  kind: slider
+  role: mechanism
+  position:
+  - 0.13
+  - -0.235
+  - 0.845
+  asset: ../../../../../assets/objects/mechanisms/stamp_documents/s02_contact_area/parameters.yaml
+  parameters:
+    collider_contacts: true
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+  prim_path: /World/Assembly/carrier0
+layout:
+  pickup:
+    offset_m:
+      x:
+      - -0.0
+      - 0.0
+      y:
+      - -0.0
+      - 0.0
+  native:
+    randomization:
+      pickup_region_xy_m:
+      - -0.34
+      - -0.1
+      - -0.55
+      - 0.55
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: false
+  reason: "\u4FDD\u7559\u4EFB\u52A1\u539F\u6709\u5E72\u6270\u7269\uFF1B\u989D\u5916\
+    \u5E72\u6270\u533A\u57DF\u5C1A\u672A\u9002\u914D"
+overrides:
+  scene:
+    kind: warehouse
+  runtime:
+    max_env_steps: 36000
+  robot:
+    gripper_mode: incremental_position
+    gripper_step_m: 0.016
+    motion:
+      attachment_spheres: 3072
+      trajectory_seeds: 1
+      trajectory_iterations: 25
+      goal_timeout_s: 60
+      startup_timeout_s: 300
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+    physx:
+      enable_ccd: false
+  rendering:
+    settings:
+      enable_translucency: false
+
+variants:
+  random: {}

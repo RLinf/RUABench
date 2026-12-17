@@ -1,0 +1,315 @@
+task_id: CUP-BOUNCE-01
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_process.yaml
+parameters:
+  rebound_offset_xy_m: [0.0, -0.25]
+  required_dwell_s: 0.6
+  release_start_s: 90.0
+  ball_id: ball
+  composite_layout:
+    assembly_jitter_xy_m: [0.01, 0.01]
+    # Conservative subset of the measured slab: X +/-0.4, Y +/-1.75, top 0.8.
+    table_bounds_xy_m: [[-0.4, -0.8], [0.4, 0.8]]
+    edge_clearance_m: 0.005
+    pad_regions_xy_m:
+      pad0: [[-0.33, 0.255], [-0.315, 0.285]]
+      pad1: [[-0.33, 0.515], [-0.315, 0.545]]
+    board_region_xy_m: [[-0.295, -0.585], [-0.265, -0.555]]
+    board_yaw_jitter_rad: 0.2617993877991494
+    flight_reserved_xy_m: [[-0.205, -0.62], [0.34, -0.18]]
+asset_pool:
+  ball:
+    current:
+      status: configuration_validated
+      entities:
+        ball:
+          role: movable
+          position:
+          - -0.15
+          - 0.16
+          - 0.9413770262642714
+          asset: ../../../../../assets/objects/items/ball/robodojo_baseball_rebound/parameters.yaml
+          parameters:
+            solver_position_iteration_count: 2
+            solver_velocity_iteration_count: 1
+            support_contacts:
+            - ramp
+            - reflector
+            - collector
+            robot_contact: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - -0.7071067811865476
+          asset_choices:
+          - ../../../../../assets/objects/items/ball/robodojo_baseball_rebound/parameters.yaml
+          - ../../../../../assets/objects/items/ball/robodojo_sphere_rebound/parameters.yaml
+    ball_baseball:
+      status: configuration_validated
+      entities:
+        ball:
+          role: movable
+          position:
+          - -0.15
+          - 0.16
+          - 0.9413770262642714
+          asset: ../../../../../assets/objects/items/ball/robodojo_baseball_rebound/parameters.yaml
+          parameters:
+            solver_position_iteration_count: 2
+            solver_velocity_iteration_count: 1
+            support_contacts:
+            - ramp
+            - reflector
+            - collector
+            robot_contact: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - -0.7071067811865476
+    ball_sphere:
+      status: configuration_validated
+      entities:
+        ball:
+          role: movable
+          position:
+          - -0.15
+          - 0.16
+          - 0.9413770262642714
+          asset: ../../../../../assets/objects/items/ball/robodojo_sphere_rebound/parameters.yaml
+          parameters:
+            solver_position_iteration_count: 2
+            solver_velocity_iteration_count: 1
+            support_contacts:
+            - ramp
+            - reflector
+            - collector
+            robot_contact: true
+            initial_orientation_wxyz:
+            - 0.7071067811865476
+            - 0
+            - 0
+            - -0.7071067811865476
+asset_aliases:
+  current:
+    ball: current
+  ball_baseball:
+    ball: ball_baseball
+  ball_sphere:
+    ball: ball_sphere
+entities:
+- entity_id: ramp
+  role: static
+  position:
+  - -0.15
+  - 0.15
+  - 0.913
+  asset: ../../../../../assets/objects/furniture/ball_ramp/single/parameters.yaml
+  parameters:
+    collider_contacts: false
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+- entity_id: reflector
+  role: movable
+  position:
+  - -0.05
+  - 0.36
+  - 0.8
+  asset: ../../../../../assets/objects/items/rebound_board/width_medium/parameters.yaml
+  parameters:
+    collider_contacts: false
+    solver_position_iteration_count: 2
+    solver_velocity_iteration_count: 1
+    support_contacts:
+    - table_support
+    robot_contact: true
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+  asset_choices:
+  - ../../../../../assets/objects/items/rebound_board/width_small/parameters.yaml
+  - ../../../../../assets/objects/items/rebound_board/width_medium/parameters.yaml
+  - ../../../../../assets/objects/items/rebound_board/width_large/parameters.yaml
+- entity_id: collector
+  role: static
+  position:
+  - 0.2
+  - -0.19
+  - 0.8
+  asset: ../../../../../assets/objects/containers/ball_basket/wire/parameters.yaml
+  parameters:
+    # Measured wire/v2 collision inner edges: low entry lip at -X,
+    # three wire walls on the other sides. Tolerance is separate from geometry.
+    collider_contacts: false
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    interior_bounds_xy_m: [[-0.101, 0.0978], [-0.0978, 0.0978]]
+    interior_contact_tolerance_m: 0.001
+    # Conservative capsules measured from wire/v2: 36 vertical wires and
+    # ten segments of the two horizontal rails. [ax, ay, az, bx, by, bz, radius]
+    # Gaps admit a retained sphere beyond a fictitious continuous wall plane.
+    interior_wire_capsules_m:
+    - [0.099, -0.0607, 0.004, 0.099, -0.0607, 0.046, 0.00120002]
+    - [0.078, -0.099, 0.004, 0.078, -0.099, 0.046, 0.00120002]
+    - [0.0953, 0.099, 0.004, 0.0953, 0.099, 0.046, 0.00120002]
+    - [0.078, 0.099, 0.004, 0.078, 0.099, 0.046, 0.00120002]
+    - [0.0434, -0.099, 0.004, 0.0434, -0.099, 0.046, 0.00120002]
+    - [0.099, -0.0434, 0.004, 0.099, -0.0434, 0.046, 0.00120002]
+    - [0.0261, 0.099, 0.004, 0.0261, 0.099, 0.046, 0.00120002]
+    - [0.0434, 0.099, 0.004, 0.0434, 0.099, 0.046, 0.00120002]
+    - [0.099, -0.0261, 0.004, 0.099, -0.0261, 0.046, 0.00120002]
+    - [0.0261, -0.099, 0.004, 0.0261, -0.099, 0.046, 0.00120002]
+    - [0.099, -0.0953, 0.004, 0.099, -0.0953, 0.046, 0.00120002]
+    - [0.09529999, -0.099, 0.004, 0.09529999, -0.099, 0.046, 0.00120002]
+    - [0.099, -0.078, 0.004, 0.099, -0.078, 0.046, 0.00120002]
+    - [0.0607, -0.099, 0.004, 0.0607, -0.099, 0.046, 0.00120002]
+    - [0.0607, 0.099, 0.004, 0.0607, 0.099, 0.046, 0.00120002]
+    - [0.0088, -0.099, 0.004, 0.0088, -0.099, 0.046, 0.00120002]
+    - [-0.0258, 0.099, 0.004, -0.0258, 0.099, 0.046, 0.00120002]
+    - [0.099, 0.0258, 0.004, 0.099, 0.0258, 0.046, 0.00120002]
+    - [0.099, -0.0088, 0.004, 0.099, -0.0088, 0.046, 0.00120002]
+    - [-0.0085, -0.099, 0.004, -0.0085, -0.099, 0.046, 0.00120002]
+    - [-0.0258, -0.099, 0.004, -0.0258, -0.099, 0.046, 0.00120002]
+    - [0.099, 0.0604, 0.004, 0.099, 0.0604, 0.046, 0.00120002]
+    - [-0.0431, 0.099, 0.004, -0.0431, 0.099, 0.046, 0.00120002]
+    - [-0.0777, -0.099, 0.004, -0.0777, -0.099, 0.046, 0.00120002]
+    - [-0.06040001, -0.099, 0.004, -0.06040001, -0.099, 0.046, 0.00120002]
+    - [-0.0604, 0.099, 0.004, -0.0604, 0.099, 0.046, 0.00120002]
+    - [0.099, 0.07769999, 0.004, 0.099, 0.07769999, 0.046, 0.00120002]
+    - [0.0088, 0.099, 0.004, 0.0088, 0.099, 0.046, 0.00120002]
+    - [0.099, 0.0085, 0.004, 0.099, 0.0085, 0.046, 0.00120002]
+    - [-0.0085, 0.099, 0.004, -0.0085, 0.099, 0.046, 0.00120002]
+    - [0.099, 0.0431, 0.004, 0.099, 0.0431, 0.046, 0.00120002]
+    - [-0.0431, -0.099, 0.004, -0.0431, -0.099, 0.046, 0.00120002]
+    - [0.099, 0.095, 0.004, 0.099, 0.095, 0.046, 0.00120002]
+    - [-0.07769999, 0.099, 0.004, -0.07769999, 0.099, 0.046, 0.00120002]
+    - [-0.095, 0.099, 0.004, -0.095, 0.099, 0.046, 0.00120002]
+    - [-0.095, -0.099, 0.004, -0.095, -0.099, 0.046, 0.00120002]
+    - [-0.101, 0.099, 0.046, 0.09000001, 0.099, 0.046, 0.00150002]
+    - [0.09000001, 0.099, 0.046, 0.099, 0.09, 0.046, 0.00150002]
+    - [0.099, 0.09, 0.046, 0.099, -0.09000001, 0.046, 0.00150002]
+    - [0.099, -0.09000001, 0.046, 0.09, -0.099, 0.046, 0.00150002]
+    - [0.09, -0.099, 0.046, -0.10100001, -0.099, 0.046, 0.00150002]
+    - [-0.101, 0.099, 0.012, 0.09000001, 0.099, 0.012, 0.00150002]
+    - [0.09000001, 0.099, 0.012, 0.099, 0.09, 0.012, 0.00150002]
+    - [0.099, 0.09, 0.012, 0.099, -0.09000001, 0.012, 0.00150002]
+    - [0.099, -0.09000001, 0.012, 0.09, -0.099, 0.012, 0.00150002]
+    - [0.09, -0.099, 0.012, -0.10100001, -0.099, 0.012, 0.00150002]
+- entity_id: ball
+  role: movable
+  position:
+  - -0.15
+  - 0.16
+  - 0.9413770262642714
+  asset: ../../../../../assets/objects/items/ball/robodojo_baseball_rebound/parameters.yaml
+  parameters:
+    solver_position_iteration_count: 2
+    solver_velocity_iteration_count: 1
+    support_contacts:
+    - ramp
+    - reflector
+    - collector
+    robot_contact: true
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+  asset_choices:
+  - ../../../../../assets/objects/items/ball/robodojo_baseball_rebound/parameters.yaml
+  - ../../../../../assets/objects/items/ball/robodojo_sphere_rebound/parameters.yaml
+- entity_id: gate0
+  kind: slider
+  role: mechanism
+  position:
+  - -0.15
+  - 0.134
+  - 0.9213770262642714
+  asset: ../../../../../assets/objects/mechanisms/ball_gate/single/parameters.yaml
+  parameters:
+    collider_contacts: false
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+- entity_id: table_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.75
+  asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_table_support.yaml
+  prim_path: /World/Workcell/table_slab/root
+  parameters:
+    support_height_m: 0.05
+    # Metadata for the existing wc_workbench_slab_graphite/v3 collision slab.
+    half_size: [0.4, 1.75, 0.05]
+layout:
+  objects:
+    ball:
+      offset_m:
+        x:
+        - -0.002
+        - 0.002
+        y:
+        - -0.002
+        - 0.002
+        z:
+        - -0.0
+        - 0.0
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../../../shared/clutter/default.yaml
+  exclude_assets: [lotion_tube_robodojo_pink]
+  count: [3, 5]
+  minimum_categories: 2
+  near_count: [1, 2]
+  regions:
+  - support: table_support
+    bounds_xy_m: [[0.08, 0.05], [0.38, 0.75]]
+    surface_z_m: 0.8
+    near: true
+  - support: table_support
+    bounds_xy_m: [[-0.38, 0.95], [0.38, 1.45]]
+    surface_z_m: 0.8
+    near: false
+  reserved_xy_m:
+  # Rotating cups, their full sweep, and both destination pads.
+  - [[-0.4, 0.17], [0.14, 0.65]]
+  # Ramp, gate, loading approach, flight and reflector placement, including jitter.
+  - [[-0.4, -0.72], [0.34, 0.02]]
+  # Robot pedestal and approach clearance.
+  - [[-0.8, -0.22], [-0.33, 0.22]]
+overrides:
+  rendering:
+    settings:
+      enable_translucency: false
+      carb_settings:
+        /app/useFabricSceneDelegate: false
+  scene:
+    kind: home
+    disable_workcell_decor_colliders: true
+  runtime:
+    max_env_steps: 22000
+  simulation:
+    contact_sensor: true
+    physx:
+      enable_ccd: false
+  robot:
+    motion:
+      pose_position_tolerance_m: 0.0005
+      startup_timeout_s: 300
+      goal_timeout_s: 35
+      settle_error_rad: 0.02
+      trajectory_iterations: 25
+      trajectory_time_scale: 1.5
+      attachment_spheres: 1024
+  policy:
+    kind: none

@@ -1,0 +1,145 @@
+task_id: DX-TEA-01
+defaults:
+  realtime_rendering: rendering/realtime_bimanual_sharpa.yaml
+  robot: robots/arx5_sharpa_dual.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/dual_arx5_tabletop.yaml
+parameters:
+  required_dwell_s: 0.25
+  flow_ml_s: 23.0
+  steep_tau_s: 110.0
+  max_strength: 0.40
+  max_strength_spread: 0.06
+  volume_spread_ml: 2.0
+  spill_tolerance_ml: 4.0
+  residue_ml: 1.0
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  prim_path: /World/Workcell/TableSupport
+  position: [0, 0, 0.775]
+  parameters:
+    half_size: [0.40, 1.75, 0.025]
+    support_height_m: 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: tray
+  role: movable
+  asset_id: tray
+  position: [0.16, 0.014, 0.801]
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-TEA-01/tray.usda
+    half_size: [0.048, 0.143, 0.009]
+    contact_target: true
+    mass_kg: 0.32
+- entity_id: pot
+  role: movable
+  asset_id: teapot
+  position: [0.073, -0.080, 0.843]
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-TEA-01/teapot.usda
+    collider_contacts: true
+    half_size: [0.086, 0.043, 0.04]
+    contact_target: true
+    mass_kg: 0.095
+    parts: [{name: Stream, collision: false}]
+- entity_id: lid
+  role: movable
+  asset_id: lid
+  position: [0.073, -0.080, 0.907]
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-TEA-01/lid.usda
+    collider_contacts: true
+    half_size: [0.026, 0.026, 0.009]
+    contact_target: true
+    mass_kg: 0.009
+    support_contacts: [pot]
+- entity_id: pot_rest
+  role: static
+  asset_id: pot_rest
+  position: [0.073, -0.080, 0.838]
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-TEA-01/pot_rest.usda
+    half_size: [0.035, 0.035, 0.006]
+- entity_id: cup_1
+  role: movable
+  asset_id: cup
+  position: [0.16, -0.073, 0.814]
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-TEA-01/cup.usda
+    half_size: [0.032, 0.032, 0.021]
+    contact_target: true
+    mass_kg: 0.045
+    support_contacts: [tray]
+    parts: [{name: Liquid, collision: false}]
+- entity_id: cup_2
+  role: movable
+  asset_id: cup
+  position: [0.16, 0.014, 0.814]
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-TEA-01/cup.usda
+    half_size: [0.032, 0.032, 0.021]
+    contact_target: true
+    mass_kg: 0.045
+    support_contacts: [tray]
+    parts: [{name: Liquid, collision: false}]
+- entity_id: cup_3
+  role: movable
+  asset_id: cup
+  position: [0.16, 0.101, 0.814]
+  parameters:
+    usd_path: ../../../../../assets/tasks/DX-TEA-01/cup.usda
+    half_size: [0.032, 0.032, 0.021]
+    contact_target: true
+    mass_kg: 0.045
+    support_contacts: [tray]
+    parts: [{name: Liquid, collision: false}]
+overrides:
+  scene:
+    bindings:
+      table_support: table_support
+  robot:
+    # Match NVIDIA compliant Sharpa TGS position iterations and USD velocity iterations.
+    solver_position_iteration_count: 16
+    solver_velocity_iteration_count: 1
+  simulation:
+    contact_sensor: true
+    physics_hz: 200
+    physx:
+      enable_ccd: false
+      enable_external_forces_every_iteration: false
+  rendering:
+    settings:
+      enable_translucency: false
+  runtime:
+    max_sim_time_s: 65.0
+variants:
+  random: {}
+
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../../../shared/clutter/water.yaml
+  count:
+  - 3
+  - 5
+  regions:
+  - support: table_support
+    bounds_xy_m:
+    - - -0.12
+      - -1.06
+    - - 0.33
+      - -0.70
+    surface_z_m: 0.8
+  - support: table_support
+    bounds_xy_m:
+    - - -0.12
+      - 0.62
+    - - 0.33
+      - 1.02
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - - - -0.48
+      - -0.66
+    - - 0.45
+      - 0.58

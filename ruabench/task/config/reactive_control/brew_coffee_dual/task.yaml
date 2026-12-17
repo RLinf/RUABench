@@ -1,0 +1,471 @@
+task_id: B-COFFEE-01
+defaults:
+  realtime_rendering: rendering/realtime_bimanual.yaml
+  robot: robots/arx5_dual.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/dual_arx5_tabletop.yaml
+parameters:
+  arm_ids:
+  - left
+  - right
+  rinse_g: 30.0
+  grounds_g: 20.0
+  pour_targets_g:
+  - 100.0
+  - 200.0
+  - 300.0
+  water_rate_g_s: 65.0
+  grounds_rate_g_s: 20.0
+  wait_s: 2.0
+  drawdown_s: 3.0
+  alignment_radius_m: 0.032
+  pour_height_m:
+  - 0.015
+  - 0.16
+  pour_tilt_rad: 0.3
+  drain_tilt_rad: 1.25
+  drain_stable_s: 0.2
+  grounds_tilt_rad: 1.1
+  contact_threshold_n: 0.015
+  release_threshold_n: 0.01
+  required_dwell_s: 0.35
+  visual_hz: 20
+  randomization:
+    enabled: true
+    groups:
+    - entities:
+      - coffee_scale
+      - brewer
+      - filter
+      x_m:
+      - -0.01
+      - 0.01
+      y_m:
+      - -0.012
+      - 0.012
+      yaw_deg:
+      - -3.5
+      - 3.5
+    - entities:
+      - kettle_coaster
+      - kettle
+      x_m:
+      - -0.01
+      - 0.01
+      y_m:
+      - -0.01
+      - 0.01
+      yaw_deg:
+      - 0.0
+      - 0.0
+    - entities:
+      - dosing_stand
+      - grounds_cup
+      x_m:
+      - -0.008
+      - 0.008
+      y_m:
+      - -0.008
+      - 0.008
+      yaw_deg:
+      - 0.0
+      - 0.0
+    - entities:
+      - waste_mat
+      - waste_water
+      x_m:
+      - -0.01
+      - 0.01
+      y_m:
+      - -0.01
+      - 0.01
+      yaw_deg:
+      - 0.0
+      - 0.0
+    - entities:
+      - filter_tray
+      x_m:
+      - -0.01
+      - 0.01
+      y_m:
+      - -0.01
+      - 0.01
+      yaw_deg:
+      - -5.0
+      - 5.0
+    - entities:
+      - serving_coaster
+      - serving_cup
+      x_m:
+      - -0.015
+      - 0.015
+      y_m:
+      - -0.015
+      - 0.015
+      yaw_deg:
+      - -15.0
+      - 15.0
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0.0
+  - 0.0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    support_height_m: 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: coffee_worktop
+  role: static
+  asset_id: coffee_worktop
+  position:
+  - 0.146
+  - 0.0
+  - 0.825
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-COFFEE-01/worktop.usda
+    half_size:
+    - 0.284
+    - 0.52
+    - 0.025
+    contact_target: true
+- entity_id: coffee_scale
+  role: static
+  position:
+  - 0.16
+  - 0.0
+  - 0.85
+  asset: ../../../../../assets/objects/mechanisms/digital_scale/desktop/parameters.yaml
+- entity_id: brewer
+  role: movable
+  asset_id: coffee_chemex
+  position:
+  - 0.16
+  - 0.0
+  - 0.8736
+  parameters:
+    grasp_arm_id: right
+    grasp_arm_ids:
+    - left
+    - right
+    usd_path: ../../../../../assets/tasks/B-COFFEE-01/chemex_rigid.usda
+    collider_contacts: false
+    half_size:
+    - 0.056
+    - 0.056
+    - 0.085
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0.0
+    - 0.0
+    - -0.7071067811865476
+    mass_kg: 0.22
+    support_contacts:
+    - coffee_scale
+    - coffee_worktop
+    physics_material:
+      static_friction: 1.4
+      dynamic_friction: 1.0
+      restitution: 0.0
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    parts:
+    - name: CoffeeLiquid
+      collision: false
+    - name: RinseLiquid
+      collision: false
+    - name: RinseStream
+      collision: false
+    rigid_properties:
+      enable_ccd: false
+- entity_id: kettle_coaster
+  role: static
+  position:
+  - 0.253
+  - 0.185
+  - 0.85
+  asset: ../../../../../assets/objects/containers/cup_coaster/cork_round/parameters.yaml
+  parameters:
+    simplify_convex_collider: true
+- entity_id: kettle
+  role: movable
+  asset_id: coffee_kettle
+  position:
+  - 0.253
+  - 0.185
+  - 0.8546
+  parameters:
+    grasp_arm_id: left
+    grasp_arm_ids:
+    - left
+    - right
+    usd_path: ../../../../../assets/tasks/B-COFFEE-01/kettle_rigid.usda
+    half_size:
+    - 0.155
+    - 0.05
+    - 0.073
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0.0
+    - 0.0
+    - -0.7071067811865476
+    mass_kg: 0.18
+    support_contacts:
+    - kettle_coaster
+    - coffee_worktop
+    - coffee_scale
+    physics_material:
+      static_friction: 1.6
+      dynamic_friction: 1.2
+      restitution: 0.0
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    parts:
+    - name: WaterStream
+      collision: false
+    collider_contacts: false
+    rigid_properties:
+      enable_ccd: false
+- entity_id: filter
+  role: movable
+  asset_id: coffee_filter
+  position:
+  - 0.16
+  - 0.0
+  - 0.978
+  parameters:
+    grasp_arm_id: right
+    grasp_arm_ids:
+    - left
+    - right
+    usd_path: ../../../../../assets/tasks/B-COFFEE-01/filter_rigid.usda
+    half_size:
+    - 0.064
+    - 0.041
+    - 0.049
+    initial_orientation_wxyz:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    mass_kg: 0.015
+    support_contacts:
+    - brewer
+    - filter_tray
+    physics_material:
+      static_friction: 1.5
+      dynamic_friction: 1.0
+      restitution: 0.0
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    parts:
+    - name: Grounds
+      collision: false
+    - name: SlurrySheet
+      collision: false
+    - name: Looks/paper
+      collision: false
+    collider_contacts: false
+    rigid_properties:
+      enable_ccd: false
+- entity_id: dosing_stand
+  role: static
+  asset_id: coffee_dosing_stand
+  position:
+  - 0.29
+  - 0.445
+  - 0.9175
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-COFFEE-01/dosing_stand.usda
+    half_size:
+    - 0.042
+    - 0.042
+    - 0.0675
+    contact_target: true
+- entity_id: grounds_cup
+  role: movable
+  asset_id: coffee_dosing_cup
+  position:
+  - 0.29
+  - 0.445
+  - 0.9856
+  parameters:
+    grasp_arm_id: left
+    grasp_arm_ids:
+    - left
+    - right
+    usd_path: ../../../../../assets/tasks/B-COFFEE-01/cup_rigid.usda
+    half_size:
+    - 0.062
+    - 0.022
+    - 0.029
+    initial_orientation_wxyz:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    mass_kg: 0.04
+    support_contacts:
+    - dosing_stand
+    - coffee_worktop
+    - coffee_scale
+    physics_material:
+      static_friction: 1.5
+      dynamic_friction: 1.0
+      restitution: 0.0
+    solver_position_iteration_count: 4
+    solver_velocity_iteration_count: 1
+    parts:
+    - name: Grounds
+      collision: false
+    - name: PowderStream
+      collision: false
+    collider_contacts: false
+    rigid_properties:
+      enable_ccd: false
+- entity_id: waste_mat
+  role: static
+  position:
+  - 0.22
+  - -0.26
+  - 0.855
+  asset: ../../../../../assets/objects/furniture/contact_support_mat/ribbed_pad_cork_composite_kraft/parameters.yaml
+  parameters:
+    simplify_convex_collider: true
+- entity_id: waste_water
+  role: static
+  asset_id: coffee_waste_vessel
+  position:
+  - 0.22
+  - -0.26
+  - 0.8606
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-COFFEE-01/waste_vessel.usda
+    half_size:
+    - 0.039
+    - 0.039
+    - 0.036
+    initial_orientation_wxyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    contact_target: true
+    simplify_convex_collider: true
+    parts:
+    - name: liquid
+      collision: false
+- entity_id: filter_tray
+  role: static
+  asset_id: coffee_filter_tray
+  position:
+  - 0.23
+  - -0.43
+  - 0.892
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-COFFEE-01/filter_tray.usda
+    half_size:
+    - 0.079
+    - 0.076
+    - 0.015
+    contact_target: true
+- entity_id: serving_coaster
+  role: static
+  position:
+  - 0.21
+  - -0.56
+  - 0.8
+  asset: ../../../../../assets/objects/containers/cup_coaster/cork_round/parameters.yaml
+  parameters:
+    simplify_convex_collider: true
+- entity_id: serving_cup
+  role: static
+  position:
+  - 0.21
+  - -0.56
+  - 0.804
+  asset: ../../../../../assets/objects/containers/drinking_cup/ivory_blue/parameters.yaml
+  parameters:
+    simplify_convex_collider: true
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../../../shared/clutter/water.yaml
+  count:
+  - 3
+  - 5
+  regions:
+  - support: table_support
+    bounds_xy_m:
+    - - -0.12
+      - -1.06
+    - - 0.33
+      - -0.73
+    surface_z_m: 0.8
+  - support: table_support
+    bounds_xy_m:
+    - - -0.12
+      - 0.6
+    - - 0.33
+      - 1.02
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - - - -0.48
+      - -0.72
+    - - 0.45
+      - 0.56
+overrides:
+  scene:
+    kind: home
+    sources: null
+    bindings:
+      table_support: table_support
+  camera:
+    wrist:
+      enabled: true
+      clipping_range_m:
+      - 0.01
+      - 5.0
+      arm_ids:
+      - left
+      - right
+  simulation:
+    contact_sensor: true
+    physx:
+      enable_ccd: false
+      min_velocity_iteration_count: 1
+      enable_external_forces_every_iteration: false
+  runtime:
+    max_sim_time_s: 300.0
+    max_env_steps: 60000
+  rendering:
+    settings:
+      carb_settings:
+        /rtx/translucency/maxRefractionBounces: 6
+        /rtx/translucency/reflectAtAllBounce: false
+  robot:
+    arms:
+      left:
+        collision_exclusions:
+        - [base_link, link2]
+        - [link3, link5]
+        - [link4, link6]
+        - [link5, link7]
+        - [link5, link8]
+        - [link7, link8]
+      right:
+        collision_exclusions:
+        - [base_link, link2]
+        - [link3, link5]
+        - [link4, link6]
+        - [link5, link7]
+        - [link5, link8]
+        - [link7, link8]
+variants:
+  random: {}

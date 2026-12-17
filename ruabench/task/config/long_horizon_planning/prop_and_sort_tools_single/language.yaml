@@ -1,0 +1,14 @@
+description: >
+  The workspace contains a toolbox holding two L-shaped blocks, one elongated block, and an obstacle, rods of different lengths, and lidded boxes moving along a conveyor, some with slots inside.
+  The robot's objective is to open the toolbox, find a suitable object to prop its lid open, move the obstacle aside, uncover the slots, and insert matching items into all three slots.
+instructions:
+  - Open the toolbox, prop its lid with a suitable object, move the obstacle aside, uncover the conveyor slots, and insert a matching item into each of the three slots.
+  - Open up the toolbox, support its lid with a suitable object, clear the obstacle, uncover the conveyor slots, and fit a matching item into each of the three slots.
+  - Pull open the toolbox, keep its lid open with a suitable object, move the obstacle out of the way, uncover the conveyor slots, and place matching items into all three slots.
+  - Open up the toolbox, prop its lid with a suitable object, move the obstacle aside, reveal the conveyor slots, and fill all three slots with matching items.
+  - Pull open the toolbox, support its lid with a suitable object, clear the obstacle, reveal the conveyor slots, and put matching items into all three slots.
+  - Open the toolbox, keep its lid open with a suitable object, move the obstacle out of the way, reveal the conveyor slots, and fit matching items into all three slots.
+  - Pull open the toolbox, prop its lid with a suitable object, clear the obstacle, uncover the slots in the moving boxes, and fill all three with matching items.
+  - Open up the toolbox, support its lid with a suitable object, move the obstacle aside, uncover the slots in the moving boxes, and insert matching items into all three.
+  - Open the toolbox, keep its lid open with a suitable object, move the obstacle out of the way, reveal the slots in the moving boxes, and fill all three with matching items.
+  - Pull open the toolbox, prop its lid with a suitable object, clear the obstacle, reveal the slots in the moving boxes, and place matching items into all three.

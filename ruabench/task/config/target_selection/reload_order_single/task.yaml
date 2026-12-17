@@ -1,0 +1,371 @@
+task_id: W-U14
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse_assembly/configs/warehouse_process.yaml
+parameters:
+  required_dwell_s: 0.5
+  assembly_kind: revision
+  carrier_speed_m_s: 0.009
+  departure_y_m: 0.65
+  start_after_s: 0
+  order_update_s: 30
+  search_boxes:
+    container_ids:
+    - stock_box0
+    - stock_box1
+    target_ids:
+    - part0
+    - part1
+    - part2
+    distractor_ids:
+    - stock0
+    - stock1
+    - stock2
+    - stock3
+    - stock4
+    count_range:
+    - 6
+    - 8
+    slots_m:
+    - - -0.09
+      - 0
+    - - 0.09
+      - 0
+    - - 0
+      - -0.075
+    - - 0
+      - 0.075
+    jitter_m: 0.002
+  return_to_source_box: true
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    reuse_prim: true
+    contact_target: true
+- entity_id: order_screen
+  role: static
+  position:
+  - -0.23
+  - 0
+  - 0.8
+  prim_path: /World/Order/laptop
+  asset: ../../../../../assets/objects/electronics/order_laptop/produce/parameters.yaml
+  parameters:
+    collider_contacts: false
+    simplify_convex_collider: true
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+- entity_id: conveyor
+  role: conveyor
+  asset_id: template/cuboid
+  position:
+  - 0.1
+  - 0
+  - 0.82
+  parameters:
+    half_size:
+    - 0.14
+    - 2.05
+    - 0.02
+    reuse_prim: true
+    contact_target: true
+    speed_m_s: 0.0
+    direction:
+    - 0
+    - 1
+    - 0
+- entity_id: carrier0
+  role: movable
+  position:
+  - 0.1
+  - -0.36
+  - 0.842
+  asset: ../../../../../assets/objects/containers/order_carrier/aullwen_blue/parameters.yaml
+  prim_path: /World/Assembly/carrier0
+- entity_id: carrier1
+  role: movable
+  position:
+  - 0.1
+  - -0.17
+  - 0.842
+  asset: ../../../../../assets/objects/containers/order_carrier/aullwen_blue/parameters.yaml
+  prim_path: /World/Assembly/carrier1
+- entity_id: part0
+  role: movable
+  position:
+  - -0.315
+  - -0.435
+  - 0.8393742705762386
+  asset: ../../../../../assets/objects/items/apple/robocasa_1_support/parameters.yaml
+  prim_path: /World/Assembly/part0
+  parameters:
+    grasp_local_offset_m:
+    - 0
+    - 0
+    - 0.035
+    grasp_offset_m: 0.035
+    support_contacts:
+    - carrier0
+    - carrier1
+    - stock_box0
+    - stock_box1
+    robot_contact: true
+- entity_id: part1
+  role: movable
+  position:
+  - -0.145
+  - -0.435
+  - 0.8323715149400972
+  asset: ../../../../../assets/objects/items/chilled_food/robodojo_pepper_support/parameters.yaml
+  prim_path: /World/Assembly/part1
+  parameters:
+    grasp_local_offset_m:
+    - 0
+    - 0
+    - 0.053
+    grasp_offset_m: 0.053
+    placement_requires_upright: false
+    support_contacts:
+    - carrier0
+    - carrier1
+    - stock_box0
+    - stock_box1
+    robot_contact: true
+- entity_id: part2
+  role: movable
+  position:
+  - -0.315
+  - -0.305
+  - 0.8323715149400972
+  asset: ../../../../../assets/objects/items/chilled_food/robodojo_green_pepper_support/parameters.yaml
+  prim_path: /World/Assembly/part2
+  parameters:
+    grasp_local_offset_m:
+    - 0
+    - 0
+    - 0.038
+    grasp_offset_m: 0.038
+    placement_requires_upright: false
+    support_contacts:
+    - carrier0
+    - carrier1
+    - stock_box0
+    - stock_box1
+    robot_contact: true
+    mesh_attachment_radius_m: 0.02
+    mesh_attachment_min_cells: 1
+- entity_id: stock_box0
+  role: static
+  position:
+  - -0.28
+  - -0.36
+  - 0.8
+  asset: ../../../../../assets/objects/containers/inspection_carton/artvip_order_380_shallow_north_110/parameters.yaml
+  parameters:
+    contact_target: true
+    support_contacts: []
+- entity_id: stock_box1
+  role: static
+  position:
+  - -0.28
+  - 0.36
+  - 0.8
+  asset: ../../../../../assets/objects/containers/inspection_carton/artvip_order_380_shallow_south_110/parameters.yaml
+  parameters:
+    contact_target: true
+    support_contacts: []
+- entity_id: stock0
+  role: movable
+  position:
+  - -0.145
+  - -0.305
+  - 0.8031439455467743
+  asset: ../../../../../assets/objects/items/food_can/tomato_soup/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: stock1
+  role: movable
+  position:
+  - -0.315
+  - 0.305
+  - 0.803019286303036
+  asset: ../../../../../assets/objects/items/food_can/tuna_fish/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: stock2
+  role: movable
+  position:
+  - -0.145
+  - 0.305
+  - 0.8031317165828776
+  asset: ../../../../../assets/objects/items/food_box/gelatin/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: stock3
+  role: movable
+  position:
+  - -0.315
+  - 0.435
+  - 0.8030172930253437
+  asset: ../../../../../assets/objects/items/food_box/pudding/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- entity_id: stock4
+  role: movable
+  position:
+  - -0.145
+  - 0.435
+  - 0.8582999995231629
+  asset: ../../../../../assets/objects/containers/soda_bottle/recovery_juice/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+- asset_id: template/compound
+  entity_id: order_board
+  parameters:
+    collider_contacts: false
+    half_size:
+    - 0.075
+    - 0.15
+    - 0.008
+    usd_path: ../../../../../assets/objects/electronics/order_laptop/artvip_s4/order_board_internal.usd
+  position:
+  - 0.37
+  - -0.1
+  - 0.81
+  prim_path: /World/Order/board
+  role: static
+- asset_id: template/slider
+  entity_id: order_cover
+  kind: slider
+  parameters:
+    axis:
+    - 1
+    - 0
+    - 0
+    effort_limit_n: 4
+    half_size:
+    - 0.04
+    - 0.04
+    inertia_diagonal_kg_m2:
+    - 2.1453333333333333e-05
+    - 2.1453333333333333e-05
+    - 4.266666666666667e-05
+    joint_damping: 2
+    joint_stiffness: 60
+    mass_kg: 0.04
+    travel_m: 0.22
+    usd_path: ../../../../../assets/objects/electronics/order_laptop/artvip_s4/order_cover_internal.usd
+  position:
+  - 0.37
+  - -0.01
+  - 0.822
+  prim_path: /World/Order/cover
+  role: mechanism
+overrides:
+  scene:
+    kind: warehouse
+  rendering:
+    settings:
+      enable_translucency: false
+  runtime:
+    max_env_steps: 22000
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+  robot:
+    motion:
+      attachment_spheres: 1024
+      goal_timeout_s: 60
+      startup_timeout_s: 300
+randomization:
+  pickup_jitter_m:
+  - 0.0
+  - 0.0
+variants:
+  random: {}
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../../../shared/clutter/default.yaml
+  count:
+  - 4
+  - 6
+  regions:
+  - support: table_support
+    bounds_xy_m:
+    - - -0.36
+      - -1.05
+    - - -0.08
+      - -0.62
+    surface_z_m: 0.8
+  - support: table_support
+    bounds_xy_m:
+    - - -0.36
+      - 0.62
+    - - -0.08
+      - 1.05
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - - - -0.7
+      - -0.2
+    - - -0.4
+      - 0.2

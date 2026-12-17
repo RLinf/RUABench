@@ -1,0 +1,6 @@
+# Wrist overlay only; shared main camera and wrist intrinsics remain unchanged.
+# Matches FR3+Sharpa Wave01 palm-local mount (75, 0, 40) mm; target (0, 0, 220) mm.
+wrist:
+  parent_frame: link6
+  position_m: [0.0835, 0.0, -0.075]
+  orientation_wxyz: [0.39223227027636803, -0.588348405414552, -0.588348405414552, 0.39223227027636803]

@@ -1,0 +1,16 @@
+description: >
+  The workspace contains a moving feed conveyor carrying required building bricks and
+  distractors, a build guide screen, and a flat assembly area on the worktable. The robot's
+  objective is to pick the required bricks with both arms and assemble them into the target
+  four-layer pyramid with all studs and interfaces seated.
+instructions:
+  - Pick the required bricks from the moving feed belt with both arms and assemble them into the target four-layer pyramid on the work area.
+  - Follow the build screen, collect the needed bricks from the conveyor while ignoring distractors, and seat every layer of the pyramid firmly.
+  - Coordinate both arms to select required bricks from the passing belt and build the complete four-layer LEGO pyramid with all studs engaged.
+  - Retrieve the specified bricks from the moving conveyor and stack them according to the build guide until all interfaces and studs are seated.
+  - Use both arms to gather the required bricks off the feed belt and construct the four-layer pyramid cleanly on the assembly area.
+  - Check the build screen, pick only the needed bricks from the mixed conveyor stream, and assemble the full pyramid with every stud locked in.
+  - Take the required building bricks from the conveyor using both arms and seat them layer by layer to finish the target pyramid.
+  - Sort the needed bricks off the moving belt and build the complete four-layer pyramid on the table with all brick interfaces engaged.
+  - Collect the target bricks from the moving feed conveyor bimanually and press each brick firmly into place to finish the four-layer pyramid.
+  - Build the displayed four-layer LEGO pyramid on the assembly zone by picking the required bricks from the moving belt and seating every stud.

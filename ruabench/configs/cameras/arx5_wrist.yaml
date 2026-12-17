@@ -1,0 +1,6 @@
+# Wrist overlay only; shared main camera and wrist intrinsics remain unchanged.
+# X5A link6 points along +X. Aim over the parallel gripper fingers toward their work area.
+wrist:
+  parent_frame: link6
+  position_m: [0.045, 0.0, 0.055]
+  orientation_wxyz: [0.5951165244078704, 0.3818852214693527, -0.3818852214693527, -0.5951165244078703]

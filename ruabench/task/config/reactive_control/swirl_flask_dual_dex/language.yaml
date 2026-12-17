@@ -1,0 +1,17 @@
+description: >
+  The workspace contains a clamped burette with a stopcock above a movable beaker of acidic
+  sample whose indicator turns green as titrant mixes in. The robot's objective is to operate
+  the stopcock with one hand while holding and gently swirling the upright beaker under the
+  burette tip with the other hand, finishing with the mixed solution green, the stopcock closed,
+  and the beaker still held under the tip.
+instructions:
+  - Hold and swirl the upright beaker under the burette tip with one hand while operating the stopcock with the other until the solution turns green and the valve is closed.
+  - Control the burette stopcock with one hand while keeping the beaker upright and swirling beneath the tip until the indicator mixes green and the valve is shut.
+  - Open the stopcock to drip titrant into the held beaker, gently swirl to mix until the solution turns green, and close the stopcock while still holding the beaker.
+  - Coordinate both hands to dose titrant through the stopcock and swirl the upright beaker beneath the burette until the endpoint turns green with the valve closed.
+  - Keep the beaker held upright under the burette tip and swirl smoothly as the other hand opens and closes the stopcock to reach a mixed green endpoint.
+  - Operate the stopcock valve with one hand and gently swirl the held beaker under the tip with the other until the liquid is evenly green and the stopcock is closed.
+  - Drip titrant carefully into the upright beaker while swirling gently to mix, then shut the stopcock once the endpoint turns green while still holding the beaker.
+  - Use one hand on the burette stopcock and the other to hold and swirl the beaker beneath the nozzle until the mixed sample is green and the valve is shut.
+  - Titrate the sample by opening the stopcock, swirling the upright beaker cleanly under the tip until green, and closing the stopcock without spilling or letting go.
+  - Hold the beaker upright under the burette, dose and swirl gently until the indicator turns green, and finish with the stopcock closed and the beaker still held.

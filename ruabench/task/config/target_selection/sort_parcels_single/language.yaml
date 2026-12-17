@@ -1,0 +1,15 @@
+description: >
+  The workspace contains a conveyor carrying rectangular and cylindrical parcels and two baskets.
+  The robot's objective is to sort the parcels by shape, putting rectangular parcels in the right basket and cylindrical parcels in the left.
+
+instructions:
+  - Sort the parcels by shape, putting rectangular parcels in the right basket and cylindrical parcels in the left.
+  - Group the packages by shape, placing box-shaped packages in the right basket and tube-shaped packages in the left.
+  - Sort the parcels by shape, putting cuboid parcels in the right basket and mailing tubes in the left.
+  - Sort the packages by shape, placing rectangular packages in the right basket and cylindrical packages in the left.
+  - Separate the parcels by shape, putting box-shaped parcels in the right basket and tube-shaped parcels in the left.
+  - Group the packages by shape, placing cuboid packages in the right basket and mailing tubes in the left.
+  - Sort the packages by shape, putting rectangular packages in the right basket and cylindrical packages in the left.
+  - Group the parcels by shape, placing box-shaped parcels in the right basket and tube-shaped parcels in the left.
+  - Sort the packages by shape, putting cuboid packages in the right basket and cylindrical packages in the left.
+  - Separate the parcels by shape, placing rectangular parcels in the right basket and mailing tubes in the left.

@@ -1,0 +1,15 @@
+description: >
+  The workspace contains a burette with a stopcock and a beaker beneath it containing liquid that changes colour as titrant mixes in.
+  The robot's objective is to add titrant gradually and close the stopcock so the liquid in the beaker beneath the burette becomes uniformly green after mixing, with no further titrant added.
+
+instructions:
+  - Add titrant gradually, close the stopcock, and allow the liquid in the beaker beneath the burette to become uniformly green.
+  - Dispense the titrant gradually, shut the burette valve, and wait for the liquid in the beaker beneath the burette to become green throughout.
+  - Add titrant in small portions, close the stopcock, and allow the liquid in the beaker beneath the burette to become evenly green.
+  - Dispense the titrant gradually, shut the burette valve, and let the liquid in the beaker beneath the burette turn green throughout.
+  - Dispense titrant in portions, close the stopcock, and allow the liquid in the beaker beneath the burette to become uniformly green.
+  - Add the titrant in small portions, shut the burette valve, and wait for the liquid in the beaker beneath the burette to turn evenly green.
+  - Add titrant gradually, close the stopcock, and allow the liquid in the beaker beneath the burette to become green throughout.
+  - Dispense the titrant in portions, shut the burette valve, and let the liquid in the beaker beneath the burette turn uniformly green.
+  - Add titrant in small portions, close the burette valve, and allow the liquid in the beaker beneath the burette to become evenly green.
+  - Dispense the titrant gradually, shut the stopcock, and wait for the liquid in the beaker beneath the burette to turn green throughout.

@@ -1,0 +1,15 @@
+# Task 29
+description: >
+  The workspace contains a preheated hotplate, a steak, a serving plate, a spatula, and
+  its holder. The robot's objective is to use the spatula to cook one side of the steak, serve it, and return the spatula to its holder.
+instructions:
+  - Use the spatula to cook one side of the steak, serve it, and return the spatula to its holder.
+  - Use the spatula to cook one side of the steak, then plate it before putting the spatula back on its holder.
+  - Use the turner to sear one side of the steak, plate it, and put the spatula back on its holder.
+  - Use the turner to cook one side of the steak, serve it, and put the turner back on its holder.
+  - Sear one side of the steak with the turner, plate it, and finally return the spatula to its holder.
+  - Use the spatula to cook one side of the steak, then serve it and put the spatula back on its holder.
+  - Use the spatula to sear one side of the steak, plate it, and return the spatula to its holder.
+  - Cook one side of the steak with the turner, serve it on the plate, and put the spatula back on its holder.
+  - Use the turner to sear one side of the steak, serve it, and set the spatula back on its holder.
+  - Use the spatula to sear one side of the steak, then plate the steak and return the spatula to its holder.

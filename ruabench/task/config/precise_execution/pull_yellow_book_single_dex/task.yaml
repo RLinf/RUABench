@@ -1,0 +1,603 @@
+task_id: BOOK-EXTRACT-01-DEX
+defaults:
+  robot: robots/fr3_sharpa.yaml
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_process.yaml
+parameters:
+  target_id: book2
+  max_tilt_rad: 0.7853981633974483
+  slide_physics_material:
+    static_friction: 0.4
+    dynamic_friction: 0.3
+    restitution: 0
+  target_physics_material:
+    static_friction: 0.15
+    dynamic_friction: 0.12
+    restitution: 0
+  slide_rigid_properties:
+    # Light physical damping: unsupported books must fall and topple naturally.
+    linear_damping: 0.05
+    angular_damping: 0.05
+  upright_tilt_rad: 0.17453292519943295
+  required_dwell_s: 0.5
+  initial_tilt_rad: 0.4
+  book_ids:
+  - book0
+  - book1
+  - book2
+  - book3
+  - book4
+  - book5
+  target_protrusion_m: 0.105
+  distractor_ids:
+  - distractor0
+  - distractor1
+  - distractor2
+  - distractor3
+  - distractor4
+  - distractor5
+  distractor_count_range:
+  - 4
+  - 6
+  distractor_region_xy_m:
+  - - -0.28
+    - -0.68
+  - - 0.26
+    - -0.54
+  - - 0.26
+    - 0.54
+  - - -0.28
+    - 0.68
+  distractor_clearance_m: 0.035
+  operation_clearance_m: 0.1
+asset_pool:
+  book0:
+    book_polyhaven_cover_02_v2:
+      status: configuration_validated
+      entities:
+        book0:
+          asset: ../../../../../assets/objects/items/book/polyhaven_cover_02/parameters.yaml
+          parameters:
+            support_contacts: []
+          asset_choices:
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_02/parameters.yaml
+            parameters:
+              appearance_id: '02'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_07_shape02/parameters.yaml
+            parameters:
+              appearance_id: '07'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_15_shape02/parameters.yaml
+            parameters:
+              appearance_id: '15'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_24_shape02/parameters.yaml
+            parameters:
+              appearance_id: '24'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_37_shape02/parameters.yaml
+            parameters:
+              appearance_id: '37'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_13_shape02/parameters.yaml
+            parameters:
+              appearance_id: '13'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_23_shape02/parameters.yaml
+            parameters:
+              appearance_id: '23'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_34_shape02/parameters.yaml
+            parameters:
+              appearance_id: '34'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_35_shape02/parameters.yaml
+            parameters:
+              appearance_id: '35'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_36_shape02/parameters.yaml
+            parameters:
+              appearance_id: '36'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_41_shape02/parameters.yaml
+            parameters:
+              appearance_id: '41'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_47_shape02/parameters.yaml
+            parameters:
+              appearance_id: '47'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_51_shape02/parameters.yaml
+            parameters:
+              appearance_id: '51'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_54_shape02/parameters.yaml
+            parameters:
+              appearance_id: '54'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_65_shape02/parameters.yaml
+            parameters:
+              appearance_id: '65'
+  book1:
+    book_polyhaven_cover_15_v2:
+      status: configuration_validated
+      entities:
+        book1:
+          asset: ../../../../../assets/objects/items/book/polyhaven_cover_15/parameters.yaml
+          parameters:
+            support_contacts: []
+          asset_choices:
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_02_shape15/parameters.yaml
+            parameters:
+              appearance_id: '02'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_07_shape15/parameters.yaml
+            parameters:
+              appearance_id: '07'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_15/parameters.yaml
+            parameters:
+              appearance_id: '15'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_24_shape15/parameters.yaml
+            parameters:
+              appearance_id: '24'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_37_shape15/parameters.yaml
+            parameters:
+              appearance_id: '37'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_13_shape15/parameters.yaml
+            parameters:
+              appearance_id: '13'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_23_shape15/parameters.yaml
+            parameters:
+              appearance_id: '23'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_34_shape15/parameters.yaml
+            parameters:
+              appearance_id: '34'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_35_shape15/parameters.yaml
+            parameters:
+              appearance_id: '35'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_36_shape15/parameters.yaml
+            parameters:
+              appearance_id: '36'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_41_shape15/parameters.yaml
+            parameters:
+              appearance_id: '41'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_47_shape15/parameters.yaml
+            parameters:
+              appearance_id: '47'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_51_shape15/parameters.yaml
+            parameters:
+              appearance_id: '51'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_54_shape15/parameters.yaml
+            parameters:
+              appearance_id: '54'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_65_shape15/parameters.yaml
+            parameters:
+              appearance_id: '65'
+  book2:
+    book_polyhaven_cover_79_v2:
+      status: configuration_validated
+      entities:
+        book2:
+          asset: ../../../../../assets/objects/items/book/polyhaven_cover_79/parameters.yaml
+          parameters:
+            collider_contacts: true
+            support_contacts:
+            - table_support
+            - table_slab_support
+            grasp_local_offset_m:
+            - -0.035
+            - 0
+            - 0.087
+  book3:
+    book_polyhaven_cover_24_v2:
+      status: configuration_validated
+      entities:
+        book3:
+          asset: ../../../../../assets/objects/items/book/polyhaven_cover_24/parameters.yaml
+          parameters:
+            support_contacts: []
+          asset_choices:
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_02_shape24/parameters.yaml
+            parameters:
+              appearance_id: '02'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_07_shape24/parameters.yaml
+            parameters:
+              appearance_id: '07'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_15_shape24/parameters.yaml
+            parameters:
+              appearance_id: '15'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_24/parameters.yaml
+            parameters:
+              appearance_id: '24'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_37_shape24/parameters.yaml
+            parameters:
+              appearance_id: '37'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_13_shape24/parameters.yaml
+            parameters:
+              appearance_id: '13'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_23_shape24/parameters.yaml
+            parameters:
+              appearance_id: '23'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_34_shape24/parameters.yaml
+            parameters:
+              appearance_id: '34'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_35_shape24/parameters.yaml
+            parameters:
+              appearance_id: '35'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_36_shape24/parameters.yaml
+            parameters:
+              appearance_id: '36'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_41_shape24/parameters.yaml
+            parameters:
+              appearance_id: '41'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_47_shape24/parameters.yaml
+            parameters:
+              appearance_id: '47'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_51_shape24/parameters.yaml
+            parameters:
+              appearance_id: '51'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_54_shape24/parameters.yaml
+            parameters:
+              appearance_id: '54'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_65_shape24/parameters.yaml
+            parameters:
+              appearance_id: '65'
+  book4:
+    book_polyhaven_cover_37_v2:
+      status: configuration_validated
+      entities:
+        book4:
+          asset: ../../../../../assets/objects/items/book/polyhaven_cover_37/parameters.yaml
+          parameters:
+            support_contacts: []
+          asset_choices:
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_02_shape37/parameters.yaml
+            parameters:
+              appearance_id: '02'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_07_shape37/parameters.yaml
+            parameters:
+              appearance_id: '07'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_15_shape37/parameters.yaml
+            parameters:
+              appearance_id: '15'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_24_shape37/parameters.yaml
+            parameters:
+              appearance_id: '24'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_37/parameters.yaml
+            parameters:
+              appearance_id: '37'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_13_shape37/parameters.yaml
+            parameters:
+              appearance_id: '13'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_23_shape37/parameters.yaml
+            parameters:
+              appearance_id: '23'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_34_shape37/parameters.yaml
+            parameters:
+              appearance_id: '34'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_35_shape37/parameters.yaml
+            parameters:
+              appearance_id: '35'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_36_shape37/parameters.yaml
+            parameters:
+              appearance_id: '36'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_41_shape37/parameters.yaml
+            parameters:
+              appearance_id: '41'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_47_shape37/parameters.yaml
+            parameters:
+              appearance_id: '47'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_51_shape37/parameters.yaml
+            parameters:
+              appearance_id: '51'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_54_shape37/parameters.yaml
+            parameters:
+              appearance_id: '54'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_65_shape37/parameters.yaml
+            parameters:
+              appearance_id: '65'
+  book5:
+    book_polyhaven_cover_07_v2:
+      status: configuration_validated
+      entities:
+        book5:
+          asset: ../../../../../assets/objects/items/book/polyhaven_cover_07/parameters.yaml
+          parameters:
+            support_contacts: []
+          asset_choices:
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_02_shape07/parameters.yaml
+            parameters:
+              appearance_id: '02'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_07/parameters.yaml
+            parameters:
+              appearance_id: '07'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_15_shape07/parameters.yaml
+            parameters:
+              appearance_id: '15'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_24_shape07/parameters.yaml
+            parameters:
+              appearance_id: '24'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_37_shape07/parameters.yaml
+            parameters:
+              appearance_id: '37'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_13_shape07/parameters.yaml
+            parameters:
+              appearance_id: '13'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_23_shape07/parameters.yaml
+            parameters:
+              appearance_id: '23'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_34_shape07/parameters.yaml
+            parameters:
+              appearance_id: '34'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_35_shape07/parameters.yaml
+            parameters:
+              appearance_id: '35'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_36_shape07/parameters.yaml
+            parameters:
+              appearance_id: '36'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_41_shape07/parameters.yaml
+            parameters:
+              appearance_id: '41'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_47_shape07/parameters.yaml
+            parameters:
+              appearance_id: '47'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_51_shape07/parameters.yaml
+            parameters:
+              appearance_id: '51'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_54_shape07/parameters.yaml
+            parameters:
+              appearance_id: '54'
+          - asset: ../../../../../assets/objects/items/book/polyhaven_cover_65_shape07/parameters.yaml
+            parameters:
+              appearance_id: '65'
+  bookend0:
+    bookend_metal_low_fixed_v2:
+      status: configuration_validated
+      entities:
+        bookend0:
+          asset: ../../../../../assets/objects/items/bookend/metal_low_fixed/parameters.yaml
+  bookend1:
+    bookend_metal_l_movable_v2:
+      status: configuration_validated
+      entities:
+        bookend1:
+          asset: ../../../../../assets/objects/items/bookend/metal_l_movable/parameters.yaml
+          parameters:
+            robot_contact: true
+            support_contacts:
+            - table_support
+            - table_slab_support
+            grasp_local_offset_m:
+            - 0
+            - 0
+            - 0.215
+            grasp_offset_m: 0.215
+entities:
+- entity_id: book0
+  role: movable
+  position:
+  - 0.06
+  - -0.0525
+  - 0.875
+  parameters:
+    collider_contacts: true
+- entity_id: book1
+  role: movable
+  position:
+  - 0.06
+  - -0.0375
+  - 0.875
+- entity_id: book2
+  role: movable
+  position:
+  - -0.045
+  - 0
+  - 0.875
+- entity_id: book3
+  role: movable
+  position:
+  - 0.06
+  - 0.06641433312817041
+  - 0.8720002121175313
+- entity_id: book4
+  role: movable
+  position:
+  - 0.06
+  - 0.082899899553919
+  - 0.8720002121175313
+- entity_id: book5
+  role: movable
+  position:
+  - 0.06
+  - 0.09938546597966758
+  - 0.8720002121175313
+- entity_id: bookend0
+  role: static
+  position:
+  - 0.06
+  - -0.063
+  - 0.8
+- entity_id: bookend1
+  role: movable
+  position:
+  - -0.15
+  - 0.3
+  - 0.8
+- entity_id: table_support
+  role: static
+  position:
+  - 0
+  - 0
+  - 0.775
+  asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_table_support.yaml
+- entity_id: table_slab_support
+  role: static
+  position: [0, 0, 0.775]
+  asset: ../../../../../assets/objects/furniture/cuboid/parameters/cuboid_table_support.yaml
+  parameters:
+    reuse_prim: true
+    contact_target: false
+    support_height_m: 0.025
+  prim_path: /World/Workcell/table_slab/root/slab_collision
+- entity_id: distractor0
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.9
+  asset: ../../../../../assets/objects/containers/drinking_cup/robodojo_yellow_desk/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+- entity_id: distractor1
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.9
+  asset: ../../../../../assets/objects/containers/serving_plate/robodojo_floral_desk/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+- entity_id: distractor2
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.9
+  asset: ../../../../../assets/objects/items/desk_figurine/robodojo_hat_child/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+- entity_id: distractor3
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.9
+  asset: ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+- entity_id: distractor4
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.9
+  asset: ../../../../../assets/objects/containers/drink_can/robodojo_energy_desk/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+- entity_id: distractor5
+  role: movable
+  position:
+  - 0
+  - 0
+  - 0.9
+  asset: ../../../../../assets/objects/containers/soda_bottle/recovery_juice/parameters.yaml
+  parameters:
+    support_contacts: []
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+layout:
+  native:
+    randomization:
+      layout_jitter_m:
+      - 0.05
+      - 0.1
+      bookend_jitter_m:
+      - 0.025
+      - 0.035
+randomization:
+  book_count_range:
+  - 4
+  - 6
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: false
+  reason: Task sampler places 4-6 category-specific desk distractors; generic scene
+    clutter layer is disabled.
+overrides:
+  runtime:
+    max_env_steps: 36000
+  rendering:
+    settings:
+      enable_translucency: false
+  simulation:
+    contact_sensor: true
+  robot:
+    motion:
+      startup_timeout_s: 600
+      # Dense bookend collision cover takes about 50 s per held-object plan on RTX 3090.
+      # Offline planning pauses simulation time; retain the full collision geometry.
+      goal_timeout_s: 300
+      settle_error_rad: 0.015
+      attachment_spheres: 2048
+  scene:
+    kind: home
+    bindings:
+      table_support: table_support
+
+variants:
+  random: {}

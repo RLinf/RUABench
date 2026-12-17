@@ -1,0 +1,456 @@
+[
+  {
+    "number": 1,
+    "task_id": "C-TR-01",
+    "class": "ruabench.task.family.target_selection.pick_parcel.task:ConveyorPickTask",
+    "config": "config/target_selection/pick_parcel_single/task.yaml"
+  },
+  {
+    "number": 2,
+    "task_id": "C-TR-02",
+    "class": "ruabench.task.family.target_selection.sort_parcels.task:SortTask",
+    "config": "config/target_selection/sort_parcels_single/task.yaml"
+  },
+  {
+    "number": 3,
+    "task_id": "W-U15",
+    "class": "ruabench.task.family.target_selection.build_largest_number.task:Task",
+    "config": "config/target_selection/build_largest_number_single/task.yaml"
+  },
+  {
+    "number": 4,
+    "task_id": "W-U17",
+    "class": "ruabench.task.family.precise_execution.match_rod_and_groove.task:Task",
+    "config": "config/precise_execution/match_rod_and_groove_single/task.yaml"
+  },
+  {
+    "number": 5,
+    "task_id": "W-U12",
+    "class": "ruabench.task.family.target_selection.probe_buttons.task:Task",
+    "config": "config/target_selection/probe_buttons_single/task.yaml"
+  },
+  {
+    "number": 6,
+    "task_id": "F-DEV-01",
+    "class": "ruabench.task.family.reactive_control.fill_cup.task:Task",
+    "config": "config/reactive_control/fill_cup_single/task.yaml"
+  },
+  {
+    "number": 7,
+    "task_id": "D-LEAK-02",
+    "class": "ruabench.task.family.reactive_control.stop_leak.task:Task",
+    "config": "config/reactive_control/stop_leak_single/task.yaml"
+  },
+  {
+    "number": 8,
+    "task_id": "L-DISTILL-01",
+    "class": "ruabench.task.family.reactive_control.collect_distillate.task:DistillationShutdownTask",
+    "config": "config/reactive_control/collect_distillate_single/task.yaml"
+  },
+  {
+    "number": 9,
+    "task_id": "W-U01",
+    "class": "ruabench.task.family.precise_execution.slice_banana.task:Task",
+    "config": "config/precise_execution/slice_banana_single/task.yaml"
+  },
+  {
+    "number": 10,
+    "task_id": "W-U02",
+    "class": "ruabench.task.family.precise_execution.stack_bowls.task:Task",
+    "config": "config/precise_execution/stack_bowls_single/task.yaml"
+  },
+  {
+    "number": 11,
+    "task_id": "W-U03",
+    "class": "ruabench.task.family.precise_execution.slot_tools.task:Task",
+    "config": "config/precise_execution/slot_tools_single/task.yaml"
+  },
+  {
+    "number": 12,
+    "task_id": "W-U07",
+    "class": "ruabench.task.family.motion_prediction.hang_mug.task:Task",
+    "config": "config/motion_prediction/hang_mug_single/task.yaml"
+  },
+  {
+    "number": 13,
+    "task_id": "W-U08",
+    "class": "ruabench.task.family.motion_prediction.stamp_sheets.task:Task",
+    "config": "config/motion_prediction/stamp_sheets_single/task.yaml"
+  },
+  {
+    "number": 14,
+    "task_id": "W-U14",
+    "class": "ruabench.task.family.target_selection.reload_order.task:Task",
+    "config": "config/target_selection/reload_order_single/task.yaml"
+  },
+  {
+    "number": 15,
+    "task_id": "L-TITRATE-01",
+    "class": "ruabench.task.family.reactive_control.titrate_solution.task:Task",
+    "config": "config/reactive_control/titrate_solution_single/task.yaml"
+  },
+  {
+    "number": 16,
+    "task_id": "L-EXTRACT-01",
+    "class": "ruabench.task.family.reactive_control.separate_layers.task:Task",
+    "config": "config/reactive_control/separate_layers_single/task.yaml"
+  },
+  {
+    "number": 17,
+    "task_id": "BOOK-EXTRACT-01",
+    "class": "ruabench.task.family.precise_execution.pull_yellow_book.task:BookExtractTask",
+    "config": "config/precise_execution/pull_yellow_book_single/task.yaml"
+  },
+  {
+    "number": 18,
+    "task_id": "BASKET-RECOVER-01",
+    "class": "ruabench.task.family.motion_prediction.catch_balls.task:BasketRecoveryTask",
+    "config": "config/motion_prediction/catch_balls_single/task.yaml"
+  },
+  {
+    "number": 19,
+    "task_id": "COLD-RETRIEVE-01",
+    "class": "ruabench.task.family.reactive_control.fetch_iced_drink.task:ColdRetrieveTask",
+    "config": "config/reactive_control/fetch_iced_drink_single/task.yaml"
+  },
+  {
+    "number": 20,
+    "task_id": "CARTON-SHIP-01",
+    "class": "ruabench.task.family.long_horizon_planning.pack_and_ship_carton.task:ScoredCartonShipTask",
+    "config": "config/long_horizon_planning/pack_and_ship_carton_single/task.yaml"
+  },
+  {
+    "number": 21,
+    "task_id": "LID-PROP-01",
+    "class": "ruabench.task.family.precise_execution.fetch_wrench.task:ScoredLidPropTask",
+    "config": "config/precise_execution/fetch_wrench_single/task.yaml"
+  },
+  {
+    "number": 22,
+    "task_id": "WORD-ASSEMBLY-01",
+    "class": "ruabench.task.family.target_selection.spell_rondo.task:WordAssemblyTask",
+    "config": "config/target_selection/spell_rondo_single/task.yaml"
+  },
+  {
+    "number": 23,
+    "task_id": "WIND-SHIELD-01",
+    "class": "ruabench.task.family.precise_execution.block_wind.task:WindShieldTask",
+    "config": "config/precise_execution/block_wind_single/task.yaml"
+  },
+  {
+    "number": 24,
+    "task_id": "BALL-REFLECT-01",
+    "class": "ruabench.task.family.motion_prediction.bank_ball.task:BallReflectTask",
+    "config": "config/motion_prediction/bank_ball_single/task.yaml"
+  },
+  {
+    "number": 25,
+    "task_id": "TRACK-CLEAR-01",
+    "class": "ruabench.task.family.motion_prediction.clear_track.task:Task",
+    "config": "config/motion_prediction/clear_track_single/task.yaml"
+  },
+  {
+    "number": 26,
+    "task_id": "CUP-SEARCH-01",
+    "class": "ruabench.task.family.target_selection.find_ball.task:Task",
+    "config": "config/target_selection/find_ball_single/task.yaml"
+  },
+  {
+    "number": 27,
+    "task_id": "PANCAKE-FLIP-01",
+    "class": "ruabench.task.family.reactive_control.sear_steak.task:PancakeFlipTask",
+    "config": "config/reactive_control/sear_steak_single/task.yaml"
+  },
+  {
+    "number": 28,
+    "task_id": "R-FOAM-01",
+    "class": "ruabench.task.family.reactive_control.dose_antifoam.task:Task",
+    "config": "config/reactive_control/dose_antifoam_single/task.yaml"
+  },
+  {
+    "number": 29,
+    "task_id": "R-PICKLE-01",
+    "class": "ruabench.task.family.reactive_control.derust_plate.task:RustPicklingTask",
+    "config": "config/reactive_control/derust_plate_single/task.yaml"
+  },
+  {
+    "number": 30,
+    "task_id": "R-ELECTRORECOVERY-01",
+    "class": "ruabench.task.family.reactive_control.plate_copper.task:Task",
+    "config": "config/reactive_control/plate_copper_single/task.yaml"
+  },
+  {
+    "number": 31,
+    "task_id": "R-IRON-OXYGEN-01",
+    "class": "ruabench.task.family.long_horizon_planning.burn_iron.task:StandaloneIronOxygenTask",
+    "config": "config/long_horizon_planning/burn_iron_single/task.yaml"
+  },
+  {
+    "number": 32,
+    "task_id": "L-CARBONATE-01",
+    "class": "ruabench.task.family.reactive_control.carbonate_limewater.task:Task",
+    "config": "config/reactive_control/carbonate_limewater_single/task.yaml"
+  },
+  {
+    "number": 33,
+    "task_id": "TRACK-PACK-01",
+    "class": "ruabench.task.family.long_horizon_planning.clear_and_pack_obstacles.task:TrackPackTask",
+    "config": "config/long_horizon_planning/clear_and_pack_obstacles_single/task.yaml"
+  },
+  {
+    "number": 34,
+    "task_id": "CUP-BOUNCE-01",
+    "class": "ruabench.task.family.motion_prediction.bank_hidden_ball.task:CupBounceTask",
+    "config": "config/motion_prediction/bank_hidden_ball_single/task.yaml"
+  },
+  {
+    "number": 35,
+    "task_id": "C-ORDER-CARTON-LAPTOP",
+    "class": "ruabench.task.family.target_selection.pack_order.task:OrderCartonLaptopTask",
+    "config": "config/target_selection/pack_order_single/task.yaml"
+  },
+  {
+    "number": 36,
+    "task_id": "C-BOWL-SETS",
+    "class": "ruabench.task.family.precise_execution.nest_bowl_sets.task:BowlSetsTask",
+    "config": "config/precise_execution/nest_bowl_sets_single/task.yaml"
+  },
+  {
+    "number": 37,
+    "task_id": "C-EXTRACT-TITRATE",
+    "class": "ruabench.task.family.long_horizon_planning.separate_and_assay_sample.task:Task",
+    "config": "config/long_horizon_planning/separate_and_assay_sample_single/task.yaml"
+  },
+  {
+    "number": 38,
+    "task_id": "C-PICKLE-IRON-OXYGEN",
+    "class": "ruabench.task.family.long_horizon_planning.process_iron_wire.task:Task",
+    "config": "config/long_horizon_planning/process_iron_wire_single/task.yaml"
+  },
+  {
+    "number": 39,
+    "task_id": "DRAWER-DISPATCH-01",
+    "class": "ruabench.task.family.target_selection.dispatch_parcels.task:DrawerDispatchTask",
+    "config": "config/target_selection/dispatch_parcels_single/task.yaml"
+  },
+  {
+    "number": 40,
+    "task_id": "W-CUP-RESCUE-01",
+    "class": "ruabench.task.family.precise_execution.rack_two_mugs.task:Task",
+    "config": "config/precise_execution/rack_two_mugs_single/task.yaml"
+  },
+  {
+    "number": 41,
+    "task_id": "C-STEAK-SERVICE",
+    "class": "ruabench.task.family.long_horizon_planning.fetch_and_serve_steak.task:SteakServiceTask",
+    "config": "config/long_horizon_planning/fetch_and_serve_steak_single/task.yaml"
+  },
+  {
+    "number": 42,
+    "task_id": "C-PROP-TOOL-SORT-01",
+    "class": "ruabench.task.family.long_horizon_planning.prop_and_sort_tools.task:PropToolSortTask",
+    "config": "config/long_horizon_planning/prop_and_sort_tools_single/task.yaml"
+  },
+  {
+    "number": 43,
+    "task_id": "B-TOOLBOX-01",
+    "class": "ruabench.task.family.motion_prediction.fetch_tool_from_box.task:ConveyorToolboxTask",
+    "config": "config/motion_prediction/fetch_tool_from_box_dual/task.yaml"
+  },
+  {
+    "number": 44,
+    "task_id": "B-LABEL-UP-03",
+    "class": "ruabench.task.family.target_selection.flip_parcel.task:ParcelSortTask",
+    "config": "config/target_selection/flip_parcel_dual/task.yaml"
+  },
+  {
+    "number": 45,
+    "task_id": "B-COFFEE-01",
+    "class": "ruabench.task.family.reactive_control.brew_coffee.task:CoffeeTask",
+    "config": "config/reactive_control/brew_coffee_dual/task.yaml"
+  },
+  {
+    "number": 46,
+    "task_id": "B-MATCH-LAMP-01",
+    "class": "ruabench.task.family.long_horizon_planning.light_lamp_and_recycle_match.task:MatchLampTask",
+    "config": "config/long_horizon_planning/light_lamp_and_recycle_match_dual/task.yaml"
+  },
+  {
+    "number": 47,
+    "task_id": "B-KIT-COMPLETE-01",
+    "class": "ruabench.task.family.target_selection.complete_kit.task:KitCompleteTask",
+    "config": "config/target_selection/complete_kit_dual/task.yaml"
+  },
+  {
+    "number": 48,
+    "task_id": "B-ORDER-KIT-01",
+    "class": "ruabench.task.family.target_selection.assemble_kit.task:OrderKitTask",
+    "config": "config/target_selection/assemble_kit_dual/task.yaml"
+  },
+  {
+    "number": 49,
+    "task_id": "B-ROT-INSERT-01",
+    "class": "ruabench.task.family.motion_prediction.insert_pins.task:RotatingInsertTask",
+    "config": "config/motion_prediction/insert_pins_dual/task.yaml"
+  },
+  {
+    "number": 50,
+    "task_id": "B-LEGO-PYRAMID-CONVEYOR-01",
+    "class": "ruabench.task.family.precise_execution.build_pyramid.task:LegoConveyorPyramidTask",
+    "config": "config/precise_execution/build_pyramid_dual/task.yaml"
+  },
+  {
+    "number": 51,
+    "task_id": "COLD-RETRIEVE-DUAL-01",
+    "class": "ruabench.task.family.reactive_control.fetch_iced_drink.task_dual:ColdRetrieveDualTask",
+    "config": "config/reactive_control/fetch_iced_drink_dual/task.yaml"
+  },
+  {
+    "number": 52,
+    "task_id": "D-LEAK-02-DUAL",
+    "class": "ruabench.task.family.reactive_control.stop_leak.task_dual:DualFaucetLeakTask",
+    "config": "config/reactive_control/stop_leak_dual/task.yaml"
+  },
+  {
+    "number": 53,
+    "task_id": "W-U02-DUAL",
+    "class": "ruabench.task.family.precise_execution.stack_bowls.task_dual:DualBowlTask",
+    "config": "config/precise_execution/stack_bowls_dual/task.yaml"
+  },
+  {
+    "number": 54,
+    "task_id": "W-U15-DUAL",
+    "class": "ruabench.task.family.target_selection.build_largest_number.task_dual:Task",
+    "config": "config/target_selection/build_largest_number_dual/task.yaml"
+  },
+  {
+    "number": 55,
+    "task_id": "BOOK-EXTRACT-DUAL-01",
+    "class": "ruabench.task.family.precise_execution.pull_yellow_book.task_dual:BookExtractDualTask",
+    "config": "config/precise_execution/pull_yellow_book_dual/task.yaml"
+  },
+  {
+    "number": 56,
+    "task_id": "B-WORD-ASSEMBLY-01",
+    "class": "ruabench.task.family.target_selection.spell_rondo.task_dual:DualWordAssemblyTask",
+    "config": "config/target_selection/spell_rondo_dual/task.yaml"
+  },
+  {
+    "number": 57,
+    "task_id": "B-CUP-SEARCH-01",
+    "class": "ruabench.task.family.target_selection.find_ball.task_dual:DualCupSearchTask",
+    "config": "config/target_selection/find_ball_dual/task.yaml"
+  },
+  {
+    "number": 58,
+    "task_id": "B-TOMATO-CONVEYOR-01",
+    "class": "ruabench.task.family.precise_execution.harvest_tomato.task:TomatoConveyorBareTask",
+    "config": "config/precise_execution/harvest_tomato_dual/task.yaml"
+  },
+  {
+    "number": 59,
+    "task_id": "W-U08-DUAL",
+    "class": "ruabench.task.family.motion_prediction.stamp_sheets.task:DualStampTask",
+    "config": "config/motion_prediction/stamp_sheets_dual/task.yaml"
+  },
+  {
+    "number": 60,
+    "task_id": "B-TRAY-BALL-01",
+    "class": "ruabench.task.family.reactive_control.tilt_tray.task:TrayBallTask",
+    "config": "config/reactive_control/tilt_tray_dual/task.yaml"
+  },
+  {
+    "number": 61,
+    "task_id": "DX-EGG-01",
+    "class": "ruabench.task.family.motion_prediction.load_eggs.task:Task",
+    "config": "config/motion_prediction/load_eggs_dual_dex/task.yaml"
+  },
+  {
+    "number": 62,
+    "task_id": "DX-JET-01",
+    "class": "ruabench.task.family.reactive_control.catch_jet.task:DexterousJetTask",
+    "config": "config/reactive_control/catch_jet_dual_dex/task.yaml"
+  },
+  {
+    "number": 63,
+    "task_id": "DX-PETRI-01",
+    "class": "ruabench.task.family.reactive_control.pour_agar.task:DexterousPetriTask",
+    "config": "config/reactive_control/pour_agar_dual_dex/task.yaml"
+  },
+  {
+    "number": 64,
+    "task_id": "DX-TITRATE-01",
+    "class": "ruabench.task.family.reactive_control.swirl_flask.task:Task",
+    "config": "config/reactive_control/swirl_flask_dual_dex/task.yaml"
+  },
+  {
+    "number": 65,
+    "task_id": "DX-TEA-01",
+    "class": "ruabench.task.family.reactive_control.pour_tea.task:TeaTask",
+    "config": "config/reactive_control/pour_tea_dual_dex/task.yaml"
+  },
+  {
+    "number": 66,
+    "task_id": "W-U15-DEX",
+    "source_task_id": "W-U15",
+    "embodiment": "fr3_sharpa",
+    "class": "ruabench.task.family.target_selection.build_largest_number.task:Task",
+    "config": "config/target_selection/build_largest_number_single_dex/task.yaml"
+  },
+  {
+    "number": 67,
+    "task_id": "D-LEAK-02-DEX",
+    "source_task_id": "D-LEAK-02",
+    "embodiment": "fr3_sharpa",
+    "class": "ruabench.task.family.reactive_control.stop_leak.task:Task",
+    "config": "config/reactive_control/stop_leak_single_dex/task.yaml"
+  },
+  {
+    "number": 68,
+    "task_id": "W-U02-DEX",
+    "source_task_id": "W-U02",
+    "embodiment": "fr3_sharpa",
+    "class": "ruabench.task.family.precise_execution.stack_bowls.task:Task",
+    "config": "config/precise_execution/stack_bowls_single_dex/task.yaml"
+  },
+  {
+    "number": 69,
+    "task_id": "W-U08-DEX",
+    "source_task_id": "W-U08",
+    "embodiment": "fr3_sharpa",
+    "class": "ruabench.task.family.motion_prediction.stamp_sheets.task:Task",
+    "config": "config/motion_prediction/stamp_sheets_single_dex/task.yaml"
+  },
+  {
+    "number": 70,
+    "task_id": "BOOK-EXTRACT-01-DEX",
+    "source_task_id": "BOOK-EXTRACT-01",
+    "embodiment": "fr3_sharpa",
+    "class": "ruabench.task.family.precise_execution.pull_yellow_book.task:BookExtractTask",
+    "config": "config/precise_execution/pull_yellow_book_single_dex/task.yaml"
+  },
+  {
+    "number": 71,
+    "task_id": "COLD-RETRIEVE-01-DEX",
+    "source_task_id": "COLD-RETRIEVE-01",
+    "embodiment": "fr3_sharpa",
+    "class": "ruabench.task.family.reactive_control.fetch_iced_drink.task:ColdRetrieveTask",
+    "config": "config/reactive_control/fetch_iced_drink_single_dex/task.yaml"
+  },
+  {
+    "number": 72,
+    "task_id": "WORD-ASSEMBLY-01-DEX",
+    "source_task_id": "WORD-ASSEMBLY-01",
+    "embodiment": "fr3_sharpa",
+    "class": "ruabench.task.family.target_selection.spell_rondo.task:WordAssemblyTask",
+    "config": "config/target_selection/spell_rondo_single_dex/task.yaml"
+  },
+  {
+    "number": 73,
+    "task_id": "CUP-SEARCH-01-DEX",
+    "source_task_id": "CUP-SEARCH-01",
+    "embodiment": "fr3_sharpa",
+    "class": "ruabench.task.family.target_selection.find_ball.task:Task",
+    "config": "config/target_selection/find_ball_single_dex/task.yaml"
+  }
+]

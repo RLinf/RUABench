@@ -1,0 +1,6 @@
+# FastWAM dual-arm ARX5 contract (20 Hz, 32-step chunk).
+contract:
+  embodiment: dual_arx5_gripper
+  control_hz: 20
+  execute_steps: 32
+  clip_gripper_width: true

@@ -1,0 +1,18 @@
+# Task 31
+description: >
+  The workspace contains a culture vessel with visible foam, a dissolved oxygen display, and an
+  antifoam syringe, where foam height reflects the displayed oxygen level.
+  The robot's objective is to keep the displayed dissolved oxygen at or above 30% and below 50% by
+  dosing antifoam as needed.
+
+instructions:
+  - Add antifoam as needed to keep the displayed dissolved oxygen at or above 30% and below 50%.
+  - Keep the dissolved oxygen reading at or above 30% and below 50% by dosing antifoam.
+  - Dose antifoam so the displayed oxygen stays at least 30% and strictly below 50%.
+  - Use the syringe to add antifoam and maintain a dissolved oxygen reading of at least 30% but below 50%.
+  - Dose antifoam based on the foam level to keep the displayed oxygen at or above 30% and under 50%.
+  - Maintain the displayed oxygen at least 30% and less than 50% by adding antifoam when needed.
+  - Keep the displayed dissolved oxygen at or above 30% and below 50% by adding antifoam with the syringe.
+  - Add antifoam to hold the oxygen reading at 30% or higher and below 50%.
+  - Monitor the oxygen display and dose antifoam to keep the reading at or above 30% and below 50%.
+  - Hold the displayed oxygen at least 30% and under 50% by dosing antifoam.

@@ -1,0 +1,66 @@
+# ARX5 (X5A) parallel-gripper hardware model (curobo_compact planner).
+name: arx5
+usd_path: ../../../../assets/robots/arx5/robot.usd
+planner_model: ../../../../assets/robots/arx5/curobo_compact.yml
+wrist_camera: ../../cameras/arx5_wrist.yaml
+tool_frame: link6
+arm_joint_names:
+- joint1
+- joint2
+- joint3
+- joint4
+- joint5
+- joint6
+hand_joint_names:
+- joint7
+- joint8
+hand_joint_units: m
+gripper_max_width_m: 0.088
+open_hand_positions:
+- 0.044
+- 0.044
+contact_links:
+- link7
+- link8
+contact_link_groups:
+  link7: left
+  link8: right
+body_paths:
+  link7: link7
+  link8: link8
+  link6: link6
+activate_contact_sensors: true
+fix_root_link: true
+enabled_self_collisions: true
+collision_exclusions:
+- - link7
+  - link8
+initial_joint_positions:
+  joint1: 0.0
+  joint2: 1.08
+  joint3: 0.59
+  joint4: 0.49
+  joint5: 0.0
+  joint6: 0.0
+  joint7: 0.0225
+  joint8: 0.0225
+actuators:
+  arm:
+    joint_names_expr:
+    - joint1
+    - joint2
+    - joint3
+    - joint4
+    - joint5
+    - joint6
+    stiffness: 10000.0
+    damping: 1000.0
+    effort_limit_sim: 100.0
+  gripper:
+    joint_names_expr:
+    - joint7
+    - joint8
+    stiffness: 1000.0
+    damping: 100.0
+    effort_limit_sim: 40.0
+gripper_effort_limit: 40.0

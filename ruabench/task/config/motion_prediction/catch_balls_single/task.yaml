@@ -1,0 +1,380 @@
+task_id: BASKET-RECOVER-01
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_process.yaml
+parameters:
+  decoy_layout:
+    ball_count:
+    - 2
+    - 2
+    item_count:
+    - 3
+    - 4
+    x_bounds_m:
+    - -0.4
+    - 0.35
+    y_bounds_m:
+    - -0.45
+    - 0.46
+    negative_x_margin_m: 0.005
+    ball_negative_x_margin_m: 0.08
+    object_clearance_m: 0.02
+    launch_clearance_m: 0.04
+    ball_side_gap_m: [0.025, 0.10]
+    ball_side_spread_m: 0.065
+    spawn_clearance_m: 0.0005
+  shot_count: 5
+  required_count: 3
+  release_start_s: 3.0
+  release_interval_s: 10.0
+  last_recovery_s: 10.0
+  required_dwell_s: 0.5
+  table_z_m: 0.8
+  angle_range_rad:
+  - -0.28
+  - 0.28
+  minimum_angle_gap_rad: 0.17
+  outlet_front_local_y_m: 0.08
+  outlet_local_m:
+  - 0.0
+  - -0.05
+  - 0.0195
+  launch_speed_m_s: 0.308
+  center_speed_boost: 0.15
+  pickup_bounds_xy_m:
+  - -0.28
+  - 0.23
+  - -0.75
+  - 0.55
+  intercept_lead_s: 1.25
+  initial_intercept_lead_s: 2.2
+  nominal_window_s: 3.45
+  initial_position_jitter_xy_m:
+  - 0.05
+  - 0.05
+entities:
+- entity_id: basket
+  role: static
+  position:
+  - -0.25
+  - -0.27
+  - 0.8
+  asset: ../../../../../assets/objects/containers/recovery_basket/launcher_yellow_open/parameters.yaml
+  parameters:
+    collider_contacts: true
+    contact_target: true
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - 0.7071067811865475
+  asset_choices:
+  - ../../../../../assets/objects/containers/recovery_basket/launcher_yellow_open/parameters.yaml
+  - ../../../../../assets/objects/containers/recovery_basket/launcher_wire_21/parameters.yaml
+  - ../../../../../assets/objects/containers/recovery_basket/launcher_receiver/parameters.yaml
+- entity_id: launcher
+  kind: hinge
+  role: mechanism
+  position:
+  - 0.015
+  - -0.62
+  - 0.8
+  asset: ../../../../../assets/objects/mechanisms/ball_launcher/embodiedgen_flat/parameters.yaml
+- entity_id: ball0
+  role: movable
+  position:
+  - 2.0
+  - 0.0
+  - 0.03
+  asset: ../../../../../assets/objects/items/ball/recovery_baseball/parameters.yaml
+  parameters:
+    robot_contact: true
+    projectile_reserve: true
+    support_contacts:
+    - launcher
+    - basket
+    - ball1
+    - ball2
+    - ball3
+    - ball4
+    rigid_properties:
+      linear_damping: 0.025
+      angular_damping: 0.025
+    physics_material:
+      static_friction: 0.25
+      dynamic_friction: 0.18
+      restitution: 0.0
+  asset_choices:
+  - ../../../../../assets/objects/items/ball/recovery_baseball/parameters.yaml
+  - ../../../../../assets/objects/items/ball/launcher_tennis/parameters.yaml
+  - ../../../../../assets/objects/items/ball/recovery_sphere/parameters.yaml
+- entity_id: ball1
+  role: movable
+  position:
+  - 2.0
+  - 0.12
+  - 0.03
+  asset: ../../../../../assets/objects/items/ball/recovery_baseball/parameters.yaml
+  parameters:
+    robot_contact: true
+    projectile_reserve: true
+    support_contacts:
+    - launcher
+    - basket
+    - ball0
+    - ball2
+    - ball3
+    - ball4
+    rigid_properties:
+      linear_damping: 0.025
+      angular_damping: 0.025
+    physics_material:
+      static_friction: 0.25
+      dynamic_friction: 0.18
+      restitution: 0.0
+  asset_choices:
+  - ../../../../../assets/objects/items/ball/recovery_baseball/parameters.yaml
+  - ../../../../../assets/objects/items/ball/launcher_tennis/parameters.yaml
+  - ../../../../../assets/objects/items/ball/recovery_sphere/parameters.yaml
+- entity_id: ball2
+  role: movable
+  position:
+  - 2.0
+  - 0.24
+  - 0.03
+  asset: ../../../../../assets/objects/items/ball/recovery_baseball/parameters.yaml
+  parameters:
+    robot_contact: true
+    projectile_reserve: true
+    support_contacts:
+    - launcher
+    - basket
+    - ball0
+    - ball1
+    - ball3
+    - ball4
+    rigid_properties:
+      linear_damping: 0.025
+      angular_damping: 0.025
+    physics_material:
+      static_friction: 0.25
+      dynamic_friction: 0.18
+      restitution: 0.0
+  asset_choices:
+  - ../../../../../assets/objects/items/ball/recovery_baseball/parameters.yaml
+  - ../../../../../assets/objects/items/ball/launcher_tennis/parameters.yaml
+  - ../../../../../assets/objects/items/ball/recovery_sphere/parameters.yaml
+- entity_id: ball3
+  role: movable
+  position:
+  - 2.0
+  - 0.36
+  - 0.03
+  asset: ../../../../../assets/objects/items/ball/recovery_baseball/parameters.yaml
+  parameters:
+    robot_contact: true
+    projectile_reserve: true
+    support_contacts:
+    - launcher
+    - basket
+    - ball0
+    - ball1
+    - ball2
+    - ball4
+    rigid_properties:
+      linear_damping: 0.025
+      angular_damping: 0.025
+    physics_material:
+      static_friction: 0.25
+      dynamic_friction: 0.18
+      restitution: 0.0
+  asset_choices:
+  - ../../../../../assets/objects/items/ball/recovery_baseball/parameters.yaml
+  - ../../../../../assets/objects/items/ball/launcher_tennis/parameters.yaml
+  - ../../../../../assets/objects/items/ball/recovery_sphere/parameters.yaml
+- entity_id: ball4
+  role: movable
+  position:
+  - 2.0
+  - 0.48
+  - 0.03
+  asset: ../../../../../assets/objects/items/ball/recovery_baseball/parameters.yaml
+  parameters:
+    robot_contact: true
+    projectile_reserve: true
+    support_contacts:
+    - launcher
+    - basket
+    - ball0
+    - ball1
+    - ball2
+    - ball3
+    rigid_properties:
+      linear_damping: 0.025
+      angular_damping: 0.025
+    physics_material:
+      static_friction: 0.25
+      dynamic_friction: 0.18
+      restitution: 0.0
+  asset_choices:
+  - ../../../../../assets/objects/items/ball/recovery_baseball/parameters.yaml
+  - ../../../../../assets/objects/items/ball/launcher_tennis/parameters.yaml
+  - ../../../../../assets/objects/items/ball/recovery_sphere/parameters.yaml
+- entity_id: decoy_ball0
+  role: movable
+  position: [0, 0, 0.9]
+  asset: ../../../../../assets/objects/items/ball/recovery_baseball/parameters.yaml
+  asset_choices: &basket_ball_choices
+  - ../../../../../assets/objects/items/ball/recovery_baseball/parameters.yaml
+  - ../../../../../assets/objects/items/ball/launcher_tennis/parameters.yaml
+  - ../../../../../assets/objects/items/ball/recovery_sphere/parameters.yaml
+  - ../../../../../assets/objects/items/ball/ycb_mini_soccer_wind/parameters.yaml
+  - ../../../../../assets/objects/items/ball/ycb_mini_tennis_wind/parameters.yaml
+  parameters:
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+- entity_id: decoy_ball1
+  role: movable
+  position: [0, 0, 0.9]
+  asset: ../../../../../assets/objects/items/ball/recovery_baseball/parameters.yaml
+  asset_choices: *basket_ball_choices
+  parameters:
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+- entity_id: decoy_item0
+  role: movable
+  position: [0, 0, 0.9]
+  asset: ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+  asset_choices: &basket_item_choices
+  - ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+  - ../../../../../assets/objects/items/desk_figurine/robodojo_hat_child/parameters.yaml
+  - ../../../../../assets/objects/containers/drink_can/robodojo_energy_desk/parameters.yaml
+  - ../../../../../assets/objects/containers/drinking_cup/robodojo_yellow_desk/parameters.yaml
+  - ../../../../../assets/objects/items/adhesive_tape/robodojo_tabletop/parameters.yaml
+  - ../../../../../assets/objects/items/track_obstacle/robodojo_juice_carton_tabletop/parameters.yaml
+  parameters:
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+- entity_id: decoy_item1
+  role: movable
+  position: [0, 0, 0.9]
+  asset: ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+  asset_choices: *basket_item_choices
+  parameters:
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+- entity_id: decoy_item2
+  role: movable
+  position: [0, 0, 0.9]
+  asset: ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+  asset_choices: *basket_item_choices
+  parameters:
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+- entity_id: decoy_item3
+  role: movable
+  position: [0, 0, 0.9]
+  asset: ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+  asset_choices: *basket_item_choices
+  parameters:
+    robot_contact: false
+    passive_contacts: true
+    collider_contacts: false
+    allow_sleep: true
+    simplify_convex_collider: true
+    solver_position_iteration_count: 1
+    solver_velocity_iteration_count: 1
+    rigid_properties:
+      enable_ccd: false
+      sleep_threshold: 0.02
+    physics_material:
+      static_friction: 0.6
+      dynamic_friction: 0.5
+      restitution: 0
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: false
+  reason: Moving projectiles define the task.
+overrides:
+  scene:
+    kind: home
+  runtime:
+    max_env_steps: 10600
+  rendering:
+    settings:
+      enable_translucency: false
+  simulation:
+    contact_sensor: true
+  robot:
+    motion:
+      startup_timeout_s: 300
+      goal_timeout_s: 30
+      settle_error_rad: 0.008
+      attachment_spheres: 2048
+      trajectory_time_scale: 1.0
+
+variants:
+  random: {}

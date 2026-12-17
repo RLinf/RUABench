@@ -1,0 +1,15 @@
+description: >
+  The workspace contains a moving conveyor carrying a closed toolbox, a display identifying the
+  requested tool, and a delivery pad on the worktable. The robot's objective is to open the
+  moving toolbox, retrieve the requested tool, and release it securely on the delivery pad.
+instructions:
+  - Open the moving toolbox on the conveyor, retrieve the tool shown on the display, and release it securely on the delivery pad.
+  - Track the closed toolbox along the belt, open its lid, take out the requested tool, and place it steadily on the delivery pad.
+  - Check the display for the target tool, open the traveling toolbox with both arms, extract the matching tool, and set it on the pad.
+  - Follow the conveyor toolbox, lift its cover, remove the indicated tool, and leave it resting stably on the delivery pad.
+  - Identify the requested tool on the screen, open the moving toolbox, pick out that tool, and deliver it cleanly onto the pad.
+  - Unlatch and open the toolbox riding the belt, extract the specified tool, and release it upright on the tabletop delivery pad.
+  - Read the tool request from the display, open the moving case, grasp the matching tool, and place it onto the delivery pad.
+  - Open the passing toolbox using both arms, pull out the tool indicated by the display, and set it down steadily on the pad.
+  - Coordinate both arms to open the conveyor toolbox, retrieve the displayed tool, and release it inside the delivery pad.
+  - Access the moving toolbox on the belt, extract the requested tool shown on the screen, and place it securely on the delivery pad.

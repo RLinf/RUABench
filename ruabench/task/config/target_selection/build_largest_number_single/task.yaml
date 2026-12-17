@@ -1,0 +1,241 @@
+task_id: W-U15
+defaults:
+  realtime_rendering: rendering/realtime_single.yaml
+  scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_number_rules.yaml
+parameters:
+  required_dwell_s: 0.5
+  inspection_dwell_s: 0.25
+  inspection_outward_y_offset_m: 0.25
+  rule_kind: number
+  carrier_speed_m_s: 0.004
+  departure_y_m: 0.65
+  start_after_s: 0
+  layout:
+    object_x_m: -0.24
+    alternate_x_offset_m: 0.02
+    object_y_spacing_m: 0.14
+    object_z_m: 0.825
+    slot_x_m: 0.1
+    slot_first_y_m: -0.36
+    slot_spacing_y_m: 0.19
+    slot_z_m: 0.8376117590336712
+    row_first_y_m: -0.3
+    row_spacing_y_m: 0.19
+    grid_x_m: 0.24
+    grid_y_m: -0.12
+    grid_spacing_m: 0.13
+  minimum_pickup_spacing_m: 0.1
+  upright_tolerance_deg: 15
+asset_pool:
+  part0:
+    number_tile_robodojo_1_v2:
+      status: configuration_validated
+      entities:
+        part0:
+          asset: ../../../../../assets/objects/items/number_tile/robodojo_1/parameters.yaml
+          asset_choices:
+          - ../../../../../assets/objects/items/number_tile/robodojo_1/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_2/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_3/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_4/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_5/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_6/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_7/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_8/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_9/parameters.yaml
+  part1:
+    number_tile_robodojo_1_v2:
+      status: configuration_validated
+      entities:
+        part1:
+          asset: ../../../../../assets/objects/items/number_tile/robodojo_1/parameters.yaml
+          asset_choices:
+          - ../../../../../assets/objects/items/number_tile/robodojo_1/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_2/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_3/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_4/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_5/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_6/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_7/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_8/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_9/parameters.yaml
+  part2:
+    number_tile_robodojo_1_v2:
+      status: configuration_validated
+      entities:
+        part2:
+          asset: ../../../../../assets/objects/items/number_tile/robodojo_1/parameters.yaml
+          asset_choices:
+          - ../../../../../assets/objects/items/number_tile/robodojo_1/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_2/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_3/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_4/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_5/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_6/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_7/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_8/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_9/parameters.yaml
+  part3:
+    number_tile_robodojo_1_v2:
+      status: configuration_validated
+      entities:
+        part3:
+          asset: ../../../../../assets/objects/items/number_tile/robodojo_1/parameters.yaml
+          asset_choices:
+          - ../../../../../assets/objects/items/number_tile/robodojo_1/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_2/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_3/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_4/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_5/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_6/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_7/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_8/parameters.yaml
+          - ../../../../../assets/objects/items/number_tile/robodojo_9/parameters.yaml
+  carrier0:
+    number_carrier_three_places_v2:
+      status: configuration_validated
+      entities:
+        carrier0:
+          asset: ../../../../../assets/objects/mechanisms/number_carrier/three_places/parameters.yaml
+          asset_choices:
+          - ../../../../../assets/objects/mechanisms/number_carrier/three_places/parameters.yaml
+          - ../../../../../assets/objects/mechanisms/number_carrier/three_places_blue/parameters.yaml
+      parameters:
+        tray_styles:
+        - white
+        - blue
+    letter_tray:
+      status: configuration_validated
+      parameters:
+        tray_styles:
+        - letter_tray
+      entities:
+        carrier0:
+          asset: ../../../../../assets/objects/mechanisms/number_carrier/letter_tray/parameters.yaml
+          asset_choices:
+          - ../../../../../assets/objects/mechanisms/number_carrier/letter_tray/parameters.yaml
+          position:
+          - 0.1
+          - -0.55
+          - 0.832693479552865
+    storage_tray:
+      status: configuration_validated
+      parameters:
+        tray_styles:
+        - storage_tray
+      entities:
+        carrier0:
+          asset: ../../../../../assets/objects/mechanisms/number_carrier/storage_tray/parameters.yaml
+          asset_choices:
+          - ../../../../../assets/objects/mechanisms/number_carrier/storage_tray/parameters.yaml
+          position:
+          - 0.1
+          - -0.55
+          - 0.8339512194488775
+asset_aliases:
+  current:
+    part0: number_tile_robodojo_1_v2
+    part1: number_tile_robodojo_1_v2
+    part2: number_tile_robodojo_1_v2
+    part3: number_tile_robodojo_1_v2
+    carrier0: number_carrier_three_places_v2
+entities:
+- entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/TableSupport
+  parameters:
+    reuse_prim: true
+    contact_target: true
+    half_size:
+    - 0.4
+    - 0.6
+    - 0.025
+    support_height_m: 0.025
+- entity_id: table_slab_support
+  role: static
+  asset_id: template/cuboid
+  position:
+  - 0
+  - 0
+  - 0.775
+  prim_path: /World/Workcell/table_slab/root/slab_collision
+  parameters:
+    reuse_prim: true
+    contact_target: false
+    half_size:
+    - 0.4
+    - 0.6
+    - 0.025
+    support_height_m: 0.025
+- entity_id: part0
+  role: movable
+  position:
+  - -0.24
+  - -0.21000000000000002
+  - 0.825
+- entity_id: part1
+  role: movable
+  position:
+  - -0.22
+  - -0.07
+  - 0.825
+- entity_id: part2
+  role: movable
+  position:
+  - -0.24
+  - 0.07
+  - 0.825
+- entity_id: part3
+  role: movable
+  position:
+  - -0.22
+  - 0.21000000000000002
+  - 0.825
+- entity_id: carrier0
+  kind: slider
+  role: mechanism
+  position:
+  - 0.1
+  - -0.55
+  - 0.8376117590336712
+layout:
+  pickup:
+    offset_m:
+      x:
+      - -0.04
+      - 0.04
+      y:
+      - -0.04
+      - 0.04
+appearance:
+  enabled: false
+lighting:
+  enabled: false
+distractors:
+  enabled: false
+  reason: Keep task-native distractors; extra clutter regions are not adapted.
+overrides:
+  scene:
+    kind: warehouse
+  robot:
+    motion:
+      goal_timeout_s: 60
+      guarded_pose_local_ik: true
+      guarded_pose_max_joint_delta_rad: 1.2
+  runtime:
+    max_env_steps: 48000
+  simulation:
+    contact_sensor: true
+    profile_timing: true
+  rendering:
+    settings:
+      enable_translucency: false
+randomization: {}
+
+variants:
+  random: {}

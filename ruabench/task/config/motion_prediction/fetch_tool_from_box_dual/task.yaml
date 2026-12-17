@@ -1,0 +1,545 @@
+task_id: B-TOOLBOX-01
+defaults:
+  realtime_rendering: rendering/realtime_bimanual.yaml
+  robot: robots/arx5_dual.yaml
+parameters:
+  required_dwell_s: 0.3
+  interior_half_size_m: [0.125, 0.105]
+  floor_height_m: 0.0125
+  rim_height_m: 0.114
+  closed_angle_max_rad: 0.05
+  open_angle_min_rad: 1.05
+  finger_force_min_n: 0.1
+  reach_y_m: [-0.35, 0.35]
+  lost_height_m: 0.65
+  reveal_dwell_s: 0.2
+  visibility_max_age_s: 0.1
+  extraction_clearance_m: 0.025
+  minimum_travel_m: 0.15
+  max_extracted_speed_m_s: 0.08
+  drop_monitor:
+    lift_clearance_m: 0.005
+    support_force_min_n: 0.1
+    released_contact_max_n: 0.02
+    surface_tolerance_m: 0.006
+    max_support_relative_speed_m_s: 0.08
+    dwell_s: 0.08
+  belt_speed_m_s: 0.015
+  delivery:
+    stable_s: 0.6
+    edge_margin_m: 0.01
+    support_tolerance_m: 0.004
+    support_force_min_n: 0.1
+    release_contact_max_n: 0.02
+    open_width_min_m: 0.065
+    withdraw_distance_m: 0.12
+    max_speed_m_s: 0.02
+    max_angular_speed_rad_s: 0.15
+    transfer_height_m: 1.0
+    transfer_lane_y_m: 0.24
+    release_gap_m: 0.004
+randomization:
+  # Legacy swapped slots are retained for reproducible baseline comparisons.
+  tool_slots_m:
+  - [-0.015, -0.055, 0.046]
+  - [-0.015, 0.055, 0.046]
+  # Vertical-entry workcell v1: the 175.6 mm palm requires a centre corridor.
+  # A sampled layout remains hidden until actual visibility; scoring is unchanged.
+  tool_layouts_m:
+  - wrench: [-0.010, -0.048, 0.046]
+    pliers: [0.035, 0.030, 0.046]
+  - wrench: [0.020, -0.048, 0.046]
+    pliers: [0.035, 0.030, 0.046]
+entities:
+- entity_id: toolbox
+  role: movable_container
+  position:
+  - 0.1
+  - -0.30000000000000004
+  - 0.842
+  prim_path: /World/Toolbox/Asset/box
+  asset: ../../../../../assets/objects/containers/toolbox/blue_steel_rolled_hinges/parameters.yaml
+  parameters:
+    reuse_prim: true
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+    mass_kg: 0.7
+    support_contacts:
+    - conveyor
+    rigid_properties:
+      enable_ccd: true
+- entity_id: lid
+  role: movable
+  asset_id: template/compound
+  position:
+  - 0.1
+  - -0.45299999999999996
+  - 0.956
+  prim_path: /World/Toolbox/Asset/lid/moving
+  parameters:
+    measure_all_arm_contacts: true
+    usd_path:
+      ../../../../../assets/objects/mechanisms/toolbox_lid/blue_steel_rolled_hinges/asset.usd
+    reuse_prim: true
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+    mass_kg: 0.05
+    half_size:
+    - 0.153
+    - 0.128
+    - 0.04
+    grasp_local_offset_m:
+    - -0.153
+    - 0
+    - 0.05
+- entity_id: wrench
+  role: movable
+  position:
+  - 0.115
+  - -0.245
+  - 0.888
+  asset: ../../../../../assets/objects/tools/wrench/robodojo_adjustable/parameters.yaml
+  parameters:
+    measure_all_arm_contacts: true
+    support_contacts:
+    - toolbox
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    rigid_properties:
+      enable_ccd: true
+- entity_id: pliers
+  role: movable
+  position:
+  - 0.115
+  - -0.355
+  - 0.888
+  asset: ../../../../../assets/objects/tools/pliers/robodojo_yellow_handle/parameters.yaml
+  parameters:
+    collider_contacts: false
+    measure_all_arm_contacts: true
+    support_contacts:
+    - toolbox
+    initial_orientation_wxyz:
+    - 0.7071067811865476
+    - 0
+    - 0
+    - -0.7071067811865476
+    rigid_properties:
+      enable_ccd: true
+overrides:
+  camera:
+    wrist:
+      enabled: true
+  runtime:
+    max_sim_time_s: 60.0
+    parallel_physics_threads: 2
+  simulation:
+    contact_sensor: true
+    physics_hz: 200
+    physx:
+      enable_ccd: true
+      enable_external_forces_every_iteration: false
+  rendering:
+    settings:
+      enable_translucency: false
+  robot:
+# Explicitly same -X conveyor side and same +X facing axes; no orientation inferred from screen coordinates.
+    arms:
+      right:
+        collision_exclusions:
+        - [base_link, link2]
+        - [link3, link5]
+        - [link4, link6]
+        - [link5, link7]
+        - [link5, link8]
+        - [link7, link8]
+      left:
+        collision_exclusions:
+        - [base_link, link2]
+        - [link3, link5]
+        - [link4, link6]
+        - [link5, link7]
+        - [link5, link8]
+        - [link7, link8]
+  scene:
+    kind: warehouse
+    conveyor_width_m: 0.32
+    workcell_path:
+      ../../../../../assets/scenes/workcells/warehouse_transport/manufactured/industrial_industrial__low_rail_brushed_metal_ivory/workcell.yaml
+    entities:
+    - entity_id: conveyor
+      role: conveyor
+      asset_id: template/cuboid
+      position:
+      - 0.1
+      - 0
+      - 0.82
+      parameters:
+        half_size:
+        - 0.16
+        - 2.05
+        - 0.02
+        speed_m_s: 0.015
+        reuse_prim: true
+    - entity_id: delivery_pad
+      role: static
+      asset_id: b_toolbox/delivery_pad
+      position:
+      - -0.23
+      - 0
+      - 0.81
+      parameters:
+        half_size:
+        - 0.13
+        - 0.14
+        - 0.01
+        usd_path: ../../../../../assets/tasks/B-TOOLBOX-01/toolbox/delivery_fixtures/pad.usd
+        contact_target: true
+    imports:
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/LeftRobotPedestal
+      position: [-0.30, -0.24, 0.0]
+      visual_only: false
+      scale: [0.72, 0.72, 1.0]
+      deactivate_prims:
+      - /World/Workcell/robot_pedestal
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/RightRobotPedestal
+      position: [-0.30, 0.24, 0.0]
+      visual_only: false
+      scale: [0.72, 0.72, 1.0]
+    - asset_path: ../../../../../assets/tasks/B-TOOLBOX-01/toolbox/open_left/assembly.usda
+      prim_path: /World/Toolbox
+      position:
+      - 0
+      - 0.25
+      - 0
+      visual_only: false
+    - asset_path:
+        ../../../../../assets/tasks/B-TOOLBOX-01/toolbox/target_display/monitor.usda
+      prim_path: /World/ToolTargetDisplay
+      position: [-0.380, 0.58, 0.800]
+      visual_only: false
+distractors:
+  enabled: false
+  reason: Conveyor toolbox workcell and delivery pad occupy the shared tabletop clearance.
+
+variants:
+  delivery_parallel: {}
+  baseline:
+    # Retain the original extraction-only configuration for historical runs.
+    inherit: false
+    task_id: B-TOOLBOX-01
+    defaults:
+      realtime_rendering: rendering/realtime_bimanual.yaml
+      robot: robots/arx5_dual.yaml
+    parameters:
+      required_dwell_s: 0.3
+      interior_half_size_m: [0.125, 0.105]
+      floor_height_m: 0.0125
+      rim_height_m: 0.114
+      closed_angle_max_rad: 0.05
+      open_angle_min_rad: 1.05
+      finger_force_min_n: 0.1
+      reach_y_m: [-0.35, 0.35]
+      lost_height_m: 0.65
+      reveal_dwell_s: 0.2
+      visibility_max_age_s: 0.1
+      extraction_clearance_m: 0.025
+      minimum_travel_m: 0.15
+      max_extracted_speed_m_s: 0.08
+      belt_speed_m_s: 0.022
+    randomization:
+      # Legacy swapped slots are retained for reproducible baseline comparisons.
+      tool_slots_m:
+      - [-0.015, -0.055, 0.046]
+      - [-0.015, 0.055, 0.046]
+      # Vertical-entry workcell v1: the 175.6 mm palm requires a centre corridor.
+      # A sampled layout remains hidden until actual visibility; scoring is unchanged.
+      tool_layouts_m:
+      - wrench: [-0.045, -0.01, 0.046]
+        pliers: [-0.015, -0.075, 0.046]
+      - wrench: [-0.045, 0.01, 0.046]
+        pliers: [-0.015, -0.075, 0.046]
+    entities:
+    - entity_id: toolbox
+      role: movable_container
+      position: [0.1, -0.55, 0.842]
+      prim_path: /World/Toolbox/Asset/box
+      asset: ../../../../../assets/objects/containers/toolbox/blue_steel_rolled_hinges/parameters.yaml
+      parameters:
+        reuse_prim: true
+        initial_orientation_wxyz: [0.7071067811865476, 0, 0, -0.7071067811865476]
+        mass_kg: 0.7
+        support_contacts: [conveyor]
+        rigid_properties:
+          enable_ccd: true
+    - entity_id: lid
+      role: movable
+      asset_id: template/compound
+      position: [0.1, -0.703, 0.956]
+      prim_path: /World/Toolbox/Asset/lid/moving
+      parameters:
+        measure_all_arm_contacts: true
+        usd_path: ../../../../../assets/objects/mechanisms/toolbox_lid/blue_steel_rolled_hinges/asset.usd
+        reuse_prim: true
+        initial_orientation_wxyz: [0.7071067811865476, 0, 0, -0.7071067811865476]
+        mass_kg: 0.05
+        half_size: [0.153, 0.128, 0.04]
+        grasp_local_offset_m: [-0.153, 0, 0.05]
+    - entity_id: wrench
+      role: movable
+      position: [0.115, -0.495, 0.888]
+      asset: ../../../../../assets/objects/tools/wrench/robodojo_adjustable/parameters.yaml
+      parameters:
+        measure_all_arm_contacts: true
+        support_contacts: [toolbox]
+        initial_orientation_wxyz: [0.7071067811865476, 0, 0, -0.7071067811865476]
+        rigid_properties:
+          enable_ccd: true
+    - entity_id: pliers
+      role: movable
+      position: [0.115, -0.605, 0.888]
+      asset: ../../../../../assets/objects/tools/pliers/robodojo_yellow_handle/parameters.yaml
+      parameters:
+        collider_contacts: false
+        measure_all_arm_contacts: true
+        support_contacts: [toolbox]
+        initial_orientation_wxyz: [0.7071067811865476, 0, 0, -0.7071067811865476]
+        rigid_properties:
+          enable_ccd: true
+    overrides:
+      camera:
+        wrist:
+          enabled: true
+      runtime:
+        max_sim_time_s: 60.0
+        parallel_physics_threads: 2
+      simulation:
+        contact_sensor: true
+        physics_hz: 200
+        physx:
+          enable_ccd: true
+          enable_external_forces_every_iteration: false
+      rendering:
+        settings:
+          enable_translucency: false
+      robot:
+    # Task workcell based on the shared upright ARX5 mounting layout.
+    # Personal task calibration; each changed layout still requires native validation.
+        arms:
+          right:
+            collision_exclusions:
+            - [base_link, link2]
+            - [link3, link5]
+            - [link4, link6]
+            - [link5, link7]
+            - [link5, link8]
+            - [link7, link8]
+          left:
+            collision_exclusions:
+            - [base_link, link2]
+            - [link3, link5]
+            - [link4, link6]
+            - [link5, link7]
+            - [link5, link8]
+            - [link7, link8]
+      scene:
+        kind: warehouse
+        conveyor_width_m: 0.32
+        workcell_path:
+          ../../../../../assets/scenes/workcells/warehouse_transport/manufactured/industrial_industrial__low_rail_brushed_metal_ivory/workcell.yaml
+        entities:
+        - entity_id: conveyor
+          role: conveyor
+          asset_id: template/cuboid
+          position: [0.1, 0, 0.82]
+          parameters:
+            half_size: [0.16, 2.05, 0.02]
+            speed_m_s: 0.022
+            reuse_prim: true
+        imports:
+        - asset_path: ../../../../../assets/tasks/B-TOOLBOX-01/toolbox/right_pedestal/asset.usd
+          prim_path: /World/RightRobotPedestal
+          position: [-0.30, 0.24, 0.0]
+          visual_only: false
+        - asset_path: ../../../../../assets/tasks/B-TOOLBOX-01/toolbox/open_left/assembly.usda
+          prim_path: /World/Toolbox
+          position: [0, 0, 0]
+          visual_only: false
+    distractors:
+      enabled: false
+      reason: Conveyor toolbox workcell and delivery pad occupy the shared tabletop clearance.
+  random:
+    inherit: baseline
+  delivery:
+    inherit: baseline
+# New acceptance: retrieve AND release on the supported central pad.
+# Baseline/speed_025 variants retain their historical extraction-only contract.
+    defaults:
+      robot: robots/arx5_dual.yaml
+    parameters:
+      belt_speed_m_s: 0.025
+      delivery:
+        stable_s: 0.6
+        edge_margin_m: 0.01
+        support_tolerance_m: 0.004
+        support_force_min_n: 0.1
+        release_contact_max_n: 0.02
+        open_width_min_m: 0.065
+        withdraw_distance_m: 0.12
+        max_speed_m_s: 0.02
+        max_angular_speed_rad_s: 0.15
+        transfer_height_m: 1.06
+        transfer_lane_y_m: 0.24
+        release_gap_m: 0.004
+    overrides:
+      robot:
+# Mirror XY placement with role-specific heights from CPU IK; native validation pending.
+        arms:
+          right:
+            collision_exclusions:
+            - [base_link, link2]
+            - [link3, link5]
+            - [link4, link6]
+            - [link5, link7]
+            - [link5, link8]
+            - [link7, link8]
+          left:
+            collision_exclusions:
+            - [base_link, link2]
+            - [link3, link5]
+            - [link4, link6]
+            - [link5, link7]
+            - [link5, link8]
+            - [link7, link8]
+      scene:
+        kind: warehouse
+        conveyor_width_m: 0.32
+        workcell_path:
+          ../../../../../assets/scenes/workcells/warehouse_transport/manufactured/industrial_industrial__low_rail_brushed_metal_ivory/workcell.yaml
+        entities:
+        - entity_id: conveyor
+          role: conveyor
+          asset_id: template/cuboid
+          position: [0.1, 0, 0.82]
+          parameters:
+            half_size: [0.16, 2.05, 0.02]
+            speed_m_s: 0.025
+            reuse_prim: true
+        - entity_id: delivery_pad
+          role: static
+          asset_id: b_toolbox/delivery_pad
+          position: [-0.23, 0, 0.81]
+          parameters:
+            half_size: [0.13, 0.14, 0.01]
+            usd_path: ../../../../../assets/tasks/B-TOOLBOX-01/toolbox/delivery_fixtures/pad.usd
+            contact_target: true
+        imports:
+        - asset_path:
+            ../../../../../assets/tasks/B-TOOLBOX-01/toolbox/delivery_fixtures/left_pedestal.usd
+          prim_path: /World/LeftRobotPedestal
+          position: [-0.30, -0.24, 0.0]
+          visual_only: false
+        - asset_path:
+            ../../../../../assets/tasks/B-TOOLBOX-01/toolbox/delivery_fixtures/right_pedestal.usd
+          prim_path: /World/RightRobotPedestal
+          position: [-0.30, 0.24, 0.0]
+          visual_only: false
+        - asset_path: ../../../../../assets/tasks/B-TOOLBOX-01/toolbox/open_left/assembly.usda
+          prim_path: /World/Toolbox
+          position: [0, 0, 0]
+          visual_only: false
+  delivery_015:
+    inherit: baseline
+# Explicit slower delivery variant; acceptance and 60 s runtime limit unchanged.
+# New acceptance: retrieve AND release on the supported central pad.
+# Baseline/speed_025 variants retain their historical extraction-only contract.
+    defaults:
+      robot: robots/arx5_dual.yaml
+    parameters:
+      belt_speed_m_s: 0.015
+      delivery:
+        stable_s: 0.6
+        edge_margin_m: 0.01
+        support_tolerance_m: 0.004
+        support_force_min_n: 0.1
+        release_contact_max_n: 0.02
+        open_width_min_m: 0.065
+        withdraw_distance_m: 0.12
+        max_speed_m_s: 0.02
+        max_angular_speed_rad_s: 0.15
+        transfer_height_m: 1.06
+        transfer_lane_y_m: 0.24
+        release_gap_m: 0.004
+    overrides:
+      robot:
+# Mirror XY placement with role-specific heights from CPU IK; native validation pending.
+        arms:
+          right:
+            collision_exclusions:
+            - [base_link, link2]
+            - [link3, link5]
+            - [link4, link6]
+            - [link5, link7]
+            - [link5, link8]
+            - [link7, link8]
+          left:
+            collision_exclusions:
+            - [base_link, link2]
+            - [link3, link5]
+            - [link4, link6]
+            - [link5, link7]
+            - [link5, link8]
+            - [link7, link8]
+      scene:
+        kind: warehouse
+        conveyor_width_m: 0.32
+        workcell_path:
+          ../../../../../assets/scenes/workcells/warehouse_transport/manufactured/industrial_industrial__low_rail_brushed_metal_ivory/workcell.yaml
+        entities:
+        - entity_id: conveyor
+          role: conveyor
+          asset_id: template/cuboid
+          position: [0.1, 0, 0.82]
+          parameters:
+            half_size: [0.16, 2.05, 0.02]
+            speed_m_s: 0.025
+            reuse_prim: true
+        - entity_id: delivery_pad
+          role: static
+          asset_id: b_toolbox/delivery_pad
+          position: [-0.23, 0, 0.81]
+          parameters:
+            half_size: [0.13, 0.14, 0.01]
+            usd_path: ../../../../../assets/tasks/B-TOOLBOX-01/toolbox/delivery_fixtures/pad.usd
+            contact_target: true
+        imports:
+        - asset_path:
+            ../../../../../assets/tasks/B-TOOLBOX-01/toolbox/delivery_fixtures/left_pedestal.usd
+          prim_path: /World/LeftRobotPedestal
+          position: [-0.30, -0.24, 0.0]
+          visual_only: false
+        - asset_path:
+            ../../../../../assets/tasks/B-TOOLBOX-01/toolbox/delivery_fixtures/right_pedestal.usd
+          prim_path: /World/RightRobotPedestal
+          position: [-0.30, 0.24, 0.0]
+          visual_only: false
+        - asset_path: ../../../../../assets/tasks/B-TOOLBOX-01/toolbox/open_left/assembly.usda
+          prim_path: /World/Toolbox
+          position: [0, 0, 0]
+          visual_only: false
+  speed_025:
+    inherit: baseline
+# Explicit 0.025 m/s comparison; original task acceptance remains unchanged.
+    parameters:
+      belt_speed_m_s: 0.025

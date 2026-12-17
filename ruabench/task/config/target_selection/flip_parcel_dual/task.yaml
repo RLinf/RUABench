@@ -1,0 +1,574 @@
+task_id: B-LABEL-UP-03
+defaults:
+  realtime_rendering: rendering/realtime_bimanual.yaml
+  robot: robots/arx5_dual.yaml
+parameters:
+  parcel_id: parcel
+  conveyor_id: conveyor
+  arm_ids:
+  - left
+  - right
+  initial_orientation_wxyz: &id001
+  - 0
+  - 0.7071067811865476
+  - 0.7071067811865476
+  - 0
+  belt_speed_m_s: 0.078
+  label_tolerance_rad: 0.2617993877991494
+  required_dwell_s: 0.15
+  contact_threshold_n: 0.1
+  release_threshold_n: 0.05
+  support_threshold_n: 0.05
+  co_grasp_dwell_s: 0.2
+  lift_clearance_m: 0.035
+  support_height_tolerance_m: 0.01
+  placement_margin_m: 0.003
+  relative_speed_limit_m_s: 0.035
+  angular_speed_limit_rad_s: 0.3
+  lost_height_m: 0.5
+  window_duration_s: 26.0
+  window_exit_y_m: 0.55
+  free_travel_m: 0.025
+  push_excess_m: 0.01
+  cooperative_rotation_rad: 2.6
+  downstream_travel_m: 0.025
+  manipulation_center_m:
+  - 0
+  - 0.06
+  - 0.96
+  reject_bin_id: reject_bin
+  bin_interior_half_size:
+  - 0.081
+  - 0.138
+  bin_containment_height_m: 0.16
+  trigger_y_m: 0.02
+  outfeed_y_m: 0.24
+  item_window_s: 20.0
+  accepted_categories:
+  - carton
+  - wrapped_parcel
+  - mailer
+  items:
+  - &id010
+    entity_id: carton
+    category: carton
+    label_down: true
+  - &id012
+    entity_id: teddy
+    category: plush
+    label_down: false
+  - &id013
+    entity_id: mailer
+    category: mailer
+    label_down: true
+    flip_style: handover
+  flip_style: continuous
+  randomization:
+    enabled: true
+    belt_speed_range_m_s:
+    - 0.075
+    - 0.082
+    first_item_y_range_m:
+    - -0.5
+    - -0.44
+    lateral_x_jitter_m: 0.008
+    doll_yaw_jitter_deg: 16.0
+    doll_pool:
+    - entity_id: teddy
+      category: plush
+    - entity_id: hat_doll
+      category: toy
+    carton_pool:
+    - entity_id: carton_1
+      category: carton
+      flip_style: continuous
+    - entity_id: carton_2
+      category: carton
+      flip_style: continuous
+    - entity_id: carton_3
+      category: carton
+      flip_style: continuous
+    - entity_id: carton_4
+      category: carton
+      flip_style: continuous
+    mailer_pool:
+    - entity_id: mailer_red
+      category: mailer
+      flip_style: handover
+    - entity_id: mailer_blue
+      category: mailer
+      flip_style: handover
+    - entity_id: mailer_kraft
+      category: mailer
+      flip_style: handover
+    - entity_id: mailer_olive
+      category: mailer
+      flip_style: handover
+entities:
+- entity_id: carton
+  role: movable
+  position:
+  - 0.1
+  - -0.52
+  - 0.8825
+  asset: ../../../../../assets/objects/items/numbered_parcel/carton_1_front/parameters.yaml
+  parameters: &id005
+    usd_path: ../../../../../assets/tasks/shared/parcel_flip/arx5_parcel.usda
+    half_size: &id002
+    - 0.08
+    - 0.0325
+    - 0.04
+    initial_orientation_wxyz: *id001
+    robot_contact: true
+    support_contacts: &id003
+    - conveyor
+    - reject_bin
+- entity_id: carton_1
+  role: movable
+  position:
+  - 0.1
+  - -0.52
+  - 0.8825
+  asset: ../../../../../assets/objects/items/numbered_parcel/carton_1_front/parameters.yaml
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-LABEL-UP-03/arx5_carton_1.usda
+    half_size: *id002
+    initial_orientation_wxyz: *id001
+    robot_contact: true
+    support_contacts: *id003
+- entity_id: carton_2
+  role: movable
+  position:
+  - 0.1
+  - -0.52
+  - 0.8825
+  asset: ../../../../../assets/objects/items/numbered_parcel/carton_2_front/parameters.yaml
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-LABEL-UP-03/arx5_carton_2.usda
+    half_size: *id002
+    initial_orientation_wxyz: *id001
+    robot_contact: true
+    support_contacts: *id003
+- entity_id: carton_3
+  role: movable
+  position:
+  - 0.1
+  - -0.52
+  - 0.8825
+  asset: ../../../../../assets/objects/items/numbered_parcel/carton_3_front/parameters.yaml
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-LABEL-UP-03/arx5_carton_3.usda
+    half_size: *id002
+    initial_orientation_wxyz: *id001
+    robot_contact: true
+    support_contacts: *id003
+- entity_id: carton_4
+  role: movable
+  position:
+  - 0.1
+  - -0.52
+  - 0.8825
+  asset: ../../../../../assets/objects/items/numbered_parcel/carton_4_front/parameters.yaml
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-LABEL-UP-03/arx5_carton_4.usda
+    half_size: *id002
+    initial_orientation_wxyz: *id001
+    robot_contact: true
+    support_contacts: *id003
+- entity_id: teddy
+  role: movable
+  position:
+  - 0.1
+  - -1.48
+  - 0.908
+  asset: ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+  parameters: &id006
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    robot_contact: true
+    support_contacts: *id003
+- entity_id: hat_doll
+  role: movable
+  position:
+  - 0.1
+  - -1.48
+  - 0.905
+  asset: ../../../../../assets/objects/items/desk_figurine/robodojo_hat_child/parameters.yaml
+  parameters:
+    initial_orientation_wxyz:
+    - 1
+    - 0
+    - 0
+    - 0
+    robot_contact: true
+    support_contacts: *id003
+- entity_id: mailer
+  role: movable
+  position:
+  - 0.1
+  - -1.94
+  - 0.8601
+  asset: ../../../../../assets/objects/items/parcel/padded_mailer_polymer_wrap_red/parameters.yaml
+  parameters: &id004
+    initial_orientation_wxyz: *id001
+    robot_contact: true
+    support_contacts: *id003
+- entity_id: mailer_red
+  role: movable
+  position:
+  - 0.1
+  - -1.94
+  - 0.8601
+  asset: ../../../../../assets/objects/items/parcel/padded_mailer_polymer_wrap_red/parameters.yaml
+  parameters: *id004
+- entity_id: mailer_blue
+  role: movable
+  position:
+  - 0.1
+  - -1.94
+  - 0.8601
+  asset: ../../../../../assets/objects/items/parcel/padded_mailer_polymer_wrap_blue/parameters.yaml
+  parameters: *id004
+- entity_id: mailer_kraft
+  role: movable
+  position:
+  - 0.1
+  - -1.94
+  - 0.8601
+  asset: ../../../../../assets/objects/items/parcel/padded_mailer_kraft_fiber_kraft/parameters.yaml
+  parameters: *id004
+- entity_id: mailer_olive
+  role: movable
+  position:
+  - 0.1
+  - -1.94
+  - 0.8601
+  asset: ../../../../../assets/objects/items/parcel/padded_mailer_coated_paper_olive/parameters.yaml
+  parameters: *id004
+- entity_id: wrapped
+  role: movable
+  position:
+  - 0.1
+  - -0.52
+  - 0.8681
+  asset: ../../../../../assets/objects/items/parcel/wrapped_parcel_woven_wrap_red/parameters.yaml
+  parameters:
+    initial_orientation_wxyz: *id001
+    robot_contact: true
+    support_contacts: *id003
+- &id007
+  entity_id: table_support
+  role: static
+  asset_id: template/cuboid
+  prim_path: /World/Workcell/TableSupport
+  position:
+  - 0.0
+  - 0.0
+  - 0.775
+  parameters:
+    half_size:
+    - 0.4
+    - 1.75
+    - 0.025
+    support_height_m: 0.025
+    reuse_prim: true
+    contact_target: true
+- &id009
+  entity_id: reject_bin
+  role: container
+  asset_id: category_reject_bin
+  position:
+  - 0.359
+  - 0.24
+  - 0.8
+  parameters:
+    usd_path: ../../../../../assets/tasks/B-LABEL-UP-03/reject_bin.usda
+    half_size:
+    - 0.0907
+    - 0.1626
+    - 0.0478
+    support_height_m: 0.01177
+    interior_half_size:
+    - 0.081
+    - 0.138
+    - 0.075
+distractors:
+  enabled: true
+  profile: background_clutter
+  pool: ../../../shared/clutter/parcel.yaml
+  count:
+  - 2
+  - 4
+  regions:
+  - support: table_support
+    bounds_xy_m:
+    - - -0.35
+      - -0.76
+    - - -0.1
+      - -0.56
+    surface_z_m: 0.8
+  - support: table_support
+    bounds_xy_m:
+    - - -0.35
+      - 0.56
+    - - -0.1
+      - 0.76
+    surface_z_m: 0.8
+  reserved_xy_m:
+  - - - -0.48
+      - -0.54
+    - - 0.45
+      - 0.54
+overrides:
+  scene:
+    kind: warehouse
+    sources: null
+    bindings:
+      table_support: table_support
+    entities:
+    - entity_id: conveyor
+      role: conveyor
+      asset_id: template/cuboid
+      position:
+      - 0.1
+      - 0.0
+      - 0.82
+      parameters:
+        half_size:
+        - 0.14
+        - 2.05
+        - 0.02
+        reuse_prim: true
+    imports:
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/LeftArmPedestal
+      position: [-0.30, -0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: false
+      deactivate_prims:
+      - /World/Workcell/robot_pedestal
+    - asset_path: ../../../../../assets/objects/furniture/wc_robot_pedestal_graphite/asset.usd
+      prim_path: /World/RightArmPedestal
+      position: [-0.30, 0.24, 0.0]
+      scale: [0.72, 0.72, 1.0]
+      visual_only: false
+  camera:
+    wrist:
+      enabled: true
+      arm_ids:
+      - left
+      - right
+      clipping_range_m:
+      - 0.01
+      - 5
+  simulation:
+    contact_sensor: true
+    physx:
+      enable_ccd: false
+      enable_external_forces_every_iteration: false
+  rendering:
+    settings:
+      enable_translucency: false
+  runtime:
+    max_sim_time_s: 65.0
+  robot:
+    motion:
+      ik_seeds: 32
+    arms:
+      right:
+        collision_exclusions:
+        - [base_link, link2]
+        - [link3, link5]
+        - [link4, link6]
+        - [link5, link7]
+        - [link5, link8]
+        - [link7, link8]
+        actuators:
+          arm: {damping: 500.0}
+      left:
+        collision_exclusions:
+        - [base_link, link2]
+        - [link3, link5]
+        - [link4, link6]
+        - [link5, link7]
+        - [link5, link8]
+        - [link7, link8]
+        actuators:
+          arm: {damping: 500.0}
+variants:
+  random: {}
+  close_flow:
+    parameters:
+      belt_speed_m_s: 0.1
+      pass_missed_items: true
+      randomization:
+        enabled: false
+    entities:
+    - entity_id: carton
+      role: movable
+      position:
+      - 0.1
+      - -0.35
+      - 0.8825
+      asset: ../../../../../assets/objects/items/numbered_parcel/carton_1_front/parameters.yaml
+      parameters: *id005
+    - entity_id: teddy
+      role: movable
+      position:
+      - 0.1
+      - -0.65
+      - 0.908
+      asset: ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+      parameters: *id006
+    - entity_id: mailer
+      role: movable
+      position:
+      - 0.1
+      - -0.92
+      - 0.8601
+      asset: ../../../../../assets/objects/items/parcel/padded_mailer_polymer_wrap_red/parameters.yaml
+      parameters: *id004
+    - *id007
+    - *id009
+  burst:
+    parameters:
+      belt_speed_m_s: 0.1
+      randomization:
+        enabled: false
+      items:
+      - *id010
+      - entity_id: teddy
+        category: plush
+        label_down: false
+        infeed_stop_id: teddy_stop
+      - entity_id: mailer
+        category: mailer
+        label_down: true
+        flip_style: handover
+        infeed_stop_id: mailer_stop
+    entities:
+    - entity_id: carton
+      role: movable
+      position:
+      - 0.1
+      - -0.45
+      - 0.8825
+      asset: ../../../../../assets/objects/items/numbered_parcel/carton_1_front/parameters.yaml
+      parameters: *id005
+    - entity_id: teddy
+      role: movable
+      position:
+      - 0.1
+      - -0.73
+      - 0.908
+      asset: ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+      parameters: *id006
+    - entity_id: mailer
+      role: movable
+      position:
+      - 0.1
+      - -1.0
+      - 0.8601
+      asset: ../../../../../assets/objects/items/parcel/padded_mailer_polymer_wrap_red/parameters.yaml
+      parameters: *id004
+    - *id007
+    - *id009
+    - entity_id: teddy_stop
+      role: mechanism
+      kind: slider
+      asset_id: infeed_stop
+      position:
+      - 0.1
+      - -0.64
+      - 0.8625
+      parameters: &id011
+        usd_path: ../../../../../assets/tasks/B-LABEL-UP-03/infeed_stop.usda
+        half_size:
+        - 0.132
+        - 0.01
+        travel_m: 0.18
+        axis:
+        - 0
+        - 0
+        - 1
+        mass_kg: 0.35
+        joint_stiffness: 1500
+        joint_damping: 55
+        effort_limit_n: 90
+    - entity_id: mailer_stop
+      role: mechanism
+      kind: slider
+      asset_id: infeed_stop
+      position:
+      - 0.1
+      - -0.89
+      - 0.8625
+      parameters: *id011
+    overrides:
+      runtime:
+        max_sim_time_s: 68.0
+  single_carton:
+    parameters:
+      randomization:
+        enabled: false
+      items:
+      - *id010
+      belt_speed_m_s: 0.1
+  single_teddy:
+    parameters:
+      randomization:
+        enabled: false
+      items:
+      - *id012
+      belt_speed_m_s: 0.1
+    entities:
+    - entity_id: teddy
+      role: movable
+      position:
+      - 0.1
+      - -0.52
+      - 0.908
+      asset: ../../../../../assets/objects/items/desk_toy/robodojo_teddy/parameters.yaml
+      parameters: *id006
+    - *id007
+    - *id009
+  single_mailer:
+    parameters:
+      randomization:
+        enabled: false
+      items:
+      - *id013
+      belt_speed_m_s: 0.1
+    entities:
+    - entity_id: mailer
+      role: movable
+      position:
+      - 0.1
+      - -0.52
+      - 0.8601
+      asset: ../../../../../assets/objects/items/parcel/padded_mailer_polymer_wrap_red/parameters.yaml
+      parameters: *id004
+    - *id007
+    - *id009
+  single_wrapped:
+    parameters:
+      randomization:
+        enabled: false
+      items:
+      - entity_id: wrapped
+        category: wrapped_parcel
+        label_down: true
+      belt_speed_m_s: 0.1
+  continuous_carton:
+    parameters:
+      randomization:
+        enabled: false
+      flip_style: continuous
+      items:
+      - entity_id: carton
+        category: carton
+        label_down: true
+      belt_speed_m_s: 0.1

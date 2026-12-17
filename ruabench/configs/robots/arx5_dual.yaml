@@ -1,0 +1,14 @@
+# Dual-arm ARX5 (X5A) parallel-gripper robot (facing +X: left at +Y, right at -Y).
+joint_control_hz: 200
+gripper_mode: binary
+gripper_step_m: 0.004
+motion: {}
+arms:
+  right:
+    model: models/arx5.yaml
+    position_m: [-0.30, -0.24, 0.852]
+    orientation_wxyz: [1.0, 0.0, 0.0, 0.0]
+  left:
+    model: models/arx5.yaml
+    position_m: [-0.30, 0.24, 0.852]
+    orientation_wxyz: [1.0, 0.0, 0.0, 0.0]

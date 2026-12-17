@@ -1,0 +1,211 @@
+# ARX5 (X5A) + Sharpa Wave01 left dexterous hand (6 arm + 22 hand = 28 DoF).
+name: arx5_sharpa_left
+base_arm: arx5
+end_effector_type: dexterous_hand
+usd_path: ../../../../assets/robots/arx5_sharpa/arx5_sharpa_left_compliant.usda
+planner_model: ../../../../assets/robots/arx5_sharpa/curobo_left_compact.yml
+wrist_camera: ../../cameras/arx5_sharpa_wrist.yaml
+tool_frame: link6
+palm_frame: left_hand_C_MC
+arm_joint_names:
+- joint1
+- joint2
+- joint3
+- joint4
+- joint5
+- joint6
+hand_joint_names:
+- left_thumb_CMC_FE
+- left_thumb_CMC_AA
+- left_thumb_MCP_FE
+- left_thumb_MCP_AA
+- left_thumb_IP
+- left_index_MCP_FE
+- left_index_MCP_AA
+- left_index_PIP
+- left_index_DIP
+- left_middle_MCP_FE
+- left_middle_MCP_AA
+- left_middle_PIP
+- left_middle_DIP
+- left_ring_MCP_FE
+- left_ring_MCP_AA
+- left_ring_PIP
+- left_ring_DIP
+- left_pinky_CMC
+- left_pinky_MCP_FE
+- left_pinky_MCP_AA
+- left_pinky_PIP
+- left_pinky_DIP
+hand_joint_units: rad
+gripper_max_width_m: null
+open_hand_positions:
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+contact_links:
+- left_thumb_elastomer
+- left_thumb_DP
+- left_thumb_PP
+- left_index_elastomer
+- left_index_MP
+- left_middle_elastomer
+- left_middle_MP
+- left_ring_elastomer
+- left_ring_MP
+- left_pinky_elastomer
+- left_pinky_MP
+- left_hand_C_MC
+contact_link_groups:
+  left_thumb_elastomer: thumb
+  left_thumb_DP: thumb
+  left_thumb_PP: thumb
+  left_index_elastomer: index
+  left_index_MP: index
+  left_middle_elastomer: middle
+  left_middle_MP: middle
+  left_ring_elastomer: ring
+  left_ring_MP: ring
+  left_pinky_elastomer: pinky
+  left_pinky_MP: pinky
+  left_hand_C_MC: palm
+body_paths:
+  left_thumb_elastomer: left_thumb_elastomer
+  left_thumb_DP: left_thumb_DP
+  left_thumb_PP: left_thumb_PP
+  left_index_elastomer: left_index_elastomer
+  left_index_MP: left_index_MP
+  left_middle_elastomer: left_middle_elastomer
+  left_middle_MP: left_middle_MP
+  left_ring_elastomer: left_ring_elastomer
+  left_ring_MP: left_ring_MP
+  left_pinky_elastomer: left_pinky_elastomer
+  left_pinky_MP: left_pinky_MP
+  left_hand_C_MC: left_hand_C_MC
+activate_contact_sensors: true
+fix_root_link: true
+enabled_self_collisions: true
+solver_position_iteration_count: 16
+solver_velocity_iteration_count: 2
+collision_exclusions:
+- - base_link
+  - link2
+- - link3
+  - link5
+- - link4
+  - link6
+- - link5
+  - left_hand_flange
+- - link5
+  - left_hand_wrist
+- - link6
+  - left_hand_flange
+- - link6
+  - left_hand_wrist
+- - link6
+  - left_hand_C_MC
+- - left_hand_wrist
+  - left_hand_C_MC
+- - left_thumb_PP
+  - left_thumb_elastomer
+- - left_index_MP
+  - left_index_elastomer
+- - left_middle_MP
+  - left_middle_elastomer
+- - left_ring_MP
+  - left_ring_elastomer
+- - left_pinky_MP
+  - left_pinky_elastomer
+initial_joint_positions:
+  joint1: 0.0
+  joint2: 1.0803
+  joint3: 0.5924
+  joint4: 0.4878
+  joint5: 0.0
+  joint6: 0.0
+  left_thumb_CMC_FE: 0.0
+  left_thumb_CMC_AA: 0.0
+  left_thumb_MCP_FE: 0.0
+  left_thumb_MCP_AA: 0.0
+  left_thumb_IP: 0.0
+  left_index_MCP_FE: 0.0
+  left_index_MCP_AA: 0.0
+  left_index_PIP: 0.0
+  left_index_DIP: 0.0
+  left_middle_MCP_FE: 0.0
+  left_middle_MCP_AA: 0.0
+  left_middle_PIP: 0.0
+  left_middle_DIP: 0.0
+  left_ring_MCP_FE: 0.0
+  left_ring_MCP_AA: 0.0
+  left_ring_PIP: 0.0
+  left_ring_DIP: 0.0
+  left_pinky_CMC: 0.0
+  left_pinky_MCP_FE: 0.0
+  left_pinky_MCP_AA: 0.0
+  left_pinky_PIP: 0.0
+  left_pinky_DIP: 0.0
+actuators:
+  arm:
+    joint_names_expr:
+    - joint1
+    - joint2
+    - joint3
+    - joint4
+    - joint5
+    - joint6
+    stiffness: 10000.0
+    damping: 1000.0
+    effort_limit_sim: 100.0
+  hand:
+    joint_names_expr:
+    - left_thumb_CMC_FE
+    - left_thumb_CMC_AA
+    - left_thumb_MCP_FE
+    - left_thumb_MCP_AA
+    - left_thumb_IP
+    - left_index_MCP_FE
+    - left_index_MCP_AA
+    - left_index_PIP
+    - left_index_DIP
+    - left_middle_MCP_FE
+    - left_middle_MCP_AA
+    - left_middle_PIP
+    - left_middle_DIP
+    - left_ring_MCP_FE
+    - left_ring_MCP_AA
+    - left_ring_PIP
+    - left_ring_DIP
+    - left_pinky_CMC
+    - left_pinky_MCP_FE
+    - left_pinky_MCP_AA
+    - left_pinky_PIP
+    - left_pinky_DIP
+    stiffness: null
+    damping: null
+fingertip_links:
+- left_thumb_elastomer
+- left_index_elastomer
+- left_middle_elastomer
+- left_ring_elastomer
+- left_pinky_elastomer
+gripper_effort_limit: 10.0

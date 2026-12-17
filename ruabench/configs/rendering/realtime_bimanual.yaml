@@ -1,0 +1,17 @@
+# Opt-in RTX profile for task defaults.realtime_rendering. Used only in real-time mode.
+background_memory_monitor: true
+appearance:
+  enabled: true
+settings:
+  rendering_mode: performance
+  antialiasing_mode: DLSS
+  dlss_mode: 0
+  samples_per_pixel: 1
+  enable_ambient_occlusion: false
+  enable_reflections: false
+  enable_global_illumination: false
+  enable_dl_denoiser: true
+  carb_settings:
+    /app/useFabricSceneDelegate: false
+    /rtx/raytracing/subpixel/mode: 0
+    /rtx/translucency/maxRefractionBounces: 4

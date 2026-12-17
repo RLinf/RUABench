@@ -1,0 +1,16 @@
+# Task 35
+description: >
+  The workspace contains clear limewater, a carbon dioxide supply, and a valve for
+  controlling the gas. The robot's objective is to admit carbon dioxide into the
+  limewater and close the valve so the suspension stays milky.
+instructions:
+  - Admit carbon dioxide into the limewater and close the valve so the suspension stays milky.
+  - Admit carbon dioxide into the limewater, then shut the valve to leave the suspension milky.
+  - Introduce carbon dioxide into the limewater and shut the valve so the suspension turns milky.
+  - Introduce carbon dioxide into the limewater, and once it clouds, close the valve.
+  - Send carbon dioxide into the limewater, then close the valve to keep the suspension milky.
+  - Feed carbon dioxide into the limewater and shut the valve so the mixture stays milky.
+  - Feed carbon dioxide into the limewater, closing the valve once the suspension is milky.
+  - Pass carbon dioxide into the limewater and shut the valve to leave the suspension milky.
+  - Bubble carbon dioxide into the limewater, then close the valve so it stays milky.
+  - Send carbon dioxide into the limewater and shut the valve once the suspension turns milky.

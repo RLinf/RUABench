@@ -1,0 +1,67 @@
+# Franka Emika Panda parallel-gripper hardware model (IsaacLab HIGH_PD defaults).
+name: panda
+usd_path: ../../../../assets/robots/panda/panda_instanceable.usd
+planner_model: franka.yml
+wrist_camera: ../../cameras/standard.yaml
+tool_frame: panda_hand
+arm_joint_names:
+- panda_joint1
+- panda_joint2
+- panda_joint3
+- panda_joint4
+- panda_joint5
+- panda_joint6
+- panda_joint7
+hand_joint_names:
+- panda_finger_joint1
+- panda_finger_joint2
+hand_joint_units: m
+gripper_max_width_m: 0.08
+open_hand_positions:
+- 0.04
+- 0.04
+contact_links:
+- panda_leftfinger
+- panda_rightfinger
+contact_link_groups:
+  panda_leftfinger: left
+  panda_rightfinger: right
+body_paths:
+  panda_leftfinger: panda_leftfinger
+  panda_rightfinger: panda_rightfinger
+  panda_hand: panda_hand
+  panda_link7: panda_link7
+activate_contact_sensors: false
+max_depenetration_velocity: 5.0
+enabled_self_collisions: true
+solver_position_iteration_count: 8
+solver_velocity_iteration_count: 0
+initial_joint_positions:
+  panda_joint1: 0.0
+  panda_joint2: -0.569
+  panda_joint3: 0.0
+  panda_joint4: -2.81
+  panda_joint5: 0.0
+  panda_joint6: 3.037
+  panda_joint7: 0.741
+  panda_finger_joint.*: 0.04
+actuators:
+  panda_shoulder:
+    joint_names_expr:
+    - panda_joint[1-4]
+    effort_limit_sim: 87.0
+    stiffness: 400.0
+    damping: 80.0
+  panda_forearm:
+    joint_names_expr:
+    - panda_joint[5-7]
+    effort_limit_sim: 12.0
+    stiffness: 400.0
+    damping: 80.0
+  panda_hand:
+    joint_names_expr:
+    - panda_finger_joint.*
+    effort_limit_sim: 200.0
+    stiffness: 2000.0
+    damping: 100.0
+gripper_effort_limit: 20.0

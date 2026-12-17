@@ -1,0 +1,16 @@
+description: >
+  The workspace contains a moving conveyor carrying a tray with two loose balls and two marked
+  target rings inside the tray. The robot's objective is to lift the tray with both arms without
+  touching either ball, tilt the tray until both balls rest inside their marked targets, and
+  return the tray to the conveyor to travel downstream.
+instructions:
+  - Lift the moving tray with both arms without touching either ball, tilt it to seat both balls in their marked targets, and return it to the conveyor.
+  - Grasp the passing tray by its handles, keep both grippers off the balls, angle the tray until both balls settle in their rings, and set it back on the belt.
+  - Pick up the conveyor tray bimanually, steer both loose balls into their target circles by tilting, and return the tray to travel downstream.
+  - Use both arms to lift the tray clear of the belt, balance and tilt it until each ball rests on its marked spot, and place the tray back on the conveyor.
+  - Without contacting the balls directly, lift the moving tray with both arms, roll both balls into their target rings, and set the tray back onto the belt.
+  - Hoist the tray from the conveyor using both grippers, carefully tilt it so both balls settle inside the marked targets, and return it to the moving belt.
+  - Coordinate both arms to raise the tray, tilt it smoothly until the two balls sit inside their rings, and lower it back onto the conveyor without touching the balls.
+  - Lift the ball tray off the belt with two arms, guide both balls into their marked target circles through tray tilt alone, and return the tray to the belt.
+  - Carry the moving tray using both arms, seat both rolling balls in their designated circles without touching them, and place the tray back on the conveyor.
+  - Raise the passing tray bimanually, angle it so both balls come to rest on their marked rings, and return the tray cleanly to the conveyor.
