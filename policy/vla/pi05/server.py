@@ -13,6 +13,20 @@ from . import SPEC
 from .client import load_contract, protocol_for
 
 
+def _load_policy(config, checkpoint, asset_id):
+    """Use the released robot's statistics when present, otherwise keep OpenPI's defaults."""
+    from openpi.policies.policy_config import create_trained_policy
+    from openpi.training.config import get_config
+
+    config = get_config(config)
+    assets = Path(checkpoint) / "assets"
+    if (assets / asset_id / "norm_stats.json").is_file():
+        from openpi.training.checkpoints import load_norm_stats
+
+        return create_trained_policy(config, checkpoint, norm_stats=load_norm_stats(assets, asset_id))
+    return create_trained_policy(config, checkpoint)
+
+
 class MockBackend:
     """Hold measured joints for a transport smoke check, never a model score."""
 
@@ -52,10 +66,7 @@ class SingleArmOpenPiBackend:
         self.model = None
         self.rng = EpisodeRNG()
         if config is not None:
-            from openpi.policies.policy_config import create_trained_policy
-            from openpi.training.config import get_config
-
-            self.model = create_trained_policy(get_config(config), checkpoint)
+            self.model = _load_policy(config, checkpoint, "ruabench-panda-pi05-h50")
 
     def warmup(self):
         """Compile the OpenPI policy before serving bounded-latency inference requests."""
@@ -128,10 +139,7 @@ class BimanualOpenPiBackend:
         self.model = None
         self.rng = EpisodeRNG()
         if config is not None:
-            from openpi.policies.policy_config import create_trained_policy
-            from openpi.training.config import get_config
-
-            self.model = create_trained_policy(get_config(config), checkpoint)
+            self.model = _load_policy(config, checkpoint, "ruabench-arx5-pi05-h50")
 
     def warmup(self):
         """Compile the OpenPI policy before serving bounded-latency inference requests."""

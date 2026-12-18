@@ -149,7 +149,7 @@ source .venv-isaac/bin/activate
 bash scripts/download_assets.sh --dir ./assets
 
 # Or point to an existing local asset directory directly:
-# export RUABENCH_USD_ASSETS=/path/to/assets
+# export RUABENCH_USD_ASSETS="$PWD/assets"
 ```
 
 **3. Verify the installation and run a 5-step smoke test:**
@@ -166,11 +166,12 @@ python -m ruabench eval vla pi05 --task C-TR-01 --scene warehouse --seed 42 \
   --mode offline --output runs/pick-parcel-offline --dry-run
 
 # Run a 5-step headless GPU smoke test on C-TR-01
-python -m ruabench run --task C-TR-01 --steps 5 --output /tmp/ruabench_smoke
+python -m ruabench run --task C-TR-01 --steps 5 --output outputs/ruabench_smoke
 ```
 
 - **Slow or unstable downloads** — Add `--use-mirror` to either script to switch to mirror indices.
-- **Optional environments** — Run `bash scripts/install.sh <planner|rpent|gr00t>` for the cuRobo planner, RPent agent runtime, or GR00T baseline stack. See [Install & Download](https://ruabench.github.io/docs/installation.html) for system requirements and optional acceleration layers, and [Evaluation](https://ruabench.github.io/docs/evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite) to run full four-clock suites.
+- **Optional environments** — Run `bash scripts/install.sh agent` to create `.venv-agent`. Replace `agent` with `planner` for cuRobo or `gr00t` for the GR00T baseline.
+- **Further setup** — See [Install & Download](https://ruabench.github.io/docs/installation.html) for system requirements and optional acceleration layers, and [Evaluation](https://ruabench.github.io/docs/evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite) to run full four-clock suites.
 
 ## 📚 Documentation
 

@@ -1,26 +1,22 @@
-"""Install the tracked robot adapter into an unmodified, pinned official RPent checkout."""
+"""Verify the agent snapshot and link the five RUABench robot adapters."""
 
 import argparse
+import hashlib
 import subprocess
 from pathlib import Path
 
-RPENT_COMMIT = "6afb524e9273b8f34eefdbb8c031b3160ef82e6c"
-
-
-BIMANUAL_RPENT_COMMIT = "a0ce9cba25c2a09ab4f81b9285fe75f8c813f4a7"
+SOURCE_SHA256 = "f237f01e5827408580829faeb82570c627ed2d3aa7e72acffcf36c4c5a783d74"
+PANDA_SHA256 = "7d7f287b570919770035e6e13a7d2db8310c83e106eeb4eabe2f0844e39324c6"
 
 
 def install(checkout):
     checkout = checkout.resolve()
-    actual = subprocess.check_output(
-        ["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True
-    ).strip()
-    if actual not in (RPENT_COMMIT, BIMANUAL_RPENT_COMMIT):
-        raise ValueError(f"expected RPent {RPENT_COMMIT} or {BIMANUAL_RPENT_COMMIT}, got {actual}")
+    tree = subprocess.check_output(["git", "ls-tree", "-r", "-z", "HEAD"], cwd=checkout)
+    if hashlib.sha256(tree).hexdigest() not in (SOURCE_SHA256, PANDA_SHA256):
+        raise ValueError("Unexpected agent source. Use bash scripts/install.sh agent.")
+    if subprocess.call(["git", "diff", "--quiet", "HEAD", "--"], cwd=checkout):
+        raise ValueError("The agent checkout contains modified tracked files.")
     plugins = Path(__file__).resolve().parent / "robots"
-    legacy = checkout / "robots" / "rbench"
-    if legacy.is_symlink() and legacy.resolve() == (plugins / "rbench").resolve():
-        legacy.unlink()
     links = [
         (checkout / "robots" / name, plugins / name)
         for name in (
@@ -44,5 +40,8 @@ def install(checkout):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("checkout", type=Path)
-    print(install(parser.parse_args().checkout))
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument("--fingerprint", action="store_true", help="Print the default source digest")
+    target.add_argument("checkout", type=Path, nargs="?")
+    args = parser.parse_args()
+    print(SOURCE_SHA256 if args.fingerprint else install(args.checkout))

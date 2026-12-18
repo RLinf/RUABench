@@ -1,21 +1,16 @@
-# RPent with a continuously running RUABench environment
+# Agent evaluation in a continuously running RUABench environment
 
-This adapter lives in RUABench and installs into `robots/` in an official
-RPent checkout (`_ruabench_common/` plus four named embodiment packages). It uses RPent's `RobotSpec`, `BaseEnvClient`, `BaseEnvFacade`,
-`Toolkit`, prompts, RPC and planner loop. RPent core files are not patched.
+The adapter uses the upstream planner loop, toolkit, prompts and RPC. The installer
+verifies the source tree and links five local packages under `robots/`. It leaves
+the runtime and the other robot adapters unchanged.
 
-## Alignment with official RPent structure
-
-The tested RPent version is pinned in `install.py`. Its tracked `rpent/` core,
-`robots/libero/` and `robots/robodojo/` are unchanged. Installation links the shared adapter and four named embodiment packages into
-the RPent checkout:
+## Adapter layout
 
 ```text
-policy/agent/rpent/
-  __init__.py               # RUABench PolicySpec (SPEC) for `ruabench eval agent rpent`
-  install.py                # links shared + 4 named packages into RPent/robots/
-  robots/_ruabench_common/     -> RPent/robots/_ruabench_common/
-    __init__.py             # internal shared runtime package (ignored by RPent CLI discovery)
+  __init__.py                  # PolicySpec for agent evaluation
+  install.py                   # source verification and adapter links
+  robots/_ruabench_common/     # shared runtime package
+    __init__.py
     robot_spec.py           # RobotSpec factory and CLI lifecycle hooks
     env_server.py           # environment server CLI and RPC facade
     evaluation.py           # episode_metrics.json writer for unified suite summaries
@@ -37,12 +32,11 @@ policy/agent/rpent/
   robots/ruabench_dual_arx5_gripper/  # named dual-ARX5 parallel-gripper environment + prompts/
   robots/ruabench_fr3_sharpa/         # named single-arm FR3+Sharpa environment + prompts/
   robots/ruabench_dual_arx5_sharpa/   # named dual-ARX5+Sharpa environment + prompts/
-  tests/
 ```
 
 | Responsibility outside simulation | Implementation |
 |---|---|
-| CLI, robot discovery and evaluation orchestration | Official `rpent.cli.main` and `rpent.robots.base` |
+| CLI, robot discovery and evaluation orchestration | Upstream CLI and robot registry |
 | Model backend, reasoning budget and agent loop | Official planner creation and `Planner.solve()`; no local Planner implementation |
 | Prompt assembly | Local `PromptBundle` factories and `prompts/` files, as in LIBERO |
 | Tool schemas, MCP serving and cancellation | Official `Toolkit`, `@tool`, `iter_tools`; local handlers |
@@ -66,12 +60,12 @@ tools and records native captures with `EnvState.record_step()` directly.
 `trace_compat.py` is a compatibility
 hook tied to the pinned official import helpers; it runs only after the episode.
 There is no custom CLI, planner loop or replacement trajectory file format.
-There is still a capture-granularity difference: LIBERO/RoboDojo wrap low-level
+Other upstream simulators wrap low-level
 control with `CapturingEnvClient` and populate official action records. RUABench
 currently records tool-level before/after state via `EnvState.record_step()` and
 separate native simulation events; its official `actions.jsonl` is not populated.
 Thus model/tool correlation and native video/result capture are supported, but
-an action-level RPent training export is not yet equivalent. `predictions.jsonl`
+an action-level training export is not yet equivalent. `predictions.jsonl`
 is also empty because no VLA prediction branch is enabled. Unsupported branches
 are listed below rather than exposed as working features.
 
@@ -89,7 +83,7 @@ All four named environments share `observe`, `view_env_state`, `view_camera_meta
 named wrist cameras (`wrist_left`, `wrist_right`). Parallel-gripper environments
 expose `set_gripper` and `release`; Sharpa dexterous-hand environments expose
 `set_hand`, `grasp_hand`, and the readonly orientation helper `hand_quat`
-(while omitting parallel-gripper tools and gripper width arguments). Upper-layer RPent runners (both standard `tools` mode and
+(while omitting parallel-gripper tools and gripper width arguments). Agent runners (both standard `tools` mode and
 code-policy modes that reflect `Toolkit` declarations onto `robo.<tool_name>`)
 consume these exact tool schemas and docstrings directly. VLA, Dashboard,
 Flash, exploration/reset and multi-environment scheduling are not implemented
@@ -98,7 +92,7 @@ here.
 The physics owner continuously advances the existing task model and verdict.
 RPC worker threads enqueue requests and may wait for completion. They never
 call Isaac APIs, step the simulation or hold a lock used for stepping physics.
-RPent retains its normal sequential tool execution and RPC read/write locking.
+The agent retains its normal sequential tool execution and RPC read/write locking.
 
 Environment startup/settling, model initialization and render warmup precede
 episode time. Toolkit initialization obtains the first observation, starting
@@ -111,66 +105,52 @@ reset is deliberately unavailable during evaluation.
 
 ## Installation
 
-Start with a working RUABench Isaac runtime and its downloaded assets. Use an
-isolated environment when adding RPent planner dependencies; preserve the simulator's
-NumPy/Torch constraints. RPent can run in a separate Python environment
-from the simulator server. Both environments must be able to import RPent;
-owned startup (`--task`) also reads task configs via RUABench in the planner
-environment, while only the server needs Isaac and the cuRobo planner runtime.
-
-From the RUABench checkout, use the recommended one-click installer (creates `.venv-rpent`, clones the pinned RPent commit under `.venv-rpent/src/RPent`, links all five adapters via `policy/agent/rpent/install.py`, and installs RPent with `--no-deps` into `.venv-isaac` when present; omit `--use-mirror` outside China):
+First install the [Isaac runtime and assets](../../../README.md).
+Run these commands from the repository root.
 
 ```bash
-bash scripts/install.sh rpent --use-mirror
+bash scripts/install.sh planner
+bash scripts/install.sh agent
+source .venv-agent/bin/activate
+AGENT_CLI=$(basename "$(dirname policy/agent/*/install.py)")
+"$AGENT_CLI" --help
 ```
 
-If you prefer setting up the checkout and virtual environments manually:
+In each new client terminal, repeat the activation and `AGENT_CLI` commands. The CLI name matches the installed adapter package.
 
-```bash
-git clone https://github.com/RLinf/RPent.git ../RPent
-# Panda (#230/#252): 6afb524e9273b8f34eefdbb8c031b3160ef82e6c.
-# Dual ARX5 gripper and both Sharpa embodiments (#262/#270): a0ce9cba25c2a09ab4f81b9285fe75f8c813f4a7.
-git -C ../RPent fetch origin a0ce9cba25c2a09ab4f81b9285fe75f8c813f4a7
-git -C ../RPent checkout FETCH_HEAD
-python policy/agent/rpent/install.py ../RPent
+The installer uses `.venv-planner` for cuRobo and `.venv-agent` for the agent and
+its planner extras. It installs the agent package into `.venv-isaac` with
+`--no-deps` to preserve the simulator's numerical dependencies. Add `--use-mirror`
+to either command to switch package indexes.
 
-# Planner environment (e.g. .venv-rpent): resolve RPent planner extras together with RUABench
-python -m pip install --pre -e '../RPent[planner]' -e .
-
-# Simulator environment (.venv-isaac): core only, preserving Isaac Sim pins
-python -m pip install --no-deps -e ../RPent
-```
-
-Run the installation command using the interpreter/environment where you want
-RPent available. Repeat the Python package installation for the simulator
-runtime if the two environments differ. `install.py` links the
-RUABench-owned adapters, checks the tested RPent commit, and refuses to overwrite
-an unrelated existing adapter. Keep both checkouts in place.
+Set `RUABENCH_AGENT_PATH` to reuse a clean matching checkout. The installer checks
+its fingerprint and refuses to overwrite unrelated robot adapters. Keep the
+source directory and this repository in place while the links are in use.
 
 ## Automatic environment startup
 
-The CLI supports both RPent lifecycle conventions. With `--env-endpoint`, it
+The CLI supports both startup modes. With `--env-endpoint`, it
 borrows the configured server and does not own its process. Without an endpoint,
-`--task` is required and the adapter starts a server through RPent's
+`--task` is required and the adapter starts a server through the upstream
 `ProcessDaemon`, waits for readiness, validates metadata, and cleans up the owned
 process after evaluation. Use the same graphics setup and asset environment
 variables as a working native RUABench run; the child inherits them.
 
 ```bash
-rpent --robot ruabench_panda_gripper --task C-TR-01 --scene warehouse --seed 0 \
-  --timing-mode realtime --env-python /path/to/isaac-and-rpent/bin/python \
-  --env-args='--depth --device-config /path/to/devices.yaml --planner-python /path/to/planner/bin/python' \
+"$AGENT_CLI" --robot ruabench_panda_gripper --task C-TR-01 --scene warehouse --seed 0 \
+  --timing-mode realtime --env-python "$PWD/.venv-isaac/bin/python" \
+  --env-args='--depth --device-config ruabench/configs/devices.yaml --planner-python .venv-planner/bin/python' \
   --planner codex --model gpt-6-astra --reasoning-effort high \
-  --output-dir outputs/rpent-owned --record-trajectory
+  --output-dir outputs/agent-owned --record-trajectory
 ```
 
-`--timing-mode` defaults to realtime for owned startup. Optional `--difficulty` selects a difficulty preset (`offline`, `low` = `1/8x`, `medium` = `1/4x`, `realtime` = `1x`, or `custom` paired with `--time-scale`). Optional `--time-scale` sets simulation speed `ρ ∈ (0, 1]` in realtime mode (default `1.0`; forbidden with `--timing-mode offline` when `!= 1.0`, verified against server metadata on a borrowed endpoint, and never disclosed in the model prompt or LLM-visible tool metadata). `--env-args` is parsed into arguments, never executed as a shell command. Identity, mode, difficulty, time scale, output and policy-factory flags cannot be overridden there. Other native configuration, rendering and resource flags are passed through. `--env-python` defaults to the current interpreter; it must import RUABench, RPent and Isaac. A startup budget of 900 seconds covers server readiness and metadata initialization. The 120-second shutdown grace lets native results and videos flush before forceful cleanup. Override these with `--startup-timeout-s` and `--shutdown-timeout-s` if needed.
+`--timing-mode` defaults to realtime for owned startup. Optional `--difficulty` selects a difficulty preset (`offline`, `low` = `1/8x`, `medium` = `1/4x`, `realtime` = `1x`, or `custom` paired with `--time-scale`). Optional `--time-scale` sets simulation speed `ρ ∈ (0, 1]` in realtime mode (default `1.0`; forbidden with `--timing-mode offline` when `!= 1.0`, verified against server metadata on a borrowed endpoint, and never disclosed in the model prompt or LLM-visible tool metadata). `--env-args` is parsed into arguments, never executed as a shell command. Identity, mode, difficulty, time scale, output and policy-factory flags cannot be overridden there. Other native configuration, rendering and resource flags are passed through. `--env-python` defaults to the current interpreter; it must import RUABench, the agent runtime and Isaac. A startup budget of 900 seconds covers server readiness and metadata initialization. The 120-second shutdown grace lets native results and videos flush before forceful cleanup. Override these with `--startup-timeout-s` and `--shutdown-timeout-s` if needed.
 An explicit `RUABENCH_KIT_CACHE` is respected; otherwise the owned worker gets a
 cache under its output directory. No ports, GPUs or files belonging to other
 services are reclaimed.
 
 Owned outputs include `ruabench-launch.json`, `environment-server.log`, native
-artifacts under `environment/`, and RPent records in the parent output directory.
+artifacts under `environment/`, and agent records in the parent output directory.
 Task/scene/seed options configure owned startup; an existing endpoint already
 has its episode configuration. On a borrowed endpoint, optional `--timing-mode`
 asserts the server's mode and cannot change it.
@@ -189,13 +169,13 @@ flags; the adapter defaults to realtime mode with external RPC control.
 Use `--mode offline` after the separator for paused-planning validation.
 
 ```bash
-python -m robots._ruabench_common.env_server --port 8785 -- \
+".venv-isaac/bin/python" -m robots._ruabench_common.env_server --port 8785 -- \
   --task C-TR-01 --scene warehouse --seed 0 \
   --physics-hz 200 --joint-control-hz 200 --control-hz 20 \
   --camera-hz 20 --width 640 --height 480 --steps 6000 \
   --depth \
-  --planner-python /path/to/planner/bin/python \
-  --output outputs/rpent-conveyor-env
+  --planner-python "$PWD/.venv-planner/bin/python" \
+  --output outputs/agent-conveyor-env
 ```
 
 The example is a 200 Hz, 30-second interface probe matching the benchmark's default physics rate.
@@ -207,13 +187,13 @@ longer than the actual episode; it is not model decision latency.
 ## Multiple environments and the shared control API
 
 Set `num_envs: 2` in a copy of the runtime YAML and pass it to the server
-with `--runtime-config /path/to/runtime.yaml` after `--`. Connect one client
+with `--runtime-config runtime.yaml` after `--`. Connect one client
 per environment, with separate outputs:
 
 ```bash
-rpent --robot ruabench_panda_gripper --env-endpoint http://127.0.0.1:8785 --env-id 0 \
+"$AGENT_CLI" --robot ruabench_panda_gripper --env-endpoint http://127.0.0.1:8785 --env-id 0 \
   --planner api --model PROVIDER:MODEL --output-dir outputs/agent-env-0
-rpent --robot ruabench_panda_gripper --env-endpoint http://127.0.0.1:8785 --env-id 1 \
+"$AGENT_CLI" --robot ruabench_panda_gripper --env-endpoint http://127.0.0.1:8785 --env-id 1 \
   --planner api --model PROVIDER:MODEL --output-dir outputs/agent-env-1
 ```
 
@@ -231,7 +211,7 @@ planning uses `plan_path` on that selected environment. Metadata includes
 IDs are rejected when supplied. Remote reset is evaluation-owner-only;
 local SDK owners can use `reset`, `step`, `chunk_step`, `run` and `close`.
 
-The RPent compatibility methods `get_action_spec`, `step` and `chunk_step`
+The agent compatibility methods `get_action_spec`, `step` and `chunk_step`
 use flat action vectors, with gripper width in meters as the final element.
 They support `joint_abs`, `joint_delta`, `ee_abs` (XYZ + WXYZ quaternion),
 and `ee_delta` (XYZ + rotation vector). Each action lasts `1 / control_hz`.
@@ -251,15 +231,15 @@ alone does not provide batched model inference. Native results remain under
 
 ## Five-second acceptance probe (no LLM)
 
-In another terminal, using the RPent environment:
+In another terminal, using the agent environment:
 
 ```bash
 python -m robots._ruabench_common.probe \
   --env-endpoint http://127.0.0.1:8785 \
-  --output outputs/rpent-conveyor-probe --require-depth --exercise-motion
+  --output outputs/agent-conveyor-probe --require-depth --exercise-motion
 ```
 
-The probe uses the actual RPent Toolkit and RPC interface. It obtains image A,
+The probe uses the installed Toolkit and RPC interface. It obtains image A,
 waits five wall-clock seconds **without issuing another request**, and obtains
 image B. It records image IDs, capture simulation times, wall time and image
 difference. With `--exercise-motion`, it also requests a small upward hand
@@ -269,7 +249,7 @@ and it does not call a language model.
 
 Use `--exercise-all` instead of `--exercise-motion` to additionally test small
 world-yaw and world-X tilt rotations, simultaneous position/orientation return,
-and release. The six controls use the official RPent Toolkit/RPC path. Results
+and release. The six controls use the upstream Toolkit/RPC path. Results
 include actual convergence errors and sampled position drift. Allow enough
 episode time for these extra commands; the example's 30-second budget may be
 insufficient on a slow host, and the task can still terminate independently.
@@ -280,17 +260,17 @@ can come from rendering noise: inspect actual parcel motion in the continuous
 video and the native diagnostic event trace. That private trace is not sent
 to the policy. Also check native `result.json` for validity and realtime lag.
 
-## Run the official RPent planner
+## Run the upstream planner
 
 Start a **new** environment process/output for each attempt, then:
 
 ```bash
-rpent --robot ruabench_panda_gripper --env-endpoint http://127.0.0.1:8785 \
+"$AGENT_CLI" --robot ruabench_panda_gripper --env-endpoint http://127.0.0.1:8785 \
   --planner api --model PROVIDER:MODEL \
-  --output-dir outputs/rpent-agent --max-turns 100 --planner-timeout-s 4800
+  --output-dir outputs/agent --max-turns 100 --planner-timeout-s 4800
 ```
 
-Configure the selected model's credentials through official RPent settings.
+Configure the selected model's credentials through upstream settings.
 This command can incur model usage charges. The adapter uses a run-local memory
 directory and does not automatically download task skills. The environment
 endpoint is borrowed; after finalization, the caller remains responsible for
@@ -311,32 +291,31 @@ model's `finish_result`. `environment_metrics.environment_status` also retains
 native validity, outcome and action rejection details, even without a model
 finish call. Inspect these fields before scoring; declaring success cannot
 change RUABench's verdict.
-Tool observations and PNGs use official RPent `EnvState` artifacts. The native
+Tool observations and PNGs use upstream `EnvState` artifacts. The native
 runtime separately records continuous video and simulation events.
 
 The Codex backend can use its existing local login/configuration:
 
 ```bash
-rpent --robot ruabench_panda_gripper --env-endpoint http://127.0.0.1:8785 \
+"$AGENT_CLI" --robot ruabench_panda_gripper --env-endpoint http://127.0.0.1:8785 \
   --planner codex --reasoning-effort low \
-  --output-dir outputs/rpent-codex --max-turns 100 --planner-timeout-s 4800 --record-trajectory
+  --output-dir outputs/agent-codex --max-turns 100 --planner-timeout-s 4800 --record-trajectory
 ```
 
-Select a reasoning setting supported by your configured model. See
-`VALIDATION.md` for the tested live-model runs.
+Select a reasoning setting supported by your configured model.
 
 ## Codex trace compatibility
 
 The pinned official importer accepts native trace schema 1, while current Codex
 SDK runs can write schema 2. RUABench's `trace_compat.py` validates the envelope,
-referenced payload shape and IDs, then reuses the pinned RPent record import
+referenced payload shape and IDs, then reuses the pinned agent record import
 helpers. This runs from Toolkit cleanup **after the native episode has ended**
 and before the official task export, never in the physics or tool-action loop.
-RPent core and original trace files are not patched or rewritten. Non-Codex runs
+The agent runtime and original trace files are not patched or rewritten. Non-Codex runs
 and runs without task capture skip this step.
 
 New runs export the repaired model/tool associations through the normal
-`trajectories/<task-id>/planners.jsonl` and related RPent files. The original
+`trajectories/<task-id>/planners.jsonl` and related agent files. The original
 importer warning remains recorded; `codex-compat.json` and the run result's
 `stats.ruabench_codex_compat` report the subsequent repair separately. Matching is
 by recorded call IDs, not by temporal proximity. `association_complete` means
@@ -348,8 +327,8 @@ Existing recordings can be checked without a model call or simulator:
 
 ```bash
 python -m robots._ruabench_common.trace_compat \
-  --trajectory /path/to/old-run/trajectories/TASK_ID \
-  --output /path/to/new-correlation-audit.json
+  --trajectory outputs/old-run/trajectories/TASK_ID \
+  --output outputs/new-correlation-audit.json
 ```
 
 This offline command reads the old unlinked-call file and raw traces, writing
@@ -372,9 +351,9 @@ the source trajectory. Automatic full export repair applies to new recorded runs
   neighbouring pixels. The result is a visible surface point at capture time,
   not an object centre, grasp pose or guarantee of reachability. Transparent
   surfaces and occlusion can make depth unsuitable; inspect both views.
-  Raw float depth arrays are saved as official RPent `main-depth.npy` and
+  Raw float depth arrays are saved as upstream `main-depth.npy` and
   `wrist-depth.npy` step artifacts, alongside the RGB images and calibration.
-- Motion tools use full cuRobo planning followed by RoboDojo-style waypoint
+- Motion tools use full cuRobo planning followed by evenly spaced waypoint
   sampling. `move_pose(xyz=..., target_quaternion=..., ...)` plans to world metres
   and explicit wxyz orientation, and `move_delta(dxyz=..., ...)` plans short relative
   world-frame offsets. Rotations retain
@@ -382,7 +361,7 @@ the source trajectory. Automatic full export repair applies to new recorded runs
 - A dedicated native planner process uses measured joints, robot self-collision
   and an axis-aligned bounding box of the fixed table slab. It does not receive
   task object poses, held-object geometry, task-specific logic or interception timing.
-  Search budgets follow the inspected RoboDojo runtime: 32 IK seeds, 4 trajectory
+  The planner uses 32 IK seeds, 4 trajectory
   seeds and 5 attempts. Planning tolerances are 1 mm and 0.02 rad to support
   the 2 mm diagnostic arrival check. The Franka model and joint limits remain RUABench's.
 - `substeps` is 25 by default; 10, 5 and 1 are available for smaller corrections.
@@ -464,15 +443,11 @@ the source trajectory. Automatic full export repair applies to new recorded runs
 
 ## Checks
 
-Normal RUABench imports and unit tests do not require RPent. With the pinned RPent
-checkout installed and the adapter linked, also run its contract tests:
+After installation, check that the agent interpreter can locate the linked packages.
 
 ```bash
-python -m pytest tests/unit/test_interactive.py tests/unit/test_fr3_planner_model.py
-python -m pytest policy/agent/rpent/tests
-python -m ruff check ruabench/runner/interactive.py \
-  ruabench/runner/parallel.py ruabench/env/planner/actions.py policy/agent/rpent \
-  tests/unit/test_interactive.py tests/unit/test_fr3_planner_model.py
+source .venv-agent/bin/activate
+python -m robots._ruabench_common.probe --help
 ```
 
 The native probe is a separate required check. CPU test doubles cannot establish
@@ -484,7 +459,7 @@ that Isaac physics/rendering continues during the five-second observation gap.
 A normal cuRobo solve with no accepted solution returns `ik_no_solution`.
 For an interactive episode with an awaiting command, the executor cancels the
 remaining chunk, holds measured arm joints and preserves the existing gripper
-command. RPent receives a tool error with `recoverable=true`, `converged=false`,
+command. The agent receives a tool error with `recoverable=true`, `converged=false`,
 the error code, robot feedback and fresh observation. Its Planner can observe and
 choose another target; the environment keeps advancing during recovery. Already
 executed motion is not rolled back. The adapter does not automatically retry.
@@ -496,28 +471,11 @@ To exercise a deliberately unreachable target followed by a reachable retry,
 add `--exercise-recovery` to the probe invocation. This is a control diagnostic,
 not a successful benchmark episode.
 
-
-The synchronized adapter uses upstream `RUABenchEnvironment` (`feat/Isaac`
-`9a502a0c1`). The previous small-step IK controller passed a default-200-Hz CPU probe with
-RGB-D and error recovery. That historical result does not validate the new
-full-path controller; see VALIDATION.md for separately recorded checks. The older
-100-Hz examples remain diagnostic settings, not benchmark defaults.
-
-
 ## Paused-planning baseline and full-task budgets
 
-The RUABench default is 4800 seconds (80 minutes), explicitly selected for this
-adapter; it is not claimed to be the upstream LIBERO default. Official RPent's
-[CLI reference](https://rpent.readthedocs.io/zh-cn/latest/rst_source/guides/cli.html)
-documents a 1200-second fallback when no timeout option or applicable environment
-variable is set. The [LIBERO Long reproduction command](https://rpent.readthedocs.io/zh-cn/latest/rst_source/simulators/libero.html)
-explicitly uses 5000 seconds, 100 turns and 10000 environment steps with
-GPT-5.5/xhigh. Its Astra summary uses Codex/Astra/low; our existing comparisons
-used Astra/high. These are different configurations, not interchangeable results.
-`--max-tokens` applies only to the API planner, not this Codex backend. The
-RUABench adapter sets its own timeout default; use explicit `--planner-timeout-s`
-to override it. Historical 1200-second recordings retain their original metadata.
-
+This adapter uses a 4,800-second planner timeout. Set `--planner-timeout-s`
+explicitly to compare different backends. `--max-tokens` applies only to the API
+planner. Keep the model, turn limit and reasoning settings fixed across comparisons.
 
 `--mode offline` pauses physical and task time between client commands and during
 path planning. Motion still advances both physics and task processes. Explicit
@@ -571,9 +529,8 @@ not a calibrated contact centre. Tool execution and all task predicates are
 unchanged by these documentation updates.
 
 The shared manipulation guidance adapts the perception/approach/recovery structure
-from official RPent's `robots/libero/prompts/evaluate.py` and
-`robots/libero/guides/strict_hybrid_guide.md` at revision
-`f2e6b1dc5ee61e16bfaef7789eeb40bb31673ac3`. It describes identifying the intended
+from the upstream package’s `robots/libero/prompts/evaluate.py` and
+`robots/libero/guides/strict_hybrid_guide.md`. It describes identifying the intended
 object, approaching with clearance, descending, explicitly closing, verifying a
 lift, carrying, placing and recovering from a missed grasp. It does not add Pi0,
 task memories, seed-0 recipes, hidden coordinates or fixed grasp schedules.

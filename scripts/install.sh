@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Minimal uv-based environment installer for RUABench.
-# Usage: bash scripts/install.sh <isaac|planner|rpent|gr00t> [--use-mirror]
+# Usage: bash scripts/install.sh <isaac|planner|agent|gr00t> [--use-mirror]
 
 REPO_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 
@@ -13,34 +13,42 @@ TORCHVISION_VER="0.22.0+cu128"
 
 ISAACLAB_URL="https://github.com/isaac-sim/IsaacLab.git"
 ISAACLAB_REF="v2.3.2"
+ISAACLAB_SHA256="121e70fb03c4689d227b176e784b69c0e498a485bee86024de5c5327b784174a"
 CUROBO_URL="https://github.com/NVlabs/curobo.git"
-CUROBO_REF="78fd485fa82d9b9a063fb4985e371814587e666a"
+CUROBO_UNTIL="2026-09-10T17:21:47Z"
+CUROBO_SHA256="5fd7af1cc3c1e6daf86ba68f0294bde2c6a1607972c6b4168fd96aaf1fdf1c0f"
 WARP_CU12_WHL="https://github.com/NVIDIA/warp/releases/download/v1.18.0/warp_lang-1.18.0%2Bcu12-py3-none-manylinux_2_28_x86_64.whl"
-RPENT_URL="https://github.com/RLinf/RPent.git"
-RPENT_REF="a0ce9cba25c2a09ab4f81b9285fe75f8c813f4a7"
-GROOT_URL="https://github.com/Iron-Wph/Gr00t.git"
-GROOT_REF="f05d5561f4111f836a95f42387e6c648254c8057"
+# The agent adapter uses the planner extra from this review snapshot.
+AGENT_REF="refs/pull/371/head"
+AGENT_UNTIL="2026-11-30T13:31:22Z"
+# The GR00T server requires a customized upstream fork. Resolve its stable GitHub ID.
+GROOT_ID="1469651281"
+GROOT_UNTIL="2026-11-24T04:45:21Z"
+GROOT_SHA256="515dc6b91d4846cc3d46d5b2fff8023b3d16e4f2ccd823cb31b3a30b68957a9a"
 
 usage() {
   cat <<'EOF'
-Usage: bash scripts/install.sh <isaac|planner|rpent|gr00t> [--use-mirror]
+Usage: bash scripts/install.sh <isaac|planner|agent|gr00t> [--use-mirror]
 
 Targets:
   isaac      .venv-isaac   Python 3.11 + PyTorch cu128 + Isaac Sim 5.1.0 + Isaac Lab v2.3.2 + RUABench
   planner    .venv-planner Python 3.11 + cuRobo + driver-matched warp-lang
-  rpent      .venv-rpent   Python 3.11 + RPent[planner] + 5 RUABench adapters (+ --no-deps in .venv-isaac)
-  gr00t      .venv-gr00t   Python 3.12 + frozen Iron-Wph/Gr00t + ruabench_repo.pth
+  agent      .venv-agent   Python 3.11 + planner extras + five RUABench adapters
+  gr00t      .venv-gr00t   Python 3.12 + GR00T with frozen dependencies
 
 Options:
   --use-mirror   Use Tsinghua PyPI mirror and hf-mirror.com (set GITHUB_PREFIX=https://gh-proxy.com/ if GitHub is blocked)
   -h, --help     Show this help message
+
+Set RUABENCH_AGENT_PATH or GR00T_SOURCE to reuse a matching source checkout.
+For GitHub API rate limits when resolving the GR00T fork, set GH_TOKEN.
 EOF
 }
 
 ensure_uv() {
   export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
   export UV_PYTHON_DOWNLOADS=automatic
-  if ! command -v uv >/dev/null 2>&1; then
+  if [[ -z "$(command -v uv)" ]]; then
     curl -LsSf https://astral.sh/uv/install.sh | sh
   fi
 }
@@ -55,42 +63,56 @@ gh_url() {
   fi
 }
 
-ensure_repo() {
-  local dir="$1" url="$2" ref="$3" skip_lfs="${4:-0}"
-  local remote_url
-  remote_url="$(gh_url "$url")"
-  local -a env_cmd=()
-  [[ "$skip_lfs" -eq 1 ]] && env_cmd=(env GIT_LFS_SKIP_SMUDGE=1)
+github_url() {
+  "$1" - "$2" <<'PY'
+import json
+import os
+import sys
+from urllib.request import Request, urlopen
 
-  if [[ -d "$dir/.git" ]]; then
-    local cur="" stamped=""
-    cur="$(git -C "$dir" rev-parse --verify HEAD 2>/dev/null || true)"
-    [[ -f "$dir/.git/ruabench-ref" ]] && stamped="$(cat "$dir/.git/ruabench-ref" 2>/dev/null || true)"
-    if [[ -n "$cur" && ( "$cur" == "$ref" || "$stamped" == "$ref $cur" ) ]]; then
-      return 0
-    fi
-  else
-    mkdir -p "$dir" || return 1
-    ${env_cmd[@]+"${env_cmd[@]}"} git -C "$dir" init -q || return 1
-    ${env_cmd[@]+"${env_cmd[@]}"} git -C "$dir" remote add origin "$remote_url" || return 1
-  fi
-
-  ${env_cmd[@]+"${env_cmd[@]}"} git -C "$dir" remote set-url origin "$remote_url" || return 1
-  if ${env_cmd[@]+"${env_cmd[@]}"} git -C "$dir" fetch --depth 1 origin "$ref"; then
-    ${env_cmd[@]+"${env_cmd[@]}"} git -C "$dir" checkout -q --detach FETCH_HEAD || return 1
-  else
-    if [[ -f "$dir/.git/shallow" ]]; then
-      ${env_cmd[@]+"${env_cmd[@]}"} git -C "$dir" fetch --unshallow origin || return 1
-    else
-      ${env_cmd[@]+"${env_cmd[@]}"} git -C "$dir" fetch origin || return 1
-    fi
-    ${env_cmd[@]+"${env_cmd[@]}"} git -C "$dir" checkout -q --detach "$ref" || return 1
-  fi
-  local sha=""
-  sha="$(git -C "$dir" rev-parse --verify HEAD 2>/dev/null)" || return 1
-  [[ -n "$sha" ]] || return 1
-  printf '%s %s\n' "$ref" "$sha" > "$dir/.git/ruabench-ref" || return 1
+request = Request(f"https://api.github.com/repositories/{sys.argv[1]}")
+if token := os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN"):
+    request.add_unredirected_header("Authorization", f"Bearer {token}")
+try:
+    with urlopen(request, timeout=30) as response:
+        print("https://github.com/" + json.load(response)["full_name"] + ".git")
+except OSError as exc:
+    sys.exit(f"Cannot resolve GR00T ({exc}). Set GH_TOKEN for API limits or use GR00T_SOURCE.")
+PY
 }
+
+# Select a snapshot by release tag or UTC cutoff. Verify the complete tree before checkout.
+ensure_repo() (
+  local dir="$1" url="$2" digest="$3" ref="$4" until="${5:-}"
+  local tmp revision actual
+  if [[ -e "$dir/.git" ]]; then
+    actual="$(git -C "$dir" ls-tree -r -z HEAD | sha256sum)"
+    if [[ "${actual%% *}" != "$digest" ]] || ! git -C "$dir" diff --quiet HEAD --; then
+      echo "Source mismatch in $dir. Use a clean matching checkout or a new directory." >&2
+      return 1
+    fi
+    return 0
+  fi
+  [[ ! -e "$dir" ]] || { echo "Will not overwrite $dir" >&2; return 1; }
+
+  mkdir -p "$(dirname "$dir")"
+  tmp="$(mktemp -d "$dir.XXXXXX")"
+  trap 'rm -rf -- "$tmp"' EXIT
+  git -C "$tmp" init -q
+  git -C "$tmp" remote add origin "$(gh_url "$url")"
+  if [[ -n "$until" ]]; then
+    git -C "$tmp" fetch -q --filter=blob:none origin "$ref"
+    revision="$(git -C "$tmp" rev-list -1 --until="$until" FETCH_HEAD)"
+  else
+    git -C "$tmp" fetch -q --depth=1 origin "$ref"
+    revision=FETCH_HEAD
+  fi
+  [[ -n "$revision" ]] || { echo "No matching source snapshot" >&2; return 1; }
+  actual="$(git -C "$tmp" ls-tree -r -z "$revision" | sha256sum)"
+  [[ "${actual%% *}" == "$digest" ]] || { echo "Source fingerprint mismatch for $dir" >&2; return 1; }
+  git -C "$tmp" checkout -q --detach "$revision"
+  mv "$tmp" "$dir"
+)
 
 append_isaac_env() {
   local activate="$1"
@@ -100,7 +122,6 @@ append_isaac_env() {
 # RUABench defaults
 export OMNI_KIT_ACCEPT_EULA=YES
 export ACCEPT_EULA=Y
-export RUABENCH_COMPILER_TMP_ROOT="${RUABENCH_COMPILER_TMP_ROOT:-/tmp/rbc}"
 EOF
   fi
 }
@@ -111,7 +132,7 @@ install_isaac() (
   [[ -x "$py" ]] || uv venv "$venv" --python 3.11
 
   local spec_dir
-  spec_dir="$(mktemp -d "${TMPDIR:-/tmp}/ruabench-isaac.XXXXXX")"
+  spec_dir="$(mktemp -d)"
   trap "rm -rf -- $(printf '%q' "$spec_dir")" EXIT
   cat > "$spec_dir/overrides.txt" <<EOF
 torch==${TORCH_VER}
@@ -150,7 +171,7 @@ EOF
     "${resolution[@]}" "isaacsim[all,extscache]==5.1.0"
 
   local isaaclab="${RUABENCH_ISAACLAB_PATH:-$venv/src/IsaacLab}"
-  [[ -n "${RUABENCH_ISAACLAB_PATH:-}" ]] || ensure_repo "$isaaclab" "$ISAACLAB_URL" "$ISAACLAB_REF"
+  [[ -n "${RUABENCH_ISAACLAB_PATH:-}" ]] || ensure_repo "$isaaclab" "$ISAACLAB_URL" "$ISAACLAB_SHA256" "$ISAACLAB_REF"
 
   UV_LINK_MODE=copy uv pip install --python "$py" --no-build-isolation \
     --index-strategy unsafe-best-match --extra-index-url "$PYTORCH_INDEX" --extra-index-url "$NVIDIA_PYPI" \
@@ -191,35 +212,51 @@ install_planner() {
     "torch==${TORCH_VER}" "setuptools<81" setuptools_scm wheel omegaconf "cuda-toolkit[nvcc]==12.9.*"
 
   local curobo="${RUABENCH_CUROBO_PATH:-$venv/src/curobo}"
-  [[ -n "${RUABENCH_CUROBO_PATH:-}" ]] || ensure_repo "$curobo" "$CUROBO_URL" "$CUROBO_REF"
+  ensure_repo "$curobo" "$CUROBO_URL" "$CUROBO_SHA256" main "$CUROBO_UNTIL"
 
   uv pip install --python "$py" --no-build-isolation \
     --index-strategy unsafe-best-match --extra-index-url "$PYTORCH_INDEX" \
     -e "${curobo}[cu12]"
 
   local cuda_major=""
-  cuda_major="$(nvidia-smi 2>/dev/null | sed -nE 's/.*CUDA Version:[[:space:]]*([0-9]+)\..*/\1/p' | head -n 1 || true)"
+  cuda_major="$(nvidia-smi 2>&1 | sed -nE 's/.*CUDA Version:[[:space:]]*([0-9]+)\..*/\1/p' | head -n 1 || true)"
   if [[ "$cuda_major" == "12" ]]; then
     uv pip install --python "$py" --force-reinstall --no-deps "$(gh_url "$WARP_CU12_WHL")"
   fi
   echo "Done. Pass: --planner-python $py"
 }
 
-install_rpent() {
-  local venv="${VENV_DIR:-$REPO_ROOT/.venv-rpent}"
+agent_installer() {
+  local -a adapters=("$REPO_ROOT"/policy/agent/*/install.py)
+  if [[ ${#adapters[@]} -ne 1 || ! -f "${adapters[0]}" ]]; then
+    echo "Expected one robot adapter installer under policy/agent." >&2
+    return 1
+  fi
+  printf '%s\n' "${adapters[0]}"
+}
+
+install_agent() {
+  local venv="${VENV_DIR:-$REPO_ROOT/.venv-agent}"
   local py="$venv/bin/python"
   [[ -x "$py" ]] || uv venv "$venv" --python 3.11
 
-  local rpent="${RPENT_PATH:-$venv/src/RPent}"
-  [[ -n "${RPENT_PATH:-}" ]] || ensure_repo "$rpent" "$RPENT_URL" "$RPENT_REF"
+  local adapter package path_var agent digest
+  adapter="$(agent_installer)"
+  package="$(basename "$(dirname "$adapter")")"
+  path_var="$(printf '%s_PATH' "$package" | tr '[:lower:]' '[:upper:]')"
+  agent="${RUABENCH_AGENT_PATH:-${!path_var:-$venv/src/agent}}"
+  if [[ ! -e "$agent" ]]; then
+    digest="$("$py" "$adapter" --fingerprint)"
+    ensure_repo "$agent" "https://github.com/RLinf/$package.git" "$digest" "$AGENT_REF" "$AGENT_UNTIL"
+  fi
 
-  "$py" "$REPO_ROOT/policy/agent/rpent/install.py" "$rpent"
+  "$py" "$adapter" "$agent"
   uv pip install --python "$py" --prerelease=allow \
     --index-strategy unsafe-best-match --extra-index-url "https://pypi.org/simple" \
-    -e "${rpent}[planner]" -e "$REPO_ROOT"
+    -e "${agent}[planner]" -e "$REPO_ROOT"
 
   if [[ -x "$REPO_ROOT/.venv-isaac/bin/python" ]]; then
-    uv pip install --python "$REPO_ROOT/.venv-isaac/bin/python" --no-deps -e "$rpent"
+    uv pip install --python "$REPO_ROOT/.venv-isaac/bin/python" --no-deps -e "$agent"
   fi
   echo "Done. Activate with: source $venv/bin/activate"
 }
@@ -230,10 +267,16 @@ install_gr00t() {
   [[ -x "$py" ]] || uv venv "$venv" --python 3.12
 
   local groot="${GR00T_SOURCE:-$venv/src/Gr00t}"
-  [[ -n "${GR00T_SOURCE:-}" ]] || ensure_repo "$groot" "$GROOT_URL" "$GROOT_REF" 1
+  local url=""
+  if [[ ! -e "$groot" ]]; then
+    url="$(github_url "$py" "$GROOT_ID")"
+  fi
+  GIT_LFS_SKIP_SMUDGE=1 ensure_repo "$groot" "$url" "$GROOT_SHA256" main "$GROOT_UNTIL"
 
   (cd -- "$groot" && UV_PROJECT_ENVIRONMENT="$venv" uv sync --frozen --python 3.12)
-  "$py" -c "import cv2" >/dev/null 2>&1 || uv pip install --python "$py" --no-deps "opencv-python-headless==4.11.0.86"
+  if ! "$py" -c 'import cv2'; then
+    uv pip install --python "$py" --no-deps "opencv-python-headless==4.11.0.86"
+  fi
 
   local site_packages
   site_packages="$("$py" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
@@ -242,16 +285,24 @@ install_gr00t() {
 }
 
 main() {
-  local target="" use_mirror=0
+  local target="" use_mirror=0 adapter
   for arg in "$@"; do
     case "$arg" in
       -h|--help) usage; exit 0 ;;
       --use-mirror) use_mirror=1 ;;
-      isaac|planner|rpent|gr00t)
+      isaac|planner|agent|gr00t)
         [[ -z "$target" ]] || { echo "Unexpected extra target: $arg" >&2; usage >&2; exit 2; }
         target="$arg"
         ;;
-      *) echo "Unknown argument: $arg" >&2; usage >&2; exit 2 ;;
+      *)
+        # Accept the adapter package name for existing installation commands.
+        adapter="$(agent_installer)"
+        if [[ -z "$target" && "$arg" == "$(basename "$(dirname "$adapter")")" ]]; then
+          target=agent
+        else
+          echo "Unknown argument: $arg" >&2; usage >&2; exit 2
+        fi
+        ;;
     esac
   done
   [[ -n "$target" ]] || { usage >&2; exit 2; }
