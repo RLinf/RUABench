@@ -129,12 +129,10 @@ source directory and this repository in place while the links are in use.
 
 ## Automatic environment startup
 
-The CLI supports both startup modes. With `--env-endpoint`, it
-borrows the configured server and does not own its process. Without an endpoint,
-`--task` is required and the adapter starts a server through the upstream
-`ProcessDaemon`, waits for readiness, validates metadata, and cleans up the owned
-process after evaluation. Use the same graphics setup and asset environment
-variables as a working native RUABench run; the child inherits them.
+Pass `--env-endpoint` to connect to a running server. Otherwise, specify `--task`
+and the adapter will start the simulator, wait for it to become ready and stop
+it after evaluation. The simulator inherits the graphics and asset settings
+from the client shell.
 
 ```bash
 "$AGENT_CLI" --robot ruabench_panda_gripper --task C-TR-01 --scene warehouse --seed 0 \

@@ -40,7 +40,9 @@ Options:
   --use-mirror   Use Tsinghua PyPI mirror and hf-mirror.com (set GITHUB_PREFIX=https://gh-proxy.com/ if GitHub is blocked)
   -h, --help     Show this help message
 
-Set RUABENCH_AGENT_PATH or GR00T_SOURCE to reuse a matching source checkout.
+Install planner before agent for motion planning.
+To reuse matching Git checkouts, set RUABENCH_ISAACLAB_PATH, RUABENCH_CUROBO_PATH,
+RUABENCH_AGENT_PATH or GR00T_SOURCE. Each checkout must match its source fingerprint.
 For GitHub API rate limits when resolving the GR00T fork, set GH_TOKEN.
 EOF
 }
@@ -111,7 +113,7 @@ ensure_repo() (
   actual="$(git -C "$tmp" ls-tree -r -z "$revision" | sha256sum)"
   [[ "${actual%% *}" == "$digest" ]] || { echo "Source fingerprint mismatch for $dir" >&2; return 1; }
   git -C "$tmp" checkout -q --detach "$revision"
-  mv "$tmp" "$dir"
+  mv -T -- "$tmp" "$dir"
 )
 
 append_isaac_env() {
@@ -171,7 +173,7 @@ EOF
     "${resolution[@]}" "isaacsim[all,extscache]==5.1.0"
 
   local isaaclab="${RUABENCH_ISAACLAB_PATH:-$venv/src/IsaacLab}"
-  [[ -n "${RUABENCH_ISAACLAB_PATH:-}" ]] || ensure_repo "$isaaclab" "$ISAACLAB_URL" "$ISAACLAB_SHA256" "$ISAACLAB_REF"
+  ensure_repo "$isaaclab" "$ISAACLAB_URL" "$ISAACLAB_SHA256" "$ISAACLAB_REF"
 
   UV_LINK_MODE=copy uv pip install --python "$py" --no-build-isolation \
     --index-strategy unsafe-best-match --extra-index-url "$PYTORCH_INDEX" --extra-index-url "$NVIDIA_PYPI" \
@@ -227,7 +229,7 @@ install_planner() {
 }
 
 agent_installer() {
-  local -a adapters=("$REPO_ROOT"/policy/agent/*/install.py)
+  local -a adapters=("$REPO_ROOT/policy/agent"/*/install.py)
   if [[ ${#adapters[@]} -ne 1 || ! -f "${adapters[0]}" ]]; then
     echo "Expected one robot adapter installer under policy/agent." >&2
     return 1

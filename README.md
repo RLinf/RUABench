@@ -132,7 +132,7 @@ Physical environments never pause while a model deliberates. Yet conventional be
 
 ## 📦 Installation & Quick Start
 
-**1. Clone the repository and install the benchmark runtime:**
+**1. Clone the repository and install the benchmark runtime.**
 
 ```bash
 git clone https://github.com/RLinf/RUABench.git && cd RUABench
@@ -143,16 +143,14 @@ bash scripts/install.sh isaac
 source .venv-isaac/bin/activate
 ```
 
-**2. Download USD scene assets from [Hugging Face](https://huggingface.co/datasets/RLinf/RUABench/tree/main/asset):**
+**2. Download USD scene assets from [Hugging Face](https://huggingface.co/datasets/RLinf/RUABench/tree/main/asset).**
 
 ```bash
 bash scripts/download_assets.sh --dir ./assets
-
-# Or point to an existing local asset directory directly:
-# export RUABENCH_USD_ASSETS="$PWD/assets"
+export RUABENCH_USD_ASSETS="$PWD/assets"
 ```
 
-**3. Verify the installation and run a 5-step smoke test:**
+**3. Verify the installation and run a 5-step smoke test.**
 
 ```bash
 # List all 65 registered tasks across 73 configs (zero GPU)
@@ -170,7 +168,8 @@ python -m ruabench run --task C-TR-01 --steps 5 --output outputs/ruabench_smoke
 ```
 
 - **Slow or unstable downloads** — Add `--use-mirror` to either script to switch to mirror indices.
-- **Optional environments** — Run `bash scripts/install.sh agent` to create `.venv-agent`. Replace `agent` with `planner` for cuRobo or `gr00t` for the GR00T baseline.
+- **Agent evaluation** requires cuRobo. Run `bash scripts/install.sh planner` followed by `bash scripts/install.sh agent`. Use `.venv-agent` for the client and `.venv-isaac` for the simulator.
+- **GR00T** uses a separate environment. Run `bash scripts/install.sh gr00t`.
 - **Further setup** — See [Install & Download](https://ruabench.github.io/docs/installation.html) for system requirements and optional acceleration layers, and [Evaluation](https://ruabench.github.io/docs/evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite) to run full four-clock suites.
 
 ## 📚 Documentation

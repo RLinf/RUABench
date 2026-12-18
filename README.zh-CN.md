@@ -147,9 +147,7 @@ source .venv-isaac/bin/activate
 
 ```bash
 bash scripts/download_assets.sh --dir ./assets
-
-# 若本地或共享盘已有资产，可直接指定路径跳过下载：
-# export RUABENCH_USD_ASSETS="$PWD/assets"
+export RUABENCH_USD_ASSETS="$PWD/assets"
 ```
 
 **3. 校验环境并运行 5 步冒烟测试：**
@@ -170,7 +168,8 @@ python -m ruabench run --task C-TR-01 --steps 5 --output outputs/ruabench_smoke
 ```
 
 - **下载较慢或不稳定**：为上述脚本追加 `--use-mirror` 即可切换镜像源。
-- **安装可选环境** 可运行 `bash scripts/install.sh agent` 创建 `.venv-agent`。将 `agent` 换为 `planner` 或 `gr00t` 可安装 cuRobo 规划器或 GR00T 基线。
+- **智能体评测** 需要 cuRobo。先运行 `bash scripts/install.sh planner`，再运行 `bash scripts/install.sh agent`。客户端使用 `.venv-agent`，仿真器使用 `.venv-isaac`。
+- **GR00T** 使用独立环境，运行 `bash scripts/install.sh gr00t` 即可安装。
 - **系统要求与可选加速扩展** 见 [安装与下载](https://ruabench.github.io/docs/zh/installation.html)，完整四档时序评测见 [模型评测](https://ruabench.github.io/docs/zh/evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite)。
 
 ## 📚 文档导航
