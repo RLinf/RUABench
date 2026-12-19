@@ -7,6 +7,8 @@ import time
 from http.client import IncompleteRead
 from urllib.error import URLError
 
+from ruabench.core.clock import action_chunk_duration_s
+
 try:
     from rpent.robots.components.env_client_base import BaseEnvClient
 except ModuleNotFoundError as exc:
@@ -96,15 +98,6 @@ class RUABenchEnvClient(BaseEnvClient):
         scale = 1.0 if self._time_scale is None else self._time_scale
         return max(base_s, float(sim_duration_s) / scale + margin_s)
 
-    @staticmethod
-    def _actions_duration_s(actions):
-        total = 0.0
-        for action in actions or ():
-            value = action.get("duration_s", 0.0) if isinstance(action, dict) else 0.0
-            if value.__class__ in (int, float) and math.isfinite(value) and value > 0:
-                total += float(value)
-        return total
-
     def _call(self, method, *, kwargs=None, **options):
         values = dict(kwargs or {})
         values["env_id"] = self.metadata.get("env_id", 0)
@@ -155,16 +148,8 @@ class RUABenchEnvClient(BaseEnvClient):
             raise ValueError("unknown control method")
         if method == "gripper":
             sim_duration_s = values.get("duration_s", 0.0)
-        elif "arms" in values:
-            sim_duration_s = max(
-                (
-                    self._actions_duration_s(chunk.get("actions"))
-                    for chunk in values["arms"].values()
-                ),
-                default=0.0,
-            )
         else:
-            sim_duration_s = self._actions_duration_s(values.get("actions"))
+            sim_duration_s = action_chunk_duration_s(values)
         result = self._call(
             f"env.{method}",
             kwargs={
@@ -191,7 +176,9 @@ class RUABenchEnvClient(BaseEnvClient):
                     "observed_sim_time_s": self.last_obs["captured_sim_time_s"],
                 }
             },
-            timeout_s=self._rpc_timeout(sim_duration_s=self._actions_duration_s(actions)),
+            timeout_s=self._rpc_timeout(
+                sim_duration_s=action_chunk_duration_s({"actions": actions})
+            ),
         )
         return self._execution_result()
 

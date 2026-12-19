@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-from ruabench.core.clock import difficulty_metadata, scale_wall_timeout
+from ruabench.core.clock import action_chunk_duration_s, difficulty_metadata, scale_wall_timeout
 from ruabench.core.language import episode_instruction
 from ruabench.core.resources import RenderSlot, simulation_worker_scope
 from ruabench.core.types import (
@@ -122,23 +122,7 @@ class InteractiveBridge:
                 else 0.0
             )
         if method == "execute":
-            actions = payload.get("actions")
-            if isinstance(actions, (list, tuple)):
-                total = 0.0
-                for action in actions:
-                    value = (
-                        action.get("duration_s", 0.0)
-                        if isinstance(action, dict)
-                        else getattr(action, "duration_s", 0.0)
-                    )
-                    if (
-                        not isinstance(value, (bool, np.bool_))
-                        and isinstance(value, (int, float, np.integer, np.floating))
-                        and math.isfinite(value)
-                        and value > 0
-                    ):
-                        total += float(value)
-                return total
+            return action_chunk_duration_s(payload)
         return 0.0
 
     def _call_timeout_s(self, method, payload, timeout_s=_DEFAULT_TIMEOUT):
