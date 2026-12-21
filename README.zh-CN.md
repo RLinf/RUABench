@@ -132,23 +132,34 @@
 
 ## 📦 安装与快速上手
 
-**1. 克隆仓库并安装仿真运行时：**
+**1. 克隆仓库并选择 Isaac Sim 版本。**
 
 ```bash
 git clone https://github.com/RLinf/RUABench.git && cd RUABench
+```
 
-# 在 .venv-isaac 中安装 Python 3.11、Isaac Sim 5.1.0、Isaac Lab v2.3.2 与 RUABench
+安装 **Isaac Sim 6.3.0** 时，脚本会创建 Python 3.12 环境并安装适配后的 Isaac Lab v2.3.2。已有 RUABench 的用户可以直接在仓库根目录执行以下命令。
+
+```bash
+bash scripts/install.sh isaac63
+source .venv-isaac-6.3/bin/activate
+```
+
+要使用 **Isaac Sim 5.1.0**，请安装并激活 Python 3.11 环境。
+
+```bash
 bash scripts/install.sh isaac
-
 source .venv-isaac/bin/activate
 ```
 
-**2. 从 [Hugging Face](https://huggingface.co/datasets/RLinf/RUABench/tree/main/asset) 下载 USD 场景资产：**
+**2. 下载并配置 USD 场景资产。** 两个版本可以共用同一份[资产目录](https://huggingface.co/datasets/RLinf/RUABench/tree/main/asset)。
 
 ```bash
 bash scripts/download_assets.sh --dir ./assets
-# 如复用已有资产，请将 RUABENCH_USD_ASSETS 设为包含 ASSET_VERSION.json 的目录。
+export RUABENCH_USD_ASSETS="$PWD/assets"
 ```
+
+如果本地或共享盘已有资产，可以跳过下载，将 `RUABENCH_USD_ASSETS` 设为包含 `ASSET_VERSION.json` 的目录的绝对路径。
 
 **3. 校验环境并运行 5 步冒烟测试：**
 
@@ -163,11 +174,15 @@ python -m ruabench run --task C-TR-01 --check-config
 python -m ruabench eval vla pi05 --task C-TR-01 --scene warehouse --seed 42 \
   --mode offline --output runs/pick-parcel-offline --dry-run
 
-# 在 C-TR-01 上运行 5 步无界面 GPU 冒烟测试
-python -m ruabench run --task C-TR-01 --steps 5 --output runs/ruabench_smoke
+# 在 C-TR-01 上运行 5 步无界面冒烟测试，并使用 GPU 渲染相机画面
+python -m ruabench run --task C-TR-01 --steps 5 \
+  --output "$(mktemp -d /tmp/ruabench-smoke.XXXXXX)"
 ```
 
+在输出目录中确认 `result.json` 包含 `valid: true` 和 `physics_steps: 5`。测试也会写出主视角和腕部相机视频。
+
 - **下载** — 两个脚本均支持 `--use-mirror`。若镜像返回 HTTP 429，稍后去掉该选项并对同一资产目录重试。
+- **GitHub 代理**：设置 `RUABENCH_GITHUB_PROXY` 可让安装脚本通过代理拉取 GitHub 仓库。将示例地址替换为你的代理地址后运行 `RUABENCH_GITHUB_PROXY=http://127.0.0.1:7890 bash scripts/install.sh isaac63`。
 - **可选环境** — `bash scripts/install.sh gr00t` 可单独安装夹爪 GR00T 服务环境。规划器和智能体安装见[安装与下载](https://ruabench.github.io/docs/zh/installation.html)，本地套件评测见[模型评测](https://ruabench.github.io/docs/zh/evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite)。
 
 ### 测试已发布的 VLA 或 WAM
