@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Minimal uv-based environment installer for RUABench.
-# Usage: bash scripts/install.sh <isaac|planner|rpent|gr00t> [--use-mirror]
+# Usage: bash scripts/install.sh <isaac|isaac63|planner|rpent|gr00t> [--use-mirror]
 
 REPO_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 
@@ -23,10 +23,11 @@ GROOT_REF="708617f5716c63fc0a327391492ea2b91977ae90"
 
 usage() {
   cat <<'EOF'
-Usage: bash scripts/install.sh <isaac|planner|rpent|gr00t> [--use-mirror]
+Usage: bash scripts/install.sh <isaac|isaac63|planner|rpent|gr00t> [--use-mirror]
 
 Targets:
   isaac      .venv-isaac   Python 3.11 + PyTorch cu128 + Isaac Sim 5.1.0 + Isaac Lab v2.3.2 + RUABench
+  isaac63    .venv-isaac-6.3 Python 3.12 + Isaac Sim 6.3.0 + compatible Isaac Lab v2.3.2 + RUABench
   planner    .venv-planner Python 3.11 + cuRobo + driver-matched warp-lang
   rpent      .venv-rpent   Python 3.11 + RPent[planner] + 5 RUABench adapters (+ --no-deps in .venv-isaac)
   gr00t      .venv-gr00t   Python 3.12 + frozen NVIDIA/Isaac-GR00T + ruabench_repo.pth
@@ -34,6 +35,9 @@ Targets:
 Options:
   --use-mirror   Use Tsinghua PyPI mirror and hf-mirror.com (set GITHUB_PREFIX=https://gh-proxy.com/ if GitHub is blocked)
   -h, --help     Show this help message
+
+Environment:
+  RUABENCH_GITHUB_PROXY   Proxy URL for Git operations against https://github.com.
 EOF
 }
 
@@ -59,8 +63,13 @@ ensure_repo() {
   local dir="$1" url="$2" ref="$3" skip_lfs="${4:-0}"
   local remote_url
   remote_url="$(gh_url "$url")"
-  local -a env_cmd=()
-  [[ "$skip_lfs" -eq 1 ]] && env_cmd=(env GIT_LFS_SKIP_SMUDGE=1)
+  local -a git_env=(env)
+  if [[ "$skip_lfs" -eq 1 ]]; then
+    git_env+=(GIT_LFS_SKIP_SMUDGE=1)
+  fi
+  if [[ "$remote_url" == https://github.com/* && -n "${RUABENCH_GITHUB_PROXY:-}" ]]; then
+    git_env+=("https_proxy=$RUABENCH_GITHUB_PROXY" "HTTPS_PROXY=$RUABENCH_GITHUB_PROXY")
+  fi
 
   if [[ -d "$dir/.git" ]]; then
     local cur="" stamped=""
@@ -71,20 +80,20 @@ ensure_repo() {
     fi
   else
     mkdir -p "$dir" || return 1
-    ${env_cmd[@]+"${env_cmd[@]}"} git -C "$dir" init -q || return 1
-    ${env_cmd[@]+"${env_cmd[@]}"} git -C "$dir" remote add origin "$remote_url" || return 1
+    "${git_env[@]}" git -C "$dir" init -q || return 1
+    "${git_env[@]}" git -C "$dir" remote add origin "$remote_url" || return 1
   fi
 
-  ${env_cmd[@]+"${env_cmd[@]}"} git -C "$dir" remote set-url origin "$remote_url" || return 1
-  if ${env_cmd[@]+"${env_cmd[@]}"} git -C "$dir" fetch --depth 1 origin "$ref"; then
-    ${env_cmd[@]+"${env_cmd[@]}"} git -C "$dir" checkout -q --detach FETCH_HEAD || return 1
+  "${git_env[@]}" git -C "$dir" remote set-url origin "$remote_url" || return 1
+  if "${git_env[@]}" git -C "$dir" fetch --depth 1 origin "$ref"; then
+    "${git_env[@]}" git -C "$dir" checkout -q --detach FETCH_HEAD || return 1
   else
     if [[ -f "$dir/.git/shallow" ]]; then
-      ${env_cmd[@]+"${env_cmd[@]}"} git -C "$dir" fetch --unshallow origin || return 1
+      "${git_env[@]}" git -C "$dir" fetch --unshallow origin || return 1
     else
-      ${env_cmd[@]+"${env_cmd[@]}"} git -C "$dir" fetch origin || return 1
+      "${git_env[@]}" git -C "$dir" fetch origin || return 1
     fi
-    ${env_cmd[@]+"${env_cmd[@]}"} git -C "$dir" checkout -q --detach "$ref" || return 1
+    "${git_env[@]}" git -C "$dir" checkout -q --detach "$ref" || return 1
   fi
   local sha=""
   sha="$(git -C "$dir" rev-parse --verify HEAD 2>/dev/null)" || return 1
@@ -109,6 +118,10 @@ install_isaac() (
   local venv="${VENV_DIR:-$REPO_ROOT/.venv-isaac}"
   local py="$venv/bin/python"
   [[ -x "$py" ]] || uv venv "$venv" --python 3.11
+  if ! "$py" -c 'import sys; sys.exit(sys.version_info[:2] != (3, 11))'; then
+    echo "The isaac target requires Python 3.11. Use isaac63 for the Python 3.12 environment." >&2
+    return 1
+  fi
 
   local spec_dir
   spec_dir="$(mktemp -d "${TMPDIR:-/tmp}/ruabench-isaac.XXXXXX")"
@@ -181,6 +194,39 @@ print("Runtime imports passed", torch.__version__, "cuda=", torch.cuda.is_availa
   echo "Activate with: source $venv/bin/activate"
 )
 
+install_isaac63() (
+  local venv="${VENV_DIR:-$REPO_ROOT/.venv-isaac-6.3}"
+  local py="$venv/bin/python"
+  [[ -x "$py" ]] || uv venv "$venv" --python 3.12
+  if ! "$py" -c 'import sys; sys.exit(sys.version_info[:2] != (3, 12))'; then
+    echo "The isaac63 target requires Python 3.12." >&2
+    return 1
+  fi
+
+  local isaaclab="$venv/src/IsaacLab-2.3.2"
+  local compat_patch="$REPO_ROOT/scripts/isaaclab-isaacsim63.patch"
+  ensure_repo "$isaaclab" "$ISAACLAB_URL" "$ISAACLAB_REF"
+  if ! git -C "$isaaclab" apply --reverse --check "$compat_patch" 2>/dev/null; then
+    git -C "$isaaclab" apply "$compat_patch"
+  fi
+
+  uv pip install --python "$py" 'setuptools>=77,<81' wheel toml
+  UV_LINK_MODE=copy uv pip install --python "$py" --no-build-isolation \
+    --index-strategy unsafe-best-match --extra-index-url "$NVIDIA_PYPI" \
+    'isaacsim[all,extscache]==6.3.0' 'torch==2.11.0' 'torchvision==0.26.0' h5py \
+    -e "$isaaclab/source/isaaclab" -e "$isaaclab/source/isaaclab_assets" \
+    -e "$isaaclab/source/isaaclab_tasks" -e "$REPO_ROOT"
+
+  append_isaac_env "$venv/bin/activate"
+  OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y "$py" -c \
+    'import cv2, h5py, isaaclab, isaacsim, numpy, ruabench, torch; print("Runtime imports passed; CUDA available:", torch.cuda.is_available())'
+  if ! "$py" -m ruabench.core.native.build; then
+    echo "Warning: optional C++ extensions were not built; runtime will fall back to pure Python." >&2
+  fi
+  uv pip check --python "$py"
+  echo "Activate with: source $venv/bin/activate"
+)
+
 install_planner() {
   local venv="${VENV_DIR:-$REPO_ROOT/.venv-planner}"
   local py="$venv/bin/python"
@@ -247,7 +293,7 @@ main() {
     case "$arg" in
       -h|--help) usage; exit 0 ;;
       --use-mirror) use_mirror=1 ;;
-      isaac|planner|rpent|gr00t)
+      isaac|isaac63|planner|rpent|gr00t)
         [[ -z "$target" ]] || { echo "Unexpected extra target: $arg" >&2; usage >&2; exit 2; }
         target="$arg"
         ;;
