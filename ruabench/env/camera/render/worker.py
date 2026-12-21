@@ -294,7 +294,12 @@ class RenderWorker:
             if version("isaacsim").startswith("6.3."):
                 from omni.replicator.core import orchestrator
 
-                render_frame = partial(orchestrator.step, rt_subframes=1, delta_time=0.0)
+                # The visual replica has disabled physics and receives explicit poses.
+                # Advance its capture clock so Replicator need not drain frames with
+                # the same reference time before every synchronous capture.
+                render_frame = partial(
+                    orchestrator.step, rt_subframes=1, delta_time=1 / config.camera.frequency_hz
+                )
             camera = session.own(
                 CameraManager(
                     config.camera,

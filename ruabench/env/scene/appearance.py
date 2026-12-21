@@ -311,7 +311,9 @@ def _use_surface_uv(shader):
     for name in names():
         if name.startswith("uvs_mode_") and name[len("uvs_mode_") :].isdigit():
             parameter = node.GetShaderInput(name)
-            if parameter.GetTypeAsSdfType()[0] != Sdf.ValueTypeNames.Int:
+            sdf_type = parameter.GetTypeAsSdfType()
+            value_type = sdf_type.GetSdfType() if hasattr(sdf_type, "GetSdfType") else sdf_type[0]
+            if value_type != Sdf.ValueTypeNames.Int:
                 raise TypeError(f"Unsupported MDL UV selector: {name}")
             # OmniUber_Automotive.uvs_mode.texture_coord_0.
             shader.CreateInput(name, Sdf.ValueTypeNames.Int).Set(0)

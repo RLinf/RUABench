@@ -258,6 +258,8 @@ class SimulationSession(ResourceScope):
                 " --enable isaacsim.core.api --enable isaacsim.sensors.camera"
                 " --/isaaclab/cameras_enabled=true"
             )
+            if config.rendering.get("background_memory_monitor", False):
+                work_args += " --enable omni.resourcemonitor"
         launcher_type = AppLauncher
         app_ordinal = (
             int(app_device.split(":")[1]) if app_device and app_device.startswith("cuda:") else 0
