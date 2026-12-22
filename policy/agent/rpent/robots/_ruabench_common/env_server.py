@@ -10,6 +10,7 @@ import threading
 import time
 
 from robots._ruabench_common.environment import DEFAULT_FINAL_EVALUATION_TIMEOUT_S
+from robots._ruabench_common.flat_actions import action_specs, native_batches
 
 try:
     from rpent.robots.components.env_facade_base import BaseEnvFacade
@@ -109,24 +110,7 @@ class RUABenchEnvFacade(BaseEnvFacade):
             self._shutdown_event.wait(min(1.0, remaining))
 
     def get_action_spec(self, env_id=0):
-        spec = self.get_env_meta(env_id)["action_spec"]
-        limits = spec["joint_limits_rad"]
-        width = spec["gripper_width_m"][1]
-        count = len(spec["joint_names"])
-        bounds = {
-            "joint_abs": ([pair[0] for pair in limits], [pair[1] for pair in limits]),
-            "joint_delta": ([None] * count, [None] * count),
-            "ee_abs": ([None] * 3 + [-1.0] * 4, [None] * 3 + [1.0] * 4),
-            "ee_delta": ([None] * 6, [None] * 6),
-        }
-        return {
-            kind: {
-                "low": low + [0.0],
-                "high": high + [width],
-                "description": f"{kind}; robot-base frame; final value is gripper width in meters",
-            }
-            for kind, (low, high) in bounds.items()
-        }
+        return action_specs(self.get_env_meta(env_id))
 
     def close_environment(self, env_id=0, episode_id=None):
         payload = {} if episode_id is None else {"episode_id": episode_id}
@@ -191,6 +175,8 @@ class RUABenchEnvFacade(BaseEnvFacade):
             "env_id": observation.get("env_id"),
             "episode_id": observation["episode_id"],
         }
+        if "action_result" in observation:
+            info["action_result"] = observation["action_result"]
         return observation, float(status["success"]), terminated, done and not terminated, info
 
     def step(self, action, *, env_id=0, episode_id=None, action_type="joint_abs", capture=False):
@@ -208,13 +194,8 @@ class RUABenchEnvFacade(BaseEnvFacade):
         action_type="joint_abs",
         return_all_frames=False,
     ):
-        try:
-            from rpent.robots.components.action_spec import validate_action
-        except ModuleNotFoundError as exc:
-            if exc.name != "rpent.robots.components":
-                raise
-            from rpent.components.env.action_spec import validate_action
-
+        if not isinstance(action_type, str):
+            raise ValueError("unknown action type")
         if return_all_frames.__class__ is not bool:
             raise ValueError("return_all_frames must be boolean")
         if not 1 <= len(actions) <= 256:
@@ -224,34 +205,13 @@ class RUABenchEnvFacade(BaseEnvFacade):
                 "per-step frames for delta chunks would change the chunk-start reference; use return_all_frames=False"
             )
         metadata = self.get_env_meta(env_id)
-        specs = self.get_action_spec(env_id)
-        if action_type not in specs:
-            raise ValueError("unknown action type")
-        # Validate the complete chunk before submitting any part of it.
-        vectors = [validate_action(row, specs[action_type]).tolist() for row in actions]
-        native = [
-            {
-                "robot_id": metadata["robot_id"],
-                "kind": action_type,
-                "values": row[:-1],
-                "gripper_width_m": row[-1],
-                "duration_s": 1 / metadata["control_hz"],
-                "joint_names": metadata["joint_names"] if action_type.startswith("joint") else [],
-            }
-            for row in vectors
-        ]
-        batches = [[action] for action in native] if return_all_frames else [native]
         frames = []
-        for batch in batches:
-            payload = {
-                "actions": batch,
-                "episode_id": metadata["episode_id"] if episode_id is None else episode_id,
-            }
-            if action_type.endswith("delta"):
-                payload["delta_reference"] = "chunk_start"
+        for payload in native_batches(metadata, action_type, actions, return_all_frames):
+            payload["episode_id"] = metadata["episode_id"] if episode_id is None else episode_id
             result = self._step_result(self.execute(payload, env_id=env_id))
             frames.append(result[0])
-            if result[2] or result[3]:
+            # Recoverable rejections leave the episode active, but cancel this chunk.
+            if result[2] or result[3] or result[0].get("action_result", {}).get("success") is False:
                 break
         return (frames, *result[1:]) if return_all_frames else result
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import time
 from collections.abc import Mapping, Sequence
+from itertools import zip_longest
 from typing import Any
 
 import numpy as np
@@ -214,6 +215,41 @@ def difficulty_metadata(
         "timing_mode": str(mode),
         "time_scale": None if mode == "offline" else scale,
     }
+
+
+def action_chunk_duration_s(payload: dict, *, control_hz: float | None = None) -> float:
+    """Estimate requested motion time; synchronized arms start each frame together."""
+
+    def durations(chunk):
+        actions = chunk.get("actions") if isinstance(chunk, dict) else None
+        if not isinstance(actions, (list, tuple)):
+            return
+        for action in actions:
+            value = (
+                action.get("duration_s")
+                if isinstance(action, dict)
+                else getattr(action, "duration_s", None)
+            )
+            if (
+                not isinstance(value, (bool, np.bool_))
+                and isinstance(value, (int, float, np.integer, np.floating))
+                and math.isfinite(value)
+                and value > 0
+            ):
+                yield float(value)
+            else:
+                yield 0.0
+
+    arms = payload.get("arms")
+    chunks = arms.values() if isinstance(arms, dict) else (payload,)
+    frames = zip_longest(*(durations(chunk) for chunk in chunks), fillvalue=0.0)
+    lengths = (max(frame) for frame in frames)
+    if not control_hz:
+        return sum(lengths, 0.0)
+    # New targets only start on control ticks. Match MotionExecutor's completion
+    # tolerance and conservatively budget a whole tick for the last frame.
+    ticks = sum(max(1, math.ceil((d - 1e-12) * control_hz)) for d in lengths if d > 0)
+    return float(ticks / control_hz)
 
 
 def scale_wall_timeout(

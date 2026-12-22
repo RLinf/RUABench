@@ -18,6 +18,7 @@ policy/agent/rpent/
     __init__.py             # internal shared runtime package (ignored by RPent CLI discovery)
     robot_spec.py           # RobotSpec factory and CLI lifecycle hooks
     env_server.py           # environment server CLI and RPC facade
+    flat_actions.py         # flat action vector layout and native chunk conversion
     evaluation.py           # episode_metrics.json writer for unified suite summaries
     probe.py                # no-LLM acceptance CLI
     trace_compat.py         # post-episode trace import and audit CLI
@@ -25,6 +26,7 @@ policy/agent/rpent/
       env_client.py         # RPC client
       runtime.py            # owned subprocess startup/shutdown
     tools/
+      toolkit.py            # toolkit entrypoint exports
       toolkit_base.py       # shared capture, tool overrides, and base primitives
       toolkit_single.py     # single-arm parallel-gripper toolkit
       toolkit_bimanual.py   # bimanual and dexterous-hand toolkit
@@ -230,16 +232,46 @@ planning uses `plan_path` on that selected environment. Metadata includes
 IDs are rejected when supplied. Remote reset is evaluation-owner-only;
 local SDK owners can use `reset`, `step`, `chunk_step`, `run` and `close`.
 
-The RPent compatibility methods `get_action_spec`, `step` and `chunk_step`
-use flat action vectors, with gripper width in meters as the final element.
-They support `joint_abs`, `joint_delta`, `ee_abs` (XYZ + WXYZ quaternion),
-and `ee_delta` (XYZ + rotation vector). Each action lasts `1 / control_hz`.
-Step results follow `(observation, reward, terminated, truncated, info)`.
-`execute` accepts native action mappings; the SDK retains its batched inputs
-and outputs. These transport formats share execution semantics, but are not
-interchangeable payloads. Delta chunks use the chunk-start reference;
-`return_all_frames=True` is supported for absolute chunks, and rejected for
-multi-action delta chunks to avoid silently changing that reference.
+### Flat actions in RPent
+
+Use `client.get_action_spec()` to inspect the available action types. Each
+type lists `coordinates`, `low` and `high` in vector order. A null bound
+indicates that the corresponding limit depends on the current state or
+is unbounded. Named arms are sorted by ID (left before right). Each arm
+occupies one contiguous block in the vector, with names such as
+`left.joint1` and `right.gripper_width_m`.
+
+| Action type | Each gripper arm | Each dexterous arm |
+|---|---|---|
+| `joint_abs` or `joint_delta` | Arm joints, then absolute gripper width in meters | Arm joints, then absolute finger positions in radians |
+| `hand_abs` or `hand_delta` | Omitted | Finger positions or displacements in radians |
+| `ee_abs` or `ee_delta` | Pose, then absolute gripper width in meters | Pose only, with the measured hand pose held fixed |
+
+Arm joints use radians. End-effector control requires IK. Use XYZ in
+meters followed by a unit WXYZ quaternion for absolute poses, or XYZ
+displacement followed by a rotation vector in radians for deltas.
+Both use the robot base frame. A dual ARX5 Sharpa joint vector contains
+56 numbers, 6 arm joints and 22 finger joints per side. A hand-only
+vector for the same robot contains 44 numbers.
+
+```python
+spec = client.get_action_spec()["hand_abs"]
+# targets maps each name in spec["coordinates"] to an absolute angle.
+row = [targets[name] for name in spec["coordinates"]]
+obs, reward, terminated, truncated, info = client.step(row, action_type="hand_abs")
+```
+
+`step` and `chunk_step` default to `joint_abs`. Pass one vector to
+`step` or a sequence of vectors to `chunk_step`. Each vector lasts
+`1 / control_hz` seconds. Arms start each frame together. Multi-step
+deltas are relative to the measured pose at chunk acceptance.
+`return_all_frames=True` splits absolute chunks into individual steps
+and is rejected for multi-step delta chunks. Each separate end-effector
+step waits for its own IK result. A recoverable rejection stops the chunk
+at the rejected frame and leaves the episode active. Inspect
+`info["action_result"]` for the reason before sending another action.
+Use native `env.execute` for different action types or durations on different arms. The local
+SDK retains its batched inputs and outputs.
 
 Offline pauses the shared physics clock whenever an active client needs input.
 Realtime keeps advancing during inference. Multiple environments in one process
@@ -323,37 +355,23 @@ rpent --robot ruabench_panda_gripper --env-endpoint http://127.0.0.1:8785 \
 
 Select a reasoning setting supported by your configured model.
 
-## Codex trace compatibility
+## Trace audit helper
 
-The pinned official importer accepts native trace schema 1, while current Codex
-SDK runs can write schema 2. RUABench's `trace_compat.py` validates the envelope,
-referenced payload shape and IDs, then reuses the pinned RPent record import
-helpers. This runs from Toolkit cleanup **after the native episode has ended**
-and before the official task export, never in the physics or tool-action loop.
-RPent core and original trace files are not patched or rewritten. Non-Codex runs
-and runs without task capture skip this step.
+RUABench includes `trace_compat.py` to validate and link captured planner/tool
+traces during Toolkit cleanup after an episode ends (never in the physics or
+tool-action loop), without modifying RPent core or original trace files.
+Trace capture quality does not override native task success or runtime validity.
 
-New runs export the repaired model/tool associations through the normal
-`trajectories/<task-id>/planners.jsonl` and related RPent files. The original
-importer warning remains recorded; `codex-compat.json` and the run result's
-`stats.ruabench_codex_compat` report the subsequent repair separately. Matching is
-by recorded call IDs, not by temporal proximity. `association_complete` means
-all captured calls were linked; `complete` also checks model payloads and
-terminal events. Missing or interrupted calls stay marked incomplete. Trace
-capture quality does not override native task success or runtime validity.
-
-Existing recordings can be checked without a model call or simulator:
+Existing recordings can be audited offline without a model call or simulator:
 
 ```bash
 python -m robots._ruabench_common.trace_compat \
-  --trajectory /path/to/old-run/trajectories/TASK_ID \
-  --output /path/to/new-correlation-audit.json
+  --trajectory /path/to/run/trajectories/TASK_ID \
+  --output /path/to/correlation-audit.json
 ```
 
-This offline command reads the old unlinked-call file and raw traces, writing
-only a separate correlation audit. It does not overwrite old trajectories or
-claim to regenerate missing model content. Its output must be new and outside
-the source trajectory. Automatic full export repair applies to new recorded runs.
+This command reads the recorded trajectory and writes a separate correlation
+audit file outside the source trajectory.
 
 ## Coordinate and timing contracts
 
@@ -406,9 +424,8 @@ the source trajectory. Automatic full export repair applies to new recorded runs
   and `wrist` on single-arm environments, or `agentview`, `wrist_left`, and
   `wrist_right` on dual-arm environments. Use actual saved image dimensions; there is one native resolution,
   not LIBERO's separate high/low maps. No SAM/segmentation service is installed.
-- This replaces the earlier small-step IK servo signatures (`max_steps`,
-  `step_clip`, pitch/yaw arguments to `move_pose`). No OSC gains or task-specific
-  strategies are added. VLA and WAM tools remain unimplemented.
+- VLA and WAM tools are not exposed through this agent toolkit; no OSC gains or
+  task-specific strategies are added.
 - Image time is `captured_sim_time_s`; robot state has its own `sim_time_s`.
   Measured `hand_position` and `hand_quaternion` are world-frame quantities;
   they are in the same world frame as `move_pose` and `move_delta`.
@@ -462,22 +479,6 @@ the source trajectory. Automatic full export repair applies to new recorded runs
   collision states for cuRobo, while keeping commanded `hand_abs` joint limits
   and default (non-tactile) `1e-4 rad` planner validation unchanged.
 
-## Checks
-
-Normal RUABench imports and unit tests do not require RPent. To run the
-interactive and planner unit checks alongside lint:
-
-```bash
-python -m pytest tests/unit/test_interactive.py tests/unit/test_fr3_planner_model.py
-python -m ruff check ruabench/runner/interactive.py \
-  ruabench/runner/parallel.py ruabench/env/planner/actions.py policy/agent/rpent \
-  tests/unit/test_interactive.py tests/unit/test_fr3_planner_model.py
-```
-
-The native probe is a separate required check. CPU test doubles cannot establish
-that Isaac physics/rendering continues during the five-second observation gap.
-
-
 ## Recoverable IK rejection
 
 A normal cuRobo solve with no accepted solution returns `ik_no_solution`.
@@ -495,26 +496,10 @@ To exercise a deliberately unreachable target followed by a reachable retry,
 add `--exercise-recovery` to the probe invocation. This is a control diagnostic,
 not a successful benchmark episode.
 
-
 The synchronized adapter runs against `RUABenchEnvironment` with the
-full-path controller at the default 200 Hz physics rate. Older 100 Hz examples
-remain diagnostic settings, not benchmark defaults.
-
+full-path controller at the default 200 Hz physics rate.
 
 ## Paused-planning baseline and full-task budgets
-
-The RUABench default is 4800 seconds (80 minutes), explicitly selected for this
-adapter; it is not claimed to be the upstream LIBERO default. Official RPent's
-[CLI reference](https://rpent.readthedocs.io/zh-cn/latest/rst_source/guides/cli.html)
-documents a 1200-second fallback when no timeout option or applicable environment
-variable is set. The [LIBERO Long reproduction command](https://rpent.readthedocs.io/zh-cn/latest/rst_source/simulators/libero.html)
-explicitly uses 5000 seconds, 100 turns and 10000 environment steps with
-GPT-5.5/xhigh. Its Astra summary uses Codex/Astra/low; our existing comparisons
-used Astra/high. These are different configurations, not interchangeable results.
-`--max-tokens` applies only to the API planner, not this Codex backend. The
-RUABench adapter sets its own timeout default; use explicit `--planner-timeout-s`
-to override it. Historical 1200-second recordings retain their original metadata.
-
 
 `--mode offline` pauses physical and task time between client commands and during
 path planning. Motion still advances both physics and task processes. Explicit
@@ -529,17 +514,16 @@ any pause from this implementation.
 It is null when the connected server predates duration reporting.
 
 Full-task Planner defaults are 100 turns and a 4800-second wall-clock cap; both
-can be explicitly overridden. They do not extend the task's native simulated
-time limit. Keep these budgets and the model/reasoning setting identical in a
-paired offline/realtime comparison. CLI/SDK model-specific limits still apply.
+can be explicitly overridden (for example via `--planner-timeout-s`). They do not
+extend the task's native simulated time limit. Keep these budgets and the
+model/reasoning setting identical in a paired offline/realtime comparison.
+CLI/SDK model-specific limits still apply.
 
-Motion tools now use the full-path sampling contract above, replacing the earlier
-LIBERO-style iterative IK servo. The default is at most 25 path points, with
-12 mm / 0.05 rad arrival checks for translation and combined pose, and 0.02 rad
-for rotation. These are feedback thresholds, not task success tolerances or
-guarantees of reaching the target. A paused-mode success does not establish
-realtime success.
-
+Motion tools use the full-path sampling contract above, with at most 25 path
+points by default and arrival checks of 12 mm / 0.05 rad for translation and
+combined pose, and 0.02 rad for rotation. These are feedback thresholds, not task
+success tolerances or guarantees of reaching the target. A paused-mode success
+does not establish realtime success.
 
 ## Shared tool contract and mode-specific timing
 
@@ -564,18 +548,4 @@ or object-arrival trigger. A completed call is distinct from motion convergence,
 a verified manipulation and native task success. No fixed waiting schedule,
 task-specific target coordinates or required observation cadence is supplied.
 `finger_mid_position` is explicitly identified as a finger-link origin midpoint,
-not a calibrated contact centre. Tool execution and all task predicates are
-unchanged by these documentation updates.
-
-The shared manipulation guidance adapts the perception/approach/recovery structure
-from official RPent's `robots/libero/prompts/evaluate.py` and
-`robots/libero/guides/strict_hybrid_guide.md` at revision
-`f2e6b1dc5ee61e16bfaef7789eeb40bb31673ac3`. It describes identifying the intended
-object, approaching with clearance, descending, explicitly closing, verifying a
-lift, carrying, placing and recovering from a missed grasp. It does not add Pi0,
-task memories, seed-0 recipes, hidden coordinates or fixed grasp schedules.
-Contact tasks can use their appropriate approach rather than following a
-pick-and-place recipe. Moving-target guidance accounts for observation age and
-approach time without providing an automatic tracker or intercept primitive.
-This prompt revision requires new rollouts to assess behavioral improvement;
-the earlier full-path videos used the previous prompt.
+not a calibrated contact centre.
