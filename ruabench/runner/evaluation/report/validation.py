@@ -819,6 +819,7 @@ def trial_audit_row(
         Path("environment/env_0/episodes") / metrics["run_id"] / "episode_metrics.json"
     )
     requests = (metrics.get("timing") or {}).get("model_requests")
+    progress = {} if report.get("mode") == "offline" else metrics.get("anytime_progress") or {}
     return {
         "run_id": metrics["run_id"],
         "episode_metrics": str(episode_metrics),
@@ -834,8 +835,8 @@ def trial_audit_row(
         "valid": report.get("valid"),
         "outcome": report.get("outcome"),
         "score": task_score.get("total"),
-        "at_score": (metrics.get("anytime_progress") or {}).get("at_score"),
-        "t_max_wall_s": (metrics.get("anytime_progress") or {}).get("t_max_wall_s"),
+        "at_score": progress.get("at_score"),
+        "t_max_wall_s": progress.get("t_max_wall_s"),
         "score_points": task_score.get("points"),
         "subtask_first_completion": task_score.get("subtask_first_completion"),
         "without_completion_flag": task_score.get("without_completion_flag"),
