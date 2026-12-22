@@ -255,6 +255,12 @@ def _submit_arm_chunks(self, payload):
         for name, array in arrays.items():
             robot = slot.world.robots[name]
             kind = arms[name].get("kind", self.action_mode)
+            if kind.startswith("hand"):
+                joint_names = tuple(robot.hand_joint_names)
+            elif kind.startswith("joint"):
+                joint_names = tuple(robot.joint_names)
+            else:
+                joint_names = ()
             hand = hands.get(name)
             hand_names = tuple(robot.hand_joint_names) if hand is not None else ()
             chunk["arms"][name] = {
@@ -264,7 +270,7 @@ def _submit_arm_chunks(self, payload):
                         kind,
                         tuple(row.tolist()),
                         1 / self.config.run.control_hz,
-                        tuple(robot.joint_names) if kind.startswith("joint") else (),
+                        joint_names,
                         None if name not in widths else float(widths[name][slot.index, i, 0]),
                         hand_joint_names=hand_names,
                         hand_positions_rad=(
@@ -283,7 +289,7 @@ def _submit_arm_chunks(self, payload):
                 item[1],
                 slot.world_state,
                 chunk_id=item[0],
-                delta_reference=payload.get("delta_reference"),
+                payload=payload,
             )
     return [item[0] if item else None for item in ready], count
 

@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-from ruabench.core.clock import difficulty_metadata, scale_wall_timeout
+from ruabench.core.clock import action_chunk_duration_s, difficulty_metadata, scale_wall_timeout
 from ruabench.core.language import episode_instruction
 from ruabench.core.resources import RenderSlot, simulation_worker_scope
 from ruabench.core.types import (
@@ -98,7 +98,7 @@ class InteractiveBridge:
         return copy.deepcopy(self.metadata)
 
     @staticmethod
-    def _expected_sim_duration_s(method, payload):
+    def _expected_sim_duration_s(method, payload, *, control_hz=None):
         if not isinstance(payload, dict):
             return 0.0
         if method == "wait":
@@ -122,23 +122,7 @@ class InteractiveBridge:
                 else 0.0
             )
         if method == "execute":
-            actions = payload.get("actions")
-            if isinstance(actions, (list, tuple)):
-                total = 0.0
-                for action in actions:
-                    value = (
-                        action.get("duration_s", 0.0)
-                        if isinstance(action, dict)
-                        else getattr(action, "duration_s", 0.0)
-                    )
-                    if (
-                        not isinstance(value, (bool, np.bool_))
-                        and isinstance(value, (int, float, np.integer, np.floating))
-                        and math.isfinite(value)
-                        and value > 0
-                    ):
-                        total += float(value)
-                return total
+            return action_chunk_duration_s(payload, control_hz=control_hz)
         return 0.0
 
     def _call_timeout_s(self, method, payload, timeout_s=_DEFAULT_TIMEOUT):
@@ -150,7 +134,9 @@ class InteractiveBridge:
         return scale_wall_timeout(
             _REQUEST_TIMEOUT_S,
             self.time_scale,
-            sim_duration_s=self._expected_sim_duration_s(method, payload),
+            sim_duration_s=self._expected_sim_duration_s(
+                method, payload, control_hz=(self.metadata or {}).get("control_hz")
+            ),
             margin_s=30.0,
         )
 
@@ -340,11 +326,15 @@ class InteractiveBridge:
                 hand_joint_limits=[list(pair) for pair in robot.hand_joint_limits],
                 supports_gripper_width=False,
             )
+        if not action_spec.get("supports_gripper_width", True) or any(
+            not arm["supports_gripper_width"] for arm in self.metadata.get("arms", {}).values()
+        ):
             action_spec["kinds"].extend(("hand_abs", "hand_delta"))
-            if run.config.environment.robot.motion.device is None:
-                action_spec["kinds"] = [
-                    kind for kind in action_spec["kinds"] if not kind.startswith("ee")
-                ]
+        motion_config = getattr(getattr(run.config.environment, "robot", None), "motion", None)
+        if motion_config is not None and motion_config.device is None:
+            action_spec["kinds"] = [
+                kind for kind in action_spec["kinds"] if not kind.startswith("ee")
+            ]
         self.ready.set()
         # This is startup, not an episode pause. First observe/action starts the clock.
         while wait_for_start and not self.started.wait(0.05):

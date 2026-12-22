@@ -179,19 +179,18 @@ class ArmActions:
             for name, body in arms.items()
         }
 
-    def _enqueue_chunk(self, resolved, state, *, chunk_id, delta_reference=None):
+    def _enqueue_chunk(self, resolved, state, *, chunk_id, payload):
         for name, rows in resolved.items():
+            reference = payload["arms"][name].get("delta_reference", payload.get("delta_reference"))
             self.members[name]._enqueue_chunk(
-                rows, arm_state(state, name), chunk_id=chunk_id, delta_reference=delta_reference
+                rows, arm_state(state, name), chunk_id=chunk_id, delta_reference=reference
             )
 
     def accept_chunk(self, payload, state, *, chunk_id, validate_motion=None):
         resolved = self.validate_chunk(payload, state, chunk_id=chunk_id)
         if validate_motion is not None:
             validate_motion(resolved)
-        self._enqueue_chunk(
-            resolved, state, chunk_id=chunk_id, delta_reference=payload.get("delta_reference")
-        )
+        self._enqueue_chunk(resolved, state, chunk_id=chunk_id, payload=payload)
 
     def _prepare(self, state):
         views = None

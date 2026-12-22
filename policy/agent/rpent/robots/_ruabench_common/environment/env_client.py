@@ -7,6 +7,8 @@ import time
 from http.client import IncompleteRead
 from urllib.error import URLError
 
+from ruabench.core.clock import action_chunk_duration_s
+
 try:
     from rpent.robots.components.env_client_base import BaseEnvClient
 except ModuleNotFoundError as exc:
@@ -86,6 +88,39 @@ class RUABenchEnvClient(BaseEnvClient):
         )
         self.last_obs = None
 
+    def _flat_call(self, method, actions, count, **kwargs):
+        ticks = count
+        if kwargs["action_type"] in ("ee_abs", "ee_delta"):
+            # The first IK result cannot be polled until the next control tick.
+            # Per-frame captures submit a fresh chunk for every pose.
+            ticks += count if kwargs.get("return_all_frames") else 1
+        return self._client.call(
+            method,
+            args=(actions,),
+            kwargs=kwargs,
+            timeout_s=self._rpc_timeout(
+                base_s=self._TIMEOUT_S[method], sim_duration_s=ticks / self.metadata["control_hz"]
+            ),
+        )
+
+    def step(self, flat_action, *, capture=False, action_type="joint_abs"):
+        result = self._flat_call(
+            "env.step", flat_action, 1, capture=capture, action_type=action_type
+        )
+        self.last_obs = (result["result"] if capture else result)[0]
+        return result
+
+    def chunk_step(self, flat_actions, *, return_all_frames=False, action_type="joint_abs"):
+        result = self._flat_call(
+            "env.chunk_step",
+            flat_actions,
+            len(flat_actions),
+            return_all_frames=return_all_frames,
+            action_type=action_type,
+        )
+        self.last_obs = result[0][-1] if return_all_frames else result[0]
+        return result
+
     def _rpc_timeout(self, *, base_s=130.0, sim_duration_s=0.0, margin_s=40.0):
         if (
             sim_duration_s.__class__ not in (int, float)
@@ -95,15 +130,6 @@ class RUABenchEnvClient(BaseEnvClient):
             return base_s
         scale = 1.0 if self._time_scale is None else self._time_scale
         return max(base_s, float(sim_duration_s) / scale + margin_s)
-
-    @staticmethod
-    def _actions_duration_s(actions):
-        total = 0.0
-        for action in actions or ():
-            value = action.get("duration_s", 0.0) if isinstance(action, dict) else 0.0
-            if value.__class__ in (int, float) and math.isfinite(value) and value > 0:
-                total += float(value)
-        return total
 
     def _call(self, method, *, kwargs=None, **options):
         values = dict(kwargs or {})
@@ -155,16 +181,10 @@ class RUABenchEnvClient(BaseEnvClient):
             raise ValueError("unknown control method")
         if method == "gripper":
             sim_duration_s = values.get("duration_s", 0.0)
-        elif "arms" in values:
-            sim_duration_s = max(
-                (
-                    self._actions_duration_s(chunk.get("actions"))
-                    for chunk in values["arms"].values()
-                ),
-                default=0.0,
-            )
         else:
-            sim_duration_s = self._actions_duration_s(values.get("actions"))
+            sim_duration_s = action_chunk_duration_s(
+                values, control_hz=self.metadata.get("control_hz")
+            )
         result = self._call(
             f"env.{method}",
             kwargs={
@@ -191,7 +211,11 @@ class RUABenchEnvClient(BaseEnvClient):
                     "observed_sim_time_s": self.last_obs["captured_sim_time_s"],
                 }
             },
-            timeout_s=self._rpc_timeout(sim_duration_s=self._actions_duration_s(actions)),
+            timeout_s=self._rpc_timeout(
+                sim_duration_s=action_chunk_duration_s(
+                    {"actions": actions}, control_hz=self.metadata.get("control_hz")
+                )
+            ),
         )
         return self._execution_result()
 
