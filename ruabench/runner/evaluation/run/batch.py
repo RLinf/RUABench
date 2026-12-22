@@ -437,6 +437,30 @@ def run_suite(spec: PolicySpec, args: argparse.Namespace, *, extra=()) -> int:
     return 1 if failures else 0
 
 
+def _check_trial_exit(worker: subprocess.CompletedProcess, trial: Path, kind: str) -> None:
+    """Let validate_trial_result certify method failures despite the native valid=False exit."""
+    if worker.returncode == 1 and kind in {"vla", "wam"}:
+        env = trial / "environment"
+        top, _ = read_result_object(env / "result.json")
+        native, _ = read_result_object(env / "env_0" / "result.json")
+        if (
+            top.get("num_envs") == 1
+            and top.get("valid") is False
+            and native.get("valid") is False
+            and all(
+                top.get(key) == native.get(key)
+                for key in ("task_id", "seed", "layout_id", "outcome")
+            )
+            and top.get("infrastructure_error") is None
+            and top.get("infrastructure_reason") is None
+            and top.get("cleanup_errors") == []
+            and not (env / "failure.txt").exists()
+            and not (env / "env_0" / "failure.txt").exists()
+        ):
+            return
+    worker.check_returncode()
+
+
 def _run_tier(spec, args, tier, extra, *, written_summaries=None):
     if not (args.check_config or args.dry_run or args.summary):
         args.run = True
@@ -864,14 +888,15 @@ def _run_tier(spec, args, tier, extra, *, written_summaries=None):
             try:
                 print(f"RUN {tid} ({tier['difficulty']}) :: {shlex.join(cmd)}", flush=True)
                 with (trial / "console.log").open("w", encoding="utf-8") as log:
-                    subprocess.run(
+                    worker = subprocess.run(
                         cmd,
                         cwd=HERE,
                         env=env_for_trial(),
                         stdout=log,
                         stderr=subprocess.STDOUT,
-                        check=True,
+                        check=False,
                     )
+                _check_trial_exit(worker, trial, spec.kind)
                 metrics = validate_trial_result(
                     trial,
                     row,
