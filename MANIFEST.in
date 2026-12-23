@@ -1,0 +1,2 @@
+# Ship the helpers exercised by the tests included in the source distribution.
+include scripts/ci/check_readmes.py scripts/ci/gpu_smoke.py
