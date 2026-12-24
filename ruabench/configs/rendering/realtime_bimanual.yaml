@@ -12,6 +12,7 @@ settings:
   enable_global_illumination: false
   enable_dl_denoiser: true
   carb_settings:
-    /app/useFabricSceneDelegate: false
+    # Disabling Fabric leaves ARX5 links at their initial poses in camera frames.
+    /app/useFabricSceneDelegate: true
     /rtx/raytracing/subpixel/mode: 0
     /rtx/translucency/maxRefractionBounces: 4
