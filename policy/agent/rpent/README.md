@@ -125,12 +125,20 @@ From the RUABench checkout, use the recommended one-click installer (creates `.v
 bash scripts/install.sh rpent --use-mirror
 ```
 
+On Linux x86_64, this also installs SHA256-verified nono v0.82.0 into
+`.venv-rpent/bin`, copies NumPy into the environment, and starts a short-lived
+PyRUA worker to check NumPy execution. It requires Landlock and seccomp support
+and `libseccomp.so.2` (`libseccomp2` on Ubuntu/Debian). A failed worker check stops
+installation and prints the startup error; it does not load a model or Isaac.
+Activate `.venv-rpent` before running evaluations so its `nono` is on `PATH`.
+To use an existing checkout/environment, set `RPENT_PATH` and `VENV_DIR` when
+running the same installer.
+
 If you prefer setting up the checkout and virtual environments manually:
 
 ```bash
 git clone https://github.com/RLinf/RPent.git ../RPent
-# Panda parallel-gripper commit: 6afb524e9273b8f34eefdbb8c031b3160ef82e6c.
-# Dual ARX5 gripper and both Sharpa embodiments: a0ce9cba25c2a09ab4f81b9285fe75f8c813f4a7.
+# Recommended for all four embodiments and nono code execution.
 git -C ../RPent fetch origin a0ce9cba25c2a09ab4f81b9285fe75f8c813f4a7
 git -C ../RPent checkout FETCH_HEAD
 python policy/agent/rpent/install.py ../RPent
@@ -147,6 +155,35 @@ RPent available. Repeat the Python package installation for the simulator
 runtime if the two environments differ. `install.py` links the
 RUABench-owned adapters, checks the tested RPent commit, and refuses to overwrite
 an unrelated existing adapter. Keep both checkouts in place.
+
+For a manual setup, also install [nono v0.82.0](https://github.com/nolabs-ai/nono/releases/tag/v0.82.0)
+on the planner host and add it to `PATH`. Verify the release archive against its
+published SHA256 checksum. With uv, install NumPy using
+`--link-mode copy --reinstall-package numpy`; extensions symlinked outside the package directory
+may be inaccessible inside the sandbox. The older Panda-only `6afb524e` revision
+is still accepted by `install.py`, but uses Bubblewrap and is not the nono setup
+described here.
+
+### PyRUA code execution
+
+Add `--policy-mode code --no-am` to use persistent Python cells and native robot
+tools. For example, with the planner environment activated:
+
+```bash
+ruabench eval agent rpent --task C-TR-01 --scene warehouse --seed 0 \
+  --mode offline --policy-mode code --no-am \
+  --planner codex --model gpt-6-astra --reasoning-effort high \
+  --env-python /path/to/isaac-and-rpent/bin/python \
+  --env-args='--depth --planner-python /path/to/planner/bin/python' \
+  --output outputs/pyrua-offline
+```
+
+Use `--mode realtime` and a fresh output directory for realtime evaluation.
+The same code-policy flags work with `--suite DIR` and all four embodiments;
+the existing evaluator selects the robot and timing tier. Cell errors and
+startup diagnostics are recorded under `code_policy/`, including
+`worker.stderr.log`. nono isolates the Python worker; planner backend permissions
+(such as Codex sandbox settings) are configured separately.
 
 ## Automatic environment startup
 

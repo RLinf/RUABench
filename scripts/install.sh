@@ -18,6 +18,8 @@ CUROBO_REF="78fd485fa82d9b9a063fb4985e371814587e666a"
 WARP_CU12_WHL="https://github.com/NVIDIA/warp/releases/download/v1.18.0/warp_lang-1.18.0%2Bcu12-py3-none-manylinux_2_28_x86_64.whl"
 RPENT_URL="https://github.com/RLinf/RPent.git"
 RPENT_REF="a0ce9cba25c2a09ab4f81b9285fe75f8c813f4a7"
+NONO_VERSION="0.82.0"
+NONO_SHA256="2d81384d9025c7ff9c9e29b8f5e83d39cc6739ba37ba8a0c50fe50ceea4653de"
 GROOT_URL="https://github.com/NVIDIA/Isaac-GR00T.git"
 GROOT_REF="708617f5716c63fc0a327391492ea2b91977ae90"
 
@@ -28,7 +30,7 @@ Usage: bash scripts/install.sh <isaac|planner|rpent|gr00t> [--use-mirror]
 Targets:
   isaac      .venv-isaac   Python 3.11 + PyTorch cu128 + Isaac Sim 5.1.0 + Isaac Lab v2.3.2 + RUABench
   planner    .venv-planner Python 3.11 + cuRobo + driver-matched warp-lang
-  rpent      .venv-rpent   Python 3.11 + RPent[planner] + 5 RUABench adapters (+ --no-deps in .venv-isaac)
+  rpent      .venv-rpent   Python 3.11 + RPent[planner] + nono + 5 RUABench adapters (+ --no-deps in .venv-isaac)
   gr00t      .venv-gr00t   Python 3.12 + frozen NVIDIA/Isaac-GR00T + ruabench_repo.pth
 
 Options:
@@ -205,18 +207,64 @@ install_planner() {
   echo "Done. Pass: --planner-python $py"
 }
 
+install_nono() (
+  local venv="$1"
+  if [[ "$(uname -s)" != Linux || "$(uname -m)" != x86_64 ]]; then
+    echo "The bundled nono installer requires Linux x86_64." >&2
+    exit 1
+  fi
+  "$venv/bin/python" - <<'PY'
+import ctypes
+
+try:
+    ctypes.CDLL("libseccomp.so.2")
+except OSError as exc:
+    raise SystemExit("PyRUA requires libseccomp.so.2; install libseccomp2 on Ubuntu/Debian.") from exc
+PY
+  if [[ -x "$venv/bin/nono" && "$("$venv/bin/nono" --version)" == "nono $NONO_VERSION" ]]; then
+    exit 0
+  fi
+  local tmp
+  tmp="$(mktemp -d "${TMPDIR:-/tmp}/ruabench-nono.XXXXXX")"
+  trap 'rm -rf -- "$tmp"' EXIT
+  local archive="nono-v${NONO_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+  curl -fL --retry 3 -o "$tmp/nono.tgz" \
+    "$(gh_url "https://github.com/nolabs-ai/nono/releases/download/v${NONO_VERSION}/${archive}")"
+  printf '%s  %s\n' "$NONO_SHA256" "$tmp/nono.tgz" | sha256sum -c -
+  tar -xzf "$tmp/nono.tgz" -C "$tmp" nono
+  install -m 755 "$tmp/nono" "$venv/bin/nono"
+)
+
 install_rpent() {
   local venv="${VENV_DIR:-$REPO_ROOT/.venv-rpent}"
   local py="$venv/bin/python"
   [[ -x "$py" ]] || uv venv "$venv" --python 3.11
+  install_nono "$venv"
 
   local rpent="${RPENT_PATH:-$venv/src/RPent}"
   [[ -n "${RPENT_PATH:-}" ]] || ensure_repo "$rpent" "$RPENT_URL" "$RPENT_REF"
 
   "$py" "$REPO_ROOT/policy/agent/rpent/install.py" "$rpent"
-  uv pip install --python "$py" --prerelease=allow \
+  uv pip install --python "$py" --prerelease=allow --link-mode copy --reinstall-package numpy \
     --index-strategy unsafe-best-match --extra-index-url "https://pypi.org/simple" \
     -e "${rpent}[planner]" -e "$REPO_ROOT"
+
+  PATH="$venv/bin:$PATH" "$py" - <<'PY'
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from rpent.code_policy.runtime import CodeSession
+
+with TemporaryDirectory(prefix="ruabench-pyrua-") as root:
+    session = CodeSession(tools=[], dispatch=lambda name, args: {}, workspace=Path(root))
+    try:
+        result = session.execute("import numpy as np\nassert int(np.arange(3).sum()) == 3", timeout_s=15)
+        if result["exception"]:
+            raise SystemExit(f"PyRUA worker check failed: {result['exception']['message']}")
+    finally:
+        session.close()
+print("PyRUA worker and NumPy check passed")
+PY
 
   if [[ -x "$REPO_ROOT/.venv-isaac/bin/python" ]]; then
     uv pip install --python "$REPO_ROOT/.venv-isaac/bin/python" --no-deps -e "$rpent"
