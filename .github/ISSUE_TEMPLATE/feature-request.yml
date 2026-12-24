@@ -1,0 +1,24 @@
+name: Feature request
+description: Propose a task, robot, policy integration or improvement to RUABench.
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: What would you like to do, and what is missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe an example. For a new task, explain the goal and how to tell whether the robot succeeded.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Compatibility and alternatives
+      description: Would this change an existing command, task difficulty, scoring rule or comparison with published results?

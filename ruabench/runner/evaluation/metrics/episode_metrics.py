@@ -192,9 +192,9 @@ class EpisodeMetrics:
                 model_request_wall_s=end - start if start is not None else None,
                 model_inference_s=reply.get("model_inference_s"),
             )
-            for field in ("world_rollout_s", "action_decode_s"):
-                if field in reply:
-                    request[field] = reply[field]
+            for timing_key in ("world_rollout_s", "action_decode_s"):
+                if timing_key in reply:
+                    request[timing_key] = reply[timing_key]
         self.outstanding = None
         if reply.get("remote_work_unconfirmed"):
             self.unconfirmed_policy_work = True

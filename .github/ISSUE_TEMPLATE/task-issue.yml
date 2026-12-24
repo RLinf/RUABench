@@ -1,0 +1,41 @@
+name: Task or evaluation
+description: Report unexpected scene behavior, task instructions, scores or timing.
+title: "[Evaluation] "
+labels: [bug]
+body:
+  - type: input
+    id: task
+    attributes:
+      label: Task ID or suite
+      placeholder: C-TR-01
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Run configuration
+      description: Paste the command or a minimal config. Include the seed, scene, robot, policy, offline or realtime mode and parallel environment count where applicable.
+      placeholder: |
+        C-TR-01, seed 42, warehouse, panda_single, realtime, 1 environment
+        Command and any overrides
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed outcome
+      description: Describe what happened in the scene and what RUABench reported. For scoring issues, include the expected and reported verdict or score.
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions and hardware
+      description: Include the RUABench revision (git rev-parse HEAD), asset version, Isaac Sim and Isaac Lab versions, GPU and driver if known.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence
+      description: Attach a short clip, screenshot or relevant report excerpt. For timing problems, include clock lag, image age and RTF if available. Remove private data.

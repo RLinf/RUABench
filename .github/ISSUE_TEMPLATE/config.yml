@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Troubleshooting
+    url: https://ruabench.github.io/docs/common-issues.html
+    about: Check common installation and evaluation problems before reporting one.
+  - name: RUABench-Policy
+    url: https://github.com/RLinf/RUABench-Policy/issues
+    about: Report problems specific to the released model servers, checkpoints or replay tools.

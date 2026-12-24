@@ -195,6 +195,10 @@ python -m infra.replay panda_gripper/pi05
 | **[仿真任务](https://ruabench.github.io/docs/zh/simulation.html)** | 介绍 [本体与任务划分](https://ruabench.github.io/docs/zh/embodiments.html)、[时间模式](https://ruabench.github.io/docs/zh/evaluation-protocol.html#evaluation-protocol-match-the-trial-conditions)、[域随机化](https://ruabench.github.io/docs/zh/domain-randomization.html)、[并行环境](https://ruabench.github.io/docs/zh/parallel-environments.html)，以及全部 65 项任务（73 项配置）的评分细则。 |
 | **[常见问题](https://ruabench.github.io/docs/zh/common-issues.html)** | 排查 [安装问题](https://ruabench.github.io/docs/zh/installation-issues.html) 与 [评测问题](https://ruabench.github.io/docs/zh/evaluation-issues.html)（含无界面 GPU 渲染与资产加载排错）。 |
 
+## 🤝 参与贡献
+
+欢迎[反馈问题或提出建议](https://github.com/RLinf/RUABench/issues/new/choose)。[贡献指南](CONTRIBUTING.zh-CN.md) 介绍了如何搭建开发环境、验证改动和提交 PR。
+
 ## 🏫 合作机构
 
 <div align="center">

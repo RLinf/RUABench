@@ -1,0 +1,25 @@
+name: Documentation
+description: Flag a broken link, outdated command, translation issue or missing explanation.
+title: "[Docs] "
+labels: [documentation]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Page or file
+      description: Link to the exact page or give the file name, language and section.
+      placeholder: README.md — Quick Start
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or unclear?
+      description: Quote the relevant sentence or command and explain where you got stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested correction
+      description: A corrected command, link or wording helps us verify the fix.

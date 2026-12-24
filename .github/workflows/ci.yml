@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  review:
+    name: CPU tests, package and README preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.12.18'
+          enable-cache: false
+
+      - name: Lint and format check tracked Python sources
+        id: lint
+        run: |
+          uvx ruff@0.17.8 check .
+          uvx ruff@0.17.8 format --check .
+      - name: Check bilingual README links and images
+        id: readmes
+        if: ${{ !cancelled() }}
+        run: python3 .github/scripts/check_readmes.py
+      - name: Build sdist and wheel
+        id: build
+        if: ${{ !cancelled() }}
+        run: uv build --python 3.11
+      - name: Test installed wheel
+        id: wheel
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: bash .github/scripts/test_distribution.sh wheel
+      - name: Test installed source distribution
+        id: sdist
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: bash .github/scripts/test_distribution.sh sdist
+      - name: Test optional dependencies
+        id: extras
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: bash .github/scripts/test_distribution.sh extras
+
+      - name: Save distributions and JUnit reports
+        id: files
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ruabench-${{ github.sha }}
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+            outputs/ci/*.xml
+          if-no-files-found: error
+          retention-days: 14
+      - name: Show previews, checks and downloads
+        if: ${{ !cancelled() }}
+        env:
+          SOURCE: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+          ARTIFACT: ${{ steps.files.outputs.artifact-url }}
+        run: |
+          url="$GITHUB_SERVER_URL/$SOURCE/blob/$REVISION"
+          {
+            echo "## RUABench review"
+            echo "[English README]($url/README.md) · [Simplified Chinese README]($url/README.zh-CN.md)"
+            echo
+            echo "Preview commit: $REVISION · Build commit: $GITHUB_SHA"
+            echo
+            echo "| Check | Result |"
+            echo "| --- | --- |"
+            echo "| Ruff | ${{ steps.lint.outcome }} |"
+            echo "| README links and media | ${{ steps.readmes.outcome }} |"
+            echo "| Build | ${{ steps.build.outcome }} |"
+            echo "| Wheel | ${{ steps.wheel.outcome }} |"
+            echo "| Source distribution | ${{ steps.sdist.outcome }} |"
+            echo "| Optional dependencies | ${{ steps.extras.outcome }} |"
+            echo "| GPU smoke test | Manual, not run by CI |"
+            echo
+            if [[ -n "$ARTIFACT" ]]; then
+              echo "[Download packages and available JUnit reports]($ARTIFACT)"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
