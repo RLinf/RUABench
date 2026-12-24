@@ -1,0 +1,37 @@
+name: Bug report
+description: Report a reproducible problem with the CLI, runtime or policy interface.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For scene, scoring, or timing problems, use **Task or evaluation**.
+        Remove tokens and private information from logs before submitting.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+      description: What were you trying to do, and where did the behavior diverge?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproduction
+      description: Include the command, relevant configuration and any policy service needed.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Version and environment
+      description: RUABench revision (git rev-parse HEAD), OS, Python and relevant dependency versions.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output
+      description: Include the first error and traceback. Remove tokens and private information.
+      render: text

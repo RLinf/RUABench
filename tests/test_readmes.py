@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-CHECK = Path(__file__).resolve().parents[1] / "scripts/ci/check_readmes.py"
+CHECK = Path(__file__).resolve().parents[1] / ".github/scripts/check_readmes.py"
 MISC = "https://raw.githubusercontent.com/RLinf/misc/"
 PIN = "a" * 40
 PICTURE = """<picture>

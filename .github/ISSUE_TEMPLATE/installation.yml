@@ -1,0 +1,44 @@
+name: Installation and assets
+description: Get help with a dependency, environment setup or asset download.
+title: "[Setup] "
+labels: [question]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Failing step
+      options:
+        - Python package or CLI
+        - Isaac Sim or Isaac Lab
+        - Planner, RPent or GR00T
+        - Scene assets
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and error
+      description: Include the exact command and first error. Remove access tokens, private URLs and credentials.
+      placeholder: |
+        bash scripts/install.sh isaac
+        ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include what you know. For GPU problems, add the GPU model and driver version.
+      placeholder: |
+        RUABench revision (git rev-parse HEAD)
+        OS and CPU architecture
+        Python version and active environment
+        uv version, Isaac Sim and Isaac Lab versions if installed
+    validations:
+      required: true
+  - type: textarea
+    id: assets
+    attributes:
+      label: Asset setup
+      description: For missing assets, mention the download method, whether RUABENCH_USD_ASSETS is set and whether ASSET_VERSION.json exists there.

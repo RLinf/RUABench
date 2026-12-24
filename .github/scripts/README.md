@@ -13,11 +13,12 @@ From the repository root, use Python 3.11 and uv. Start with an empty
 
 ```bash
 uvx ruff@0.17.8 check .
-python3 scripts/ci/check_readmes.py
+uvx ruff@0.17.8 format --check .
+python3 .github/scripts/check_readmes.py
 uv build --python 3.11
-bash scripts/ci/test_distribution.sh wheel
-bash scripts/ci/test_distribution.sh sdist
-bash scripts/ci/test_distribution.sh extras
+bash .github/scripts/test_distribution.sh wheel
+bash .github/scripts/test_distribution.sh sdist
+bash .github/scripts/test_distribution.sh extras
 ```
 
 Each run installs one package in a fresh temporary environment, checks its
@@ -40,7 +41,7 @@ source .venv-isaac/bin/activate
 export REVIEWED_SHA=replace-with-reviewed-40-character-commit-id
 export CUDA_VISIBLE_DEVICES=0
 export RUABENCH_USD_ASSETS=/path/to/assets
-python scripts/ci/gpu_smoke.py --sha "$REVIEWED_SHA" --output outputs/smoke-01
+python .github/scripts/gpu_smoke.py --sha "$REVIEWED_SHA" --output outputs/smoke-01
 ```
 
 Choose a new output directory for each run. The script checks the asset

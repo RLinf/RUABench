@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts/ci/gpu_smoke.py"
+SCRIPT = Path(__file__).resolve().parents[1] / ".github/scripts/gpu_smoke.py"
 check_result = runpy.run_path(str(SCRIPT))["check_result"]
 
 

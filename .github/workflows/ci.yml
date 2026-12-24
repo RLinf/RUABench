@@ -26,13 +26,15 @@ jobs:
           version: '0.12.18'
           enable-cache: false
 
-      - name: Lint tracked Python sources
+      - name: Lint and format check tracked Python sources
         id: lint
-        run: uvx ruff@0.17.8 check .
+        run: |
+          uvx ruff@0.17.8 check .
+          uvx ruff@0.17.8 format --check .
       - name: Check bilingual README links and images
         id: readmes
         if: ${{ !cancelled() }}
-        run: python3 scripts/ci/check_readmes.py
+        run: python3 .github/scripts/check_readmes.py
       - name: Build sdist and wheel
         id: build
         if: ${{ !cancelled() }}
@@ -40,15 +42,15 @@ jobs:
       - name: Test installed wheel
         id: wheel
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: bash scripts/ci/test_distribution.sh wheel
+        run: bash .github/scripts/test_distribution.sh wheel
       - name: Test installed source distribution
         id: sdist
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: bash scripts/ci/test_distribution.sh sdist
+        run: bash .github/scripts/test_distribution.sh sdist
       - name: Test optional dependencies
         id: extras
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: bash scripts/ci/test_distribution.sh extras
+        run: bash .github/scripts/test_distribution.sh extras
 
       - name: Save distributions and JUnit reports
         id: files
@@ -72,7 +74,7 @@ jobs:
           url="$GITHUB_SERVER_URL/$SOURCE/blob/$REVISION"
           {
             echo "## RUABench review"
-            echo "[English README]($url/README.md) · [中文 README]($url/README.zh-CN.md)"
+            echo "[English README]($url/README.md) · [Simplified Chinese README]($url/README.zh-CN.md)"
             echo
             echo "Preview commit: $REVISION · Build commit: $GITHUB_SHA"
             echo

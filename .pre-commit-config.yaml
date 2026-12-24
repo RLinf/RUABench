@@ -1,0 +1,31 @@
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+        exclude: ^docs/readme_assets/
+      - id: end-of-file-fixer
+        exclude: ^docs/readme_assets/
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/commit-check/commit-check
+    rev: v0.10.2
+    hooks:
+      - id: check-message
+        stages: [commit-msg]
+      - id: check-commit-signoff
+        stages: [commit-msg]

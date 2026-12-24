@@ -195,6 +195,10 @@ Full bilingual documentation is hosted at [RUABench Docs](https://ruabench.githu
 | **[Simulation Tasks](https://ruabench.github.io/docs/simulation.html)** | Documents [embodiments & splits](https://ruabench.github.io/docs/embodiments.html), [timing modes](https://ruabench.github.io/docs/evaluation-protocol.html#evaluation-protocol-match-the-trial-conditions), [domain randomization](https://ruabench.github.io/docs/domain-randomization.html), [parallel environments](https://ruabench.github.io/docs/parallel-environments.html), and all 65 tasks (73 configurations). |
 | **[Common Issues](https://ruabench.github.io/docs/common-issues.html)** | Troubleshoots [installation issues](https://ruabench.github.io/docs/installation-issues.html) and [evaluation issues](https://ruabench.github.io/docs/evaluation-issues.html), including headless GPU rendering and asset loading. |
 
+## 🤝 Contributing
+
+[Report a problem or suggest a feature](https://github.com/RLinf/RUABench/issues/new/choose). The [contribution guide](CONTRIBUTING.md) covers local setup, verification and pull requests.
+
 ## 🏫 Affiliations
 
 <div align="center">

@@ -2,7 +2,7 @@
 
 Activate the Isaac environment, set CUDA_VISIBLE_DEVICES to one allocated GPU
 and RUABENCH_USD_ASSETS to the asset bundle (default: ./assets), then run:
-    python scripts/ci/gpu_smoke.py --sha <reviewed-commit> --output outputs/smoke-01
+    python .github/scripts/gpu_smoke.py --sha <reviewed-commit> --output outputs/smoke-01
 """
 
 import argparse
