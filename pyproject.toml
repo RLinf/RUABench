@@ -7,7 +7,7 @@ name = "ruabench-robotics"
 version = "0.2.0"
 description = "Time-sensitive robotic tasks in Isaac Sim and Isaac Lab"
 readme = "README.md"
-requires-python = ">=3.11,<3.12"
+requires-python = ">=3.11,<3.13"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 dependencies = [
