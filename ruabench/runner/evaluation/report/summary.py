@@ -1,4 +1,14 @@
-"""Summarize versioned episode metrics against a predeclared test manifest."""
+"""Summarize versioned episode metrics against a predeclared test manifest.
+
+Episode success rates and pass/fail checks use 95% Wilson score intervals.
+Score means and the macro success rate (Macro SR) use 95% Student's t
+intervals with n - 1 degrees of freedom. The standard error is the sample
+standard deviation divided by the square root of n. We omit t intervals
+when n is less than two or the standard error is zero.
+
+For Macro SR, n is the number of tasks. Its uncertainty measures variation
+between tasks and does not estimate rollout noise on a fixed suite.
+"""
 
 from __future__ import annotations
 
@@ -8,10 +18,12 @@ import os
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
-from statistics import mean, median, quantiles
+from statistics import mean, median, quantiles, stdev
+from sys import float_info
 from typing import Any
 
 import numpy as np
+import scipy.stats
 
 from ruabench.runner.evaluation.metrics.episode_metrics import write_json_atomic
 from ruabench.runner.evaluation.metrics.usage import (
@@ -28,6 +40,54 @@ from .validation import (
     validate_episode,
     verify_batch,
 )
+
+_Z95 = 1.959963984540054
+
+
+def _scalar(value):
+    """Convert validated NumPy scalars for statistics and strict JSON output."""
+    if isinstance(value, np.floating):
+        return float(value)
+    return value.item() if isinstance(value, np.generic) else value
+
+
+def _wilson_ci95(successes: int, valid: int) -> tuple[float | None, float | None]:
+    if not valid:
+        return None, None
+    z2 = _Z95**2
+    center = successes + z2 / 2
+    margin = _Z95 * math.sqrt(successes * (valid - successes) / valid + z2 / 4)
+    # Keep the exact endpoints even when the final addition rounds down.
+    low = (center - margin) / (valid + z2) if successes else 0.0
+    high = (center + margin) / (valid + z2) if successes < valid else 1.0
+    return max(0.0, low), min(1.0, high)
+
+
+def _pooled_stats(successes: int, valid: int) -> dict:
+    low, high = _wilson_ci95(successes, valid)
+    return {
+        "valid": valid,
+        "successes": successes,
+        "native_sr_pooled": successes / valid if valid else None,
+        "native_sr_pooled_ci95_low": low,
+        "native_sr_pooled_ci95_high": high,
+    }
+
+
+def _sample_spread(values):
+    if len(values) < 2:
+        return None, None
+    std = stdev(values)
+    return std, std / math.sqrt(len(values))
+
+
+def _mean_uncertainty(values, average):
+    """Return sample standard deviation, standard error and 95% t bounds."""
+    std, se = _sample_spread(values)
+    if se is None or se == 0:
+        return std, se, None, None
+    margin = float(scipy.stats.t.ppf(0.975, len(values) - 1)) * se
+    return std, se, average - margin, average + margin
 
 
 def _mode(data):
@@ -53,10 +113,15 @@ def _distribution(values: list[float], expected: int) -> dict[str, Any]:
         "p90": None,
     }
     if values:
-        result["median"] = median(values)
-        result["p90"] = (
-            quantiles(values, n=10, method="inclusive")[8] if len(values) > 1 else values[0]
-        )
+        # Inclusive deciles form weighted sums up to ten times the largest duration.
+        scale = max(values)
+        if scale > float_info.max / 10:
+            values = [value / scale for value in values]
+        else:
+            scale = 1
+        result["median"] = median(values) * scale
+        p90 = quantiles(values, n=10, method="inclusive")[8] if len(values) > 1 else values[0]
+        result["p90"] = p90 * scale
     return result
 
 
@@ -83,7 +148,7 @@ def _token_breakdown(records: list[dict]) -> dict:
             for side in ("input_tokens", "output_tokens"):
                 count = entry.get(side)
                 if count is not None:
-                    row[side] = (row[side] or 0) + count
+                    row[side] = (row[side] or 0) + int(count)
     return {
         "episode_counts": {
             s: coverage[s] for s in ("complete", "partial", "unknown", "not_applicable")
@@ -95,10 +160,20 @@ def _token_breakdown(records: list[dict]) -> dict:
 def _scores(records):
     scores = [r.get("task_score") or {} for r in records]
 
-    def distribution(values):
-        measured = [v for v in values if v is not None]
+    def distribution(values, *, is_check=False):
+        measured = [_scalar(v) for v in values if v is not None]
+        average = mean(measured) if measured else None
+        if is_check:
+            std, se = _sample_spread(measured)
+            low, high = _wilson_ci95(sum(bool(v) for v in measured), len(measured))
+        else:
+            std, se, low, high = _mean_uncertainty(measured, average)
         return {
-            "mean": mean(measured) if measured else None,
+            "mean": average,
+            "std": std,
+            "se": se,
+            "ci95_low": low,
+            "ci95_high": high,
             "measured": len(measured),
             "missing": len(values) - len(measured),
         }
@@ -108,7 +183,7 @@ def _scores(records):
     checks = sorted(weight_keys | {k for s in scores for k in s.get("checks", {})})
     current_checks = sorted({k for s in scores for k in s.get("current_checks", {})})
     weights = {
-        k: sorted({s["weights"][k] for s in scores if s.get("weights", {}).get(k) is not None})
+        k: sorted({_scalar(v) for s in scores if (v := s.get("weights", {}).get(k)) is not None})
         for k in sorted(weight_keys)
     }
     breakdown_count = sum(bool(s.get("points") or s.get("checks")) for s in scores)
@@ -120,10 +195,13 @@ def _scores(records):
         "points": {k: distribution([s.get("points", {}).get(k) for s in scores]) for k in points},
         "completion_adjustment": distribution([s.get("completion_adjustment") for s in scores]),
         "current_checks": {
-            k: distribution([s.get("current_checks", {}).get(k) for s in scores])
+            k: distribution([s.get("current_checks", {}).get(k) for s in scores], is_check=True)
             for k in current_checks
         },
-        "checks": {k: distribution([s.get("checks", {}).get(k) for s in scores]) for k in checks},
+        "checks": {
+            k: distribution([s.get("checks", {}).get(k) for s in scores], is_check=True)
+            for k in checks
+        },
     }
 
 
@@ -154,7 +232,8 @@ def _infrastructure_reviews(spec: dict, attempts: list[dict]) -> list[dict]:
             raise ValueError(f"An infrastructure review requires a nonempty reason for {run_id!r}")
         if not _unresolved_environment_start(by_id[run_id]):
             raise ValueError(
-                f"Infrastructure review requires an unresolved environment initialization failure for {run_id!r}"
+                "Infrastructure review requires an unresolved environment initialization "
+                f"failure for {run_id!r}"
             )
         original = by_id[run_id]
         for replacement in attempts:
@@ -200,10 +279,11 @@ def _cell(planned: list[tuple[dict, list[dict]]], method_kind: str) -> dict:
         if scores and scores[0]["status"] != "unresolved":
             accepted.append(scores[0])
     successes = [r for r in accepted if r["status"] == "success"]
+    low, high = _wilson_ci95(len(successes), len(accepted))
 
     def durations(group: list[dict], field: str) -> dict:
         return _distribution(
-            [r["timing"][field] for r in group if r["timing"][field] is not None],
+            [_scalar(r["timing"][field]) for r in group if r["timing"][field] is not None],
             len(group),
         )
 
@@ -216,6 +296,8 @@ def _cell(planned: list[tuple[dict, list[dict]]], method_kind: str) -> dict:
         "assisted_attempts": assisted,
         "unresolved": len(planned) - len(accepted),
         "native_sr": len(successes) / len(accepted) if accepted else None,
+        "native_sr_ci95_low": low,
+        "native_sr_ci95_high": high,
         "task_scores": _scores(accepted),
         "tail_s": durations(accepted, "tail_s"),
         "run_s": durations(accepted, "run_s"),
@@ -224,6 +306,52 @@ def _cell(planned: list[tuple[dict, list[dict]]], method_kind: str) -> dict:
         if method_kind == "agent"
         else unmetered_token_status(method_kind),
     }
+
+
+def _method_stats(tasks, scene_rates):
+    complete = all(task["unresolved"] == 0 for task in tasks)
+    counts = [task["valid"] for task in tasks]
+    successes = sum(task["successes"] for task in tasks)
+
+    # Preserve the macro average: equal weight per scene, then equal weight per task.
+    rates = [mean(scenes) for scenes in scene_rates.values()] if complete else []
+    macro = mean(rates) if rates else None
+    _, se, macro_low, macro_high = _mean_uncertainty(rates, macro)
+    return {
+        "complete": complete,
+        "planned": sum(task["planned"] for task in tasks),
+        **_pooled_stats(successes, sum(counts)),
+        "min_valid_per_task": min(counts),
+        "max_valid_per_task": max(counts),
+        "native_sr_macro": macro,
+        "native_sr_macro_se": se,
+        "native_sr_macro_ci95_low": max(0.0, macro_low) if macro_low is not None else None,
+        "native_sr_macro_ci95_high": min(1.0, macro_high) if macro_high is not None else None,
+    }
+
+
+def _high_variance_tasks(tasks):
+    """Rank measured tasks by score spread and include Bernoulli variance p(1-p)."""
+    ranked = []
+    for task in tasks:
+        score = task["task_scores"]["total"]
+        if score["measured"] < 2:
+            continue
+        rate = task["native_sr"]
+        ranked.append(
+            {
+                "task": task["task"],
+                "method": task["method"],
+                "environment": task["environment"],
+                "mode": task["mode"],
+                "valid": task["valid"],
+                "measured": score["measured"],
+                "score_std": score["std"],
+                "native_sr": rate,
+                "sr_variance": rate * (1 - rate),
+            }
+        )
+    return sorted(ranked, key=lambda row: (-row["score_std"], row["task"]))
 
 
 def summarize(trials: Iterable[Mapping[str, Any]], records: Iterable[dict]) -> dict:
@@ -403,49 +531,41 @@ def _summarize(trials, records, registered_widths, missing_starts):
             (spec, attempts)
         )
     rows = []
-    methods = defaultdict(list)
+    scene_rates = defaultdict(lambda: defaultdict(list))
     tasks = defaultdict(list)
     for (method, environment, mode, kind, task, scene), trials_in_cell in cells.items():
         group = (method, environment, mode, kind)
         identity = dict(method=method, environment=environment, mode=mode, method_kind=kind)
         row = {**identity, "task": task, "scene": scene, **_cell(trials_in_cell, kind)}
         rows.append(row)
-        methods[group].append(row)
+        scene_rates[group][task].append(row["native_sr"])
         tasks[(*group, task)].extend(trials_in_cell)
+    task_rows = []
+    methods = defaultdict(list)
+    for (method, environment, mode, kind, task), trials_in_task in tasks.items():
+        identity = dict(method=method, environment=environment, mode=mode, method_kind=kind)
+        row = {**identity, "task": task, **_cell(trials_in_task, kind)}
+        task_rows.append(row)
+        methods[method, environment, mode, kind].append(row)
     by_method = []
-    for (method, environment, mode, kind), group in methods.items():
-        complete = all(row["unresolved"] == 0 for row in group)
-        per_task = defaultdict(list)
-        if complete:
-            for row in group:
-                per_task[row["task"]].append(row["native_sr"])
+    for group, method_tasks in methods.items():
+        method, environment, mode, kind = group
         by_method.append(
             {
                 "method": method,
                 "environment": environment,
                 "mode": mode,
                 "method_kind": kind,
-                "complete": complete,
-                "native_sr_macro": mean(mean(rates) for rates in per_task.values())
-                if complete
-                else None,
+                **_method_stats(method_tasks, scene_rates[group]),
+                "high_variance_tasks": _high_variance_tasks(method_tasks),
             }
         )
     return {
         "schema_version": 1,
         "cells": rows,
-        "tasks": [
-            {
-                "method": method,
-                "environment": env,
-                "mode": mode,
-                "method_kind": kind,
-                "task": task,
-                **_cell(trials_in_task, kind),
-            }
-            for (method, env, mode, kind, task), trials_in_task in tasks.items()
-        ],
+        "tasks": task_rows,
         "methods": by_method,
+        "high_variance_tasks": _high_variance_tasks(task_rows),
         "infrastructure_reviews": reviews,
     }
 
@@ -694,15 +814,25 @@ def summarize_results(
 
     report = summarize(plan, metrics_list)
     scores = [
-        m["task_score"]["total"] for m in metrics_list if m["task_score"]["total"] is not None
+        score
+        for metrics in metrics_list
+        if (score := (metrics.get("task_score") or {}).get("total")) is not None
     ]
+    method_stats = report["methods"][0]
+    average = sum(scores) / len(scores) if scores else None
+    std, se, low, high = _mean_uncertainty(scores, average)
     report["performance"] = {
         "planned": len(rows),
-        "valid": len(metrics_list),
-        "successes": sum(m["status"] == "success" for m in metrics_list),
-        "native_sr_macro": report["methods"][0]["native_sr_macro"] if report["methods"] else None,
+        **_pooled_stats(sum(m["status"] == "success" for m in metrics_list), len(metrics_list)),
+        **{k: v for k, v in method_stats.items() if k.startswith("native_sr_macro")},
+        "min_valid_per_task": method_stats["min_valid_per_task"],
+        "max_valid_per_task": method_stats["max_valid_per_task"],
         "scored": len(scores),
-        "mean_score": sum(scores) / len(scores) if scores else None,
+        "mean_score": average,
+        "std_score": std,
+        "score_se": se,
+        "score_ci95_low": low,
+        "score_ci95_high": high,
     }
     if layout_condition:
         report["layout_condition"] = layout_condition
@@ -710,10 +840,16 @@ def summarize_results(
 
     def coverage(planned):
         values = [measured[r["trial_id"]] for r in planned if r["trial_id"] in measured]
+        average = math.fsum(values) / len(values) if values else None
+        std, se, low, high = _mean_uncertainty(values, average)
         return {
             "planned": len(planned),
             "scored": len(values),
-            "mean_at_score": math.fsum(values) / len(values) if values else None,
+            "mean_at_score": average,
+            "std_at_score": std,
+            "at_score_se": se,
+            "at_score_ci95_low": low,
+            "at_score_ci95_high": high,
         }
 
     report["anytime_progress"] = coverage(plan)
