@@ -164,8 +164,9 @@ def serve_wave01(spec, names_path, load_model):
     parser.add_argument("--port", type=int, default=spec.default_port)
     args = parser.parse_args()
     checkpoint = args.checkpoint.resolve(strict=True)
-    joints_file = names_path(checkpoint) if callable(names_path) else checkpoint / names_path
-    metadata = service_metadata(spec, json.loads(joints_file.read_text()), checkpoint.name)
+    metadata = service_metadata(
+        spec, json.loads((checkpoint / names_path).read_text()), checkpoint.name
+    )
     model = load_model(checkpoint)
 
     with make_server(args.host, args.port, make_wave01_backend(model), metadata) as server:
