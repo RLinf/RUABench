@@ -7,6 +7,8 @@ import os
 import queue
 import signal
 import traceback
+from functools import partial
+from importlib.metadata import version
 from pathlib import Path
 from time import monotonic, process_time, sleep
 
@@ -288,10 +290,21 @@ class RenderWorker:
                 import torch
 
                 torch.cuda.set_device(render_gpu)
+            render_frame = None
+            if version("isaacsim").startswith("6.3."):
+                from omni.replicator.core import orchestrator
+
+                # The visual replica has disabled physics and receives explicit poses.
+                # Advance its capture clock so Replicator need not drain frames with
+                # the same reference time before every synchronous capture.
+                render_frame = partial(
+                    orchestrator.step, rt_subframes=1, delta_time=1 / config.camera.frequency_hz
+                )
             camera = session.own(
                 CameraManager(
                     config.camera,
                     submission_phase_s=config.rendering.get("submission_phase_s"),
+                    render_frame=render_frame,
                 )
             )
             camera.build_batch(

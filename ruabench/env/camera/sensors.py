@@ -13,8 +13,9 @@ from ruabench.env.camera.mounts import CameraMounts, WristCameraMounts
 class CameraManager(WristCameraMounts):
     """Manage camera creation, warmup, capture, and shutdown."""
 
-    def __init__(self, config, *, submission_phase_s=None):
+    def __init__(self, config, *, submission_phase_s=None, render_frame=None):
         self.config = config
+        self._render_frame = render_frame
         self.submission_phase_s = CameraMounts.validate_render_phase(
             submission_phase_s, config.frequency_hz
         )
@@ -436,7 +437,10 @@ class CameraManager(WristCameraMounts):
         started = perf_counter() if timed else 0.0
         thread_started = thread_time() if timed else 0.0
         process_started = process_time() if timed else 0.0
-        sim.render()
+        if self._render_frame is None:
+            sim.render()
+        else:
+            self._render_frame()
         rendered = perf_counter() if timed else 0.0
         if timed:
             self.render_cpu_times = {

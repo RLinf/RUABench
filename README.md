@@ -132,23 +132,34 @@ Physical environments never pause while a model deliberates. Yet conventional be
 
 ## 📦 Installation & Quick Start
 
-**1. Clone the repository and install the benchmark runtime:**
+**1. Clone the repository and choose an Isaac Sim runtime.**
 
 ```bash
 git clone https://github.com/RLinf/RUABench.git && cd RUABench
+```
 
-# Install Python 3.11, Isaac Sim 5.1.0, Isaac Lab v2.3.2, and RUABench into .venv-isaac
+For **Isaac Sim 6.3.0**, install the Python 3.12 environment with the adapted Isaac Lab v2.3.2. If you already have RUABench, run these commands from the repository root.
+
+```bash
+bash scripts/install.sh isaac63
+source .venv-isaac-6.3/bin/activate
+```
+
+For **Isaac Sim 5.1.0**, use the Python 3.11 environment.
+
+```bash
 bash scripts/install.sh isaac
-
 source .venv-isaac/bin/activate
 ```
 
-**2. Download USD scene assets from [Hugging Face](https://huggingface.co/datasets/RLinf/RUABench/tree/main/asset):**
+**2. Download and configure the USD scene assets.** Both runtimes can use the same [asset directory](https://huggingface.co/datasets/RLinf/RUABench/tree/main/asset).
 
 ```bash
 bash scripts/download_assets.sh --dir ./assets
-# If reusing existing assets, set RUABENCH_USD_ASSETS to the directory containing ASSET_VERSION.json.
+export RUABENCH_USD_ASSETS="$PWD/assets"
 ```
+
+If the assets are already on disk, skip the download and set `RUABENCH_USD_ASSETS` to the absolute path of the directory containing `ASSET_VERSION.json`.
 
 **3. Verify the installation and run a 5-step smoke test:**
 
@@ -163,11 +174,15 @@ python -m ruabench run --task C-TR-01 --check-config
 python -m ruabench eval vla pi05 --task C-TR-01 --scene warehouse --seed 42 \
   --mode offline --output runs/pick-parcel-offline --dry-run
 
-# Run a 5-step headless GPU smoke test on C-TR-01
-python -m ruabench run --task C-TR-01 --steps 5 --output runs/ruabench_smoke
+# Run a 5-step headless smoke test with GPU camera rendering
+python -m ruabench run --task C-TR-01 --steps 5 \
+  --output "$(mktemp -d /tmp/ruabench-smoke.XXXXXX)"
 ```
 
+In the output directory, check that `result.json` reports `valid: true` and `physics_steps: 5`. The smoke test also writes main-view and wrist-camera videos.
+
 - **Downloads** — Both scripts accept `--use-mirror`. If a mirror returns HTTP 429, wait and retry the same asset directory without the flag.
+- **GitHub proxy** — Set `RUABENCH_GITHUB_PROXY` for GitHub fetches performed by the installer. For example, run `RUABENCH_GITHUB_PROXY=http://127.0.0.1:7890 bash scripts/install.sh isaac63` with your proxy URL.
 - **Optional environments** — `bash scripts/install.sh gr00t` installs a standalone gripper server environment. See [Install & Download](https://ruabench.github.io/docs/installation.html) for planner and agent setup, and [Evaluation](https://ruabench.github.io/docs/evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite) for local suites.
 
 ### Test a released VLA or WAM

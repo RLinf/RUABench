@@ -11,6 +11,7 @@ import tempfile
 import threading
 from contextlib import contextmanager
 from importlib import import_module
+from importlib.metadata import version
 from pathlib import Path
 
 import numpy as np
@@ -248,6 +249,17 @@ class SimulationSession(ResourceScope):
             work_args += " --/app/useFabricSceneDelegate=false"
         from isaaclab.app import AppLauncher
 
+        experience = ""
+        if cache_role == "renderer" and version("isaacsim").startswith("6.3."):
+            import isaacsim
+
+            experience = str(Path(isaacsim.__file__).parent / "apps/isaacsim.exp.base.python.kit")
+            work_args += (
+                " --enable isaacsim.core.api --enable isaacsim.sensors.camera"
+                " --/isaaclab/cameras_enabled=true"
+            )
+            if config.rendering.get("background_memory_monitor", False):
+                work_args += " --enable omni.resourcemonitor"
         launcher_type = AppLauncher
         app_ordinal = (
             int(app_device.split(":")[1]) if app_device and app_device.startswith("cuda:") else 0
@@ -273,6 +285,7 @@ class SimulationSession(ResourceScope):
                 fast_shutdown=True,
                 enable_cameras=config.camera.enabled,
                 multi_gpu=False,
+                experience=experience,
                 **({"device": app_device} if app_device is not None else {}),
                 kit_args=texture_cache_kit_args()
                 + portable_kit_args()
