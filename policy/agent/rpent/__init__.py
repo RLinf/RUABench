@@ -16,6 +16,19 @@ def build_rpent_command(
     controller_bin=None,
     robot_name="ruabench_panda_gripper",
 ):
+    if robot_name == "ruabench_fr3_sharpa" and "--task" in episode:
+        from ruabench.runner.evaluation.run.layouts import detect_task_embodiment
+        from ruabench.runner.recording.layout_protocol import FR3_CONFIG
+
+        parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+        parser.add_argument("--env-args")
+        options, other = parser.parse_known_args(extra)
+        native = shlex.split(options.env_args or "")
+        if not any(token.split("=", 1)[0] == "--robot-config" for token in native):
+            task = episode[episode.index("--task") + 1]
+            if detect_task_embodiment(task) == "panda_gripper":
+                native.extend(("--robot-config", str(FR3_CONFIG)))
+                extra = [*other, "--env-args=" + shlex.join(native)]
     return [
         controller_bin or "rpent",
         "--robot",

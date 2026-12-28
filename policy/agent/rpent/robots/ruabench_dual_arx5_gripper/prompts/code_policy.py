@@ -54,7 +54,7 @@ def code_system_prompt(variables=None) -> dict[str, str]:
         ),
         "Motion and bimanual control": (
             "All motion targets use WORLD metres and [w,x,y,z] quaternions for each ARX5 arm's "
-            "link6 tool frame ([0,1,0,0] points fingers down with jaws opening along world Y). "
+            "link6 tool frame ([0.70710678,0,0.70710678,0] points link6 +X down with jaws opening along world Y). "
             "ALWAYS pass arm_id ('left' or 'right', matching control_metadata['arms']) to "
             "single-arm motion and gripper tools, AND ALWAYS read per-arm proprioception from "
             "obs['robots'][arm_id]['state'] (top-level obs['robot_state'] on observe() only "

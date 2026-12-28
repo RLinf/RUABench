@@ -353,14 +353,21 @@ class InteractiveBridge:
             and (self.pending is None or self.pending.method == "plan_path")
         )
 
+    def _robot_snapshot(self, slot):
+        # RPent plans in the same world frame as the cameras and robot base.
+        # Policy workers without path planning retain their slot-local observations.
+        return slot.world_state if self.plan_paths else slot.state
+
     def observation(self, run):
+        physics_hz = run.config.environment.simulation.physics_hz
+        now = run.steps / physics_hz
         # Offline callers must see the final action state even between regular
         # video capture ticks. Render that state without taking a physics step.
         if getattr(run, "_offline", False):
             run.renderer.drain(on_frame=run.record_frame)
             run.sync_render_frame()
-            now = run.steps / run.config.environment.simulation.physics_hz
             if run.frame_time < now - 1e-9:
+                run.project_capture_visuals(1 / physics_hz)
                 frame_processors = run.render_frame_processors()
                 run.renderer.submit(
                     run.render_poses(),
@@ -373,9 +380,7 @@ class InteractiveBridge:
                 run.renderer.drain()
                 run.sync_render_frame()
         slot = run.slots[self.env_id]
-        result = run.policy_observation(
-            slot, run.steps / run.config.environment.simulation.physics_hz
-        )
+        result = run.policy_observation(slot, now, robot_snapshot=self._robot_snapshot(slot))
         primary = (self.metadata or {}).get("primary_wrist_camera")
         result["frame_id"] = run.renderer.last["frame_id"]
         result["cameras"] = {
@@ -445,14 +450,15 @@ class InteractiveBridge:
     def motion_state(self, run):
         """Public proprioception only; no renderer access and no hidden object state."""
         slot = run.slots[self.env_id]
+        snapshot = self._robot_snapshot(slot)
         result = {
             "env_id": self.env_id,
             "episode_id": slot.episode_id,
             "sim_time_s": run.steps / run.config.environment.simulation.physics_hz,
-            "robot_state": slot.state["robot"],
+            "robot_state": snapshot["robot"],
             "status": self._status(slot),
         }
-        robots = slot.state.get("robots", {})
+        robots = snapshot.get("robots", {})
         if len(robots) > 1:
             result["robots"] = {name: {"state": state} for name, state in robots.items()}
         return self._motion_fields(result)
@@ -705,12 +711,16 @@ class InteractiveBridge:
                             raise ValueError("gripper arm_id does not match the configured robot")
                         if not getattr(robot, "supports_gripper_width", True):
                             raise ValueError("the selected arm does not support gripper width")
+                        # Hold the measured arm within the same stop tolerance as action starts.
+                        hold = clamp_measured_positions(
+                            robot.arm_positions(), robot.joint_limits, tolerance=0.001
+                        )
                         chunk = {
                             "actions": [
                                 {
                                     "robot_id": robot.robot_id,
                                     "kind": "joint_abs",
-                                    "values": list(robot.arm_positions()),
+                                    "values": list(hold),
                                     "joint_names": list(robot.joint_names),
                                     "duration_s": payload["duration_s"],
                                     "gripper_width_m": payload["width_m"],
