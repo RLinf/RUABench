@@ -143,7 +143,7 @@ def lock_transform_model(model, values):
     # The SDK derives the link tree from collision_link_names. Keep that tree
     # and its ordering but avoid constructing millions of discarded sphere
     # pairs on every finger adjustment. The live solver retains its full model.
-    if _COMPACT_URDF.fullmatch(Path(kin.get("urdf_path") or "").name):
+    if isinstance(kin.get("collision_spheres"), dict):
         kin["collision_spheres"] = {
             link: rows[:1] for link, rows in kin["collision_spheres"].items()
         }
