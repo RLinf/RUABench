@@ -6,9 +6,9 @@ RPent checkout (`_ruabench_common/` plus four named embodiment packages). It use
 
 ## Alignment with official RPent structure
 
-The tested RPent version is pinned in `install.py`. Its tracked `rpent/` core,
-`robots/libero/` and `robots/robodojo/` are unchanged. Installation links the shared adapter and four named embodiment packages into
-the RPent checkout:
+The installer pins the tested version in `install.py` and leaves the upstream
+core and existing robot packages unchanged. It links the shared adapter and
+four embodiment packages into the checkout:
 
 ```text
 policy/agent/rpent/
@@ -67,9 +67,9 @@ tools and records native captures with `EnvState.record_step()` directly.
 `trace_compat.py` is a compatibility
 hook tied to the pinned official import helpers; it runs only after the episode.
 There is no custom CLI, planner loop or replacement trajectory file format.
-There is still a capture-granularity difference: LIBERO/RoboDojo wrap low-level
-control with `CapturingEnvClient` and populate official action records. RUABench
-currently records tool-level before/after state via `EnvState.record_step()` and
+Other adapters wrap low-level control with `CapturingEnvClient` to populate
+individual action records. RUABench currently records tool-level before/after
+state via `EnvState.record_step()` and
 separate native simulation events; its official `actions.jsonl` is not populated.
 Thus model/tool correlation and native video/result capture are supported, but
 an action-level RPent training export is not yet equivalent. `predictions.jsonl`
@@ -417,7 +417,7 @@ affect native task success or runtime validity.
   surfaces and occlusion can make depth unsuitable; inspect both views.
   Raw float depth arrays are saved as official RPent `main-depth.npy` and
   `wrist-depth.npy` step artifacts, alongside the RGB images and calibration.
-- Motion tools use full cuRobo planning followed by RoboDojo-style waypoint
+- Motion tools use full cuRobo planning followed by evenly spaced waypoint
   sampling. `move_pose(xyz=..., target_quaternion=..., ...)` plans to world metres
   and explicit wxyz orientation, and `move_delta(dxyz=..., ...)` plans short relative
   world-frame offsets. Rotations retain
@@ -425,9 +425,9 @@ affect native task success or runtime validity.
 - A dedicated native planner process uses measured joints, robot self-collision
   and an axis-aligned bounding box of the fixed table slab. It does not receive
   task object poses, held-object geometry, task-specific logic or interception timing.
-  Search budgets follow the inspected RoboDojo runtime: 32 IK seeds, 4 trajectory
-  seeds and 5 attempts. Planning tolerances are 1 mm and 0.02 rad to support
-  the 2 mm diagnostic arrival check. The Franka model and joint limits remain RUABench's.
+  The planner uses 32 IK seeds, 4 trajectory seeds and 5 attempts. Planning
+  tolerances are 1 mm and 0.02 rad to support the 2 mm diagnostic arrival check.
+  The Franka model and joint limits remain RUABench's.
 - `substeps` limits the number of evenly spaced waypoints. The defaults are 25
   for `move_pose` and rotations, 5 for `move_delta`, and 15 for `move_dual`.
   Panda accepts 1, 5, 10, or 25; the bimanual and dexterous tools accept

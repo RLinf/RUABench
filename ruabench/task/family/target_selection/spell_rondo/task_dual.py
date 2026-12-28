@@ -1,4 +1,4 @@
-"""Two arms pick letters from the conveyor and spell RONDO together."""
+"""Two arms pick letters from the conveyor to spell the target word."""
 
 from dataclasses import replace
 from itertools import product

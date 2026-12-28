@@ -45,6 +45,8 @@ Run `pre-commit install` again if you previously installed only the file checks.
 
 For a local PR, run the hooks on your changes, or check the whole checkout with `pre-commit run --all-files`. For documentation, preview the affected pages and check their links and translations.
 
+See [CPU tests and public content checks](.github/scripts/README.md) for the unit and end-to-end test commands. Review names, paths and credentials before pushing.
+
 For CLI, task or evaluation changes, install the package in the active development environment. The following examples list tasks and preview an evaluation command without scene assets or Isaac Sim. Substitute the affected task and scene where applicable.
 
 ```bash
