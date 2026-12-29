@@ -7,7 +7,7 @@ RUABench 覆盖 **5 维操作能力**、**4 类机器人本体**下的全部 **7
 <a id="task-catalog"></a>
 ## 任务目录
 
-[目标选择（18）](#ts) · [精细执行（15）](#pe) · [运动预测（11）](#mp) · [反应控制（21）](#rc) · [长程规划（8）](#lh)
+[目标选择（18）](#ts) · [精确执行（15）](#pe) · [运动预测（11）](#mp) · [反应控制（21）](#rc) · [长程规划（8）](#lh)
 
 | 标识 | 机器人本体 | 配置数 |
 | :---: | :--- | :---: |
@@ -41,7 +41,7 @@ RUABench 覆盖 **5 维操作能力**、**4 类机器人本体**下的全部 **7
 | 73 | `CUP-SEARCH-01-DEX` | [转盘揭杯找球](tasks/target-selection.md#find-ball-dex) | `1D` | 跨本体 | [网页 ↗](https://ruabench.github.io/docs/zh/find-ball-dex.html) |
 
 <a id="pe"></a>
-### 精细执行（15 项任务）— [完整离线细则](tasks/precise-execution.md)
+### 精确执行（15 项任务）— [完整离线细则](tasks/precise-execution.md)
 
 | 编号 | Task ID | 任务名称 | 本体 | 划分 | 在线参考视频 |
 | :---: | :--- | :--- | :---: | :--- | :---: |

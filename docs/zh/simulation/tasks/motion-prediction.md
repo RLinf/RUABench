@@ -243,4 +243,4 @@
 
 ---
 
-← 上一篇：[精细执行](precise-execution.md) &nbsp;|&nbsp; 下一篇：[反应控制](reactive-control.md) →
+← 上一篇：[精确执行](precise-execution.md) &nbsp;|&nbsp; 下一篇：[反应控制](reactive-control.md) →

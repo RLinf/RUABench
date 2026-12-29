@@ -3,7 +3,7 @@
 <a id="task-id-map"></a>
 # Task IDs and Names
 
-Each configuration has its own ID. Search by number, task ID or name in either language. For example, use `--task W-U08-DEX` to run Stamp Sheets (Single-Arm Dexterous Hand).
+Each configuration has its own ID. Search this page by number, task ID, or English task name, or look up Chinese task names in the [Chinese Task Catalog](../../zh/simulation/README.md). For example, use `--task W-U08-DEX` to run Stamp Sheets (Single-Arm Dexterous Hand).
 
 | No. | Task ID | Task name | Robot | Category |
 | :---: | :--- | :--- | :---: | :--- |

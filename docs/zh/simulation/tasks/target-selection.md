@@ -419,4 +419,4 @@
 
 ---
 
-← 上一篇：[并行环境](../parallel-environments.md) &nbsp;|&nbsp; 下一篇：[精细执行](precise-execution.md) →
+← 上一篇：[并行环境](../parallel-environments.md) &nbsp;|&nbsp; 下一篇：[精确执行](precise-execution.md) →

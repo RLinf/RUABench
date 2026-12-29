@@ -15,13 +15,13 @@
 | | [Install & Download](usage/installation.md) | One-command Isaac Sim setup, C++ extension checks, USD assets, and reference layout download |
 | | [Policy Integration](usage/policy-integration.md) | Built-in baselines (`π₀.₅`, `GR00T N1.7`, `FastWAM`, `RPent`), custom `--spec` adapters, and embodiment contracts |
 | | [Simulation Console](usage/interactive-console.md) | Linux host setup, SSH config, and browser console for Skydive (local or remote) |
-| | [Configurations & CLI](usage/configuration.md) | YAML layering, runtime/camera settings, and full CLI flag reference (`eval`, `run`, `suite`, `metrics`) |
+| | [Configurations & CLI](usage/configuration.md) | YAML layering, runtime/camera settings, and full CLI flag reference (`list`, `run`, `eval`, `metrics`, including `eval --suite`) |
 | | [Evaluation Protocol](usage/evaluation.md) | Four timing tiers, SR / Score / AT-Score definitions, single-episode check, and full-suite execution |
 | | [RUABench Submission](usage/submission.md) | Submission checklist, official evaluation application steps, and privacy safeguards |
 | **Simulation** | [Simulation & Task Catalog](simulation/README.md) | All 73 dynamic task configurations grouped by 5 capabilities with links to complete offline specs |
-| | [Task IDs & Names](simulation/task-id-map.md) | Complete 73-row Task ID lookup table (`C-TR-01` .. `DX-TEA-01`) |
+| | [Task IDs & Names](simulation/task-id-map.md) | Complete 73-row Task ID lookup table |
 | | [Embodiments & Splits](simulation/embodiments.md) | 4 robot platforms, atomic/compositional/cross-embodiment splits, and 36 manipulation skills |
-| | [Domain Randomization](simulation/domain-randomization.md) | Visual/physical randomization axes and 1,095 frozen evaluation layouts |
+| | [Domain Randomization](simulation/domain-randomization.md) | Surface textures, distractors, scene backgrounds, and 1,095 frozen evaluation layouts |
 | | [Parallel Environments](simulation/parallel-environments.md) | Single-GPU concurrency, Kit cache prewarming, and recommended environment counts |
 | **Troubleshooting** | [Common Issues](troubleshooting/README.md) | Symptom-to-fix index for setup, assets, policies, and online runs |
 | | [Installation Issues](troubleshooting/installation-issues.md) | C++ extensions, registry, asset access, and headless startup fixes |

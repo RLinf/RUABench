@@ -3,7 +3,7 @@
 <a id="paper-details"></a>
 # RUABench 中文文档
 
-**RUABench** 基于 NVIDIA Isaac Sim 与 Isaac Lab 评测机器人智能体与端到端策略，系统衡量推理延迟对持续演化的动态环境中闭环操作能力的真实影响。
+**RUABench** 在 NVIDIA Isaac Sim 和 Isaac Lab 中评测机器人智能体与端到端策略。通过比较不同推理延迟下的任务表现，我们可以看到延迟如何影响机器人在动态环境中的闭环操作。
 
 > **常用入口**：[GitHub 仓库](https://github.com/RLinf/RUABench) · [arXiv 论文（2612.25287）](https://arxiv.org/abs/2612.25287) · [项目官网](https://ruabench.github.io/) · [实时榜单](https://ruabench.github.io/leaderboard/) · [USD 场景资产（Hugging Face）](https://huggingface.co/datasets/RLinf/RUABench/tree/main/asset) · [项目宣传片](https://ruabench.github.io/film/)
 
@@ -15,13 +15,13 @@
 | | [安装与下载](usage/installation.md) | 一键安装 Isaac Sim、C++ 加速扩展校验、场景资产与参考布局下载 |
 | | [策略接入](usage/policy-integration.md) | 内置基线（`π₀.₅`、`GR00T N1.7`、`FastWAM`、`RPent`）、自定义 `--spec` 适配与本体接口契约 |
 | | [仿真操控台](usage/interactive-console.md) | 配置 Linux 仿真机、SSH 远程连接并在浏览器中启动支持 Skydive 的操控台 |
-| | [配置与 CLI 参数](usage/configuration.md) | YAML 配置合并优先级、渲染与 GPU 设置，以及完整 CLI 参数表（`eval` / `run` / `suite` / `metrics`） |
+| | [配置与 CLI 参数](usage/configuration.md) | YAML 配置合并优先级、渲染与 GPU 设置，以及完整 CLI 命令与参数表（`list` / `run` / `eval` / `metrics`，含 `eval --suite` 套件评测） |
 | | [评测协议与指标](usage/evaluation.md) | 四档时序模式、SR / Task Score / AT-Score 指标定义、单回合快检与完整 Suite 评测 |
 | | [榜单提交](usage/submission.md) | 核对提交材料、官方评测申请流程与隐私保护措施 |
 | **仿真任务** | [仿真任务总览](simulation/README.md) | 按 5 维能力组织的全部 73 项动态任务目录及完整离线任务细则入口 |
-| | [任务 ID 与名称对照](simulation/task-id-map.md) | 73 项任务编号、Task ID 与名称完整速查表（`C-TR-01` .. `DX-TEA-01`） |
+| | [任务 ID 与名称对照](simulation/task-id-map.md) | 73 项任务编号、Task ID 与名称完整速查表 |
 | | [本体与任务划分](simulation/embodiments.md) | 4 类机器人平台、原子/组合/跨本体/专属划分与 36 项操作技能 |
-| | [域随机化](simulation/domain-randomization.md) | 视觉与物理随机化维度及 1,095 组固定测试布局说明 |
+| | [域随机化](simulation/domain-randomization.md) | 表面纹理、干扰物与场景背景三类随机化维度及 1,095 组固定测试布局说明 |
 | | [并行环境](simulation/parallel-environments.md) | 单卡多环境并发、Kit 缓存预热与推荐并发槽数量 |
 | **问题排查** | [常见问题概览](troubleshooting/README.md) | 按现象快速定位安装、资产、策略与在线评测问题 |
 | | [安装问题](troubleshooting/installation-issues.md) | C++ 扩展、任务注册、资产权限与无界面启动排错 |
@@ -45,7 +45,7 @@
 - **[策略接入指南](usage/policy-integration.md#policy-integration-choose-an-adapter)**：介绍如何连接视觉语言动作模型（VLA）、世界动作模型（WAM）或 Robot-Use Agents，并说明各类策略如何获取观测和执行动作。
 - **[仿真操控台指南](usage/interactive-console.md)**：介绍如何配置仿真机，并在本机或远程浏览器中启动操控台。
 - <a id="real-time-evaluation"></a>**[四种时间模式](usage/evaluation.md#evaluation-protocol-match-the-trial-conditions)**：控制模型推理时仿真推进的速度（`Offline`、`Online-Slow 1/8×`、`Online-Medium 1/4×`、`Online-Real-Time 1×`）。离线模式暂停仿真，在线模式分别以 1/8 倍速、1/4 倍速和实时速度运行，便于在相同布局下比较延迟对同一策略的影响。
-- **[评分指标](usage/evaluation.md#evaluation-protocol-read-the-scores)**：分别衡量任务是否按时完成（SR）、0–100 完成了多少子目标（Task Score），以及多早取得进展（AT-Score）。即使最终得分相同，更早完成阶段目标的策略也能获得更高的 AT-Score。
+- **[评分指标](usage/evaluation.md#evaluation-protocol-read-the-scores)** 包括成功率（SR）、任务得分（Task Score）和 AT-Score。SR 表示在时限内完成任务的比例，Task Score 用 0–100 分表示任务进度。在线评测中，最终得分相同时，越早完成阶段目标，AT-Score 越高。
 - <a id="benchmark-findings"></a>**[离线与实时评测结果](https://ruabench.github.io/leaderboard/)**：显示推理延迟会改变模型排名。在相同的单臂夹爪任务上，GPT-6.2 Astra 离线平均得分更高，实时运行时则由 `π₀.₅` 领先。
 
 <div align="center">
@@ -61,7 +61,7 @@
 
 - 上线[仿真操控台](usage/interactive-console.md)，支持 Skydive 通过浏览器控制仿真机器人。
 - 开放全部 73 项动态任务配置、完整离线说明与录像（[任务目录](simulation/README.md)），场景资产可直接从 [RLinf/RUABench](https://huggingface.co/datasets/RLinf/RUABench/tree/main/asset) 下载。
-- 支持 RPent 智能体及 `π₀.₅`、`GR00T N1.7`、`FastWAM` 等端到端基线（[适配器对照](usage/policy-integration.md#supported-baselines)），并提供[四档在线榜单](https://ruabench.github.io/leaderboard/)。
+- 支持 RPent 智能体及 `π₀.₅`、`GR00T N1.7`、`FastWAM` 等端到端基线（[适配器对照](usage/policy-integration.md#supported-baselines)），[榜单](https://ruabench.github.io/leaderboard/)分别展示离线模式和三种在线速度下的评测结果。
 - 已提供 [Isaac Sim / Isaac Lab 一键安装脚本](usage/installation.md#installation-simulator)与 [C++ 加速扩展检查指南](usage/installation.md#installation-native)。
 
 使用反馈请提交至 [GitHub Issues](https://github.com/RLinf/RUABench/issues)，交流群见[社区频道](community.md)。
