@@ -349,12 +349,25 @@ def _planned_path(plan, samples):
     }
 
 
+def _sample_peak_fingers(sample):
+    # The sensor tests unrounded forces. Even an empty list is authoritative.
+    if "peak_active_fingers" in sample:
+        return list(sample["peak_active_fingers"])
+    threshold = sample.get("contact_threshold_n", 0.05)
+    return [
+        finger
+        for finger, entry in (sample.get("by_finger") or {}).items()
+        if entry.get("peak_force_n", 0.0) >= threshold
+    ]
+
+
 def _merge_tactile_peaks(acc, cur):
     if cur is None:
         return acc
     if acc is None:
         return {
             **cur,
+            "peak_active_fingers": _sample_peak_fingers(cur),
             "by_finger": {k: dict(v) for k, v in (cur.get("by_finger") or {}).items()},
             "by_link_n": dict(cur.get("by_link_n") or {}),
             "peak_by_link_n": dict(cur.get("peak_by_link_n") or {}),
@@ -379,10 +392,10 @@ def _merge_tactile_peaks(acc, cur):
             **entry,
             "peak_force_n": round(max(prev_peak, entry.get("peak_force_n", 0.0)), 3),
         }
-    thresh = cur.get("contact_threshold_n", 0.05)
-    merged["peak_active_fingers"] = [
-        g for g, entry in merged["by_finger"].items() if entry.get("peak_force_n", 0.0) >= thresh
-    ]
+    active = _sample_peak_fingers(acc) + _sample_peak_fingers(cur)
+    # Preserve sensor order, including reported fingers absent from sparse samples.
+    order = dict.fromkeys([*acc_bf, *cur_bf, *active])
+    merged["peak_active_fingers"] = [finger for finger in order if finger in active]
     return merged
 
 

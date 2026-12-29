@@ -137,7 +137,8 @@ def test_gripper_contact_schema(rpent_adapter, monkeypatch, tmp_path, enabled):
         assert ("stop_on_contact_n" in kit._tools[name].input_schema["properties"]) == enabled
 
 
-def test_move_dual_keeps_separate_waypoint_and_settle_peaks(rpent_adapter):
+@pytest.mark.parametrize("right_force, expected", [(0.0496, []), (0.0500, ["index"])])
+def test_move_dual_keeps_separate_waypoint_and_settle_peaks(rpent_adapter, right_force, expected):
     from robots._ruabench_common.tools.primitives_bimanual import BimanualPrimitives
 
     arms = {name: {"robot_id": name} for name in ("left", "right")}
@@ -145,10 +146,14 @@ def test_move_dual_keeps_separate_waypoint_and_settle_peaks(rpent_adapter):
     def feedback(x, left, right):
         robots = {}
         for arm, force in (("left", left), ("right", right)):
+            # The sensor checks contact before rounding the published forces.
+            active = ["index"] if force >= 0.05 else []
+            force = round(force, 3)
             tactile = {
+                "peak_active_fingers": active,
                 "total_force_n": force,
                 "peak_total_force_n": force,
-                "peak_by_link_n": {"pad": force} if force else {},
+                "peak_by_link_n": {"pad": force} if active else {},
                 "by_finger": {"index": {"peak_force_n": force}},
             }
             robots[arm] = {
@@ -162,7 +167,7 @@ def test_move_dual_keeps_separate_waypoint_and_settle_peaks(rpent_adapter):
 
     # Two path samples, then two settling steps. Both hands finish out of contact.
     replies = iter(
-        [feedback(0, 7, 0), feedback(0, 0, 0), feedback(0.05, 0, 3), feedback(0.1, 0, 0)]
+        [feedback(0, 7, 0), feedback(0, 0, 0), feedback(0.05, 0, right_force), feedback(0.1, 0, 0)]
     )
     env = SimpleNamespace(
         metadata={"arms": arms, "control_hz": 20, "tactile_feedback": True},
@@ -176,10 +181,25 @@ def test_move_dual_keeps_separate_waypoint_and_settle_peaks(rpent_adapter):
     tools = BimanualPrimitives(env, lambda: None)
     tools._state = lambda: feedback(0, 12, 12)
     result = tools.move_dual(left_xyz=[0.1, 0, 0], right_xyz=[0.1, 0, 0], substeps=5).data
-    for arm, peak in (("left", 7), ("right", 3)):
+    for arm, peak, fingers in (("left", 7, ["index"]), ("right", 0.05, expected)):
         tactile = result["arms"][arm]["tactile"]
         assert tactile["total_force_n"] == 0
         assert tactile["peak_total_force_n"] == peak
-        assert tactile["peak_by_link_n"] == {"pad": peak}
+        assert tactile["peak_by_link_n"] == ({"pad": peak} if fingers else {})
         assert tactile["by_finger"]["index"]["peak_force_n"] == peak
-        assert tactile["peak_active_fingers"] == ["index"]
+        assert tactile["peak_active_fingers"] == fingers
+
+
+def test_tactile_fallback_only_uses_samples_missing_contact_flags(rpent_adapter):
+    from robots._ruabench_common.tools.primitives_bimanual import _merge_tactile_peaks
+
+    first = {"by_finger": {"thumb": {"peak_force_n": 0.05}, "index": {"peak_force_n": 1.0}}}
+    second = {"by_finger": {"thumb": {"peak_force_n": 0.0}, "index": {"peak_force_n": 0.0}}}
+    rounded = {"by_finger": {"thumb": {"peak_force_n": 0.05}}, "peak_active_fingers": []}
+    explicit = _merge_tactile_peaks(None, rounded)
+    assert _merge_tactile_peaks(explicit, second)["peak_active_fingers"] == []
+
+    legacy = _merge_tactile_peaks(None, {**first, "contact_threshold_n": 0.1})
+    assert legacy["peak_active_fingers"] == ["index"]
+    merged = _merge_tactile_peaks(legacy, {**first, "peak_active_fingers": ["thumb", "index"]})
+    assert merged["peak_active_fingers"] == ["thumb", "index"]
