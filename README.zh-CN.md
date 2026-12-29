@@ -44,38 +44,10 @@
 
 ## 🔥 最新动态
 
-<!-- NEWS:START（由 docs/render_news.py 自动生成：修改脚本中的 NEWS_ITEMS 后运行 `python docs/render_news.py`，即可同步重新生成中英文明/暗两套 SVG 并更新两份 README） -->
-<div align="center">
-  <a href="scripts/skydive/README.zh-CN.md">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/readme_assets/news/zh_cua_console_dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="docs/readme_assets/news/zh_cua_console_light.svg">
-      <img src="docs/readme_assets/news/zh_cua_console_light.svg" width="100%" alt="[2026/12] 提供面向 Skydive 等计算机使用智能体（CUA）的交互式仿真操控台。">
-    </picture>
-  </a><br>
-  <a href="https://arxiv.org/abs/2612.25287">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/readme_assets/news/zh_1_dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="docs/readme_assets/news/zh_1_light.svg">
-      <img src="docs/readme_assets/news/zh_1_light.svg" width="100%" alt="[2026/12] 正式发布 RUABench 论文（arXiv:2612.25287）。">
-    </picture>
-  </a><br>
-  <a href="https://ruabench.github.io/leaderboard/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/readme_assets/news/zh_2_dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="docs/readme_assets/news/zh_2_light.svg">
-      <img src="docs/readme_assets/news/zh_2_light.svg" width="100%" alt="[2026/12] 开源 RUABench 评测代码库，并同步上线交互式实时榜单。">
-    </picture>
-  </a><br>
-  <a href="https://huggingface.co/datasets/RLinf/RUABench/tree/main/asset">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/readme_assets/news/zh_3_dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="docs/readme_assets/news/zh_3_light.svg">
-      <img src="docs/readme_assets/news/zh_3_light.svg" width="100%" alt="[2026/12] 在 HuggingFace（RLinf/RUABench）开源全部 73 项动态任务场景资产。">
-    </picture>
-  </a>
-</div>
-<!-- NEWS:END -->
+- **2026 年 12 月 28 日** — 发布面向 Skydive 等 CUA 模型的[交互式仿真操控台](scripts/skydive/README.zh-CN.md)。
+- **2026 年 12 月 19 日** — 开源评测代码，上线[排行榜](https://ruabench.github.io/leaderboard/)。
+- **2026 年 12 月 17 日** — 在 [HuggingFace](https://huggingface.co/datasets/RLinf/RUABench/tree/main/asset) 发布全部 73 个任务的场景资产。
+- **2026 年 12 月 15 日** — [RUABench 论文](https://arxiv.org/abs/2612.25287)发布于 arXiv。
 
 ## ⏱️ 为什么必须做“实时”评测？
 
