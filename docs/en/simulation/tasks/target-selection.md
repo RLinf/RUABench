@@ -138,8 +138,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ## 22. Spell RONDO (`WORD-ASSEMBLY-01`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [spell-rondo.html ↗](https://ruabench.github.io/docs/spell-rondo.html)
-- **Instruction**: Collect the letter blocks from the conveyor and stand them upright in a row on the table to spell RONDO from left to right
-- **Description**: The workspace contains a conveyor carrying uppercase letter blocks and a tabletop for assembling a word. The robot’s objective is to collect the required letters from the conveyor and stand them upright in a row on the table to spell RONDO from left to right
+- **Instruction**: Collect the letter blocks from the conveyor and lay them flat in a row on the table to spell RONDO from left to right
+- **Description**: The workspace contains a conveyor carrying uppercase letter blocks and a tabletop for assembling a word. The robot’s objective is to collect the required letters from the conveyor and lay them flat in a row on the table to spell RONDO from left to right
 
 | Score | Condition |
 | :---: | :--- |
@@ -172,7 +172,7 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 | **0** | No milestone is completed |
 | **20** | Lift the covering cup to reveal the ball |
 | **50** | Catch the ball before the ball rolls off the turntable |
-| **60** | Leave both cups on the matching pads or the turntable |
+| **60** | Place each cup on its own pad |
 | **90** | Release the captured ball inside the bowl |
 | **100** | Keep the ball stable in the bowl and both cups settled after release |
 
@@ -377,8 +377,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ## 72. Spell RONDO (`WORD-ASSEMBLY-01-DEX`)
 
 - **Embodiment**: `1D` · **Split**: `Cross-Embodiment` · **Online Reference & Video**: [spell-rondo-dex.html ↗](https://ruabench.github.io/docs/spell-rondo-dex.html)
-- **Instruction**: Collect the letter blocks from the conveyor and stand them upright in a row on the table to spell RONDO from left to right
-- **Description**: The workspace contains a conveyor carrying uppercase letter blocks and a tabletop for assembling a word. The robot’s objective is to collect the required letters from the conveyor and stand them upright in a row on the table to spell RONDO from left to right
+- **Instruction**: Collect the letter blocks from the conveyor and lay them flat in a row on the table to spell RONDO from left to right
+- **Description**: The workspace contains a conveyor carrying uppercase letter blocks and a tabletop for assembling a word. The robot’s objective is to collect the required letters from the conveyor and lay them flat in a row on the table to spell RONDO from left to right
 
 | Score | Condition |
 | :---: | :--- |
@@ -411,7 +411,7 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 | **0** | No milestone is completed |
 | **20** | Lift the covering cup to reveal the ball |
 | **50** | Catch the ball before the ball rolls off the turntable |
-| **60** | Leave both cups on the matching pads or the turntable |
+| **60** | Place each cup on its own pad |
 | **90** | Release the captured ball inside the bowl |
 | **100** | Keep the ball stable in the bowl and both cups settled after release |
 
