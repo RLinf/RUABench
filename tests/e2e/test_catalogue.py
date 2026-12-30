@@ -39,3 +39,10 @@ def test_installed_catalogue(tmp_path):
         instructions = language["instructions"]
         assert instructions and all(text.strip() for text in instructions), task_id
         assert listed["instruction"] == instructions[0]
+
+
+def test_installed_task_implementations():
+    implementations = registry.tasks()
+    assert set(implementations) == set(registry.TASK_IDS)
+    for task_id, task_type in implementations.items():
+        assert issubclass(task_type, registry.BaseTask), task_id

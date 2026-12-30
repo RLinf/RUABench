@@ -1,8 +1,10 @@
-"""Check task number mappings and error handling without invoking the CLI."""
+"""Check catalogue metadata, task numbering and instruction lookup."""
+
+import json
 
 import pytest
 
-from ruabench.runner.cli import task_instruction
+from ruabench.runner.cli import main, task_instruction
 from ruabench.task import registry
 
 
@@ -23,3 +25,14 @@ def test_missing_language_file(tmp_path, monkeypatch):
 def test_unknown_task_number():
     with pytest.raises(ValueError, match="Unknown task number"):
         registry.resolve_task_id("task 00")
+
+
+def test_list_reads_metadata_without_importing_tasks(monkeypatch, capsys):
+    def unexpected_import(*args):
+        pytest.fail("Listing task metadata should not load task implementations")
+
+    monkeypatch.setattr(registry, "tasks", unexpected_import)
+    monkeypatch.setattr(registry, "task_type", unexpected_import)
+    assert main(["list", "--json"]) == 0
+    rows = json.loads(capsys.readouterr().out)
+    assert [row["config_id"] for row in rows] == list(registry.TASK_IDS)

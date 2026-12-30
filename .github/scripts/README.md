@@ -59,7 +59,8 @@ Mark future simulator tests with `@pytest.mark.gpu` so CPU runs exclude them.
 Each distribution run installs a fresh environment, checks
 dependencies, then runs E2E tests outside the checkout. The tests plan a
 synthetic suite, verify layout integrity, inspect reports and load shipped
-policy contracts without an inference service or simulator. The extras run
+policy contracts without an inference service or simulator. The task list reads
+only metadata. A separate check imports every packaged task class. The extras run
 also imports USD, Numba and the geometry libraries. Distribution reports go
 to `outputs/ci/`.
 
