@@ -125,10 +125,10 @@ entities:
     support_contacts:
     - toolbox
     initial_orientation_wxyz:
-    - 0.7071067811865476
-    - 0
-    - 0
-    - -0.7071067811865476
+    - 0.5
+    - -0.5
+    - 0.5
+    - -0.5
     rigid_properties:
       enable_ccd: true
 overrides:
