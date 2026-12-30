@@ -6,27 +6,27 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 
 | No. | Task ID | Task Name | Embodiment | Split |
 | :---: | :--- | :--- | :---: | :--- |
-| 04 | `W-U17` | [Match Rod and Groove](#match-rod-and-groove) | `1G` | Atomic |
-| 09 | `W-U01` | [Slice Banana](#slice-banana) | `1G` | Atomic |
-| 10 | `W-U02` | [Stack Bowls](#stack-bowls) | `1G` | Atomic |
-| 11 | `W-U03` | [Slot Tools](#slot-tools) | `1G` | Atomic |
-| 17 | `BOOK-EXTRACT-01` | [Pull Yellow Book](#pull-yellow-book) | `1G` | Atomic |
-| 21 | `LID-PROP-01` | [Fetch Wrench](#fetch-wrench) | `1G` | Atomic |
-| 23 | `WIND-SHIELD-01` | [Block Wind](#block-wind) | `1G` | Atomic |
-| 36 | `C-BOWL-SETS` | [Nest Bowl Sets](#nest-bowl-sets) | `1G` | Compositional |
-| 40 | `W-CUP-RESCUE-01` | [Rack Two Mugs](#rack-two-mugs) | `1G` | Compositional |
-| 50 | `B-LEGO-PYRAMID-CONVEYOR-01` | [Build Pyramid](#build-pyramid) | `2G` | Dedicated |
-| 53 | `W-U02-DUAL` | [Stack Bowls](#stack-bowls-dual-arm) | `2G` | Cross-Embodiment |
-| 55 | `BOOK-EXTRACT-DUAL-01` | [Pull Yellow Book](#pull-yellow-book-dual-arm) | `2G` | Cross-Embodiment |
-| 58 | `B-TOMATO-CONVEYOR-01` | [Harvest Tomato](#harvest-tomato) | `2G` | Dedicated |
-| 68 | `W-U02-DEX` | [Stack Bowls](#stack-bowls-dex) | `1D` | Cross-Embodiment |
-| 70 | `BOOK-EXTRACT-01-DEX` | [Pull Yellow Book](#pull-yellow-book-dex) | `1D` | Cross-Embodiment |
+| 04 | `match_rod_and_groove_single` | [Match Rod and Groove](#match-rod-and-groove) | `1G` | Atomic |
+| 09 | `slice_banana_single` | [Slice Banana](#slice-banana) | `1G` | Atomic |
+| 10 | `stack_bowls_single` | [Stack Bowls](#stack-bowls) | `1G` | Atomic |
+| 11 | `slot_tools_single` | [Slot Tools](#slot-tools) | `1G` | Atomic |
+| 17 | `pull_yellow_book_single` | [Pull Yellow Book](#pull-yellow-book) | `1G` | Atomic |
+| 21 | `fetch_wrench_single` | [Fetch Wrench](#fetch-wrench) | `1G` | Atomic |
+| 23 | `block_wind_single` | [Block Wind](#block-wind) | `1G` | Atomic |
+| 36 | `nest_bowl_sets_single` | [Nest Bowl Sets](#nest-bowl-sets) | `1G` | Compositional |
+| 40 | `rack_two_mugs_single` | [Rack Two Mugs](#rack-two-mugs) | `1G` | Compositional |
+| 50 | `build_pyramid_dual` | [Build Pyramid](#build-pyramid) | `2G` | Dedicated |
+| 53 | `stack_bowls_dual` | [Stack Bowls](#stack-bowls-dual-arm) | `2G` | Cross-Embodiment |
+| 55 | `pull_yellow_book_dual` | [Pull Yellow Book](#pull-yellow-book-dual-arm) | `2G` | Cross-Embodiment |
+| 58 | `harvest_tomato_dual` | [Harvest Tomato](#harvest-tomato) | `2G` | Dedicated |
+| 68 | `stack_bowls_single_dex` | [Stack Bowls](#stack-bowls-dex) | `1D` | Cross-Embodiment |
+| 70 | `pull_yellow_book_single_dex` | [Pull Yellow Book](#pull-yellow-book-dex) | `1D` | Cross-Embodiment |
 
 ---
 
 <a id="match-rod-and-groove"></a>
-<a id="w-u17"></a>
-## 04. Match Rod and Groove (`W-U17`)
+<a id="match_rod_and_groove_single"></a>
+## 04. Match Rod and Groove (`match_rod_and_groove_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [match-rod-and-groove.html ↗](https://ruabench.github.io/docs/match-rod-and-groove.html)
 - **Instruction**: Open the lids on the moving boxes to find the slots, and fit each rod into the channel of matching length
@@ -45,8 +45,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="slice-banana"></a>
-<a id="w-u01"></a>
-## 09. Slice Banana (`W-U01`)
+<a id="slice_banana_single"></a>
+## 09. Slice Banana (`slice_banana_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [slice-banana.html ↗](https://ruabench.github.io/docs/slice-banana.html)
 - **Instruction**: Take the banana bowl off the conveyor and place it securely on the worktable, halve the banana on the cutting board, return the knife to its cradle, and return both halves in the original bowl to the conveyor
@@ -68,8 +68,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="stack-bowls"></a>
-<a id="w-u02"></a>
-## 10. Stack Bowls (`W-U02`)
+<a id="stack_bowls_single"></a>
+## 10. Stack Bowls (`stack_bowls_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [stack-bowls.html ↗](https://ruabench.github.io/docs/stack-bowls.html)
 - **Instruction**: Collect the three bowls from the conveyor and nest them by size in the tray on the worktable with the largest on the bottom
@@ -88,8 +88,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="slot-tools"></a>
-<a id="w-u03"></a>
-## 11. Slot Tools (`W-U03`)
+<a id="slot_tools_single"></a>
+## 11. Slot Tools (`slot_tools_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [slot-tools.html ↗](https://ruabench.github.io/docs/slot-tools.html)
 - **Instruction**: Choose the tools and parts that fit the recesses and place each in its matching recess on a moving tray
@@ -108,8 +108,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="pull-yellow-book"></a>
-<a id="book-extract-01"></a>
-## 17. Pull Yellow Book (`BOOK-EXTRACT-01`)
+<a id="pull_yellow_book_single"></a>
+## 17. Pull Yellow Book (`pull_yellow_book_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [pull-yellow-book.html ↗](https://ruabench.github.io/docs/pull-yellow-book.html)
 - **Instruction**: Remove the yellow book and lay it flat on the table while keeping the others upright
@@ -128,8 +128,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="fetch-wrench"></a>
-<a id="lid-prop-01"></a>
-## 21. Fetch Wrench (`LID-PROP-01`)
+<a id="fetch_wrench_single"></a>
+## 21. Fetch Wrench (`fetch_wrench_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [fetch-wrench.html ↗](https://ruabench.github.io/docs/fetch-wrench.html)
 - **Instruction**: Use a prop to hold the toolbox lid open, retrieve the wrench from the toolbox, and place it in the delivery tray
@@ -149,8 +149,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="block-wind"></a>
-<a id="wind-shield-01"></a>
-## 23. Block Wind (`WIND-SHIELD-01`)
+<a id="block_wind_single"></a>
+## 23. Block Wind (`block_wind_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [block-wind.html ↗](https://ruabench.github.io/docs/block-wind.html)
 - **Instruction**: Position a wind screen between the fan and the balls to keep both from being blown away
@@ -170,8 +170,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="nest-bowl-sets"></a>
-<a id="c-bowl-sets"></a>
-## 36. Nest Bowl Sets (`C-BOWL-SETS`)
+<a id="nest_bowl_sets_single"></a>
+## 36. Nest Bowl Sets (`nest_bowl_sets_single`)
 
 - **Embodiment**: `1G` · **Split**: `Compositional` · **Online Reference & Video**: [nest-bowl-sets.html ↗](https://ruabench.github.io/docs/nest-bowl-sets.html)
 - **Components**: [Stack Bowls](#stack-bowls) + Color-Matched Tray
@@ -192,8 +192,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="rack-two-mugs"></a>
-<a id="w-cup-rescue-01"></a>
-## 40. Rack Two Mugs (`W-CUP-RESCUE-01`)
+<a id="rack_two_mugs_single"></a>
+## 40. Rack Two Mugs (`rack_two_mugs_single`)
 
 - **Embodiment**: `1G` · **Split**: `Compositional` · **Online Reference & Video**: [rack-two-mugs.html ↗](https://ruabench.github.io/docs/rack-two-mugs.html)
 - **Components**: Cup Rescue + [Hang Mug](motion-prediction.md#hang-mug)
@@ -214,8 +214,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="build-pyramid"></a>
-<a id="b-lego-pyramid-conveyor-01"></a>
-## 50. Build Pyramid (`B-LEGO-PYRAMID-CONVEYOR-01`)
+<a id="build_pyramid_dual"></a>
+## 50. Build Pyramid (`build_pyramid_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Dedicated` · **Online Reference & Video**: [build-pyramid.html ↗](https://ruabench.github.io/docs/build-pyramid.html)
 - **Instruction**: Pick the required bricks from the moving feed belt with both arms and assemble them into the target four-layer pyramid on the work area
@@ -234,8 +234,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="stack-bowls-dual-arm"></a>
-<a id="w-u02-dual"></a>
-## 53. Stack Bowls (`W-U02-DUAL`)
+<a id="stack_bowls_dual"></a>
+## 53. Stack Bowls (`stack_bowls_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Cross-Embodiment` · **Online Reference & Video**: [stack-bowls-dual-arm.html ↗](https://ruabench.github.io/docs/stack-bowls-dual-arm.html)
 - **Instruction**: Collect the three bowls from the moving conveyor with both arms and nest them by size in the receiver tray with the largest bowl on the bottom
@@ -254,8 +254,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="pull-yellow-book-dual-arm"></a>
-<a id="book-extract-dual-01"></a>
-## 55. Pull Yellow Book (`BOOK-EXTRACT-DUAL-01`)
+<a id="pull_yellow_book_dual"></a>
+## 55. Pull Yellow Book (`pull_yellow_book_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Cross-Embodiment` · **Online Reference & Video**: [pull-yellow-book-dual-arm.html ↗](https://ruabench.github.io/docs/pull-yellow-book-dual-arm.html)
 - **Instruction**: Steady the neighboring books with one arm, extract the target book from the row with the other arm without disturbing its neighbors, and lay it flat on the table
@@ -274,8 +274,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="harvest-tomato"></a>
-<a id="b-tomato-conveyor-01"></a>
-## 58. Harvest Tomato (`B-TOMATO-CONVEYOR-01`)
+<a id="harvest_tomato_dual"></a>
+## 58. Harvest Tomato (`harvest_tomato_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Dedicated` · **Online Reference & Video**: [harvest-tomato.html ↗](https://ruabench.github.io/docs/harvest-tomato.html)
 - **Instruction**: Coordinate both arms on the moving conveyor plant to hold the ripe red tomato, snip its pedicel cleanly, withdraw the shears, and set the fruit into the basket
@@ -297,8 +297,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="stack-bowls-dex"></a>
-<a id="w-u02-dex"></a>
-## 68. Stack Bowls (`W-U02-DEX`)
+<a id="stack_bowls_single_dex"></a>
+## 68. Stack Bowls (`stack_bowls_single_dex`)
 
 - **Embodiment**: `1D` · **Split**: `Cross-Embodiment` · **Online Reference & Video**: [stack-bowls-dex.html ↗](https://ruabench.github.io/docs/stack-bowls-dex.html)
 - **Instruction**: Collect the three bowls from the conveyor and nest them by size in the tray on the worktable with the largest on the bottom
@@ -317,8 +317,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="pull-yellow-book-dex"></a>
-<a id="book-extract-01-dex"></a>
-## 70. Pull Yellow Book (`BOOK-EXTRACT-01-DEX`)
+<a id="pull_yellow_book_single_dex"></a>
+## 70. Pull Yellow Book (`pull_yellow_book_single_dex`)
 
 - **Embodiment**: `1D` · **Split**: `Cross-Embodiment` · **Online Reference & Video**: [pull-yellow-book-dex.html ↗](https://ruabench.github.io/docs/pull-yellow-book-dex.html)
 - **Instruction**: Remove the yellow book and lay it flat on the table while keeping the others upright

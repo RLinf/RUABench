@@ -15,18 +15,18 @@ RUABench 先读取基础 YAML，再应用任务默认项和覆盖项，随后合
 | 配置层 | 文件或参数 |
 | --- | --- |
 | 基础配置 | `ruabench/configs/` |
-| 任务配置（以 W-U08-DEX 为例） | `ruabench/task/config/motion_prediction/stamp_sheets_single_dex/task.yaml` |
+| 任务配置（以 stamp_sheets_single_dex 为例） | `ruabench/task/config/motion_prediction/stamp_sheets_single_dex/task.yaml` |
 | 任务变体 | 任务已声明变体时，用 `--variant` 选择。 |
 | 运行参数 | 例如 `--robot-config`、`--rendering-config` 和 `--difficulty`。 |
 
 <a id="configuration-inspect-a-resolved-configuration"></a>
 ## 查看解析后的配置
 
-[准备好场景资产](installation.md#installation-download-the-assets)后，在仓库根目录运行下面两条命令，第一条打印 `W-U08-DEX` 的默认配置，第二条打印同一任务开启深度图后的配置，两条命令都只输出 JSON，不启动仿真器。
+[准备好场景资产](installation.md#installation-download-the-assets)后，在仓库根目录运行下面两条命令，第一条打印 `stamp_sheets_single_dex` 的默认配置，第二条打印同一任务开启深度图后的配置，两条命令都只输出 JSON，不启动仿真器。
 
 ```bash
-python -m ruabench run --task W-U08-DEX --check-config
-python -m ruabench run --task W-U08-DEX --camera --depth --check-config
+python -m ruabench run --task stamp_sheets_single_dex --check-config
+python -m ruabench run --task stamp_sheets_single_dex --camera --depth --check-config
 ```
 
 <a id="camera-yaml"></a>
@@ -54,7 +54,7 @@ wrist:
 ```
 
 ```bash
-python -m ruabench run --task W-U08-DEX --camera-config camera.yaml --check-config
+python -m ruabench run --task stamp_sheets_single_dex --camera-config camera.yaml --check-config
 ```
 
 换用其他机器人时，打开对应的模型 YAML，找到 `wrist_camera` 指向的文件，从中复制该机型的 `wrist` 设置。本例使用 `ruabench/configs/cameras/fr3_sharpa_wrist.yaml`。
@@ -77,7 +77,7 @@ arms:
 ```
 
 ```bash
-python -m ruabench run --task W-U08-DEX --robot-config ruabench/configs/robots/fr3_sharpa.yaml --check-config
+python -m ruabench run --task stamp_sheets_single_dex --robot-config ruabench/configs/robots/fr3_sharpa.yaml --check-config
 ```
 
 | 参数 | 用途与调整建议 |
@@ -100,8 +100,8 @@ settings:
 ```
 
 ```bash
-python -m ruabench run --task W-U08-DEX --mode realtime --check-config
-python -m ruabench run --task W-U08-DEX --mode realtime --rendering-config render.yaml --check-config
+python -m ruabench run --task stamp_sheets_single_dex --mode realtime --check-config
+python -m ruabench run --task stamp_sheets_single_dex --mode realtime --rendering-config render.yaml --check-config
 ```
 
 对比两次输出中的 `settings`。AO 应从 `true` 变为 `false`，抗锯齿仍为 DLSS。实际评测时固定种子、视角与分辨率，对比指缝阴影和实时因子。
@@ -116,10 +116,10 @@ python -m ruabench run --task W-U08-DEX --mode realtime --rendering-config rende
 <a id="save-settings"></a>
 ## 保存配置以便复现
 
-将 `W-U08-DEX` 开启深度图后的配置保存到新目录。
+将 `stamp_sheets_single_dex` 开启深度图后的配置保存到新目录。
 
 ```bash
-python -m ruabench run --task W-U08-DEX --camera --depth --resolve-only --output runs/stamp-depth-config
+python -m ruabench run --task stamp_sheets_single_dex --camera --depth --resolve-only --output runs/stamp-depth-config
 ```
 
 在 `resolved.yaml` 中核对相机视图、分辨率、深度开关、机器人本体与渲染参数。记录策略使用的图像输入和动作格式。渲染参数可能改变模型看到的阴影和细节。
@@ -133,7 +133,7 @@ python -m ruabench run --task W-U08-DEX --camera --depth --resolve-only --output
 
 | 模式与任务类型 | 默认渲染 YAML | 核心设置 |
 | --- | --- | --- |
-| 离线模式 | `ruabench/configs/rendering/offline.yaml` | 离线预设采用 DLAA，默认开启反射、全局光照和半透明。部分任务（如 `W-U08-DEX`）会关闭半透明。 |
+| 离线模式 | `ruabench/configs/rendering/offline.yaml` | 离线预设采用 DLAA，默认开启反射、全局光照和半透明。部分任务（如 `stamp_sheets_single_dex`）会关闭半透明。 |
 | 实时 · 单臂任务（42 项夹爪、8 项灵巧手） | `ruabench/configs/rendering/realtime_single.yaml` | 性能优先：DLSS、1 spp、降噪，关闭反射与全局光照，**开启环境光遮蔽（AO）**。 |
 | 实时 · 双臂夹爪任务（18 项） | `ruabench/configs/rendering/realtime_bimanual.yaml` | 性能优先：DLSS、1 spp、降噪，关闭反射与全局光照，**关闭 AO**，降低三路相机的渲染开销。 |
 | 实时 · 双臂灵巧手任务（5 项） | `ruabench/configs/rendering/realtime_bimanual_sharpa.yaml` | 性能优先：DLSS、1 spp、降噪，关闭反射与全局光照，**开启 AO** 保留手指与物体接触阴影。 |
@@ -141,11 +141,11 @@ python -m ruabench run --task W-U08-DEX --camera --depth --resolve-only --output
 可用 `--check-config` 查看实时模式下实际生效的渲染与设备参数；需要自定义画质时，复制对应 YAML 修改后通过 `--rendering-config` 传入：
 
 ```bash
-python -m ruabench run --task C-TR-01 --mode realtime --check-config
+python -m ruabench run --task pick_parcel_single --mode realtime --check-config
 
 # 复制并修改预设后，通过 --rendering-config 覆写
 python -m ruabench eval vla pi05 \
-  --task C-TR-01 --scene warehouse --seed 42 \
+  --task pick_parcel_single --scene warehouse --seed 42 \
   --difficulty realtime \
   --endpoint ws://127.0.0.1:8780 \
   --rendering-config my_render.yaml \

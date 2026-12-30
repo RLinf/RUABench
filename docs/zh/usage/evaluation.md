@@ -46,11 +46,11 @@ $$\text{AT-Score} = \frac{1}{H} \int_0^H h(t)\,dt$$
 
 ```bash
 python -m ruabench eval vla pi05 \
-  --task C-TR-01 --scene warehouse --seed 42 \
-  --port 8780 --output runs/ct01
+  --task pick_parcel_single --scene warehouse --seed 42 \
+  --port 8780 --output runs/pick_parcel
 ```
 
-运行结束后，在 `runs/ct01/` 下查看 `result.json`、`env_0/episodes/*/episode_metrics.json`，以及 `review.mp4` 和 `wrist.mp4` 录像。
+运行结束后，在 `runs/pick_parcel/` 下查看 `result.json`、`env_0/episodes/*/episode_metrics.json`，以及 `review.mp4` 和 `wrist.mp4` 录像。
 
 <a id="save-and-replay"></a>
 ### 保存并回放单个布局
@@ -58,7 +58,7 @@ python -m ruabench eval vla pi05 \
 用 `--task` 指定任务，用 `--scene` 选择场景，用 `--seed` 设置随机种子。`--save-layout` 仅支持单环境运行。程序保存初始状态后立即结束。请在同一终端依次运行以下命令，为保存和回放分别指定新的输出目录。回放时，程序从 `eval_layout.json` 读取任务、场景和种子，请省略 `--task`、`--scene` 和 `--seed`。
 
 ```bash
-python -m ruabench run --task C-TR-01 --scene warehouse --seed 42 --save-layout --output runs/capture
+python -m ruabench run --task pick_parcel_single --scene warehouse --seed 42 --save-layout --output runs/capture
 LAYOUT=runs/capture/eval_layout.json
 python -m ruabench run --layout "$LAYOUT" --steps 5 --output runs/replay
 ```
@@ -70,21 +70,21 @@ python -m ruabench run --layout "$LAYOUT" --steps 5 --output runs/replay
 
 参考布局已开放。各团队可从 Hugging Face 上的 [RLinf/RUABench](https://huggingface.co/datasets/RLinf/RUABench/tree/main/layouts) 获取参考布局，从相同的初始状态测试模型。[官方评测](submission.md#submission-checklist)使用非公开布局。
 
-[下载参考布局](installation.md#download-reference-layouts)后，先回放 Panda 夹爪在仓库场景中的第一个 `C-TR-01` 布局。以下命令只运行 5 个物理步，用于检查初始状态。
+[下载参考布局](installation.md#download-reference-layouts)后，先回放 Panda 夹爪在仓库场景中的第一个 `pick_parcel_single` 布局。以下命令只运行 5 个物理步，用于检查初始状态。
 
 ```bash
-LAYOUT=./layouts/panda_gripper/layouts/C-TR-01/warehouse/0.json
+LAYOUT=./layouts/panda_gripper/layouts/pick_parcel_single/warehouse/0.json
 python -m ruabench run --layout "$LAYOUT" --steps 5 --output runs/replay-reference
 ```
 
 对比 `offline` 和 `medium` 两个档位时，用 `--layout` 指定同一份文件，并将结果写入不同目录。若要使用自己保存的布局，将下方的 `LAYOUT` 改为 `runs/capture/eval_layout.json`。
 
 ```bash
-LAYOUT=./layouts/panda_gripper/layouts/C-TR-01/warehouse/0.json
+LAYOUT=./layouts/panda_gripper/layouts/pick_parcel_single/warehouse/0.json
 python -m ruabench eval vla pi05 \
-  --layout "$LAYOUT" --difficulty offline --port 8780 --output runs/ct01-offline
+  --layout "$LAYOUT" --difficulty offline --port 8780 --output runs/pick_parcel-offline
 python -m ruabench eval vla pi05 \
-  --layout "$LAYOUT" --difficulty medium --endpoint ws://127.0.0.1:8780 --output runs/ct01-medium
+  --layout "$LAYOUT" --difficulty medium --endpoint ws://127.0.0.1:8780 --output runs/pick_parcel-medium
 ```
 
 <a id="leaderboard-evaluate-a-pinned-suite"></a>

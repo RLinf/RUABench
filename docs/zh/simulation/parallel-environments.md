@@ -11,12 +11,12 @@
 
 ```bash
 ruabench eval vla pi05 --suite ./layouts \
-  --tasks C-TR-01 --scene warehouse \
+  --tasks pick_parcel_single --scene warehouse \
   --speeds realtime --checkpoint "$PI05_CHECKPOINT_ID" \
-  --output runs/ct01
+  --output runs/pick_parcel
 ```
 
-这条命令会依次评测 `C-TR-01` 在 `warehouse` 场景下的 5 个参考布局，结果保存在 `runs/ct01`。
+这条命令会依次评测 `pick_parcel_single` 在 `warehouse` 场景下的 5 个参考布局，结果保存在 `runs/pick_parcel`。
 
 <a id="parallel-prewarm"></a>
 ## 首次运行与并发前的预热（Prewarm）
@@ -31,7 +31,7 @@ ruabench eval vla pi05 --suite ./layouts \
 ```bash
 # 1) 单路预热着色器缓存（路径不可包含空格）
 RUABENCH_KIT_CACHE=~/.cache/ruabench/kit_seed \
-python -m ruabench run --task C-TR-01 --mode realtime \
+python -m ruabench run --task pick_parcel_single --mode realtime \
   --steps 5 --gpu-id 0 --output /tmp/ruabench_prewarm
 
 # 2) 为每个并发槽复制一份独立缓存副本（以 2 并发为例）

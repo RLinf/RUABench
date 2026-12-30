@@ -6,20 +6,20 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 
 | No. | Task ID | Task Name | Embodiment | Split |
 | :---: | :--- | :--- | :---: | :--- |
-| 20 | `CARTON-SHIP-01` | [Pack and Ship Carton](#pack-and-ship-carton) | `1G` | Atomic |
-| 31 | `R-IRON-OXYGEN-01` | [Burn Iron](#burn-iron) | `1G` | Atomic |
-| 33 | `TRACK-PACK-01` | [Clear and Pack Obstacles](#clear-and-pack-obstacles) | `1G` | Compositional |
-| 37 | `C-EXTRACT-TITRATE` | [Separate and Assay Sample](#separate-and-assay-sample) | `1G` | Compositional |
-| 38 | `C-PICKLE-IRON-OXYGEN` | [Process Iron Wire](#process-iron-wire) | `1G` | Compositional |
-| 41 | `C-STEAK-SERVICE` | [Fetch and Serve Steak](#fetch-and-serve-steak) | `1G` | Compositional |
-| 42 | `C-PROP-TOOL-SORT-01` | [Prop and Sort Tools](#prop-and-sort-tools) | `1G` | Compositional |
-| 46 | `B-MATCH-LAMP-01` | [Light Lamp and Recycle Match](#light-lamp-and-recycle-match) | `2G` | Dedicated |
+| 20 | `pack_and_ship_carton_single` | [Pack and Ship Carton](#pack-and-ship-carton) | `1G` | Atomic |
+| 31 | `burn_iron_single` | [Burn Iron](#burn-iron) | `1G` | Atomic |
+| 33 | `clear_and_pack_obstacles_single` | [Clear and Pack Obstacles](#clear-and-pack-obstacles) | `1G` | Compositional |
+| 37 | `separate_and_assay_sample_single` | [Separate and Assay Sample](#separate-and-assay-sample) | `1G` | Compositional |
+| 38 | `process_iron_wire_single` | [Process Iron Wire](#process-iron-wire) | `1G` | Compositional |
+| 41 | `fetch_and_serve_steak_single` | [Fetch and Serve Steak](#fetch-and-serve-steak) | `1G` | Compositional |
+| 42 | `prop_and_sort_tools_single` | [Prop and Sort Tools](#prop-and-sort-tools) | `1G` | Compositional |
+| 46 | `light_lamp_and_recycle_match_dual` | [Light Lamp and Recycle Match](#light-lamp-and-recycle-match) | `2G` | Dedicated |
 
 ---
 
 <a id="pack-and-ship-carton"></a>
-<a id="carton-ship-01"></a>
-## 20. Pack and Ship Carton (`CARTON-SHIP-01`)
+<a id="pack_and_ship_carton_single"></a>
+## 20. Pack and Ship Carton (`pack_and_ship_carton_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [pack-and-ship-carton.html ↗](https://ruabench.github.io/docs/pack-and-ship-carton.html)
 - **Instruction**: Pack all four items into the carton, close all four flaps, and set it on the moving shipping tray
@@ -41,8 +41,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="burn-iron"></a>
-<a id="r-iron-oxygen-01"></a>
-## 31. Burn Iron (`R-IRON-OXYGEN-01`)
+<a id="burn_iron_single"></a>
+## 31. Burn Iron (`burn_iron_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [burn-iron.html ↗](https://ruabench.github.io/docs/burn-iron.html)
 - **Instruction**: Retrieve the coil, heat it with the lamp, then open the oxygen jar and place it inside to react
@@ -63,8 +63,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="clear-and-pack-obstacles"></a>
-<a id="track-pack-01"></a>
-## 33. Clear and Pack Obstacles (`TRACK-PACK-01`)
+<a id="clear_and_pack_obstacles_single"></a>
+## 33. Clear and Pack Obstacles (`clear_and_pack_obstacles_single`)
 
 - **Embodiment**: `1G` · **Split**: `Compositional` · **Online Reference & Video**: [clear-and-pack-obstacles.html ↗](https://ruabench.github.io/docs/clear-and-pack-obstacles.html)
 - **Components**: [Clear Track](motion-prediction.md#clear-track) + [Pack and Ship Carton](#pack-and-ship-carton)
@@ -86,8 +86,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="separate-and-assay-sample"></a>
-<a id="c-extract-titrate"></a>
-## 37. Separate and Assay Sample (`C-EXTRACT-TITRATE`)
+<a id="separate_and_assay_sample_single"></a>
+## 37. Separate and Assay Sample (`separate_and_assay_sample_single`)
 
 - **Embodiment**: `1G` · **Split**: `Compositional` · **Online Reference & Video**: [separate-and-assay-sample.html ↗](https://ruabench.github.io/docs/separate-and-assay-sample.html)
 - **Components**: [Separate Layers](reactive-control.md#separate-layers) + [Titrate Solution](reactive-control.md#titrate-solution)
@@ -108,8 +108,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="process-iron-wire"></a>
-<a id="c-pickle-iron-oxygen"></a>
-## 38. Process Iron Wire (`C-PICKLE-IRON-OXYGEN`)
+<a id="process_iron_wire_single"></a>
+## 38. Process Iron Wire (`process_iron_wire_single`)
 
 - **Embodiment**: `1G` · **Split**: `Compositional` · **Online Reference & Video**: [process-iron-wire.html ↗](https://ruabench.github.io/docs/process-iron-wire.html)
 - **Components**: [Derust Plate](reactive-control.md#derust-plate) + [Burn Iron](#burn-iron)
@@ -132,8 +132,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="fetch-and-serve-steak"></a>
-<a id="c-steak-service"></a>
-## 41. Fetch and Serve Steak (`C-STEAK-SERVICE`)
+<a id="fetch_and_serve_steak_single"></a>
+## 41. Fetch and Serve Steak (`fetch_and_serve_steak_single`)
 
 - **Embodiment**: `1G` · **Split**: `Compositional` · **Online Reference & Video**: [fetch-and-serve-steak.html ↗](https://ruabench.github.io/docs/fetch-and-serve-steak.html)
 - **Components**: [Fetch Iced Drink](reactive-control.md#fetch-iced-drink) + [Sear Steak](reactive-control.md#sear-steak)
@@ -155,8 +155,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="prop-and-sort-tools"></a>
-<a id="c-prop-tool-sort-01"></a>
-## 42. Prop and Sort Tools (`C-PROP-TOOL-SORT-01`)
+<a id="prop_and_sort_tools_single"></a>
+## 42. Prop and Sort Tools (`prop_and_sort_tools_single`)
 
 - **Embodiment**: `1G` · **Split**: `Compositional` · **Online Reference & Video**: [prop-and-sort-tools.html ↗](https://ruabench.github.io/docs/prop-and-sort-tools.html)
 - **Components**: [Fetch Wrench](precise-execution.md#fetch-wrench) + [Slot Tools](precise-execution.md#slot-tools)
@@ -179,8 +179,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="light-lamp-and-recycle-match"></a>
-<a id="b-match-lamp-01"></a>
-## 46. Light Lamp and Recycle Match (`B-MATCH-LAMP-01`)
+<a id="light_lamp_and_recycle_match_dual"></a>
+## 46. Light Lamp and Recycle Match (`light_lamp_and_recycle_match_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Dedicated` · **Online Reference & Video**: [light-lamp-and-recycle-match.html ↗](https://ruabench.github.io/docs/light-lamp-and-recycle-match.html)
 - **Instruction**: Open the drawer, strike a match on the matchbox to light the spirit lamp, discard the used match, return the matchbox, and close the drawer

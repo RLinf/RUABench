@@ -87,7 +87,7 @@ Robot-use agents can plan complex manipulation tasks, but in a live physical wor
 
 <br>
 
-Physical environments never pause while a model deliberates. Yet conventional benchmarks either freeze physics during inference, removing latency altogether, or replay preset or measured delays only after an action returns, preventing mid-motion observation and cancellation. In *Pick Parcel* (`C-TR-01`), for example, the conveyor moves at 2.2 cm/s: during a single 2-second inference call, the parcel travels **4.4 cm** in **Online-Real-Time (1×)** and **1.1 cm** in **Online-Medium (1/4×)**, whereas it stays frozen in **Offline**. RUABench advances physics continuously alongside wall-clock inference so **when** a system acts matters as much as **what** it decides, driven by three continuous temporal dynamics:
+Physical environments never pause while a model deliberates. Yet conventional benchmarks either freeze physics during inference, removing latency altogether, or replay preset or measured delays only after an action returns, preventing mid-motion observation and cancellation. In *Pick Parcel* (`pick_parcel_single`), for example, the conveyor moves at 2.2 cm/s: during a single 2-second inference call, the parcel travels **4.4 cm** in **Online-Real-Time (1×)** and **1.1 cm** in **Online-Medium (1/4×)**, whereas it stays frozen in **Offline**. RUABench advances physics continuously alongside wall-clock inference so **when** a system acts matters as much as **what** it decides, driven by three continuous temporal dynamics:
 
 - **Object Motion**: moving conveyors, rotating turntables, rolling balls, and drifting targets that must be intercepted before leaving reach.
 - **Process Evolution**: continuous physical, chemical, and thermal processes, including titration with mixing lag, acid rust removal, distillation, spreading leaks, and warming cold storage.
@@ -165,15 +165,15 @@ bash scripts/download_assets.sh --dir ./assets
 # List all 65 registered tasks across 73 configs (zero GPU)
 python -m ruabench list
 
-# Check YAML config on C-TR-01 — single-arm conveyor parcel picking task
-python -m ruabench run --task C-TR-01 --check-config
+# Check YAML config on pick_parcel_single — single-arm conveyor parcel picking task
+python -m ruabench run --task pick_parcel_single --check-config
 
 # Preview the resolved evaluation command without loading assets or starting Isaac Sim
-python -m ruabench eval vla pi05 --task C-TR-01 --scene warehouse --seed 42 \
+python -m ruabench eval vla pi05 --task pick_parcel_single --scene warehouse --seed 42 \
   --mode offline --output runs/pick-parcel-offline --dry-run
 
-# Run a 5-step headless GPU smoke test on C-TR-01
-python -m ruabench run --task C-TR-01 --steps 5 --output runs/ruabench_smoke
+# Run a 5-step headless GPU smoke test on pick_parcel_single
+python -m ruabench run --task pick_parcel_single --steps 5 --output runs/ruabench_smoke
 ```
 
 - **Downloads** — Both scripts accept `--use-mirror`. If a mirror returns HTTP 429, wait and retry the same asset directory without the flag.

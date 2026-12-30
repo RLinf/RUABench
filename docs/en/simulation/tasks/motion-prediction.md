@@ -6,23 +6,23 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 
 | No. | Task ID | Task Name | Embodiment | Split |
 | :---: | :--- | :--- | :---: | :--- |
-| 12 | `W-U07` | [Hang Mug](#hang-mug) | `1G` | Atomic |
-| 13 | `W-U08` | [Stamp Sheets](#stamp-sheets) | `1G` | Atomic |
-| 18 | `BASKET-RECOVER-01` | [Catch Balls](#catch-balls) | `1G` | Atomic |
-| 24 | `BALL-REFLECT-01` | [Bank Ball](#bank-ball) | `1G` | Atomic |
-| 25 | `TRACK-CLEAR-01` | [Clear Track](#clear-track) | `1G` | Atomic |
-| 34 | `CUP-BOUNCE-01` | [Bank Hidden Ball](#bank-hidden-ball) | `1G` | Compositional |
-| 43 | `B-TOOLBOX-01` | [Fetch Tool from Box](#fetch-tool-from-box) | `2G` | Dedicated |
-| 49 | `B-ROT-INSERT-01` | [Insert Pins](#insert-pins) | `2G` | Dedicated |
-| 59 | `W-U08-DUAL` | [Stamp Sheets](#stamp-sheets-dual-arm) | `2G` | Cross-Embodiment |
-| 61 | `DX-EGG-01` | [Load Eggs](#load-eggs) | `2D` | Dedicated |
-| 69 | `W-U08-DEX` | [Stamp Sheets](#stamp-sheets-dex) | `1D` | Cross-Embodiment |
+| 12 | `hang_mug_single` | [Hang Mug](#hang-mug) | `1G` | Atomic |
+| 13 | `stamp_sheets_single` | [Stamp Sheets](#stamp-sheets) | `1G` | Atomic |
+| 18 | `catch_balls_single` | [Catch Balls](#catch-balls) | `1G` | Atomic |
+| 24 | `bank_ball_single` | [Bank Ball](#bank-ball) | `1G` | Atomic |
+| 25 | `clear_track_single` | [Clear Track](#clear-track) | `1G` | Atomic |
+| 34 | `bank_hidden_ball_single` | [Bank Hidden Ball](#bank-hidden-ball) | `1G` | Compositional |
+| 43 | `fetch_tool_from_box_dual` | [Fetch Tool from Box](#fetch-tool-from-box) | `2G` | Dedicated |
+| 49 | `insert_pins_dual` | [Insert Pins](#insert-pins) | `2G` | Dedicated |
+| 59 | `stamp_sheets_dual` | [Stamp Sheets](#stamp-sheets-dual-arm) | `2G` | Cross-Embodiment |
+| 61 | `load_eggs_dual_dex` | [Load Eggs](#load-eggs) | `2D` | Dedicated |
+| 69 | `stamp_sheets_single_dex` | [Stamp Sheets](#stamp-sheets-dex) | `1D` | Cross-Embodiment |
 
 ---
 
 <a id="hang-mug"></a>
-<a id="w-u07"></a>
-## 12. Hang Mug (`W-U07`)
+<a id="hang_mug_single"></a>
+## 12. Hang Mug (`hang_mug_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [hang-mug.html ↗](https://ruabench.github.io/docs/hang-mug.html)
 - **Instruction**: Hang the mug by its handle on the rack’s peg
@@ -40,8 +40,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="stamp-sheets"></a>
-<a id="w-u08"></a>
-## 13. Stamp Sheets (`W-U08`)
+<a id="stamp_sheets_single"></a>
+## 13. Stamp Sheets (`stamp_sheets_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [stamp-sheets.html ↗](https://ruabench.github.io/docs/stamp-sheets.html)
 - **Instruction**: Stamp each unstamped sheet inside its marked box
@@ -59,8 +59,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="catch-balls"></a>
-<a id="basket-recover-01"></a>
-## 18. Catch Balls (`BASKET-RECOVER-01`)
+<a id="catch_balls_single"></a>
+## 18. Catch Balls (`catch_balls_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [catch-balls.html ↗](https://ruabench.github.io/docs/catch-balls.html)
 - **Instruction**: Catch at least three rolling balls and put them in the upright basket
@@ -79,8 +79,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="bank-ball"></a>
-<a id="ball-reflect-01"></a>
-## 24. Bank Ball (`BALL-REFLECT-01`)
+<a id="bank_ball_single"></a>
+## 24. Bank Ball (`bank_ball_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [bank-ball.html ↗](https://ruabench.github.io/docs/bank-ball.html)
 - **Instruction**: Clear the rebound area, then position a suitable board before launch to bounce the ball into the basket
@@ -99,8 +99,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="clear-track"></a>
-<a id="track-clear-01"></a>
-## 25. Clear Track (`TRACK-CLEAR-01`)
+<a id="clear_track_single"></a>
+## 25. Clear Track (`clear_track_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [clear-track.html ↗](https://ruabench.github.io/docs/clear-track.html)
 - **Instruction**: Put the obstacles that block the train in the recovery box
@@ -119,8 +119,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="bank-hidden-ball"></a>
-<a id="cup-bounce-01"></a>
-## 34. Bank Hidden Ball (`CUP-BOUNCE-01`)
+<a id="bank_hidden_ball_single"></a>
+## 34. Bank Hidden Ball (`bank_hidden_ball_single`)
 
 - **Embodiment**: `1G` · **Split**: `Compositional` · **Online Reference & Video**: [bank-hidden-ball.html ↗](https://ruabench.github.io/docs/bank-hidden-ball.html)
 - **Components**: [Find Ball](target-selection.md#find-ball) + [Bank Ball](#bank-ball)
@@ -143,8 +143,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="fetch-tool-from-box"></a>
-<a id="b-toolbox-01"></a>
-## 43. Fetch Tool from Box (`B-TOOLBOX-01`)
+<a id="fetch_tool_from_box_dual"></a>
+## 43. Fetch Tool from Box (`fetch_tool_from_box_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Dedicated` · **Online Reference & Video**: [fetch-tool-from-box.html ↗](https://ruabench.github.io/docs/fetch-tool-from-box.html)
 - **Instruction**: Open the moving toolbox on the conveyor, retrieve the tool shown on the display, and release it securely on the delivery pad
@@ -164,8 +164,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="insert-pins"></a>
-<a id="b-rot-insert-01"></a>
-## 49. Insert Pins (`B-ROT-INSERT-01`)
+<a id="insert_pins_dual"></a>
+## 49. Insert Pins (`insert_pins_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Dedicated` · **Online Reference & Video**: [insert-pins.html ↗](https://ruabench.github.io/docs/insert-pins.html)
 - **Instruction**: Lift the bridge with both arms, align it with the two pins on the rotating turntable, seat it fully, and release it cleanly
@@ -184,8 +184,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="stamp-sheets-dual-arm"></a>
-<a id="w-u08-dual"></a>
-## 59. Stamp Sheets (`W-U08-DUAL`)
+<a id="stamp_sheets_dual"></a>
+## 59. Stamp Sheets (`stamp_sheets_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Cross-Embodiment` · **Online Reference & Video**: [stamp-sheets-dual-arm.html ↗](https://ruabench.github.io/docs/stamp-sheets-dual-arm.html)
 - **Instruction**: Stamp each unstamped sheet inside its marked box
@@ -205,8 +205,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="load-eggs"></a>
-<a id="dx-egg-01"></a>
-## 61. Load Eggs (`DX-EGG-01`)
+<a id="load_eggs_dual_dex"></a>
+## 61. Load Eggs (`load_eggs_dual_dex`)
 
 - **Embodiment**: `2D` · **Split**: `Dedicated` · **Online Reference & Video**: [load-eggs.html ↗](https://ruabench.github.io/docs/load-eggs.html)
 - **Instruction**: Load every plain egg into a cup of the moving carton and place every red-stickered egg into the gray reject box, leaving all eggs released
@@ -225,8 +225,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="stamp-sheets-dex"></a>
-<a id="w-u08-dex"></a>
-## 69. Stamp Sheets (`W-U08-DEX`)
+<a id="stamp_sheets_single_dex"></a>
+## 69. Stamp Sheets (`stamp_sheets_single_dex`)
 
 - **Embodiment**: `1D` · **Split**: `Cross-Embodiment` · **Online Reference & Video**: [stamp-sheets-dex.html ↗](https://ruabench.github.io/docs/stamp-sheets-dex.html)
 - **Instruction**: Stamp each unstamped sheet inside its marked box

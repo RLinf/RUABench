@@ -15,18 +15,18 @@ RUABench loads base YAML files, merges task defaults and overrides, applies any 
 | Layer | Location or selector |
 | --- | --- |
 | Base settings | `ruabench/configs/` |
-| Task settings (W-U08-DEX example) | `ruabench/task/config/motion_prediction/stamp_sheets_single_dex/task.yaml` |
+| Task settings (stamp_sheets_single_dex example) | `ruabench/task/config/motion_prediction/stamp_sheets_single_dex/task.yaml` |
 | Named variant | `--variant` on a task that declares it |
 | Runtime flags | For example, `--robot-config` or `--difficulty` |
 
 <a id="configuration-inspect-a-resolved-configuration"></a>
 ## Inspect a Resolved Configuration
 
-After [installing the scene assets](installation.md#installation-download-the-assets), run these commands from the repository root. The first prints the default configuration for `W-U08-DEX` and the second prints it with depth images enabled, both as JSON without starting the simulator.
+After [installing the scene assets](installation.md#installation-download-the-assets), run these commands from the repository root. The first prints the default configuration for `stamp_sheets_single_dex` and the second prints it with depth images enabled, both as JSON without starting the simulator.
 
 ```bash
-python -m ruabench run --task W-U08-DEX --check-config
-python -m ruabench run --task W-U08-DEX --camera --depth --check-config
+python -m ruabench run --task stamp_sheets_single_dex --check-config
+python -m ruabench run --task stamp_sheets_single_dex --camera --depth --check-config
 ```
 
 <a id="camera-yaml"></a>
@@ -54,7 +54,7 @@ wrist:
 ```
 
 ```bash
-python -m ruabench run --task W-U08-DEX --camera-config camera.yaml --check-config
+python -m ruabench run --task stamp_sheets_single_dex --camera-config camera.yaml --check-config
 ```
 
 For another robot, open its model YAML and follow the `wrist_camera` path. Copy the `wrist` settings from that file. This example uses `ruabench/configs/cameras/fr3_sharpa_wrist.yaml`.
@@ -77,7 +77,7 @@ arms:
 ```
 
 ```bash
-python -m ruabench run --task W-U08-DEX --robot-config ruabench/configs/robots/fr3_sharpa.yaml --check-config
+python -m ruabench run --task stamp_sheets_single_dex --robot-config ruabench/configs/robots/fr3_sharpa.yaml --check-config
 ```
 
 | Parameter | What to check |
@@ -100,8 +100,8 @@ settings:
 ```
 
 ```bash
-python -m ruabench run --task W-U08-DEX --mode realtime --check-config
-python -m ruabench run --task W-U08-DEX --mode realtime --rendering-config render.yaml --check-config
+python -m ruabench run --task stamp_sheets_single_dex --mode realtime --check-config
+python -m ruabench run --task stamp_sheets_single_dex --mode realtime --rendering-config render.yaml --check-config
 ```
 
 Compare `settings` in both outputs. AO should change from `true` to `false` while DLSS stays active. During evaluation, keep seed, viewpoint and resolution fixed to compare shadows between fingers and the real-time factor.
@@ -116,10 +116,10 @@ Compare `settings` in both outputs. AO should change from `true` to `false` whil
 <a id="save-settings"></a>
 ## Save settings for reproduction
 
-Save the configuration for `W-U08-DEX` with depth enabled to a new directory.
+Save the configuration for `stamp_sheets_single_dex` with depth enabled to a new directory.
 
 ```bash
-python -m ruabench run --task W-U08-DEX --camera --depth --resolve-only --output runs/stamp-depth-config
+python -m ruabench run --task stamp_sheets_single_dex --camera --depth --resolve-only --output runs/stamp-depth-config
 ```
 
 Check camera views, resolution, depth, embodiment and rendering settings in `resolved.yaml`. Record the image inputs and action format your policy uses. Rendering can change shadows and details visible to the model.
@@ -131,7 +131,7 @@ See [Protocol & Timing](evaluation.md#evaluation-protocol-match-the-trial-condit
 
 | Mode and task family | Default rendering YAML | Key settings |
 | --- | --- | --- |
-| Offline | `ruabench/configs/rendering/offline.yaml` | The offline preset uses DLAA and enables reflections, global illumination and translucency by default. Some tasks, including `W-U08-DEX`, disable translucency. |
+| Offline | `ruabench/configs/rendering/offline.yaml` | The offline preset uses DLAA and enables reflections, global illumination and translucency by default. Some tasks, including `stamp_sheets_single_dex`, disable translucency. |
 | Real-time · single-arm (42 gripper, 8 dexterous hand) | `ruabench/configs/rendering/realtime_single.yaml` | Performance mode: DLSS, 1 spp, denoiser, reflections and GI off, **ambient occlusion (AO) on**. |
 | Real-time · dual-arm gripper (18 tasks) | `ruabench/configs/rendering/realtime_bimanual.yaml` | Performance mode: DLSS, 1 spp, denoiser, reflections and GI off, **AO off** to reduce the rendering cost of three camera views. |
 | Real-time · dual-arm dexterous (5 tasks) | `ruabench/configs/rendering/realtime_bimanual_sharpa.yaml` | Performance mode: DLSS, 1 spp, denoiser, reflections and GI off, **AO on** to preserve finger-contact shadows. |
@@ -139,11 +139,11 @@ See [Protocol & Timing](evaluation.md#evaluation-protocol-match-the-trial-condit
 Use `--check-config` to inspect the merged real-time config, or copy a preset YAML and pass it via `--rendering-config`:
 
 ```bash
-python -m ruabench run --task C-TR-01 --mode realtime --check-config
+python -m ruabench run --task pick_parcel_single --mode realtime --check-config
 
 # Copy and edit a preset YAML, then override it with --rendering-config
 python -m ruabench eval vla pi05 \
-  --task C-TR-01 --scene warehouse --seed 42 \
+  --task pick_parcel_single --scene warehouse --seed 42 \
   --difficulty realtime \
   --endpoint ws://127.0.0.1:8780 \
   --rendering-config my_render.yaml \

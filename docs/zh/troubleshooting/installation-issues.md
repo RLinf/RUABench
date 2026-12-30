@@ -37,7 +37,7 @@ python -c "import sys, ruabench; print(sys.executable, ruabench.__file__)"
 
 ```bash
 ls "${RUABENCH_USD_ASSETS:-assets}/ASSET_VERSION.json"
-python -m ruabench run --task C-TR-01 --check-config
+python -m ruabench run --task pick_parcel_single --check-config
 ```
 
 如果标记文件存在但缺少某个物体，请将[场景资产](../usage/installation.md#installation-download-the-assets)重新下载到相同位置，再运行检查。

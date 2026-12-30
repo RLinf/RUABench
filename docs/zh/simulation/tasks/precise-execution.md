@@ -6,27 +6,27 @@
 
 | 编号 | Task ID | 任务名称 | 本体 | 划分 |
 | :---: | :--- | :--- | :---: | :--- |
-| 04 | `W-U17` | [杆长与槽道匹配](#match-rod-and-groove) | `1G` | 原子任务 |
-| 09 | `W-U01` | [切分香蕉](#slice-banana) | `1G` | 原子任务 |
-| 10 | `W-U02` | [收集并叠放三只碗](#stack-bowls) | `1G` | 原子任务 |
-| 11 | `W-U03` | [工具归位与入槽](#slot-tools) | `1G` | 原子任务 |
-| 17 | `BOOK-EXTRACT-01` | [取出黄色书](#pull-yellow-book) | `1G` | 原子任务 |
-| 21 | `LID-PROP-01` | [取出扳手并放到指定位置](#fetch-wrench) | `1G` | 原子任务 |
-| 23 | `WIND-SHIELD-01` | [放稳挡风板保护两颗小球](#block-wind) | `1G` | 原子任务 |
-| 36 | `C-BOWL-SETS` | [餐具分类套叠与移动托盘交付](#nest-bowl-sets) | `1G` | 组合任务 |
-| 40 | `W-CUP-RESCUE-01` | [按序悬挂两只马克杯](#rack-two-mugs) | `1G` | 组合任务 |
-| 50 | `B-LEGO-PYRAMID-CONVEYOR-01` | [用传送带送料搭建乐高金字塔](#build-pyramid) | `2G` | 专属任务 |
-| 53 | `W-U02-DUAL` | [收集并叠放三只碗](#stack-bowls-dual-arm) | `2G` | 跨本体 |
-| 55 | `BOOK-EXTRACT-DUAL-01` | [取出黄色书](#pull-yellow-book-dual-arm) | `2G` | 跨本体 |
-| 58 | `B-TOMATO-CONVEYOR-01` | [采摘传送带上的番茄](#harvest-tomato) | `2G` | 专属任务 |
-| 68 | `W-U02-DEX` | [收集并叠放三只碗](#stack-bowls-dex) | `1D` | 跨本体 |
-| 70 | `BOOK-EXTRACT-01-DEX` | [取出黄色书](#pull-yellow-book-dex) | `1D` | 跨本体 |
+| 04 | `match_rod_and_groove_single` | [杆长与槽道匹配](#match-rod-and-groove) | `1G` | 原子任务 |
+| 09 | `slice_banana_single` | [切分香蕉](#slice-banana) | `1G` | 原子任务 |
+| 10 | `stack_bowls_single` | [收集并叠放三只碗](#stack-bowls) | `1G` | 原子任务 |
+| 11 | `slot_tools_single` | [工具归位与入槽](#slot-tools) | `1G` | 原子任务 |
+| 17 | `pull_yellow_book_single` | [取出黄色书](#pull-yellow-book) | `1G` | 原子任务 |
+| 21 | `fetch_wrench_single` | [取出扳手并放到指定位置](#fetch-wrench) | `1G` | 原子任务 |
+| 23 | `block_wind_single` | [放稳挡风板保护两颗小球](#block-wind) | `1G` | 原子任务 |
+| 36 | `nest_bowl_sets_single` | [餐具分类套叠与移动托盘交付](#nest-bowl-sets) | `1G` | 组合任务 |
+| 40 | `rack_two_mugs_single` | [按序悬挂两只马克杯](#rack-two-mugs) | `1G` | 组合任务 |
+| 50 | `build_pyramid_dual` | [用传送带送料搭建乐高金字塔](#build-pyramid) | `2G` | 专属任务 |
+| 53 | `stack_bowls_dual` | [收集并叠放三只碗](#stack-bowls-dual-arm) | `2G` | 跨本体 |
+| 55 | `pull_yellow_book_dual` | [取出黄色书](#pull-yellow-book-dual-arm) | `2G` | 跨本体 |
+| 58 | `harvest_tomato_dual` | [采摘传送带上的番茄](#harvest-tomato) | `2G` | 专属任务 |
+| 68 | `stack_bowls_single_dex` | [收集并叠放三只碗](#stack-bowls-dex) | `1D` | 跨本体 |
+| 70 | `pull_yellow_book_single_dex` | [取出黄色书](#pull-yellow-book-dex) | `1D` | 跨本体 |
 
 ---
 
 <a id="match-rod-and-groove"></a>
-<a id="w-u17"></a>
-## 04. 杆长与槽道匹配 (`W-U17`)
+<a id="match_rod_and_groove_single"></a>
+## 04. 杆长与槽道匹配 (`match_rod_and_groove_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[match-rod-and-groove.html ↗](https://ruabench.github.io/docs/zh/match-rod-and-groove.html)
 - **任务指令**：打开移动盒子的盖子查看内部槽道，将每根方杆放入长度相匹配的槽道中
@@ -45,8 +45,8 @@
 ---
 
 <a id="slice-banana"></a>
-<a id="w-u01"></a>
-## 09. 切分香蕉 (`W-U01`)
+<a id="slice_banana_single"></a>
+## 09. 切分香蕉 (`slice_banana_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[slice-banana.html ↗](https://ruabench.github.io/docs/zh/slice-banana.html)
 - **任务指令**：从传送带取下装有香蕉的碗稳放于工作台，将香蕉移至砧板切为两半，将餐刀放回刀架，最后连同两半香蕉将原碗放回传送带
@@ -68,8 +68,8 @@
 ---
 
 <a id="stack-bowls"></a>
-<a id="w-u02"></a>
-## 10. 收集并叠放三只碗 (`W-U02`)
+<a id="stack_bowls_single"></a>
+## 10. 收集并叠放三只碗 (`stack_bowls_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[stack-bowls.html ↗](https://ruabench.github.io/docs/zh/stack-bowls.html)
 - **任务指令**：从传送带收集三个大小不同的碗，按由大到小的顺序嵌套放入工作台托盘中，大碗置于最下方
@@ -88,8 +88,8 @@
 ---
 
 <a id="slot-tools"></a>
-<a id="w-u03"></a>
-## 11. 工具归位与入槽 (`W-U03`)
+<a id="slot_tools_single"></a>
+## 11. 工具归位与入槽 (`slot_tools_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[slot-tools.html ↗](https://ruabench.github.io/docs/zh/slot-tools.html)
 - **任务指令**：从桌面挑选与移动托盘凹槽形状相匹配的工具和零件，将每件物品分别嵌入对应的凹槽中
@@ -108,8 +108,8 @@
 ---
 
 <a id="pull-yellow-book"></a>
-<a id="book-extract-01"></a>
-## 17. 取出黄色书 (`BOOK-EXTRACT-01`)
+<a id="pull_yellow_book_single"></a>
+## 17. 取出黄色书 (`pull_yellow_book_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[pull-yellow-book.html ↗](https://ruabench.github.io/docs/zh/pull-yellow-book.html)
 - **任务指令**：取出黄色的书并平放到桌面上，同时保持其余书本直立
@@ -128,8 +128,8 @@
 ---
 
 <a id="fetch-wrench"></a>
-<a id="lid-prop-01"></a>
-## 21. 取出扳手并放到指定位置 (`LID-PROP-01`)
+<a id="fetch_wrench_single"></a>
+## 21. 取出扳手并放到指定位置 (`fetch_wrench_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[fetch-wrench.html ↗](https://ruabench.github.io/docs/zh/fetch-wrench.html)
 - **任务指令**：用支杆撑住工具箱盖，取出箱内的扳手并放入交付托盘
@@ -149,8 +149,8 @@
 ---
 
 <a id="block-wind"></a>
-<a id="wind-shield-01"></a>
-## 23. 放稳挡风板保护两颗小球 (`WIND-SHIELD-01`)
+<a id="block_wind_single"></a>
+## 23. 放稳挡风板保护两颗小球 (`block_wind_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[block-wind.html ↗](https://ruabench.github.io/docs/zh/block-wind.html)
 - **任务指令**：在风扇与两颗小球之间放稳合适的挡风板，防止小球在吹风后发生位移
@@ -170,8 +170,8 @@
 ---
 
 <a id="nest-bowl-sets"></a>
-<a id="c-bowl-sets"></a>
-## 36. 餐具分类套叠与移动托盘交付 (`C-BOWL-SETS`)
+<a id="nest_bowl_sets_single"></a>
+## 36. 餐具分类套叠与移动托盘交付 (`nest_bowl_sets_single`)
 
 - **本体**：`1G` · **划分**：`组合任务` · **在线详情与参考视频**：[nest-bowl-sets.html ↗](https://ruabench.github.io/docs/zh/nest-bowl-sets.html)
 - **组成**：[收集并叠放三只碗](#stack-bowls) + 颜色匹配托盘
@@ -192,8 +192,8 @@
 ---
 
 <a id="rack-two-mugs"></a>
-<a id="w-cup-rescue-01"></a>
-## 40. 按序悬挂两只马克杯 (`W-CUP-RESCUE-01`)
+<a id="rack_two_mugs_single"></a>
+## 40. 按序悬挂两只马克杯 (`rack_two_mugs_single`)
 
 - **本体**：`1G` · **划分**：`组合任务` · **在线详情与参考视频**：[rack-two-mugs.html ↗](https://ruabench.github.io/docs/zh/rack-two-mugs.html)
 - **组成**：杯子救援 + [移动挂钩挂杯](motion-prediction.md#hang-mug)
@@ -214,8 +214,8 @@
 ---
 
 <a id="build-pyramid"></a>
-<a id="b-lego-pyramid-conveyor-01"></a>
-## 50. 用传送带送料搭建乐高金字塔 (`B-LEGO-PYRAMID-CONVEYOR-01`)
+<a id="build_pyramid_dual"></a>
+## 50. 用传送带送料搭建乐高金字塔 (`build_pyramid_dual`)
 
 - **本体**：`2G` · **划分**：`专属任务` · **在线详情与参考视频**：[build-pyramid.html ↗](https://ruabench.github.io/docs/zh/build-pyramid.html)
 - **任务指令**：用双臂从移动传送带上挑出所需的积木块，在工作区搭建出所有凸点紧密啮合的四层乐高金字塔
@@ -234,8 +234,8 @@
 ---
 
 <a id="stack-bowls-dual-arm"></a>
-<a id="w-u02-dual"></a>
-## 53. 收集并叠放三只碗 (`W-U02-DUAL`)
+<a id="stack_bowls_dual"></a>
+## 53. 收集并叠放三只碗 (`stack_bowls_dual`)
 
 - **本体**：`2G` · **划分**：`跨本体` · **在线详情与参考视频**：[stack-bowls-dual-arm.html ↗](https://ruabench.github.io/docs/zh/stack-bowls-dual-arm.html)
 - **任务指令**：用双臂从移动传送带上收集大、中、小三只碗，并按大碗在底、小碗在上的顺序嵌套叠放进接收托盘
@@ -254,8 +254,8 @@
 ---
 
 <a id="pull-yellow-book-dual-arm"></a>
-<a id="book-extract-dual-01"></a>
-## 55. 取出黄色书 (`BOOK-EXTRACT-DUAL-01`)
+<a id="pull_yellow_book_dual"></a>
+## 55. 取出黄色书 (`pull_yellow_book_dual`)
 
 - **本体**：`2G` · **划分**：`跨本体` · **在线详情与参考视频**：[pull-yellow-book-dual-arm.html ↗](https://ruabench.github.io/docs/zh/pull-yellow-book-dual-arm.html)
 - **任务指令**：用一只手扶稳相邻书本，另一只手抽出目标黄色书本并平放在桌面上，不要弄倒旁边的书
@@ -274,8 +274,8 @@
 ---
 
 <a id="harvest-tomato"></a>
-<a id="b-tomato-conveyor-01"></a>
-## 58. 采摘传送带上的番茄 (`B-TOMATO-CONVEYOR-01`)
+<a id="harvest_tomato_dual"></a>
+## 58. 采摘传送带上的番茄 (`harvest_tomato_dual`)
 
 - **本体**：`2G` · **划分**：`专属任务` · **在线详情与参考视频**：[harvest-tomato.html ↗](https://ruabench.github.io/docs/zh/harvest-tomato.html)
 - **任务指令**：双臂跟随传送带上移动的植株，托住成熟的红番茄，剪断果梗，撤回采摘剪，再把番茄放入收集篮
@@ -297,8 +297,8 @@
 ---
 
 <a id="stack-bowls-dex"></a>
-<a id="w-u02-dex"></a>
-## 68. 收集并叠放三只碗 (`W-U02-DEX`)
+<a id="stack_bowls_single_dex"></a>
+## 68. 收集并叠放三只碗 (`stack_bowls_single_dex`)
 
 - **本体**：`1D` · **划分**：`跨本体` · **在线详情与参考视频**：[stack-bowls-dex.html ↗](https://ruabench.github.io/docs/zh/stack-bowls-dex.html)
 - **任务指令**：从传送带收集三个大小不同的碗，按由大到小的顺序嵌套放入工作台托盘中，大碗置于最下方
@@ -317,8 +317,8 @@
 ---
 
 <a id="pull-yellow-book-dex"></a>
-<a id="book-extract-01-dex"></a>
-## 70. 取出黄色书 (`BOOK-EXTRACT-01-DEX`)
+<a id="pull_yellow_book_single_dex"></a>
+## 70. 取出黄色书 (`pull_yellow_book_single_dex`)
 
 - **本体**：`1D` · **划分**：`跨本体` · **在线详情与参考视频**：[pull-yellow-book-dex.html ↗](https://ruabench.github.io/docs/zh/pull-yellow-book-dex.html)
 - **任务指令**：取出黄色的书并平放到桌面上，同时保持其余书本直立

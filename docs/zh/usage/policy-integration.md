@@ -148,8 +148,8 @@ RPent 支持全部 4 种本体（含 `dual_arx5_sharpa`），直接管理环境�
 ```bash
 python -m ruabench eval agent rpent \
   --rpent-bin "$RPENT_BIN" \
-  --task C-TR-01 --scene warehouse --seed 42 \
-  --output runs/rpent-ct01
+  --task pick_parcel_single --scene warehouse --seed 42 \
+  --output runs/rpent-pick_parcel
 ```
 
 <a id="policy-integration-register-a-custom-policy"></a>
@@ -161,7 +161,7 @@ python -m ruabench eval agent rpent \
 
 ```bash
 python -m ruabench eval --spec my_pkg.my_policy \
-  --task C-TR-01 --scene warehouse --seed 42 \
+  --task pick_parcel_single --scene warehouse --seed 42 \
   --mode offline --output runs/custom-preview --dry-run
 ```
 

@@ -46,11 +46,11 @@ Before running a full suite, verify your simulator and [policy server](policy-in
 
 ```bash
 python -m ruabench eval vla pi05 \
-  --task C-TR-01 --scene warehouse --seed 42 \
-  --port 8780 --output runs/ct01
+  --task pick_parcel_single --scene warehouse --seed 42 \
+  --port 8780 --output runs/pick_parcel
 ```
 
-Check `result.json`, `env_0/episodes/*/episode_metrics.json`, `review.mp4`, and `wrist.mp4` under `runs/ct01`.
+Check `result.json`, `env_0/episodes/*/episode_metrics.json`, `review.mp4`, and `wrist.mp4` under `runs/pick_parcel`.
 
 <a id="save-and-replay"></a>
 ### Save and replay one layout
@@ -58,7 +58,7 @@ Check `result.json`, `env_0/episodes/*/episode_metrics.json`, `review.mp4`, and 
 Use `--task` to select the task, `--scene` to choose the scene and `--seed` to set the random seed. Capture requires a single environment. `--save-layout` saves the initial state and stops. Run these commands in the same shell with fresh output directories. Replay reads the task, scene and seed from `eval_layout.json`, so omit `--task`, `--scene` and `--seed`.
 
 ```bash
-python -m ruabench run --task C-TR-01 --scene warehouse --seed 42 --save-layout --output runs/capture
+python -m ruabench run --task pick_parcel_single --scene warehouse --seed 42 --save-layout --output runs/capture
 LAYOUT=runs/capture/eval_layout.json
 python -m ruabench run --layout "$LAYOUT" --steps 5 --output runs/replay
 ```
@@ -70,24 +70,24 @@ Check that `runs/capture/result.json` reports `outcome` as `layout_captured`, th
 
 Reference layouts are now available from [RLinf/RUABench](https://huggingface.co/datasets/RLinf/RUABench/tree/main/layouts) on Hugging Face. Use them to test different models from the same initial state. [Official evaluations](submission.md#submission-checklist) use non-public layouts.
 
-After you [download the reference layouts](installation.md#download-reference-layouts), replay the first `C-TR-01` warehouse layout for the Panda gripper. This five-step check verifies the initial state.
+After you [download the reference layouts](installation.md#download-reference-layouts), replay the first `pick_parcel_single` warehouse layout for the Panda gripper. This five-step check verifies the initial state.
 
 ```bash
-LAYOUT=./layouts/panda_gripper/layouts/C-TR-01/warehouse/0.json
+LAYOUT=./layouts/panda_gripper/layouts/pick_parcel_single/warehouse/0.json
 python -m ruabench run --layout "$LAYOUT" --steps 5 --output runs/replay-reference
 ```
 
 To compare the offline and medium tiers, pass the same file to `--layout` and save each run in a separate directory. To use your own layout, set `LAYOUT` to `runs/capture/eval_layout.json`.
 
 ```bash
-LAYOUT=./layouts/panda_gripper/layouts/C-TR-01/warehouse/0.json
+LAYOUT=./layouts/panda_gripper/layouts/pick_parcel_single/warehouse/0.json
 python -m ruabench eval vla pi05 \
   --layout "$LAYOUT" --difficulty offline \
-  --port 8780 --output runs/ct01-offline
+  --port 8780 --output runs/pick_parcel-offline
 
 python -m ruabench eval vla pi05 \
   --layout "$LAYOUT" --difficulty medium \
-  --endpoint ws://127.0.0.1:8780 --output runs/ct01-medium
+  --endpoint ws://127.0.0.1:8780 --output runs/pick_parcel-medium
 ```
 
 <a id="leaderboard-evaluate-a-pinned-suite"></a>

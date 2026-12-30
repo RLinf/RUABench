@@ -37,7 +37,7 @@ A missing `parameters.yaml` during `--check-config` usually means the scene asse
 
 ```bash
 ls "${RUABENCH_USD_ASSETS:-assets}/ASSET_VERSION.json"
-python -m ruabench run --task C-TR-01 --check-config
+python -m ruabench run --task pick_parcel_single --check-config
 ```
 
 If the marker exists but a referenced object is missing, repeat the [asset download](../usage/installation.md#installation-download-the-assets) to the same destination and rerun the check.

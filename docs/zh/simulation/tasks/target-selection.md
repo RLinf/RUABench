@@ -6,30 +6,30 @@
 
 | 编号 | Task ID | 任务名称 | 本体 | 划分 |
 | :---: | :--- | :--- | :---: | :--- |
-| 01 | `C-TR-01` | [传送带包裹入篮](#pick-parcel) | `1G` | 原子任务 |
-| 02 | `C-TR-02` | [包裹分类分拣](#sort-parcels) | `1G` | 原子任务 |
-| 03 | `W-U15` | [组成最大三位数](#build-largest-number) | `1G` | 原子任务 |
-| 05 | `W-U12` | [未知按钮映射探查与分流](#probe-buttons) | `1G` | 原子任务 |
-| 14 | `W-U14` | [订单变更装载](#reload-order) | `1G` | 原子任务 |
-| 22 | `WORD-ASSEMBLY-01` | [拼写 RONDO](#spell-rondo) | `1G` | 原子任务 |
-| 26 | `CUP-SEARCH-01` | [转盘揭杯找球](#find-ball) | `1G` | 原子任务 |
-| 35 | `C-ORDER-CARTON-LAPTOP` | [随机订单装箱与移动载盘出货](#pack-order) | `1G` | 组合任务 |
-| 39 | `DRAWER-DISPATCH-01` | [抽屉找件与托盘发货](#dispatch-parcels) | `1G` | 组合任务 |
-| 44 | `B-LABEL-UP-03` | [将包裹翻至标签朝上](#flip-parcel) | `2G` | 专属任务 |
-| 47 | `B-KIT-COMPLETE-01` | [检查套件并补齐缺件](#complete-kit) | `2G` | 专属任务 |
-| 48 | `B-ORDER-KIT-01` | [按工单组装两件式套件](#assemble-kit) | `2G` | 专属任务 |
-| 54 | `W-U15-DUAL` | [组成最大三位数](#build-largest-number-dual-arm) | `2G` | 跨本体 |
-| 56 | `B-WORD-ASSEMBLY-01` | [拼写 RONDO](#spell-rondo-dual-arm) | `2G` | 跨本体 |
-| 57 | `B-CUP-SEARCH-01` | [转盘揭杯找球](#find-ball-dual-arm) | `2G` | 跨本体 |
-| 66 | `W-U15-DEX` | [组成最大三位数](#build-largest-number-dex) | `1D` | 跨本体 |
-| 72 | `WORD-ASSEMBLY-01-DEX` | [拼写 RONDO](#spell-rondo-dex) | `1D` | 跨本体 |
-| 73 | `CUP-SEARCH-01-DEX` | [转盘揭杯找球](#find-ball-dex) | `1D` | 跨本体 |
+| 01 | `pick_parcel_single` | [传送带包裹入篮](#pick-parcel) | `1G` | 原子任务 |
+| 02 | `sort_parcels_single` | [包裹分类分拣](#sort-parcels) | `1G` | 原子任务 |
+| 03 | `build_largest_number_single` | [组成最大三位数](#build-largest-number) | `1G` | 原子任务 |
+| 05 | `probe_buttons_single` | [未知按钮映射探查与分流](#probe-buttons) | `1G` | 原子任务 |
+| 14 | `reload_order_single` | [订单变更装载](#reload-order) | `1G` | 原子任务 |
+| 22 | `spell_rondo_single` | [拼写 RONDO](#spell-rondo) | `1G` | 原子任务 |
+| 26 | `find_ball_single` | [转盘揭杯找球](#find-ball) | `1G` | 原子任务 |
+| 35 | `pack_order_single` | [随机订单装箱与移动载盘出货](#pack-order) | `1G` | 组合任务 |
+| 39 | `dispatch_parcels_single` | [抽屉找件与托盘发货](#dispatch-parcels) | `1G` | 组合任务 |
+| 44 | `flip_parcel_dual` | [将包裹翻至标签朝上](#flip-parcel) | `2G` | 专属任务 |
+| 47 | `complete_kit_dual` | [检查套件并补齐缺件](#complete-kit) | `2G` | 专属任务 |
+| 48 | `assemble_kit_dual` | [按工单组装两件式套件](#assemble-kit) | `2G` | 专属任务 |
+| 54 | `build_largest_number_dual` | [组成最大三位数](#build-largest-number-dual-arm) | `2G` | 跨本体 |
+| 56 | `spell_rondo_dual` | [拼写 RONDO](#spell-rondo-dual-arm) | `2G` | 跨本体 |
+| 57 | `find_ball_dual` | [转盘揭杯找球](#find-ball-dual-arm) | `2G` | 跨本体 |
+| 66 | `build_largest_number_single_dex` | [组成最大三位数](#build-largest-number-dex) | `1D` | 跨本体 |
+| 72 | `spell_rondo_single_dex` | [拼写 RONDO](#spell-rondo-dex) | `1D` | 跨本体 |
+| 73 | `find_ball_single_dex` | [转盘揭杯找球](#find-ball-dex) | `1D` | 跨本体 |
 
 ---
 
 <a id="pick-parcel"></a>
-<a id="c-tr-01"></a>
-## 01. 传送带包裹入篮 (`C-TR-01`)
+<a id="pick_parcel_single"></a>
+## 01. 传送带包裹入篮 (`pick_parcel_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[pick-parcel.html ↗](https://ruabench.github.io/docs/zh/pick-parcel.html)
 - **任务指令**：挑出 {target_number} 号包裹放入篮中，并将其他检查过的包裹放回传送带
@@ -49,8 +49,8 @@
 ---
 
 <a id="sort-parcels"></a>
-<a id="c-tr-02"></a>
-## 02. 包裹分类分拣 (`C-TR-02`)
+<a id="sort_parcels_single"></a>
+## 02. 包裹分类分拣 (`sort_parcels_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[sort-parcels.html ↗](https://ruabench.github.io/docs/zh/sort-parcels.html)
 - **任务指令**：按形状分拣包裹，将矩形纸盒放入右侧丝篮，将圆柱邮件管放入左侧丝篮
@@ -74,8 +74,8 @@
 ---
 
 <a id="build-largest-number"></a>
-<a id="w-u15"></a>
-## 03. 组成最大三位数 (`W-U15`)
+<a id="build_largest_number_single"></a>
+## 03. 组成最大三位数 (`build_largest_number_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[build-largest-number.html ↗](https://ruabench.github.io/docs/zh/build-largest-number.html)
 - **任务指令**：翻开全部四枚数字牌，从中挑选三枚，从左到右依次放入三个托盘中以组成最大的三位数
@@ -94,8 +94,8 @@
 ---
 
 <a id="probe-buttons"></a>
-<a id="w-u12"></a>
-## 05. 未知按钮映射探查与分流 (`W-U12`)
+<a id="probe_buttons_single"></a>
+## 05. 未知按钮映射探查与分流 (`probe_buttons_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[probe-buttons.html ↗](https://ruabench.github.io/docs/zh/probe-buttons.html)
 - **任务指令**：操作桌面按钮控制分流器，引导小球滚入黄色接收框
@@ -113,8 +113,8 @@
 ---
 
 <a id="reload-order"></a>
-<a id="w-u14"></a>
-## 14. 订单变更装载 (`W-U14`)
+<a id="reload_order_single"></a>
+## 14. 订单变更装载 (`reload_order_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[reload-order.html ↗](https://ruabench.github.io/docs/zh/reload-order.html)
 - **任务指令**：根据屏幕上显示与更新的订单将对应果蔬装入移动托盘，并将被取消的物品放回原来源纸箱
@@ -134,8 +134,8 @@
 ---
 
 <a id="spell-rondo"></a>
-<a id="word-assembly-01"></a>
-## 22. 拼写 RONDO (`WORD-ASSEMBLY-01`)
+<a id="spell_rondo_single"></a>
+## 22. 拼写 RONDO (`spell_rondo_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[spell-rondo.html ↗](https://ruabench.github.io/docs/zh/spell-rondo.html)
 - **任务指令**：从传送带上拾取大写字母块并在桌面从左至右平放排成一行，拼出单词 RONDO
@@ -160,8 +160,8 @@
 ---
 
 <a id="find-ball"></a>
-<a id="cup-search-01"></a>
-## 26. 转盘揭杯找球 (`CUP-SEARCH-01`)
+<a id="find_ball_single"></a>
+## 26. 转盘揭杯找球 (`find_ball_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[find-ball.html ↗](https://ruabench.github.io/docs/zh/find-ball.html)
 - **任务指令**：找到杯子下面的小球，在它滚出转盘之前抓住它，将其放入碗中，并将每只杯子放到各自的杯垫上
@@ -181,8 +181,8 @@
 ---
 
 <a id="pack-order"></a>
-<a id="c-order-carton-laptop"></a>
-## 35. 随机订单装箱与移动载盘出货 (`C-ORDER-CARTON-LAPTOP`)
+<a id="pack_order_single"></a>
+## 35. 随机订单装箱与移动载盘出货 (`pack_order_single`)
 
 - **本体**：`1G` · **划分**：`组合任务` · **在线详情与参考视频**：[pack-order.html ↗](https://ruabench.github.io/docs/zh/pack-order.html)
 - **组成**：[订单变更装载](#reload-order) + [合上纸箱并装上移动载盘](long-horizon-planning.md#pack-and-ship-carton)
@@ -203,8 +203,8 @@
 ---
 
 <a id="dispatch-parcels"></a>
-<a id="drawer-dispatch-01"></a>
-## 39. 抽屉找件与托盘发货 (`DRAWER-DISPATCH-01`)
+<a id="dispatch_parcels_single"></a>
+## 39. 抽屉找件与托盘发货 (`dispatch_parcels_single`)
 
 - **本体**：`1G` · **划分**：`组合任务` · **在线详情与参考视频**：[dispatch-parcels.html ↗](https://ruabench.github.io/docs/zh/dispatch-parcels.html)
 - **组成**：抽屉找件 + 托盘发货
@@ -224,8 +224,8 @@
 ---
 
 <a id="flip-parcel"></a>
-<a id="b-label-up-03"></a>
-## 44. 将包裹翻至标签朝上 (`B-LABEL-UP-03`)
+<a id="flip_parcel_dual"></a>
+## 44. 将包裹翻至标签朝上 (`flip_parcel_dual`)
 
 - **本体**：`2G` · **划分**：`专属任务` · **在线详情与参考视频**：[flip-parcel.html ↗](https://ruabench.github.io/docs/zh/flip-parcel.html)
 - **任务指令**：保持传送带持续运行，将玩具和公仔放入前方剔除框，把背面朝上的纸盒与快递袋翻正使标签朝上放回带面，并让原本标签朝上的包裹直接通过
@@ -244,8 +244,8 @@
 ---
 
 <a id="complete-kit"></a>
-<a id="b-kit-complete-01"></a>
-## 47. 检查套件并补齐缺件 (`B-KIT-COMPLETE-01`)
+<a id="complete_kit_dual"></a>
+## 47. 检查套件并补齐缺件 (`complete_kit_dual`)
 
 - **本体**：`2G` · **划分**：`专属任务` · **在线详情与参考视频**：[complete-kit.html ↗](https://ruabench.github.io/docs/zh/complete-kit.html)
 - **任务指令**：打开移动中的套件盒并查明缺少的配件，从桌面选取匹配的互补备件放入盒内，然后关好盒盖
@@ -265,8 +265,8 @@
 ---
 
 <a id="assemble-kit"></a>
-<a id="b-order-kit-01"></a>
-## 48. 按工单组装两件式套件 (`B-ORDER-KIT-01`)
+<a id="assemble_kit_dual"></a>
+## 48. 按工单组装两件式套件 (`assemble_kit_dual`)
 
 - **本体**：`2G` · **划分**：`专属任务` · **在线详情与参考视频**：[assemble-kit.html ↗](https://ruabench.github.io/docs/zh/assemble-kit.html)
 - **任务指令**：查看工单显示屏的装配要求，将指定型号的连接器和垫圈分别放入移动套件盒对应的分格中
@@ -286,8 +286,8 @@
 ---
 
 <a id="build-largest-number-dual-arm"></a>
-<a id="w-u15-dual"></a>
-## 54. 组成最大三位数 (`W-U15-DUAL`)
+<a id="build_largest_number_dual"></a>
+## 54. 组成最大三位数 (`build_largest_number_dual`)
 
 - **本体**：`2G` · **划分**：`跨本体` · **在线详情与参考视频**：[build-largest-number-dual-arm.html ↗](https://ruabench.github.io/docs/zh/build-largest-number-dual-arm.html)
 - **任务指令**：先将全部四枚数字牌翻面查验后再进行放置，选出三枚放入移动托盘拼出最大的三位数，并将未使用的数字牌留在桌面上
@@ -306,8 +306,8 @@
 ---
 
 <a id="spell-rondo-dual-arm"></a>
-<a id="b-word-assembly-01"></a>
-## 56. 拼写 RONDO (`B-WORD-ASSEMBLY-01`)
+<a id="spell_rondo_dual"></a>
+## 56. 拼写 RONDO (`spell_rondo_dual`)
 
 - **本体**：`2G` · **划分**：`跨本体` · **在线详情与参考视频**：[spell-rondo-dual-arm.html ↗](https://ruabench.github.io/docs/zh/spell-rondo-dual-arm.html)
 - **任务指令**：用双臂从传送带上拾取所需的大写字母方块，按从左到右的顺序在桌面上拼出单词 RONDO
@@ -332,8 +332,8 @@
 ---
 
 <a id="find-ball-dual-arm"></a>
-<a id="b-cup-search-01"></a>
-## 57. 转盘揭杯找球 (`B-CUP-SEARCH-01`)
+<a id="find_ball_dual"></a>
+## 57. 转盘揭杯找球 (`find_ball_dual`)
 
 - **本体**：`2G` · **划分**：`跨本体` · **在线详情与参考视频**：[find-ball-dual-arm.html ↗](https://ruabench.github.io/docs/zh/find-ball-dual-arm.html)
 - **任务指令**：掀开旋转转盘上的倒扣杯子找出隐藏小球，安全放好杯子并把小球送入目标碗中
@@ -353,8 +353,8 @@
 ---
 
 <a id="build-largest-number-dex"></a>
-<a id="w-u15-dex"></a>
-## 66. 组成最大三位数 (`W-U15-DEX`)
+<a id="build_largest_number_single_dex"></a>
+## 66. 组成最大三位数 (`build_largest_number_single_dex`)
 
 - **本体**：`1D` · **划分**：`跨本体` · **在线详情与参考视频**：[build-largest-number-dex.html ↗](https://ruabench.github.io/docs/zh/build-largest-number-dex.html)
 - **任务指令**：翻开全部四枚数字牌，从中挑选三枚，从左到右依次放入三个托盘中以组成最大的三位数
@@ -373,8 +373,8 @@
 ---
 
 <a id="spell-rondo-dex"></a>
-<a id="word-assembly-01-dex"></a>
-## 72. 拼写 RONDO (`WORD-ASSEMBLY-01-DEX`)
+<a id="spell_rondo_single_dex"></a>
+## 72. 拼写 RONDO (`spell_rondo_single_dex`)
 
 - **本体**：`1D` · **划分**：`跨本体` · **在线详情与参考视频**：[spell-rondo-dex.html ↗](https://ruabench.github.io/docs/zh/spell-rondo-dex.html)
 - **任务指令**：从传送带上拾取大写字母块并在桌面从左至右平放排成一行，拼出单词 RONDO
@@ -399,8 +399,8 @@
 ---
 
 <a id="find-ball-dex"></a>
-<a id="cup-search-01-dex"></a>
-## 73. 转盘揭杯找球 (`CUP-SEARCH-01-DEX`)
+<a id="find_ball_single_dex"></a>
+## 73. 转盘揭杯找球 (`find_ball_single_dex`)
 
 - **本体**：`1D` · **划分**：`跨本体` · **在线详情与参考视频**：[find-ball-dex.html ↗](https://ruabench.github.io/docs/zh/find-ball-dex.html)
 - **任务指令**：找到杯子下面的小球，在它滚出转盘之前抓住它，将其放入碗中，并将每只杯子放到各自的杯垫上

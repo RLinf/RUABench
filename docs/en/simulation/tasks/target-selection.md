@@ -6,30 +6,30 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 
 | No. | Task ID | Task Name | Embodiment | Split |
 | :---: | :--- | :--- | :---: | :--- |
-| 01 | `C-TR-01` | [Pick Parcel](#pick-parcel) | `1G` | Atomic |
-| 02 | `C-TR-02` | [Sort Parcels](#sort-parcels) | `1G` | Atomic |
-| 03 | `W-U15` | [Build Largest Number](#build-largest-number) | `1G` | Atomic |
-| 05 | `W-U12` | [Probe Buttons](#probe-buttons) | `1G` | Atomic |
-| 14 | `W-U14` | [Reload Order](#reload-order) | `1G` | Atomic |
-| 22 | `WORD-ASSEMBLY-01` | [Spell RONDO](#spell-rondo) | `1G` | Atomic |
-| 26 | `CUP-SEARCH-01` | [Find Ball](#find-ball) | `1G` | Atomic |
-| 35 | `C-ORDER-CARTON-LAPTOP` | [Pack Order](#pack-order) | `1G` | Compositional |
-| 39 | `DRAWER-DISPATCH-01` | [Dispatch Parcels](#dispatch-parcels) | `1G` | Compositional |
-| 44 | `B-LABEL-UP-03` | [Flip Parcel](#flip-parcel) | `2G` | Dedicated |
-| 47 | `B-KIT-COMPLETE-01` | [Complete Kit](#complete-kit) | `2G` | Dedicated |
-| 48 | `B-ORDER-KIT-01` | [Assemble Kit](#assemble-kit) | `2G` | Dedicated |
-| 54 | `W-U15-DUAL` | [Build Largest Number](#build-largest-number-dual-arm) | `2G` | Cross-Embodiment |
-| 56 | `B-WORD-ASSEMBLY-01` | [Spell RONDO](#spell-rondo-dual-arm) | `2G` | Cross-Embodiment |
-| 57 | `B-CUP-SEARCH-01` | [Find Ball](#find-ball-dual-arm) | `2G` | Cross-Embodiment |
-| 66 | `W-U15-DEX` | [Build Largest Number](#build-largest-number-dex) | `1D` | Cross-Embodiment |
-| 72 | `WORD-ASSEMBLY-01-DEX` | [Spell RONDO](#spell-rondo-dex) | `1D` | Cross-Embodiment |
-| 73 | `CUP-SEARCH-01-DEX` | [Find Ball](#find-ball-dex) | `1D` | Cross-Embodiment |
+| 01 | `pick_parcel_single` | [Pick Parcel](#pick-parcel) | `1G` | Atomic |
+| 02 | `sort_parcels_single` | [Sort Parcels](#sort-parcels) | `1G` | Atomic |
+| 03 | `build_largest_number_single` | [Build Largest Number](#build-largest-number) | `1G` | Atomic |
+| 05 | `probe_buttons_single` | [Probe Buttons](#probe-buttons) | `1G` | Atomic |
+| 14 | `reload_order_single` | [Reload Order](#reload-order) | `1G` | Atomic |
+| 22 | `spell_rondo_single` | [Spell RONDO](#spell-rondo) | `1G` | Atomic |
+| 26 | `find_ball_single` | [Find Ball](#find-ball) | `1G` | Atomic |
+| 35 | `pack_order_single` | [Pack Order](#pack-order) | `1G` | Compositional |
+| 39 | `dispatch_parcels_single` | [Dispatch Parcels](#dispatch-parcels) | `1G` | Compositional |
+| 44 | `flip_parcel_dual` | [Flip Parcel](#flip-parcel) | `2G` | Dedicated |
+| 47 | `complete_kit_dual` | [Complete Kit](#complete-kit) | `2G` | Dedicated |
+| 48 | `assemble_kit_dual` | [Assemble Kit](#assemble-kit) | `2G` | Dedicated |
+| 54 | `build_largest_number_dual` | [Build Largest Number](#build-largest-number-dual-arm) | `2G` | Cross-Embodiment |
+| 56 | `spell_rondo_dual` | [Spell RONDO](#spell-rondo-dual-arm) | `2G` | Cross-Embodiment |
+| 57 | `find_ball_dual` | [Find Ball](#find-ball-dual-arm) | `2G` | Cross-Embodiment |
+| 66 | `build_largest_number_single_dex` | [Build Largest Number](#build-largest-number-dex) | `1D` | Cross-Embodiment |
+| 72 | `spell_rondo_single_dex` | [Spell RONDO](#spell-rondo-dex) | `1D` | Cross-Embodiment |
+| 73 | `find_ball_single_dex` | [Find Ball](#find-ball-dex) | `1D` | Cross-Embodiment |
 
 ---
 
 <a id="pick-parcel"></a>
-<a id="c-tr-01"></a>
-## 01. Pick Parcel (`C-TR-01`)
+<a id="pick_parcel_single"></a>
+## 01. Pick Parcel (`pick_parcel_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [pick-parcel.html ↗](https://ruabench.github.io/docs/pick-parcel.html)
 - **Instruction**: Pick out parcel {target_number}, place it in the basket, and return other inspected parcels to the conveyor
@@ -49,8 +49,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="sort-parcels"></a>
-<a id="c-tr-02"></a>
-## 02. Sort Parcels (`C-TR-02`)
+<a id="sort_parcels_single"></a>
+## 02. Sort Parcels (`sort_parcels_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [sort-parcels.html ↗](https://ruabench.github.io/docs/sort-parcels.html)
 - **Instruction**: Sort the parcels by shape, putting rectangular parcels in the right basket and cylindrical parcels in the left
@@ -74,8 +74,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="build-largest-number"></a>
-<a id="w-u15"></a>
-## 03. Build Largest Number (`W-U15`)
+<a id="build_largest_number_single"></a>
+## 03. Build Largest Number (`build_largest_number_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [build-largest-number.html ↗](https://ruabench.github.io/docs/build-largest-number.html)
 - **Instruction**: Reveal all four number tiles, choose three, and place one in each tray to form the largest three-digit number from left to right
@@ -94,8 +94,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="probe-buttons"></a>
-<a id="w-u12"></a>
-## 05. Probe Buttons (`W-U12`)
+<a id="probe_buttons_single"></a>
+## 05. Probe Buttons (`probe_buttons_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [probe-buttons.html ↗](https://ruabench.github.io/docs/probe-buttons.html)
 - **Instruction**: Use the buttons to guide the ball into the yellow bin
@@ -113,8 +113,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="reload-order"></a>
-<a id="w-u14"></a>
-## 14. Reload Order (`W-U14`)
+<a id="reload_order_single"></a>
+## 14. Reload Order (`reload_order_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [reload-order.html ↗](https://ruabench.github.io/docs/reload-order.html)
 - **Instruction**: Keep the trays matched to the order on the screen and return cancelled items to their original boxes
@@ -134,8 +134,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="spell-rondo"></a>
-<a id="word-assembly-01"></a>
-## 22. Spell RONDO (`WORD-ASSEMBLY-01`)
+<a id="spell_rondo_single"></a>
+## 22. Spell RONDO (`spell_rondo_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [spell-rondo.html ↗](https://ruabench.github.io/docs/spell-rondo.html)
 - **Instruction**: Collect the letter blocks from the conveyor and lay them flat in a row on the table to spell RONDO from left to right
@@ -160,8 +160,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="find-ball"></a>
-<a id="cup-search-01"></a>
-## 26. Find Ball (`CUP-SEARCH-01`)
+<a id="find_ball_single"></a>
+## 26. Find Ball (`find_ball_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [find-ball.html ↗](https://ruabench.github.io/docs/find-ball.html)
 - **Instruction**: Find the ball under the cups, catch it before it rolls off the turntable, put it in the bowl, and place each cup on its own pad
@@ -181,8 +181,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="pack-order"></a>
-<a id="c-order-carton-laptop"></a>
-## 35. Pack Order (`C-ORDER-CARTON-LAPTOP`)
+<a id="pack_order_single"></a>
+## 35. Pack Order (`pack_order_single`)
 
 - **Embodiment**: `1G` · **Split**: `Compositional` · **Online Reference & Video**: [pack-order.html ↗](https://ruabench.github.io/docs/pack-order.html)
 - **Components**: [Reload Order](#reload-order) + [Pack and Ship Carton](long-horizon-planning.md#pack-and-ship-carton)
@@ -203,8 +203,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="dispatch-parcels"></a>
-<a id="drawer-dispatch-01"></a>
-## 39. Dispatch Parcels (`DRAWER-DISPATCH-01`)
+<a id="dispatch_parcels_single"></a>
+## 39. Dispatch Parcels (`dispatch_parcels_single`)
 
 - **Embodiment**: `1G` · **Split**: `Compositional` · **Online Reference & Video**: [dispatch-parcels.html ↗](https://ruabench.github.io/docs/dispatch-parcels.html)
 - **Components**: Drawer Search + Dispatch Parcels
@@ -224,8 +224,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="flip-parcel"></a>
-<a id="b-label-up-03"></a>
-## 44. Flip Parcel (`B-LABEL-UP-03`)
+<a id="flip_parcel_dual"></a>
+## 44. Flip Parcel (`flip_parcel_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Dedicated` · **Online Reference & Video**: [flip-parcel.html ↗](https://ruabench.github.io/docs/flip-parcel.html)
 - **Instruction**: Keep the conveyor running, pick up toys and figurines and place them in the front tabletop reject bin, flip upside-down cartons and mailers label-up back onto the belt, and leave already label-up parcels untouched
@@ -244,8 +244,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="complete-kit"></a>
-<a id="b-kit-complete-01"></a>
-## 47. Complete Kit (`B-KIT-COMPLETE-01`)
+<a id="complete_kit_dual"></a>
+## 47. Complete Kit (`complete_kit_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Dedicated` · **Online Reference & Video**: [complete-kit.html ↗](https://ruabench.github.io/docs/complete-kit.html)
 - **Instruction**: Open the moving kit box, inspect which matching piece is missing, place the needed spare part inside, and close the lid cleanly
@@ -265,8 +265,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="assemble-kit"></a>
-<a id="b-order-kit-01"></a>
-## 48. Assemble Kit (`B-ORDER-KIT-01`)
+<a id="assemble_kit_dual"></a>
+## 48. Assemble Kit (`assemble_kit_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Dedicated` · **Online Reference & Video**: [assemble-kit.html ↗](https://ruabench.github.io/docs/assemble-kit.html)
 - **Instruction**: Read the work order on the display and pack the requested connector and washer into their matching compartments of the moving box
@@ -286,8 +286,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="build-largest-number-dual-arm"></a>
-<a id="w-u15-dual"></a>
-## 54. Build Largest Number (`W-U15-DUAL`)
+<a id="build_largest_number_dual"></a>
+## 54. Build Largest Number (`build_largest_number_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Cross-Embodiment` · **Online Reference & Video**: [build-largest-number-dual-arm.html ↗](https://ruabench.github.io/docs/build-largest-number-dual-arm.html)
 - **Instruction**: Turn over and inspect all four digit tiles before delivering any tile, place three tiles in the trays to form the largest three-digit number, and leave the unused tile on the table
@@ -306,8 +306,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="spell-rondo-dual-arm"></a>
-<a id="b-word-assembly-01"></a>
-## 56. Spell RONDO (`B-WORD-ASSEMBLY-01`)
+<a id="spell_rondo_dual"></a>
+## 56. Spell RONDO (`spell_rondo_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Cross-Embodiment` · **Online Reference & Video**: [spell-rondo-dual-arm.html ↗](https://ruabench.github.io/docs/spell-rondo-dual-arm.html)
 - **Instruction**: Collect the required uppercase letter tiles from the conveyor with both arms and arrange them from left to right on the table to spell RONDO
@@ -332,8 +332,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="find-ball-dual-arm"></a>
-<a id="b-cup-search-01"></a>
-## 57. Find Ball (`B-CUP-SEARCH-01`)
+<a id="find_ball_dual"></a>
+## 57. Find Ball (`find_ball_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Cross-Embodiment` · **Online Reference & Video**: [find-ball-dual-arm.html ↗](https://ruabench.github.io/docs/find-ball-dual-arm.html)
 - **Instruction**: Lift cups on the rotating turntable to find the hidden ball, keep the cups safely placed, and deliver the ball into the bowl
@@ -353,8 +353,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="build-largest-number-dex"></a>
-<a id="w-u15-dex"></a>
-## 66. Build Largest Number (`W-U15-DEX`)
+<a id="build_largest_number_single_dex"></a>
+## 66. Build Largest Number (`build_largest_number_single_dex`)
 
 - **Embodiment**: `1D` · **Split**: `Cross-Embodiment` · **Online Reference & Video**: [build-largest-number-dex.html ↗](https://ruabench.github.io/docs/build-largest-number-dex.html)
 - **Instruction**: Reveal all four number tiles, choose three, and place one in each tray to form the largest three-digit number from left to right
@@ -373,8 +373,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="spell-rondo-dex"></a>
-<a id="word-assembly-01-dex"></a>
-## 72. Spell RONDO (`WORD-ASSEMBLY-01-DEX`)
+<a id="spell_rondo_single_dex"></a>
+## 72. Spell RONDO (`spell_rondo_single_dex`)
 
 - **Embodiment**: `1D` · **Split**: `Cross-Embodiment` · **Online Reference & Video**: [spell-rondo-dex.html ↗](https://ruabench.github.io/docs/spell-rondo-dex.html)
 - **Instruction**: Collect the letter blocks from the conveyor and lay them flat in a row on the table to spell RONDO from left to right
@@ -399,8 +399,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="find-ball-dex"></a>
-<a id="cup-search-01-dex"></a>
-## 73. Find Ball (`CUP-SEARCH-01-DEX`)
+<a id="find_ball_single_dex"></a>
+## 73. Find Ball (`find_ball_single_dex`)
 
 - **Embodiment**: `1D` · **Split**: `Cross-Embodiment` · **Online Reference & Video**: [find-ball-dex.html ↗](https://ruabench.github.io/docs/find-ball-dex.html)
 - **Instruction**: Find the ball under the cups, catch it before it rolls off the turntable, put it in the bowl, and place each cup on its own pad

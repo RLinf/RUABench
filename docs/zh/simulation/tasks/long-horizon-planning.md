@@ -6,20 +6,20 @@
 
 | 编号 | Task ID | 任务名称 | 本体 | 划分 |
 | :---: | :--- | :--- | :---: | :--- |
-| 20 | `CARTON-SHIP-01` | [合上纸箱并装上移动载盘](#pack-and-ship-carton) | `1G` | 原子任务 |
-| 31 | `R-IRON-OXYGEN-01` | [氧气中的铁丝燃烧](#burn-iron) | `1G` | 原子任务 |
-| 33 | `TRACK-PACK-01` | [清理轨道并装箱回收](#clear-and-pack-obstacles) | `1G` | 组合任务 |
-| 37 | `C-EXTRACT-TITRATE` | [分液收集后滴定质检](#separate-and-assay-sample) | `1G` | 组合任务 |
-| 38 | `C-PICKLE-IRON-OXYGEN` | [同一铁丝除锈、加热与富氧燃烧](#process-iron-wire) | `1G` | 组合任务 |
-| 41 | `C-STEAK-SERVICE` | [冷柜备料与牛排装盘](#fetch-and-serve-steak) | `1G` | 组合任务 |
-| 42 | `C-PROP-TOOL-SORT-01` | [撑箱备料与移动盒匹配收纳](#prop-and-sort-tools) | `1G` | 组合任务 |
-| 46 | `B-MATCH-LAMP-01` | [点燃酒精灯与回收火柴](#light-lamp-and-recycle-match) | `2G` | 专属任务 |
+| 20 | `pack_and_ship_carton_single` | [合上纸箱并装上移动载盘](#pack-and-ship-carton) | `1G` | 原子任务 |
+| 31 | `burn_iron_single` | [氧气中的铁丝燃烧](#burn-iron) | `1G` | 原子任务 |
+| 33 | `clear_and_pack_obstacles_single` | [清理轨道并装箱回收](#clear-and-pack-obstacles) | `1G` | 组合任务 |
+| 37 | `separate_and_assay_sample_single` | [分液收集后滴定质检](#separate-and-assay-sample) | `1G` | 组合任务 |
+| 38 | `process_iron_wire_single` | [同一铁丝除锈、加热与富氧燃烧](#process-iron-wire) | `1G` | 组合任务 |
+| 41 | `fetch_and_serve_steak_single` | [冷柜备料与牛排装盘](#fetch-and-serve-steak) | `1G` | 组合任务 |
+| 42 | `prop_and_sort_tools_single` | [撑箱备料与移动盒匹配收纳](#prop-and-sort-tools) | `1G` | 组合任务 |
+| 46 | `light_lamp_and_recycle_match_dual` | [点燃酒精灯与回收火柴](#light-lamp-and-recycle-match) | `2G` | 专属任务 |
 
 ---
 
 <a id="pack-and-ship-carton"></a>
-<a id="carton-ship-01"></a>
-## 20. 合上纸箱并装上移动载盘 (`CARTON-SHIP-01`)
+<a id="pack_and_ship_carton_single"></a>
+## 20. 合上纸箱并装上移动载盘 (`pack_and_ship_carton_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[pack-and-ship-carton.html ↗](https://ruabench.github.io/docs/zh/pack-and-ship-carton.html)
 - **任务指令**：将四件物品全部装入纸箱并合上四个箱盖折页，随后将纸箱稳妥放到移动载盘上
@@ -41,8 +41,8 @@
 ---
 
 <a id="burn-iron"></a>
-<a id="r-iron-oxygen-01"></a>
-## 31. 氧气中的铁丝燃烧 (`R-IRON-OXYGEN-01`)
+<a id="burn_iron_single"></a>
+## 31. 氧气中的铁丝燃烧 (`burn_iron_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[burn-iron.html ↗](https://ruabench.github.io/docs/zh/burn-iron.html)
 - **任务指令**：从抽屉中取出螺旋铁丝夹具，用酒精灯加热至红热后揭开集气瓶盖，并将铁丝伸入纯氧瓶内持续剧烈燃烧
@@ -63,8 +63,8 @@
 ---
 
 <a id="clear-and-pack-obstacles"></a>
-<a id="track-pack-01"></a>
-## 33. 清理轨道并装箱回收 (`TRACK-PACK-01`)
+<a id="clear_and_pack_obstacles_single"></a>
+## 33. 清理轨道并装箱回收 (`clear_and_pack_obstacles_single`)
 
 - **本体**：`1G` · **划分**：`组合任务` · **在线详情与参考视频**：[clear-and-pack-obstacles.html ↗](https://ruabench.github.io/docs/zh/clear-and-pack-obstacles.html)
 - **组成**：[清理环轨并让机车完成一圈](motion-prediction.md#clear-track) + [合上纸箱并装上移动载盘](#pack-and-ship-carton)
@@ -86,8 +86,8 @@
 ---
 
 <a id="separate-and-assay-sample"></a>
-<a id="c-extract-titrate"></a>
-## 37. 分液收集后滴定质检 (`C-EXTRACT-TITRATE`)
+<a id="separate_and_assay_sample_single"></a>
+## 37. 分液收集后滴定质检 (`separate_and_assay_sample_single`)
 
 - **本体**：`1G` · **划分**：`组合任务` · **在线详情与参考视频**：[separate-and-assay-sample.html ↗](https://ruabench.github.io/docs/zh/separate-and-assay-sample.html)
 - **组成**：[混合、分层并提前关阀收集](reactive-control.md#separate-layers) + [分次滴加，等待混匀后停滴](reactive-control.md#titrate-solution)
@@ -108,8 +108,8 @@
 ---
 
 <a id="process-iron-wire"></a>
-<a id="c-pickle-iron-oxygen"></a>
-## 38. 同一铁丝除锈、加热与富氧燃烧 (`C-PICKLE-IRON-OXYGEN`)
+<a id="process_iron_wire_single"></a>
+## 38. 同一铁丝除锈、加热与富氧燃烧 (`process_iron_wire_single`)
 
 - **本体**：`1G` · **划分**：`组合任务` · **在线详情与参考视频**：[process-iron-wire.html ↗](https://ruabench.github.io/docs/zh/process-iron-wire.html)
 - **组成**：[酸洗除锈与及时取出](reactive-control.md#derust-plate) + [氧气中的铁丝燃烧](#burn-iron)
@@ -132,8 +132,8 @@
 ---
 
 <a id="fetch-and-serve-steak"></a>
-<a id="c-steak-service"></a>
-## 41. 冷柜备料与牛排装盘 (`C-STEAK-SERVICE`)
+<a id="fetch_and_serve_steak_single"></a>
+## 41. 冷柜备料与牛排装盘 (`fetch_and_serve_steak_single`)
 
 - **本体**：`1G` · **划分**：`组合任务` · **在线详情与参考视频**：[fetch-and-serve-steak.html ↗](https://ruabench.github.io/docs/zh/fetch-and-serve-steak.html)
 - **组成**：[取出冷藏饮料](reactive-control.md#fetch-iced-drink) + [煎牛排](reactive-control.md#sear-steak)
@@ -155,8 +155,8 @@
 ---
 
 <a id="prop-and-sort-tools"></a>
-<a id="c-prop-tool-sort-01"></a>
-## 42. 撑箱备料与移动盒匹配收纳 (`C-PROP-TOOL-SORT-01`)
+<a id="prop_and_sort_tools_single"></a>
+## 42. 撑箱备料与移动盒匹配收纳 (`prop_and_sort_tools_single`)
 
 - **本体**：`1G` · **划分**：`组合任务` · **在线详情与参考视频**：[prop-and-sort-tools.html ↗](https://ruabench.github.io/docs/zh/prop-and-sort-tools.html)
 - **组成**：[取出扳手并放到指定位置](precise-execution.md#fetch-wrench) + [工具归位与入槽](precise-execution.md#slot-tools)
@@ -179,8 +179,8 @@
 ---
 
 <a id="light-lamp-and-recycle-match"></a>
-<a id="b-match-lamp-01"></a>
-## 46. 点燃酒精灯与回收火柴 (`B-MATCH-LAMP-01`)
+<a id="light_lamp_and_recycle_match_dual"></a>
+## 46. 点燃酒精灯与回收火柴 (`light_lamp_and_recycle_match_dual`)
 
 - **本体**：`2G` · **划分**：`专属任务` · **在线详情与参考视频**：[light-lamp-and-recycle-match.html ↗](https://ruabench.github.io/docs/zh/light-lamp-and-recycle-match.html)
 - **任务指令**：拉开抽屉取出火柴和火柴盒，划燃火柴并点燃酒精灯，接着将残余火柴丢入废料杯、把火柴盒放回抽屉并关好抽屉

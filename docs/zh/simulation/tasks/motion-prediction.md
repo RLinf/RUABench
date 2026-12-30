@@ -6,23 +6,23 @@
 
 | 编号 | Task ID | 任务名称 | 本体 | 划分 |
 | :---: | :--- | :--- | :---: | :--- |
-| 12 | `W-U07` | [移动挂钩挂杯](#hang-mug) | `1G` | 原子任务 |
-| 13 | `W-U08` | [传送带盖章](#stamp-sheets) | `1G` | 原子任务 |
-| 18 | `BASKET-RECOVER-01` | [拦住滚动小球并扶正回收篮](#catch-balls) | `1G` | 原子任务 |
-| 24 | `BALL-REFLECT-01` | [摆放反弹板使小球入篮](#bank-ball) | `1G` | 原子任务 |
-| 25 | `TRACK-CLEAR-01` | [清理环轨并让机车完成一圈](#clear-track) | `1G` | 原子任务 |
-| 34 | `CUP-BOUNCE-01` | [揭杯找球并反弹入篮](#bank-hidden-ball) | `1G` | 组合任务 |
-| 43 | `B-TOOLBOX-01` | [从移动工具箱中取物](#fetch-tool-from-box) | `2G` | 专属任务 |
-| 49 | `B-ROT-INSERT-01` | [动态双销插入](#insert-pins) | `2G` | 专属任务 |
-| 59 | `W-U08-DUAL` | [传送带盖章](#stamp-sheets-dual-arm) | `2G` | 跨本体 |
-| 61 | `DX-EGG-01` | [移动托盘装蛋与次品分拣](#load-eggs) | `2D` | 专属任务 |
-| 69 | `W-U08-DEX` | [传送带盖章](#stamp-sheets-dex) | `1D` | 跨本体 |
+| 12 | `hang_mug_single` | [移动挂钩挂杯](#hang-mug) | `1G` | 原子任务 |
+| 13 | `stamp_sheets_single` | [传送带盖章](#stamp-sheets) | `1G` | 原子任务 |
+| 18 | `catch_balls_single` | [拦住滚动小球并扶正回收篮](#catch-balls) | `1G` | 原子任务 |
+| 24 | `bank_ball_single` | [摆放反弹板使小球入篮](#bank-ball) | `1G` | 原子任务 |
+| 25 | `clear_track_single` | [清理环轨并让机车完成一圈](#clear-track) | `1G` | 原子任务 |
+| 34 | `bank_hidden_ball_single` | [揭杯找球并反弹入篮](#bank-hidden-ball) | `1G` | 组合任务 |
+| 43 | `fetch_tool_from_box_dual` | [从移动工具箱中取物](#fetch-tool-from-box) | `2G` | 专属任务 |
+| 49 | `insert_pins_dual` | [动态双销插入](#insert-pins) | `2G` | 专属任务 |
+| 59 | `stamp_sheets_dual` | [传送带盖章](#stamp-sheets-dual-arm) | `2G` | 跨本体 |
+| 61 | `load_eggs_dual_dex` | [移动托盘装蛋与次品分拣](#load-eggs) | `2D` | 专属任务 |
+| 69 | `stamp_sheets_single_dex` | [传送带盖章](#stamp-sheets-dex) | `1D` | 跨本体 |
 
 ---
 
 <a id="hang-mug"></a>
-<a id="w-u07"></a>
-## 12. 移动挂钩挂杯 (`W-U07`)
+<a id="hang_mug_single"></a>
+## 12. 移动挂钩挂杯 (`hang_mug_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[hang-mug.html ↗](https://ruabench.github.io/docs/zh/hang-mug.html)
 - **任务指令**：抓起马克杯，将其杯柄稳妥挂在移动挂架的挂钩上
@@ -40,8 +40,8 @@
 ---
 
 <a id="stamp-sheets"></a>
-<a id="w-u08"></a>
-## 13. 传送带盖章 (`W-U08`)
+<a id="stamp_sheets_single"></a>
+## 13. 传送带盖章 (`stamp_sheets_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[stamp-sheets.html ↗](https://ruabench.github.io/docs/zh/stamp-sheets.html)
 - **任务指令**：在传送带上为每张未盖章的空白纸张在指定方框内清晰盖章
@@ -59,8 +59,8 @@
 ---
 
 <a id="catch-balls"></a>
-<a id="basket-recover-01"></a>
-## 18. 拦住滚动小球并扶正回收篮 (`BASKET-RECOVER-01`)
+<a id="catch_balls_single"></a>
+## 18. 拦住滚动小球并扶正回收篮 (`catch_balls_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[catch-balls.html ↗](https://ruabench.github.io/docs/zh/catch-balls.html)
 - **任务指令**：拦住至少三颗滚动的小球并放入直立的回收篮中
@@ -79,8 +79,8 @@
 ---
 
 <a id="bank-ball"></a>
-<a id="ball-reflect-01"></a>
-## 24. 摆放反弹板使小球入篮 (`BALL-REFLECT-01`)
+<a id="bank_ball_single"></a>
+## 24. 摆放反弹板使小球入篮 (`bank_ball_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[bank-ball.html ↗](https://ruabench.github.io/docs/zh/bank-ball.html)
 - **任务指令**：先清理反弹区域内的障碍物，再在发射前摆好合适角度的反弹板使小球弹入收集篮
@@ -99,8 +99,8 @@
 ---
 
 <a id="clear-track"></a>
-<a id="track-clear-01"></a>
-## 25. 清理环轨并让机车完成一圈 (`TRACK-CLEAR-01`)
+<a id="clear_track_single"></a>
+## 25. 清理环轨并让机车完成一圈 (`clear_track_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[clear-track.html ↗](https://ruabench.github.io/docs/zh/clear-track.html)
 - **任务指令**：将阻挡小火车通行的较高障碍物放入回收盒，让机车自主安全完成一圈巡逻
@@ -119,8 +119,8 @@
 ---
 
 <a id="bank-hidden-ball"></a>
-<a id="cup-bounce-01"></a>
-## 34. 揭杯找球并反弹入篮 (`CUP-BOUNCE-01`)
+<a id="bank_hidden_ball_single"></a>
+## 34. 揭杯找球并反弹入篮 (`bank_hidden_ball_single`)
 
 - **本体**：`1G` · **划分**：`组合任务` · **在线详情与参考视频**：[bank-hidden-ball.html ↗](https://ruabench.github.io/docs/zh/bank-hidden-ball.html)
 - **组成**：[转盘揭杯找球](target-selection.md#find-ball) + [摆放反弹板使小球入篮](#bank-ball)
@@ -143,8 +143,8 @@
 ---
 
 <a id="fetch-tool-from-box"></a>
-<a id="b-toolbox-01"></a>
-## 43. 从移动工具箱中取物 (`B-TOOLBOX-01`)
+<a id="fetch_tool_from_box_dual"></a>
+## 43. 从移动工具箱中取物 (`fetch_tool_from_box_dual`)
 
 - **本体**：`2G` · **划分**：`专属任务` · **在线详情与参考视频**：[fetch-tool-from-box.html ↗](https://ruabench.github.io/docs/zh/fetch-tool-from-box.html)
 - **任务指令**：打开传送带上移动的工具箱，查看显示屏指示并取出对应的目标工具，再稳妥放至交付垫上并松手
@@ -164,8 +164,8 @@
 ---
 
 <a id="insert-pins"></a>
-<a id="b-rot-insert-01"></a>
-## 49. 动态双销插入 (`B-ROT-INSERT-01`)
+<a id="insert_pins_dual"></a>
+## 49. 动态双销插入 (`insert_pins_dual`)
 
 - **本体**：`2G` · **划分**：`专属任务` · **在线详情与参考视频**：[insert-pins.html ↗](https://ruabench.github.io/docs/zh/insert-pins.html)
 - **任务指令**：用双臂共同抬起桥板，对齐旋转转盘上的两根定位销并将其平滑穿入落座，然后同时松手撤离
@@ -184,8 +184,8 @@
 ---
 
 <a id="stamp-sheets-dual-arm"></a>
-<a id="w-u08-dual"></a>
-## 59. 传送带盖章 (`W-U08-DUAL`)
+<a id="stamp_sheets_dual"></a>
+## 59. 传送带盖章 (`stamp_sheets_dual`)
 
 - **本体**：`2G` · **划分**：`跨本体` · **在线详情与参考视频**：[stamp-sheets-dual-arm.html ↗](https://ruabench.github.io/docs/zh/stamp-sheets-dual-arm.html)
 - **任务指令**：用双臂持握印章，在移动的纸张中仅对空白纸张的标记框内盖章
@@ -205,8 +205,8 @@
 ---
 
 <a id="load-eggs"></a>
-<a id="dx-egg-01"></a>
-## 61. 移动托盘装蛋与次品分拣 (`DX-EGG-01`)
+<a id="load_eggs_dual_dex"></a>
+## 61. 移动托盘装蛋与次品分拣 (`load_eggs_dual_dex`)
 
 - **本体**：`2D` · **划分**：`专属任务` · **在线详情与参考视频**：[load-eggs.html ↗](https://ruabench.github.io/docs/zh/load-eggs.html)
 - **任务指令**：用双手将全部无标好蛋逐一稳妥装入移动蛋盒的蛋槽中，将带红标的瑕疵蛋放入灰色废料盒，并确保所有鸡蛋最终完全松手
@@ -225,8 +225,8 @@
 ---
 
 <a id="stamp-sheets-dex"></a>
-<a id="w-u08-dex"></a>
-## 69. 传送带盖章 (`W-U08-DEX`)
+<a id="stamp_sheets_single_dex"></a>
+## 69. 传送带盖章 (`stamp_sheets_single_dex`)
 
 - **本体**：`1D` · **划分**：`跨本体` · **在线详情与参考视频**：[stamp-sheets-dex.html ↗](https://ruabench.github.io/docs/zh/stamp-sheets-dex.html)
 - **任务指令**：在传送带上为每张未盖章的空白纸张在指定方框内清晰盖章

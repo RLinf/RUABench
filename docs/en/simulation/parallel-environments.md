@@ -11,12 +11,12 @@ To test multiple environments on one GPU, run one simulation process per termina
 
 ```bash
 ruabench eval vla pi05 --suite ./layouts \
-  --tasks C-TR-01 --scene warehouse \
+  --tasks pick_parcel_single --scene warehouse \
   --speeds realtime --checkpoint "$PI05_CHECKPOINT_ID" \
-  --output runs/ct01
+  --output runs/pick_parcel
 ```
 
-This command evaluates all five `C-TR-01` reference layouts in the `warehouse` scene one at a time and saves the results to `runs/ct01`.
+This command evaluates all five `pick_parcel_single` reference layouts in the `warehouse` scene one at a time and saves the results to `runs/pick_parcel`.
 
 <a id="parallel-prewarm"></a>
 ## First-run and parallel prewarm
@@ -31,7 +31,7 @@ On a fresh machine, run one episode on its own first so Isaac Sim can compile it
 ```bash
 # 1) Warm shader caches with a short single-worker run (no spaces in cache paths)
 RUABENCH_KIT_CACHE=~/.cache/ruabench/kit_seed \
-python -m ruabench run --task C-TR-01 --mode realtime \
+python -m ruabench run --task pick_parcel_single --mode realtime \
   --steps 5 --gpu-id 0 --output /tmp/ruabench_prewarm
 
 # 2) Clone an isolated cache copy per worker (example for 2 workers)

@@ -87,7 +87,7 @@
 
 <br>
 
-物理环境永远不会在模型思考时按下暂停键。但传统基准要么在推理期间冻结物理仿真、彻底抹去延迟代价，要么仅在动作返回后回放预设或实测延迟，使机器人无法在运动中途观测变化或及时撤回。以 *Pick Parcel*（`C-TR-01`）为例，传送带以 2.2 cm/s 持续前进：单次 2 秒的推理调用期间，包裹在 **Online-Real-Time（1×）** 中会移动 **4.4 cm**，在 **Online-Medium（1/4×）** 中移动 **1.1 cm**，而在 **Offline** 模式下纹丝不动。RUABench 让物理仿真与墙钟推理同步推进，使 **“何时出手”** 与 **“做什么决策”** 同样决定成败，由三类连续动态机制驱动：
+物理环境永远不会在模型思考时按下暂停键。但传统基准要么在推理期间冻结物理仿真、彻底抹去延迟代价，要么仅在动作返回后回放预设或实测延迟，使机器人无法在运动中途观测变化或及时撤回。以 *Pick Parcel*（`pick_parcel_single`）为例，传送带以 2.2 cm/s 持续前进：单次 2 秒的推理调用期间，包裹在 **Online-Real-Time（1×）** 中会移动 **4.4 cm**，在 **Online-Medium（1/4×）** 中移动 **1.1 cm**，而在 **Offline** 模式下纹丝不动。RUABench 让物理仿真与墙钟推理同步推进，使 **“何时出手”** 与 **“做什么决策”** 同样决定成败，由三类连续动态机制驱动：
 
 - **物体运动（Object Motion）**：传送带、旋转转盘、滚动小球与漂移目标持续移动，必须在滑出可达范围前完成拦截。
 - **过程演进（Process Evolution）**：连续的物理、化学与热力学过程，包括带混匀滞后的滴定、酸洗除锈、蒸馏、蔓延漏水与冷柜升温。
@@ -165,15 +165,15 @@ bash scripts/download_assets.sh --dir ./assets
 # 列出全部 65 项任务（共 73 项评测配置，无需 GPU）
 python -m ruabench list
 
-# 校验 C-TR-01 的配置合并 —— 单臂夹爪传送带包裹入篮任务
-python -m ruabench run --task C-TR-01 --check-config
+# 校验 pick_parcel_single 的配置合并 —— 单臂夹爪传送带包裹入篮任务
+python -m ruabench run --task pick_parcel_single --check-config
 
 # 无需加载资产或启动 Isaac Sim，直接预览完整评测命令
-python -m ruabench eval vla pi05 --task C-TR-01 --scene warehouse --seed 42 \
+python -m ruabench eval vla pi05 --task pick_parcel_single --scene warehouse --seed 42 \
   --mode offline --output runs/pick-parcel-offline --dry-run
 
-# 在 C-TR-01 上运行 5 步无界面 GPU 冒烟测试
-python -m ruabench run --task C-TR-01 --steps 5 --output runs/ruabench_smoke
+# 在 pick_parcel_single 上运行 5 步无界面 GPU 冒烟测试
+python -m ruabench run --task pick_parcel_single --steps 5 --output runs/ruabench_smoke
 ```
 
 - **下载** — 两个脚本均支持 `--use-mirror`。若镜像返回 HTTP 429，稍后去掉该选项并对同一资产目录重试。

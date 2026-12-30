@@ -6,33 +6,33 @@
 
 | 编号 | Task ID | 任务名称 | 本体 | 划分 |
 | :---: | :--- | :--- | :---: | :--- |
-| 06 | `F-DEV-01` | [持续接液与整杯交付](#fill-cup) | `1G` | 原子任务 |
-| 07 | `D-LEAK-02` | [抢救包裹并关阀](#stop-leak) | `1G` | 原子任务 |
-| 08 | `L-DISTILL-01` | [固定接液，提前盖灭酒精灯](#collect-distillate) | `1G` | 原子任务 |
-| 15 | `L-TITRATE-01` | [分次滴加，等待混匀后停滴](#titrate-solution) | `1G` | 原子任务 |
-| 16 | `L-EXTRACT-01` | [混合、分层并提前关阀收集](#separate-layers) | `1G` | 原子任务 |
-| 19 | `COLD-RETRIEVE-01` | [取出冷藏饮料](#fetch-iced-drink) | `1G` | 原子任务 |
-| 27 | `PANCAKE-FLIP-01` | [煎牛排](#sear-steak) | `1G` | 原子任务 |
-| 28 | `R-FOAM-01` | [培养过程消泡剂按需滴加](#dose-antifoam) | `1G` | 原子任务 |
-| 29 | `R-PICKLE-01` | [酸洗除锈与及时取出](#derust-plate) | `1G` | 原子任务 |
-| 30 | `R-ELECTRORECOVERY-01` | [选择性电解回收铜](#plate-copper) | `1G` | 原子任务 |
-| 32 | `L-CARBONATE-01` | [石灰水碳酸化终点控制](#carbonate-limewater) | `1G` | 原子任务 |
-| 45 | `B-COFFEE-01` | [手冲咖啡](#brew-coffee) | `2G` | 专属任务 |
-| 51 | `COLD-RETRIEVE-DUAL-01` | [取出冷藏饮料](#fetch-iced-drink-dual-arm) | `2G` | 跨本体 |
-| 52 | `D-LEAK-02-DUAL` | [抢救包裹并关阀](#stop-leak-dual-arm) | `2G` | 跨本体 |
-| 60 | `B-TRAY-BALL-01` | [倾斜托盘控制小球到达目标](#tilt-tray) | `2G` | 专属任务 |
-| 62 | `DX-JET-01` | [小孔射流收集](#catch-jet) | `2D` | 专属任务 |
-| 63 | `DX-PETRI-01` | [琼脂分装](#pour-agar) | `2D` | 专属任务 |
-| 64 | `DX-TITRATE-01` | [双手协同滴定](#swirl-flask) | `2D` | 专属任务 |
-| 65 | `DX-TEA-01` | [固定壶盖并均匀分茶](#pour-tea) | `2D` | 专属任务 |
-| 67 | `D-LEAK-02-DEX` | [抢救包裹并关阀](#stop-leak-dex) | `1D` | 跨本体 |
-| 71 | `COLD-RETRIEVE-01-DEX` | [取出冷藏饮料](#fetch-iced-drink-dex) | `1D` | 跨本体 |
+| 06 | `fill_cup_single` | [持续接液与整杯交付](#fill-cup) | `1G` | 原子任务 |
+| 07 | `stop_leak_single` | [抢救包裹并关阀](#stop-leak) | `1G` | 原子任务 |
+| 08 | `collect_distillate_single` | [固定接液，提前盖灭酒精灯](#collect-distillate) | `1G` | 原子任务 |
+| 15 | `titrate_solution_single` | [分次滴加，等待混匀后停滴](#titrate-solution) | `1G` | 原子任务 |
+| 16 | `separate_layers_single` | [混合、分层并提前关阀收集](#separate-layers) | `1G` | 原子任务 |
+| 19 | `fetch_iced_drink_single` | [取出冷藏饮料](#fetch-iced-drink) | `1G` | 原子任务 |
+| 27 | `sear_steak_single` | [煎牛排](#sear-steak) | `1G` | 原子任务 |
+| 28 | `dose_antifoam_single` | [培养过程消泡剂按需滴加](#dose-antifoam) | `1G` | 原子任务 |
+| 29 | `derust_plate_single` | [酸洗除锈与及时取出](#derust-plate) | `1G` | 原子任务 |
+| 30 | `plate_copper_single` | [选择性电解回收铜](#plate-copper) | `1G` | 原子任务 |
+| 32 | `carbonate_limewater_single` | [石灰水碳酸化终点控制](#carbonate-limewater) | `1G` | 原子任务 |
+| 45 | `brew_coffee_dual` | [手冲咖啡](#brew-coffee) | `2G` | 专属任务 |
+| 51 | `fetch_iced_drink_dual` | [取出冷藏饮料](#fetch-iced-drink-dual-arm) | `2G` | 跨本体 |
+| 52 | `stop_leak_dual` | [抢救包裹并关阀](#stop-leak-dual-arm) | `2G` | 跨本体 |
+| 60 | `tilt_tray_dual` | [倾斜托盘控制小球到达目标](#tilt-tray) | `2G` | 专属任务 |
+| 62 | `catch_jet_dual_dex` | [小孔射流收集](#catch-jet) | `2D` | 专属任务 |
+| 63 | `pour_agar_dual_dex` | [琼脂分装](#pour-agar) | `2D` | 专属任务 |
+| 64 | `swirl_flask_dual_dex` | [双手协同滴定](#swirl-flask) | `2D` | 专属任务 |
+| 65 | `pour_tea_dual_dex` | [固定壶盖并均匀分茶](#pour-tea) | `2D` | 专属任务 |
+| 67 | `stop_leak_single_dex` | [抢救包裹并关阀](#stop-leak-dex) | `1D` | 跨本体 |
+| 71 | `fetch_iced_drink_single_dex` | [取出冷藏饮料](#fetch-iced-drink-dex) | `1D` | 跨本体 |
 
 ---
 
 <a id="fill-cup"></a>
-<a id="f-dev-01"></a>
-## 06. 持续接液与整杯交付 (`F-DEV-01`)
+<a id="fill_cup_single"></a>
+## 06. 持续接液与整杯交付 (`fill_cup_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[fill-cup.html ↗](https://ruabench.github.io/docs/zh/fill-cup.html)
 - **任务指令**：向水杯注入约五分之四满的水，提前按停饮水机以留出余流空间，待水流完全停止后将水杯直立稳妥放到交付托盘上且不倾洒
@@ -51,8 +51,8 @@
 ---
 
 <a id="stop-leak"></a>
-<a id="d-leak-02"></a>
-## 07. 抢救包裹并关阀 (`D-LEAK-02`)
+<a id="stop_leak_single"></a>
+## 07. 抢救包裹并关阀 (`stop_leak_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[stop-leak.html ↗](https://ruabench.github.io/docs/zh/stop-leak.html)
 - **任务指令**：抢救两个包裹避免水渍损坏并关闭水龙头，将棕色纸箱放到象牙色垫上，将浅色扁平包裹放到蓝色垫上
@@ -71,8 +71,8 @@
 ---
 
 <a id="collect-distillate"></a>
-<a id="l-distill-01"></a>
-## 08. 固定接液，提前盖灭酒精灯 (`L-DISTILL-01`)
+<a id="collect_distillate_single"></a>
+## 08. 固定接液，提前盖灭酒精灯 (`collect_distillate_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[collect-distillate.html ↗](https://ruabench.github.io/docs/zh/collect-distillate.html)
 - **任务指令**：在固定接收器中收集蓝色蒸馏液至规定液位刻度，提前拿起灯帽盖灭酒精灯，为熄火后的余流留出足够缓冲空间
@@ -92,8 +92,8 @@
 ---
 
 <a id="titrate-solution"></a>
-<a id="l-titrate-01"></a>
-## 15. 分次滴加，等待混匀后停滴 (`L-TITRATE-01`)
+<a id="titrate_solution_single"></a>
+## 15. 分次滴加，等待混匀后停滴 (`titrate_solution_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[titrate-solution.html ↗](https://ruabench.github.io/docs/zh/titrate-solution.html)
 - **任务指令**：分次缓缓加入滴定液，关闭滴定管旋塞，并等待滴定管下方的烧杯溶液充分混匀呈均匀绿色
@@ -113,8 +113,8 @@
 ---
 
 <a id="separate-layers"></a>
-<a id="l-extract-01"></a>
-## 16. 混合、分层并提前关阀收集 (`L-EXTRACT-01`)
+<a id="separate_layers_single"></a>
+## 16. 混合、分层并提前关阀收集 (`separate_layers_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[separate-layers.html ↗](https://ruabench.github.io/docs/zh/separate-layers.html)
 - **任务指令**：将转移杯中的混合液倒入分液漏斗并将转移杯放回垫片，随后打开阀门只将漏斗下层的紫色液体收集到下方接收烧杯中，并及时关闭阀门
@@ -133,8 +133,8 @@
 ---
 
 <a id="fetch-iced-drink"></a>
-<a id="cold-retrieve-01"></a>
-## 19. 取出冷藏饮料 (`COLD-RETRIEVE-01`)
+<a id="fetch_iced_drink_single"></a>
+## 19. 取出冷藏饮料 (`fetch_iced_drink_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[fetch-iced-drink.html ↗](https://ruabench.github.io/docs/zh/fetch-iced-drink.html)
 - **任务指令**：从小冰箱中取出瓶装饮料放到交付垫上，并及时关闭冰箱门以保持其余食物低温
@@ -155,8 +155,8 @@
 ---
 
 <a id="sear-steak"></a>
-<a id="pancake-flip-01"></a>
-## 27. 煎牛排 (`PANCAKE-FLIP-01`)
+<a id="sear_steak_single"></a>
+## 27. 煎牛排 (`sear_steak_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[sear-steak.html ↗](https://ruabench.github.io/docs/zh/sear-steak.html)
 - **任务指令**：使用锅铲单面煎熟牛排并装盘，最后将锅铲放回支架
@@ -176,8 +176,8 @@
 ---
 
 <a id="dose-antifoam"></a>
-<a id="r-foam-01"></a>
-## 28. 培养过程消泡剂按需滴加 (`R-FOAM-01`)
+<a id="dose_antifoam_single"></a>
+## 28. 培养过程消泡剂按需滴加 (`dose_antifoam_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[dose-antifoam.html ↗](https://ruabench.github.io/docs/zh/dose-antifoam.html)
 - **任务指令**：按需通过注射器推注消泡剂，使显示的溶氧量全程保持在 30%（含）至 50%（不含）之间
@@ -195,8 +195,8 @@
 ---
 
 <a id="derust-plate"></a>
-<a id="r-pickle-01"></a>
-## 29. 酸洗除锈与及时取出 (`R-PICKLE-01`)
+<a id="derust_plate_single"></a>
+## 29. 酸洗除锈与及时取出 (`derust_plate_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[derust-plate.html ↗](https://ruabench.github.io/docs/zh/derust-plate.html)
 - **任务指令**：将生锈铁板浸入酸洗槽去除铁锈，随后及时提起并稳妥放到托盘上
@@ -216,8 +216,8 @@
 ---
 
 <a id="plate-copper"></a>
-<a id="r-electrorecovery-01"></a>
-## 30. 选择性电解回收铜 (`R-ELECTRORECOVERY-01`)
+<a id="plate_copper_single"></a>
+## 30. 选择性电解回收铜 (`plate_copper_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[plate-copper.html ↗](https://ruabench.github.io/docs/zh/plate-copper.html)
 - **任务指令**：待阴极沉积出足够量的高纯度铜后，拉开绝缘刀闸并保持断开静止
@@ -237,8 +237,8 @@
 ---
 
 <a id="carbonate-limewater"></a>
-<a id="l-carbonate-01"></a>
-## 32. 石灰水碳酸化终点控制 (`L-CARBONATE-01`)
+<a id="carbonate_limewater_single"></a>
+## 32. 石灰水碳酸化终点控制 (`carbonate_limewater_single`)
 
 - **本体**：`1G` · **划分**：`原子任务` · **在线详情与参考视频**：[carbonate-limewater.html ↗](https://ruabench.github.io/docs/zh/carbonate-limewater.html)
 - **任务指令**：打开气阀向澄清石灰水中通入二氧化碳，并在沉淀重溶变清前及时关闭气阀以保持乳白色悬浊液
@@ -258,8 +258,8 @@
 ---
 
 <a id="brew-coffee"></a>
-<a id="b-coffee-01"></a>
-## 45. 手冲咖啡 (`B-COFFEE-01`)
+<a id="brew_coffee_dual"></a>
+## 45. 手冲咖啡 (`brew_coffee_dual`)
 
 - **本体**：`2G` · **划分**：`专属任务` · **在线详情与参考视频**：[brew-coffee.html ↗](https://ruabench.github.io/docs/zh/brew-coffee.html)
 - **任务指令**：先用 30 g 热水润湿滤纸，提起滤纸把废水倒入废水杯后再将滤杯和滤纸放回电子秤，加入 20 g 咖啡粉并归位粉杯，分三段注水至 100 g、200 g 和 300 g（段间保持停顿与完整滴滤），最后将用过的滤纸放入左侧托盘并把水壶放回杯垫
@@ -282,8 +282,8 @@
 ---
 
 <a id="fetch-iced-drink-dual-arm"></a>
-<a id="cold-retrieve-dual-01"></a>
-## 51. 取出冷藏饮料 (`COLD-RETRIEVE-DUAL-01`)
+<a id="fetch_iced_drink_dual"></a>
+## 51. 取出冷藏饮料 (`fetch_iced_drink_dual`)
 
 - **本体**：`2G` · **划分**：`跨本体` · **在线详情与参考视频**：[fetch-iced-drink-dual-arm.html ↗](https://ruabench.github.io/docs/zh/fetch-iced-drink-dual-arm.html)
 - **任务指令**：用一只手臂拉开冰箱门，另一只手臂取出指定瓶装饮料放稳在桌面上，随后及时关紧冰箱门保持冷藏
@@ -304,8 +304,8 @@
 ---
 
 <a id="stop-leak-dual-arm"></a>
-<a id="d-leak-02-dual"></a>
-## 52. 抢救包裹并关阀 (`D-LEAK-02-DUAL`)
+<a id="stop_leak_dual"></a>
+## 52. 抢救包裹并关阀 (`stop_leak_dual`)
 
 - **本体**：`2G` · **划分**：`跨本体` · **在线详情与参考视频**：[stop-leak-dual-arm.html ↗](https://ruabench.github.io/docs/zh/stop-leak-dual-arm.html)
 - **任务指令**：使用双臂将两件目标包裹干爽地抢救转移到安全垫上，并关闭仍在漏水的水龙头阀门
@@ -324,8 +324,8 @@
 ---
 
 <a id="tilt-tray"></a>
-<a id="b-tray-ball-01"></a>
-## 60. 倾斜托盘控制小球到达目标 (`B-TRAY-BALL-01`)
+<a id="tilt_tray_dual"></a>
+## 60. 倾斜托盘控制小球到达目标 (`tilt_tray_dual`)
 
 - **本体**：`2G` · **划分**：`专属任务` · **在线详情与参考视频**：[tilt-tray.html ↗](https://ruabench.github.io/docs/zh/tilt-tray.html)
 - **任务指令**：用双臂抬起传送带上移动的托盘并避开触碰两颗小球，倾斜托盘使两颗小球分别滚入对应目标圆圈后再放回传送带
@@ -346,8 +346,8 @@
 ---
 
 <a id="catch-jet"></a>
-<a id="dx-jet-01"></a>
-## 62. 小孔射流收集 (`DX-JET-01`)
+<a id="catch_jet_dual_dex"></a>
+## 62. 小孔射流收集 (`catch_jet_dual_dex`)
 
 - **本体**：`2D` · **划分**：`专属任务` · **在线详情与参考视频**：[catch-jet.html ↗](https://ruabench.github.io/docs/zh/catch-jet.html)
 - **任务指令**：用左手拔开水箱侧孔胶塞，右手持烧杯动态追踪内移的水柱直至接满 200 mL，随后左手重新塞紧胶塞并将烧杯直立放回垫片
@@ -367,8 +367,8 @@
 ---
 
 <a id="pour-agar"></a>
-<a id="dx-petri-01"></a>
-## 63. 琼脂分装 (`DX-PETRI-01`)
+<a id="pour_agar_dual_dex"></a>
+## 63. 琼脂分装 (`pour_agar_dual_dex`)
 
 - **本体**：`2D` · **划分**：`专属任务` · **在线详情与参考视频**：[pour-agar.html ↗](https://ruabench.github.io/docs/zh/pour-agar.html)
 - **任务指令**：用左手在每只培养皿盖的一角掀起小缝，右手同时抓握保温烧瓶向皿内注入 18 至 28 mL 尚未凝固的热琼脂，随即盖平皿盖并将烧瓶直立放回杯垫
@@ -391,8 +391,8 @@
 ---
 
 <a id="swirl-flask"></a>
-<a id="dx-titrate-01"></a>
-## 64. 双手协同滴定 (`DX-TITRATE-01`)
+<a id="swirl_flask_dual_dex"></a>
+## 64. 双手协同滴定 (`swirl_flask_dual_dex`)
 
 - **本体**：`2D` · **划分**：`专属任务` · **在线详情与参考视频**：[swirl-flask.html ↗](https://ruabench.github.io/docs/zh/swirl-flask.html)
 - **任务指令**：用一只手在滴定管尖下方保持烧杯直立并轻轻摇匀，另一只手同步控制旋塞滴液，直到溶液均匀变为绿色且旋塞关闭
@@ -413,8 +413,8 @@
 ---
 
 <a id="pour-tea"></a>
-<a id="dx-tea-01"></a>
-## 65. 固定壶盖并均匀分茶 (`DX-TEA-01`)
+<a id="pour_tea_dual_dex"></a>
+## 65. 固定壶盖并均匀分茶 (`pour_tea_dual_dex`)
 
 - **本体**：`2D` · **划分**：`专属任务` · **在线详情与参考视频**：[pour-tea.html ↗](https://ruabench.github.io/docs/zh/pour-tea.html)
 - **任务指令**：用右手抓握茶壶把手，同时左手按压稳固住松动的壶盖，将茶水均匀分注进三个茶杯中
@@ -433,8 +433,8 @@
 ---
 
 <a id="stop-leak-dex"></a>
-<a id="d-leak-02-dex"></a>
-## 67. 抢救包裹并关阀 (`D-LEAK-02-DEX`)
+<a id="stop_leak_single_dex"></a>
+## 67. 抢救包裹并关阀 (`stop_leak_single_dex`)
 
 - **本体**：`1D` · **划分**：`跨本体` · **在线详情与参考视频**：[stop-leak-dex.html ↗](https://ruabench.github.io/docs/zh/stop-leak-dex.html)
 - **任务指令**：抢救两个包裹避免水渍损坏并关闭水龙头，将棕色纸箱放到象牙色垫上，将浅色扁平包裹放到蓝色垫上
@@ -453,8 +453,8 @@
 ---
 
 <a id="fetch-iced-drink-dex"></a>
-<a id="cold-retrieve-01-dex"></a>
-## 71. 取出冷藏饮料 (`COLD-RETRIEVE-01-DEX`)
+<a id="fetch_iced_drink_single_dex"></a>
+## 71. 取出冷藏饮料 (`fetch_iced_drink_single_dex`)
 
 - **本体**：`1D` · **划分**：`跨本体` · **在线详情与参考视频**：[fetch-iced-drink-dex.html ↗](https://ruabench.github.io/docs/zh/fetch-iced-drink-dex.html)
 - **任务指令**：从小冰箱中取出瓶装饮料放到交付垫上，并及时关闭冰箱门以保持其余食物低温

@@ -148,8 +148,8 @@ RPent supports all four embodiments (including `dual_arx5_sharpa`) and manages t
 ```bash
 python -m ruabench eval agent rpent \
   --rpent-bin "$RPENT_BIN" \
-  --task C-TR-01 --scene warehouse --seed 42 \
-  --output runs/rpent-ct01
+  --task pick_parcel_single --scene warehouse --seed 42 \
+  --output runs/rpent-pick_parcel
 ```
 
 <a id="policy-integration-register-a-custom-policy"></a>
@@ -161,7 +161,7 @@ Preview the resolved worker command with `--dry-run` before launching Isaac Sim:
 
 ```bash
 python -m ruabench eval --spec my_pkg.my_policy \
-  --task C-TR-01 --scene warehouse --seed 42 \
+  --task pick_parcel_single --scene warehouse --seed 42 \
   --mode offline --output runs/custom-preview --dry-run
 ```
 

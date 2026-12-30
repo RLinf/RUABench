@@ -6,33 +6,33 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 
 | No. | Task ID | Task Name | Embodiment | Split |
 | :---: | :--- | :--- | :---: | :--- |
-| 06 | `F-DEV-01` | [Fill Cup](#fill-cup) | `1G` | Atomic |
-| 07 | `D-LEAK-02` | [Stop Leak](#stop-leak) | `1G` | Atomic |
-| 08 | `L-DISTILL-01` | [Collect Distillate](#collect-distillate) | `1G` | Atomic |
-| 15 | `L-TITRATE-01` | [Titrate Solution](#titrate-solution) | `1G` | Atomic |
-| 16 | `L-EXTRACT-01` | [Separate Layers](#separate-layers) | `1G` | Atomic |
-| 19 | `COLD-RETRIEVE-01` | [Fetch Iced Drink](#fetch-iced-drink) | `1G` | Atomic |
-| 27 | `PANCAKE-FLIP-01` | [Sear Steak](#sear-steak) | `1G` | Atomic |
-| 28 | `R-FOAM-01` | [Dose Antifoam](#dose-antifoam) | `1G` | Atomic |
-| 29 | `R-PICKLE-01` | [Derust Plate](#derust-plate) | `1G` | Atomic |
-| 30 | `R-ELECTRORECOVERY-01` | [Plate Copper](#plate-copper) | `1G` | Atomic |
-| 32 | `L-CARBONATE-01` | [Carbonate Limewater](#carbonate-limewater) | `1G` | Atomic |
-| 45 | `B-COFFEE-01` | [Brew Coffee](#brew-coffee) | `2G` | Dedicated |
-| 51 | `COLD-RETRIEVE-DUAL-01` | [Fetch Iced Drink](#fetch-iced-drink-dual-arm) | `2G` | Cross-Embodiment |
-| 52 | `D-LEAK-02-DUAL` | [Stop Leak](#stop-leak-dual-arm) | `2G` | Cross-Embodiment |
-| 60 | `B-TRAY-BALL-01` | [Tilt Tray](#tilt-tray) | `2G` | Dedicated |
-| 62 | `DX-JET-01` | [Catch Jet](#catch-jet) | `2D` | Dedicated |
-| 63 | `DX-PETRI-01` | [Pour Agar](#pour-agar) | `2D` | Dedicated |
-| 64 | `DX-TITRATE-01` | [Swirl Flask](#swirl-flask) | `2D` | Dedicated |
-| 65 | `DX-TEA-01` | [Pour Tea](#pour-tea) | `2D` | Dedicated |
-| 67 | `D-LEAK-02-DEX` | [Stop Leak](#stop-leak-dex) | `1D` | Cross-Embodiment |
-| 71 | `COLD-RETRIEVE-01-DEX` | [Fetch Iced Drink](#fetch-iced-drink-dex) | `1D` | Cross-Embodiment |
+| 06 | `fill_cup_single` | [Fill Cup](#fill-cup) | `1G` | Atomic |
+| 07 | `stop_leak_single` | [Stop Leak](#stop-leak) | `1G` | Atomic |
+| 08 | `collect_distillate_single` | [Collect Distillate](#collect-distillate) | `1G` | Atomic |
+| 15 | `titrate_solution_single` | [Titrate Solution](#titrate-solution) | `1G` | Atomic |
+| 16 | `separate_layers_single` | [Separate Layers](#separate-layers) | `1G` | Atomic |
+| 19 | `fetch_iced_drink_single` | [Fetch Iced Drink](#fetch-iced-drink) | `1G` | Atomic |
+| 27 | `sear_steak_single` | [Sear Steak](#sear-steak) | `1G` | Atomic |
+| 28 | `dose_antifoam_single` | [Dose Antifoam](#dose-antifoam) | `1G` | Atomic |
+| 29 | `derust_plate_single` | [Derust Plate](#derust-plate) | `1G` | Atomic |
+| 30 | `plate_copper_single` | [Plate Copper](#plate-copper) | `1G` | Atomic |
+| 32 | `carbonate_limewater_single` | [Carbonate Limewater](#carbonate-limewater) | `1G` | Atomic |
+| 45 | `brew_coffee_dual` | [Brew Coffee](#brew-coffee) | `2G` | Dedicated |
+| 51 | `fetch_iced_drink_dual` | [Fetch Iced Drink](#fetch-iced-drink-dual-arm) | `2G` | Cross-Embodiment |
+| 52 | `stop_leak_dual` | [Stop Leak](#stop-leak-dual-arm) | `2G` | Cross-Embodiment |
+| 60 | `tilt_tray_dual` | [Tilt Tray](#tilt-tray) | `2G` | Dedicated |
+| 62 | `catch_jet_dual_dex` | [Catch Jet](#catch-jet) | `2D` | Dedicated |
+| 63 | `pour_agar_dual_dex` | [Pour Agar](#pour-agar) | `2D` | Dedicated |
+| 64 | `swirl_flask_dual_dex` | [Swirl Flask](#swirl-flask) | `2D` | Dedicated |
+| 65 | `pour_tea_dual_dex` | [Pour Tea](#pour-tea) | `2D` | Dedicated |
+| 67 | `stop_leak_single_dex` | [Stop Leak](#stop-leak-dex) | `1D` | Cross-Embodiment |
+| 71 | `fetch_iced_drink_single_dex` | [Fetch Iced Drink](#fetch-iced-drink-dex) | `1D` | Cross-Embodiment |
 
 ---
 
 <a id="fill-cup"></a>
-<a id="f-dev-01"></a>
-## 06. Fill Cup (`F-DEV-01`)
+<a id="fill_cup_single"></a>
+## 06. Fill Cup (`fill_cup_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [fill-cup.html ↗](https://ruabench.github.io/docs/fill-cup.html)
 - **Instruction**: Fill the cup about four-fifths full of water, stopping the dispenser early enough to allow for residual flow, then wait for the flow to end and deliver the cup upright to the tray without spilling
@@ -51,8 +51,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="stop-leak"></a>
-<a id="d-leak-02"></a>
-## 07. Stop Leak (`D-LEAK-02`)
+<a id="stop_leak_single"></a>
+## 07. Stop Leak (`stop_leak_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [stop-leak.html ↗](https://ruabench.github.io/docs/stop-leak.html)
 - **Instruction**: Protect both packages from water damage and shut off the faucet, with the brown carton on the ivory pad and the pale flat parcel on the blue pad
@@ -71,8 +71,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="collect-distillate"></a>
-<a id="l-distill-01"></a>
-## 08. Collect Distillate (`L-DISTILL-01`)
+<a id="collect_distillate_single"></a>
+## 08. Collect Distillate (`collect_distillate_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [collect-distillate.html ↗](https://ruabench.github.io/docs/collect-distillate.html)
 - **Instruction**: Collect the blue distillate in the fixed container to the marked final level, extinguishing the alcohol lamp with its cap early enough to account for residual flow
@@ -92,8 +92,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="titrate-solution"></a>
-<a id="l-titrate-01"></a>
-## 15. Titrate Solution (`L-TITRATE-01`)
+<a id="titrate_solution_single"></a>
+## 15. Titrate Solution (`titrate_solution_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [titrate-solution.html ↗](https://ruabench.github.io/docs/titrate-solution.html)
 - **Instruction**: Add titrant gradually, close the stopcock, and allow the liquid in the beaker beneath the burette to become uniformly green
@@ -113,8 +113,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="separate-layers"></a>
-<a id="l-extract-01"></a>
-## 16. Separate Layers (`L-EXTRACT-01`)
+<a id="separate_layers_single"></a>
+## 16. Separate Layers (`separate_layers_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [separate-layers.html ↗](https://ruabench.github.io/docs/separate-layers.html)
 - **Instruction**: Pour the liquid mixture from the transfer cup into the separating funnel, put that cup on its mat, collect only the purple liquid layer from the separating funnel in the collection beaker beneath it, and close the funnel valve
@@ -133,8 +133,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="fetch-iced-drink"></a>
-<a id="cold-retrieve-01"></a>
-## 19. Fetch Iced Drink (`COLD-RETRIEVE-01`)
+<a id="fetch_iced_drink_single"></a>
+## 19. Fetch Iced Drink (`fetch_iced_drink_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [fetch-iced-drink.html ↗](https://ruabench.github.io/docs/fetch-iced-drink.html)
 - **Instruction**: Retrieve the bottled drink from the fridge, place it on the mat, and close the fridge promptly to keep the remaining food cold
@@ -155,8 +155,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="sear-steak"></a>
-<a id="pancake-flip-01"></a>
-## 27. Sear Steak (`PANCAKE-FLIP-01`)
+<a id="sear_steak_single"></a>
+## 27. Sear Steak (`sear_steak_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [sear-steak.html ↗](https://ruabench.github.io/docs/sear-steak.html)
 - **Instruction**: Use the spatula to cook one side of the steak, serve it, and return the spatula to its holder
@@ -176,8 +176,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="dose-antifoam"></a>
-<a id="r-foam-01"></a>
-## 28. Dose Antifoam (`R-FOAM-01`)
+<a id="dose_antifoam_single"></a>
+## 28. Dose Antifoam (`dose_antifoam_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [dose-antifoam.html ↗](https://ruabench.github.io/docs/dose-antifoam.html)
 - **Instruction**: Add antifoam as needed to keep the displayed dissolved oxygen at or above 30% and below 50%
@@ -195,8 +195,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="derust-plate"></a>
-<a id="r-pickle-01"></a>
-## 29. Derust Plate (`R-PICKLE-01`)
+<a id="derust_plate_single"></a>
+## 29. Derust Plate (`derust_plate_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [derust-plate.html ↗](https://ruabench.github.io/docs/derust-plate.html)
 - **Instruction**: Dip the iron plate in the acid bath to remove the rust, then lift it out and place it on the tray
@@ -216,8 +216,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="plate-copper"></a>
-<a id="r-electrorecovery-01"></a>
-## 30. Plate Copper (`R-ELECTRORECOVERY-01`)
+<a id="plate_copper_single"></a>
+## 30. Plate Copper (`plate_copper_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [plate-copper.html ↗](https://ruabench.github.io/docs/plate-copper.html)
 - **Instruction**: Let enough copper deposit, then open the knife switch and leave it open
@@ -237,8 +237,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="carbonate-limewater"></a>
-<a id="l-carbonate-01"></a>
-## 32. Carbonate Limewater (`L-CARBONATE-01`)
+<a id="carbonate_limewater_single"></a>
+## 32. Carbonate Limewater (`carbonate_limewater_single`)
 
 - **Embodiment**: `1G` · **Split**: `Atomic` · **Online Reference & Video**: [carbonate-limewater.html ↗](https://ruabench.github.io/docs/carbonate-limewater.html)
 - **Instruction**: Admit carbon dioxide into the limewater and close the valve so the suspension stays milky
@@ -258,8 +258,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="brew-coffee"></a>
-<a id="b-coffee-01"></a>
-## 45. Brew Coffee (`B-COFFEE-01`)
+<a id="brew_coffee_dual"></a>
+## 45. Brew Coffee (`brew_coffee_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Dedicated` · **Online Reference & Video**: [brew-coffee.html ↗](https://ruabench.github.io/docs/brew-coffee.html)
 - **Instruction**: Rinse the seated filter with 30 g of water, lift the filter clear to drain the rinse water into the waste cup and reseat both on the scale, add 20 g of grounds and return the dosing cup, pour water to 100 g, 200 g, and 300 g across three stages with upright pauses and full drawdown, place the used filter in the left tray, and return the kettle to its coaster
@@ -282,8 +282,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="fetch-iced-drink-dual-arm"></a>
-<a id="cold-retrieve-dual-01"></a>
-## 51. Fetch Iced Drink (`COLD-RETRIEVE-DUAL-01`)
+<a id="fetch_iced_drink_dual"></a>
+## 51. Fetch Iced Drink (`fetch_iced_drink_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Cross-Embodiment` · **Online Reference & Video**: [fetch-iced-drink-dual-arm.html ↗](https://ruabench.github.io/docs/fetch-iced-drink-dual-arm.html)
 - **Instruction**: Open the refrigerator door with one arm, retrieve the requested drink and set it on the table with the other arm, and close the door promptly
@@ -304,8 +304,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="stop-leak-dual-arm"></a>
-<a id="d-leak-02-dual"></a>
-## 52. Stop Leak (`D-LEAK-02-DUAL`)
+<a id="stop_leak_dual"></a>
+## 52. Stop Leak (`stop_leak_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Cross-Embodiment` · **Online Reference & Video**: [stop-leak-dual-arm.html ↗](https://ruabench.github.io/docs/stop-leak-dual-arm.html)
 - **Instruction**: Rescue both target parcels dry to the safe zone and close the leaking faucet valve using both arms
@@ -324,8 +324,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="tilt-tray"></a>
-<a id="b-tray-ball-01"></a>
-## 60. Tilt Tray (`B-TRAY-BALL-01`)
+<a id="tilt_tray_dual"></a>
+## 60. Tilt Tray (`tilt_tray_dual`)
 
 - **Embodiment**: `2G` · **Split**: `Dedicated` · **Online Reference & Video**: [tilt-tray.html ↗](https://ruabench.github.io/docs/tilt-tray.html)
 - **Instruction**: Lift the moving tray with both arms without touching either ball, tilt it to seat both balls in their marked targets, and return it to the conveyor
@@ -346,8 +346,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="catch-jet"></a>
-<a id="dx-jet-01"></a>
-## 62. Catch Jet (`DX-JET-01`)
+<a id="catch_jet_dual_dex"></a>
+## 62. Catch Jet (`catch_jet_dual_dex`)
 
 - **Embodiment**: `2D` · **Split**: `Dedicated` · **Online Reference & Video**: [catch-jet.html ↗](https://ruabench.github.io/docs/catch-jet.html)
 - **Instruction**: Open the plug with the left hand and track the jet with the right-hand beaker until it holds 200 mL, then replug the tank and return the beaker
@@ -367,8 +367,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="pour-agar"></a>
-<a id="dx-petri-01"></a>
-## 63. Pour Agar (`DX-PETRI-01`)
+<a id="pour_agar_dual_dex"></a>
+## 63. Pour Agar (`pour_agar_dual_dex`)
 
 - **Embodiment**: `2D` · **Split**: `Dedicated` · **Online Reference & Video**: [pour-agar.html ↗](https://ruabench.github.io/docs/pour-agar.html)
 - **Instruction**: Crack each lid at one corner with your left hand and use your right hand to pour 18 to 28 mL of agar into each dish before it gels, close each lid flush, and return the flask upright to its coaster
@@ -391,8 +391,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="swirl-flask"></a>
-<a id="dx-titrate-01"></a>
-## 64. Swirl Flask (`DX-TITRATE-01`)
+<a id="swirl_flask_dual_dex"></a>
+## 64. Swirl Flask (`swirl_flask_dual_dex`)
 
 - **Embodiment**: `2D` · **Split**: `Dedicated` · **Online Reference & Video**: [swirl-flask.html ↗](https://ruabench.github.io/docs/swirl-flask.html)
 - **Instruction**: Hold and swirl the upright beaker under the burette tip with one hand while operating the stopcock with the other until the solution turns green and the valve is closed
@@ -413,8 +413,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="pour-tea"></a>
-<a id="dx-tea-01"></a>
-## 65. Pour Tea (`DX-TEA-01`)
+<a id="pour_tea_dual_dex"></a>
+## 65. Pour Tea (`pour_tea_dual_dex`)
 
 - **Embodiment**: `2D` · **Split**: `Dedicated` · **Online Reference & Video**: [pour-tea.html ↗](https://ruabench.github.io/docs/pour-tea.html)
 - **Instruction**: Hold the teapot handle with your right hand and press the loose lid with your left while pouring tea evenly into the three cups
@@ -433,8 +433,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="stop-leak-dex"></a>
-<a id="d-leak-02-dex"></a>
-## 67. Stop Leak (`D-LEAK-02-DEX`)
+<a id="stop_leak_single_dex"></a>
+## 67. Stop Leak (`stop_leak_single_dex`)
 
 - **Embodiment**: `1D` · **Split**: `Cross-Embodiment` · **Online Reference & Video**: [stop-leak-dex.html ↗](https://ruabench.github.io/docs/stop-leak-dex.html)
 - **Instruction**: Protect both packages from water damage and shut off the faucet, with the brown carton on the ivory pad and the pale flat parcel on the blue pad
@@ -453,8 +453,8 @@ Complete offline specifications (instructions, physical descriptions, 0–100 mi
 ---
 
 <a id="fetch-iced-drink-dex"></a>
-<a id="cold-retrieve-01-dex"></a>
-## 71. Fetch Iced Drink (`COLD-RETRIEVE-01-DEX`)
+<a id="fetch_iced_drink_single_dex"></a>
+## 71. Fetch Iced Drink (`fetch_iced_drink_single_dex`)
 
 - **Embodiment**: `1D` · **Split**: `Cross-Embodiment` · **Online Reference & Video**: [fetch-iced-drink-dex.html ↗](https://ruabench.github.io/docs/fetch-iced-drink-dex.html)
 - **Instruction**: Retrieve the bottled drink from the fridge, place it on the mat, and close the fridge promptly to keep the remaining food cold
