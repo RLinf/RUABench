@@ -31,6 +31,7 @@ from ruabench.env.scene.objects.mechanisms import Conveyor
 from ruabench.env.scene.physics.contacts import (
     ContactPairs,
     is_contact_grasped,
+    local_contact_points,
 )
 from ruabench.env.scene.physics.contacts import (
     contact_source as contact_source,
@@ -756,17 +757,7 @@ class SceneManager(SceneStateReads):
                 or getattr(self.contact_pairs, "point_pairs", None)
                 or getattr(self.contact_pairs, "loaded_point_paths", None)
             ):
-                state["contact_points"] = [
-                    (
-                        local_prim_path(a, ns),
-                        local_prim_path(b, ns),
-                        tuple(p - d for p, d in zip(point, offset, strict=True))
-                        if has_offset
-                        else tuple(point),
-                        normal,
-                    )
-                    for a, b, point, normal in (points or ())
-                ]
+                state["contact_points"] = local_contact_points(points or (), offset, ns)
         return state
 
     def select(self, *, role=None):

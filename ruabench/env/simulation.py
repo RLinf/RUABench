@@ -1,4 +1,4 @@
-"""Isaac simulation configuration and effective render settings; import the SDK inside methods."""
+"""Isaac simulation settings, scene updates and reset settling."""
 
 from contextlib import ExitStack
 from math import isfinite
@@ -109,6 +109,63 @@ def verify_physics_settings(
         "actual_physics_threads": actual_physics_threads,
         "actual_broadphase": actual_broadphase,
     }
+
+
+def refresh_scene(scene, dt):
+    """Update the physical scene, invalidating only caches outside the rigid batch."""
+    scene.update(dt)
+    batch = getattr(scene, "_ruabench_rigid_state", None)
+    unbatched = getattr(scene, "_ruabench_unbatched_assets", None)
+    if batch is None or unbatched is None:
+        collections = (scene.articulations, scene.rigid_objects, scene.sensors)
+        assets = (asset for group in collections for asset in group.values())
+        if batch is None:
+            unbatched = assets
+        else:
+            batched_ids = {id(b) for b in batch.bodies} | {id(s) for s in batch.sensors}
+            unbatched = scene._ruabench_unbatched_assets = tuple(
+                asset for asset in assets if id(asset) not in batched_ids
+            )
+    for asset in unbatched:
+        asset._ruabench_state_cache = None
+        asset._ruabench_fast_cache = None
+        asset._ruabench_contact_norms = None
+        asset._ruabench_peak_contact_norms = None
+        asset._ruabench_contact_np = None
+        asset._ruabench_link_transforms = None
+
+    if batch is None:
+        if not scene.rigid_objects:
+            return
+        from ruabench.env.scene.objects import RigidStateBatch
+
+        batch = scene._ruabench_rigid_state = RigidStateBatch(
+            scene.rigid_objects.values(), scene.sensors.values()
+        )
+        members = {id(sensor) for sensor in batch.sensors}
+        for name, sensor in tuple(scene.sensors.items()):
+            if id(sensor) in members:
+                del scene.sensors[name]
+        if batch.sensors:
+            scene.sensors["rigid_state"] = batch
+        scene._ruabench_unbatched_assets = None
+    batch.refresh(dt)
+
+
+def advance_processes(scene, slots, dt):
+    """Advance dynamic scene objects once for the elapsed simulation interval."""
+    objects = getattr(scene, "_ruabench_process_objects", None)
+    if objects is None:
+        from ruabench.env.scene.objects import SceneObject
+
+        objects = scene._ruabench_process_objects = tuple(
+            obj
+            for slot in slots
+            for obj in slot.world.scene.objects.values()
+            if type(obj).update_process is not SceneObject.update_process
+        )
+    for obj in objects:
+        obj.update_process(dt)
 
 
 def settle_worlds(sim, interactive_scene, worlds, all_worlds=None, *, update_state) -> int:

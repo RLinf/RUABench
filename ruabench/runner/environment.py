@@ -16,10 +16,10 @@ from uuid import uuid4
 import numpy as np
 
 from ruabench.core.language import episode_instruction, sample_episode_language, task_language
+from ruabench.core.state import local_prim_path, state_json
 from ruabench.env.observation import (
     VK_ERROR_NOT_PERMITTED_EXT as VK_ERROR_NOT_PERMITTED_EXT,
 )
-from ruabench.env.observation import local_prim_path, state_json
 from ruabench.env.planner.arm_actions import pending_chunk_ids
 from ruabench.env.scene.assets import collider_policy_for_mode
 from ruabench.env.task_env import TaskEnv, TaskSlot

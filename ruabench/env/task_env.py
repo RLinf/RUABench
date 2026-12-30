@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import copy
 import gc
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -15,15 +14,20 @@ import numpy as np
 from ruabench.core.config import get_task_registry
 from ruabench.core.language import sample_episode_language
 from ruabench.core.resources import simulation_worker_scope
-from ruabench.env.observation import local_prim_path
+from ruabench.core.state import local_prim_path
 from ruabench.env.observation import projection as observation_projection
 from ruabench.env.robot import controllers as robot_controllers
+from ruabench.env.robot.state import localize_robot_positions
 from ruabench.env.scene.backgrounds import (
     disable_room_background_physics as disable_room_background_physics,
 )
+from ruabench.env.scene.objects import translate_entity_state
+from ruabench.env.scene.physics.contacts import localize_contacts
+from ruabench.env.scene.state import localize_rays
 from ruabench.env.session import CudaDevices as CudaDevices
 from ruabench.env.session import SimulationSession as SimulationSession
 from ruabench.env.simulation import SimulationSettings as SimulationSettings
+from ruabench.env.simulation import advance_processes, refresh_scene
 from ruabench.env.simulation import settle_worlds as settle_worlds
 from ruabench.env.simulation import verify_physics_settings as verify_physics_settings
 from ruabench.env.world import IsaacWorld as IsaacWorld
@@ -61,7 +65,7 @@ class TaskSlot:
     outcome: str = field(default="running", kw_only=True)
     state: dict = field(default_factory=dict, kw_only=True)
     world_state: dict = field(default_factory=dict, kw_only=True)
-    local_contact_pairs: dict[tuple[str, ...] | None, Any] = field(
+    local_contact_pairs: dict[str | tuple[str, ...] | None, Any] = field(
         default_factory=dict, kw_only=True
     )
     motion: Any = field(default=None, kw_only=True)
@@ -267,6 +271,18 @@ class TaskEnv:
             shared_sim=self.sim,
             scene=self.interactive_scene,
         )
+
+    def _update_state(self, dt, *, advance_process=True, process_dt=None):
+        """Refresh the final physics substep before advancing task processes."""
+        refresh_scene(self.interactive_scene, dt)
+        if self.config.environment.simulation.get("tactile_feedback", False):
+            for slot in self.slots:
+                for robot in slot.world.robots.values():
+                    robot.record_tactile_step()
+        if advance_process:
+            advance_processes(
+                self.interactive_scene, self.slots, dt if process_dt is None else process_dt
+            )
 
     def step_sim(self, *, render: bool = False) -> None:
         """Write buffered scene commands and advance one physics simulation step."""
@@ -686,14 +702,6 @@ class TaskEnv:
         with simulation_worker_scope(self):
             return observation_projection._build_renderer(self, settings, poses)
 
-    def _update_state(self, dt, *, advance_process=True, process_dt=None):
-        return observation_projection._update_state(
-            self, dt, advance_process=advance_process, process_dt=process_dt
-        )
-
-    def _augment_snapshot(self, slot):
-        return observation_projection._augment_snapshot(self, slot)
-
     def render_poses(self):
         return observation_projection.render_poses(self)
 
@@ -725,14 +733,6 @@ class TaskEnv:
     def visual_observation_ready(self):
         return observation_projection.visual_observation_ready(self)
 
-    @staticmethod
-    def _translate_local_contacts_and_rays(
-        state, offset, namespace=None, contact_pair_cache=None, cache_ver=None
-    ):
-        return observation_projection._translate_local_contacts_and_rays(
-            state, offset, namespace, contact_pair_cache, cache_ver
-        )
-
     def snapshot_slot(self, slot, *, include_contact_history=True, evaluate=False):
         task = slot.task
         robots = getattr(slot.world, "robots", {})
@@ -762,14 +762,7 @@ class TaskEnv:
                 "robot": world_state["robot"],
                 "robots": world_state.get("robots", {}),
             }
-            namespace = slot.world.namespace
-            self._translate_local_contacts_and_rays(
-                local_state,
-                slot.offset,
-                namespace,
-                slot.local_contact_pairs,
-                getattr(slot.world.scene.contact_pairs, "_sorted_pairs_ver", None),
-            )
+            pairs_ver = getattr(slot.world.scene.contact_pairs, "_sorted_pairs_ver", None)
             slot.state = local_state
         else:
             if include_contact_history:
@@ -783,13 +776,16 @@ class TaskEnv:
                 "robot": dict(state["robot"]),
                 "robots": {name: dict(row) for name, row in state.get("robots", {}).items()},
             }
-            slot.state = self._local_state(
-                state,
-                slot.offset,
-                owned=True,
-                namespace=slot.world.namespace,
-                contact_pair_cache=slot.local_contact_pairs if "contact_pairs" in state else None,
-            )
+            pairs_ver = None
+            slot.state = state
+            # The primary arm can alias its entry in the per-arm mapping.
+            rows = (state["robot"], *state.get("robots", {}).values())
+            for row in {id(r): r for r in rows}.values():
+                localize_robot_positions(row, slot.offset)
+            state["entities"] = {
+                name: translate_entity_state(entity, slot.offset)
+                for name, entity in state["entities"].items()
+            }
             if any(slot.offset):
                 for name, robot in slot.world.robots.items():
                     localize = getattr(robot, "localize_tool_state", None)
@@ -797,6 +793,11 @@ class TaskEnv:
                         localize(slot.state["robots"][name], slot.offset)
                         if name == slot.world.robot.robot_id:
                             localize(slot.state["robot"], slot.offset)
+        # Both readers return contacts and ray hits in the shared stage frame.
+        localize_contacts(
+            slot.state, slot.offset, slot.world.namespace, slot.local_contact_pairs, pairs_ver
+        )
+        localize_rays(slot.state.get("rays"), slot.offset, slot.world.namespace)
         evaluate_first = evaluate and task.evaluate_before_state_fields
         result = task.evaluate(slot.state) if evaluate_first else None
         extra = task.state_fields()
@@ -804,45 +805,9 @@ class TaskEnv:
             if extra.keys() & slot.state.keys():
                 raise ValueError("task state fields cannot overwrite world fields")
             slot.state.update(extra)
-        self._augment_snapshot(slot)
+        augment = task.augment_snapshot
+        if augment is not None:
+            slot.state = augment(slot.state, slot.world, slot.offset)
         if evaluate and not evaluate_first:
             result = task.evaluate(slot.state)
         return result
-
-    @staticmethod
-    def _local_state(state, offset, *, owned=False, namespace=None, contact_pair_cache=None):
-        from ruabench.env.scene.objects import translate_entity_state
-
-        # Fresh world snapshots can be translated in place; external callers retain isolation.
-        if not owned:
-            state = copy.deepcopy(state)
-        x, y, z = offset
-        has_offset = bool(x or y or z)
-        snapshots = (state["robot"], *state.get("robots", {}).values())
-        for robot in {id(robot): robot for robot in snapshots}.values():
-            if has_offset:
-                for key in (
-                    "hand_position",
-                    "finger_mid_position",
-                    "left_finger_position",
-                    "right_finger_position",
-                ):
-                    if key in robot:
-                        position = robot[key]
-                        robot[key] = [position[0] - x, position[1] - y, position[2] - z]
-            else:
-                for key in (
-                    "hand_position",
-                    "finger_mid_position",
-                    "left_finger_position",
-                    "right_finger_position",
-                ):
-                    if key in robot and not isinstance(robot[key], list):
-                        robot[key] = list(robot[key])
-        state["entities"] = {
-            name: translate_entity_state(entity, offset)
-            for name, entity in state["entities"].items()
-        }
-        return TaskEnv._translate_local_contacts_and_rays(
-            state, offset, namespace, contact_pair_cache
-        )
