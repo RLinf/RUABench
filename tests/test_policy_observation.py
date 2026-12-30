@@ -8,17 +8,28 @@ import numpy as np
 import pytest
 from omegaconf import OmegaConf
 
-from ruabench.core.config import read_document
+from ruabench.core.config import merge, read_document
 from ruabench.env.camera.render.process import RenderProcess
-from ruabench.env.planner.actions import RobotAction, resolve_hand_action
+from ruabench.env.planner.actions import (
+    ActionController,
+    RobotAction,
+    resolve_action,
+    resolve_hand_action,
+)
+from ruabench.env.planner.arm_actions import ArmActions
 from ruabench.env.robot.manager import RobotManager
-from ruabench.env.robot.profile import MODELS_DIR, load_robot_profile
+from ruabench.env.robot.profile import ROBOT_CONFIGS, load_robot_profile, resolve_robot_config
 from ruabench.runner.environment import RUABenchEnvironment
 from ruabench.runner.interactive import InteractiveBridgeGroup, Request
+from ruabench.runner.recording.eval_layout import robot_embodiment
+from ruabench.task.registry import task_config_path
 
 
-def _episode(model="panda_single", *, depth=True):
-    arms = read_document(MODELS_DIR.parent / f"{model}.yaml")["arms"]
+def _episode(embodiment="panda_gripper", *, depth=True, overrides=None):
+    config = read_document(ROBOT_CONFIGS[embodiment])
+    robot_config = resolve_robot_config(merge(config, overrides or {}))
+    assert robot_embodiment(robot_config) == embodiment
+    arms = robot_config.arms
     dual = len(arms) == 2
     camera = OmegaConf.create(
         {
@@ -48,7 +59,7 @@ def _episode(model="panda_single", *, depth=True):
         renderer.last["cameras"][name] = {"poses": [None, [32 + i, 0, 1, 0, 0, 0, 1]]}
     robots, states = {}, {}
     for i, (name, arm) in enumerate(arms.items()):
-        profile = load_robot_profile(MODELS_DIR.parent / arm["model"])
+        profile = load_robot_profile(arm)
         dof = len(profile.arm_joint_names)
         fingers = len(profile.hand_joint_names)
         positions = [i + j / 10 for j in range(dof)]
@@ -63,7 +74,7 @@ def _episode(model="panda_single", *, depth=True):
             supports_gripper_width=profile.supports_gripper_width,
             gripper_max_width_m=profile.gripper_max_width_m,
             profile=profile,
-            tool_frame=profile.tool_frame,
+            ee_link=profile.ee_link,
             hand_joint_names=profile.hand_joint_names,
             hand_joint_limits=((-1, 1),) * fingers,
         )
@@ -114,18 +125,9 @@ def _episode(model="panda_single", *, depth=True):
     return group, run
 
 
-@pytest.mark.parametrize(
-    "model",
-    [
-        "panda_single",
-        "fr3_sharpa",
-        "arx5_dual",
-        "arx5_sharpa_single",
-        "arx5_sharpa_dual",
-    ],
-)
-def test_policy_observation(model):
-    group, run = _episode(model)
+@pytest.mark.parametrize("embodiment", ROBOT_CONFIGS)
+def test_policy_observation(embodiment):
+    group, run = _episode(embodiment)
     bridge = group.select(1)
     meta = group.get_policy_metadata(env_id=1)
     assert not bridge.started.is_set()
@@ -151,7 +153,7 @@ def test_policy_observation(model):
         hand = not native.profile.supports_gripper_width
         assert robot == {
             "model": native.profile.name,
-            "ee_link": native.tool_frame,
+            "ee_link": native.ee_link,
             "base_pose": {"position_m": [i, 0, 0], "orientation_wxyz": [1, 0, 0, 0]},
             "joint_names": list(native.joint_names),
             "joint_limits_rad": [list(pair) for pair in native.joint_limits],
@@ -193,12 +195,12 @@ def test_policy_observation(model):
 def test_fr3_hand_action_maps_observed_joints_by_name():
     group, run = _episode("fr3_sharpa")
     bridge = group.select(1)
-    spec = bridge.get_policy_metadata()["robots"]["panda"]
+    spec = bridge.get_policy_metadata()["robots"]["arm"]
     assert (spec["model"], spec["ee_link"]) == ("fr3_sharpa", "right_hand_C_MC")
     request = Request("observe_policy", {})
     bridge.requests.put(request)
     bridge.service(run)
-    measured = request.result["state"]["panda"]["end_effector"]["joint_pos"]
+    measured = request.result["state"]["arm"]["end_effector"]["joint_pos"]
     names = spec["hand_joint_names"]
     by_name = dict(zip(names, measured, strict=True))
     # The FR3 planner URDF lists the little finger before the ring finger.
@@ -209,7 +211,7 @@ def test_fr3_hand_action_maps_observed_joints_by_name():
         if n.startswith(f"right_{finger}_")
     )
     action = RobotAction(
-        robot_id="panda",
+        robot_id="arm",
         kind="hand_abs",
         joint_names=planner_order,
         values=tuple(by_name[n] for n in planner_order),
@@ -227,7 +229,7 @@ def test_rgb_only_native_client_remains_available():
     native = bridge.observation(run)
     assert "depth_frames" not in native
     assert native["cameras"]["external"]["pose"][0] == 32
-    assert native["robots"]["panda"]["state"]["tactile"]
+    assert native["robots"]["arm"]["state"]["tactile"]
     with pytest.raises(ValueError, match="--depth"):
         bridge.get_policy_metadata()
     request = Request("observe_policy", {})
@@ -311,3 +313,92 @@ def test_offline_read_refreshes_once_without_advancing_physics():
         assert view["frame_id"] == 8 and view["timestamp"] == pytest.approx(0.1)
     run.renderer.submit.assert_called_once()
     assert run.steps == 220
+
+
+@pytest.mark.parametrize(
+    "embodiment, expected",
+    [
+        ("panda_gripper", {"arm": "panda"}),
+        ("fr3_sharpa", {"arm": "fr3_sharpa"}),
+        ("dual_arx5_gripper", {"left": "arx5", "right": "arx5"}),
+        ("dual_arx5_sharpa", {"left": "arx5_sharpa_left", "right": "arx5_sharpa_right"}),
+    ],
+)
+def test_observed_ids_route_joint_actions(embodiment, expected):
+    group, run = _episode(embodiment)
+    bridge = group.select(1)
+    meta = bridge.get_policy_metadata()
+    assert {k: v["model"] for k, v in meta["robots"].items()} == expected
+    if len(expected) == 1:
+        assert bridge.get_metadata()["robot_profile"] == expected["arm"]
+    request = Request("observe_policy", {})
+    bridge.requests.put(request)
+    bridge.service(run)
+    observed = request.result["state"]
+    slot = run.slots[1]
+    controllers = {
+        k: ActionController(robot, NS(status="idle", config={"goal_timeout_s": 1.0}), control_hz=20)
+        for k, robot in slot.world.robots.items()
+    }
+    actions = ArmActions(controllers) if len(controllers) > 1 else controllers["arm"]
+    arms = {}
+    for name, state in reversed(observed.items()):
+        arms[name] = {
+            "actions": [
+                dict(
+                    kind="joint_abs",
+                    robot_id=name,
+                    joint_names=meta["robots"][name]["joint_names"],
+                    values=state["joint_pos"],
+                    duration_s=0.05,
+                )
+            ]
+        }
+    last = next(reversed(arms))
+    with pytest.raises(ValueError):
+        actions.accept_chunk({"arms": {"panda": arms[last]}}, slot.state, chunk_id="unknown")
+    arms[last]["actions"][0]["robot_id"] = "panda"
+    with pytest.raises(ValueError):
+        actions.accept_chunk({"arms": arms}, slot.state, chunk_id="mismatch")
+    assert all(not member.queue and not member.chunks for member in controllers.values())
+    arms[last]["actions"][0]["robot_id"] = last
+    actions.accept_chunk({"arms": arms}, slot.state, chunk_id="hold")
+    for name, member in controllers.items():
+        (item,) = member.queue
+        assert item["goal"].robot_id == name
+        assert item["goal"].positions_rad == tuple(observed[name]["joint_pos"])
+
+
+def test_harvest_task_overrides_left_model_without_changing_arm_ids():
+    task = read_document(task_config_path("B-TOMATO-CONVEYOR-01"))
+    group, _ = _episode("dual_arx5_gripper", overrides=task["overrides"]["robot"])
+    robots = group.get_policy_metadata(env_id=1)["robots"]
+    assert {k: v["model"] for k, v in robots.items()} == {
+        "left": "arx5_harvest_shears",
+        "right": "arx5",
+    }
+    assert all(spec["end_effector"] == "gripper" for spec in robots.values())
+
+
+@pytest.mark.parametrize("task", ["R-PICKLE-01", "R-IRON-OXYGEN-01", "C-PICKLE-IRON-OXYGEN"])
+def test_panda_task_overrides_apply_to_the_only_arm(task):
+    base = read_document(ROBOT_CONFIGS["panda_gripper"])
+    overrides = read_document(task_config_path(task))["overrides"]["robot"]
+    config = resolve_robot_config(merge(base, overrides))
+    assert list(config.arms) == ["arm"]
+    assert config.arms.arm.actuators.panda_shoulder.stiffness == 4000
+    assert RobotManager.entity_configs(config)[0]["entity_id"] == "arm"
+
+
+@pytest.mark.parametrize(
+    "embodiment", ["panda_gripper", "fr3_sharpa", "dual_arx5_gripper", "dual_arx5_sharpa"]
+)
+def test_ee_targets_use_the_measured_link(embodiment):
+    group, run = _episode(embodiment)
+    for name, spec in group.get_policy_metadata(env_id=1)["robots"].items():
+        robot = run.slots[1].world.robots[name]
+        robot.description.return_value["base_pose"].pop("hidden")
+        action = RobotAction(name, "ee_abs", (0, 0, 0, 1, 0, 0, 0), 0.05)
+        goal = resolve_action(action, robot, {})
+        assert goal.robot_id == name
+        assert goal.tool_frame == spec["ee_link"]

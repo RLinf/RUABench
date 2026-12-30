@@ -87,7 +87,7 @@ class ObservationManager:
             gripper = getattr(robot, "supports_gripper_width", True)
             spec = {
                 "model": robot.profile.name,
-                "ee_link": robot.tool_frame,
+                "ee_link": robot.ee_link,
                 "joint_names": list(robot.joint_names),
                 "joint_limits_rad": [list(bounds) for bounds in robot.joint_limits],
                 "base_pose": _pose(base["position_m"], base["orientation_wxyz"], self._offset),

@@ -4,6 +4,7 @@ import os
 import sys
 from pathlib import Path
 
+from ruabench.env.robot.profile import ROBOT_CONFIGS
 from ruabench.runner.evaluation.policy_spec import PolicySpec, resolve_entry
 
 from .layouts import detect_layout_embodiment, resolve_single_layout_embodiment
@@ -18,8 +19,6 @@ def _has_flag(extra, *flags):
 
 
 def robot_config_embodiment(extra):
-    from ruabench.runner.recording.layout_protocol import FR3_CONFIG
-
     args = list(extra)
     for index, token in enumerate(args):
         if token == "--robot-config" and index + 1 < len(args):
@@ -28,7 +27,7 @@ def robot_config_embodiment(extra):
             candidate = token.split("=", 1)[1]
         else:
             continue
-        if Path(candidate).resolve() == FR3_CONFIG.resolve():
+        if Path(candidate).resolve() == ROBOT_CONFIGS["fr3_sharpa"].resolve():
             return "fr3_sharpa"
     return None
 
@@ -44,9 +43,7 @@ def _inject_protocol_arguments(
     if not embodiment:
         return args
     if layout is None and embodiment == "fr3_sharpa" and not _has_flag(args, "--robot-config"):
-        from ruabench.runner.recording.layout_protocol import FR3_CONFIG
-
-        args.extend(("--robot-config", str(FR3_CONFIG)))
+        args.extend(("--robot-config", str(ROBOT_CONFIGS[embodiment])))
     proto = spec.controller_layout_protocols.get(embodiment) or {}
     tactile = proto.get("tactile_feedback")
     if isinstance(tactile, bool) and not _has_flag(
@@ -90,12 +87,11 @@ def build_worker_command(
         elif embodiment is None:
             embodiment = override or detect_layout_embodiment(layout)
         if embodiment == "fr3_sharpa" and detect_layout_embodiment(layout) == "panda_gripper":
-            from ruabench.runner.recording.layout_protocol import FR3_CONFIG
-
             if not override:
+                fr3_config = ROBOT_CONFIGS[embodiment]
                 if _has_flag(extra, "--robot-config"):
-                    raise ValueError("mirrored FR3 layouts require the shipped fr3_sharpa.yaml")
-                extra = (*extra, "--robot-config", str(FR3_CONFIG))
+                    raise ValueError(f"mirrored FR3 layouts require the shipped {fr3_config.name}")
+                extra = (*extra, "--robot-config", str(fr3_config))
     elif embodiment is None:
         embodiment = robot_config_embodiment(extra)
     factory = resolve_entry(spec, embodiment)

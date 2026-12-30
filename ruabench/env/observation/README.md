@@ -52,11 +52,19 @@ Grippers report `gripper_max_width_m` for the full opening. Hands report
 The limits come from the initialized robot used for action validation.
 
 Use the configured arm and camera IDs even for a single arm. An arm ID routes
-observations and actions within an episode. Both the Panda and FR3 + Sharpa
-configurations use the ID `panda`. Select the robot description by `model`.
+observations and actions within an episode. Single-arm Panda and FR3 + Sharpa
+episodes use `arm`. Dual-arm episodes use `left` and `right` regardless of
+dictionary order. Use the same IDs as keys in the action payload's `arms`
+mapping. Select the robot description by `model`. For example, the tomato
+harvesting task uses `arx5_harvest_shears` on the left and `arx5` on the
+right. Both use the `gripper` width interface.
 Match joints by name to the declared order, even if a URDF lists them in a
 different order. The `ee_link` names the link measured by `ee_pose`. On
 ARX5 this is `link6`, which differs from the gripper's grasp centre `tcp`.
+
+When upgrading from a checkout that used `panda` as the single-arm ID,
+refresh the public layouts with `bash scripts/download_layouts.sh`. Use
+`robots/fr3_sharpa_single.yaml` for the FR3 configuration.
 
 Dual wrist views have distinct IDs. The native compatibility alias for the
 primary wrist is omitted.
