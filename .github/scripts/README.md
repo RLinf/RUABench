@@ -4,7 +4,7 @@ Pull requests and pushes to `main` run on a GitHub-hosted Linux CPU runner.
 The Actions summary links to the PR author's exact README revision in both
 languages. The build SHA can differ because GitHub tests a PR merge commit.
 The summary links to the wheel, source distribution and end-to-end (E2E)
-JUnit reports. Each NumPy job also uploads a separate unit test report.
+JUnit reports. The installer and each NumPy job also upload separate JUnit reports.
 
 ## Check public content before pushing
 
@@ -32,10 +32,12 @@ From the repository root, use Python 3.11 and uv. Start with an empty
 uvx ruff@0.17.8 check .
 uvx ruff@0.17.8 format --check .
 python3 .github/scripts/check_readmes.py
+uv run --no-project --isolated --python 3.11 --with 'pytest>=8,<10' \
+  python -I -m pytest -q --import-mode=importlib -m "not gpu" tests/unit/test_nono_install.py
 for version in 1.26.4 '2.*'; do
   uv run --no-project --isolated --python 3.11 --with . \
     --with "numpy==$version" --with 'pytest>=8,<10' \
-    python -I -m pytest -q --import-mode=importlib tests --ignore=tests/e2e
+    python -I -m pytest -q --import-mode=importlib -m "not gpu" tests/unit --ignore=tests/unit/test_nono_install.py
 done
 uv build --python 3.11
 bash .github/scripts/test_distribution.sh wheel
@@ -44,9 +46,17 @@ bash .github/scripts/test_distribution.sh extras
 ```
 
 Put deterministic checks of clocks, rollout guards and shared logic in
-`tests/unit/`. The unit job covers both supported NumPy major versions and
-also collects tests at the top level. Put CLI and packaging checks in
-`tests/e2e/`. Each distribution run installs a fresh environment, checks
+`tests/unit/`. Installer tests exercise the checkout once with just pytest.
+The remaining unit tests run with both supported NumPy major versions,
+including RGB and depth processing with OpenCV and camera rotation with SciPy.
+
+Put CLI and packaging checks in `tests/e2e/`. Keep the required policy names
+in `test_package.py` in sync with the public adapters. This independent list
+detects missing packages before the tests load factories and contracts.
+Update it when adding a new adapter or policy kind.
+Mark future simulator tests with `@pytest.mark.gpu` so CPU runs exclude them.
+
+Each distribution run installs a fresh environment, checks
 dependencies, then runs E2E tests outside the checkout. The tests plan a
 synthetic suite, verify layout integrity, inspect reports and load shipped
 policy contracts without an inference service or simulator. The extras run

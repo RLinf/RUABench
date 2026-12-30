@@ -31,6 +31,8 @@ def without_public_references(path, line):
             "[RoboDojo](https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo)", ""
         )
     code, _, comment = line.partition("#")
+    if path == "tests/e2e/test_package.py" and code.strip() == '"agent": {"rpent"},':
+        return comment
     if path in LEGACY_READERS:
         code = re.sub(
             r'"(?:package://rbench/|RBench\.|rbench(?:/|:\{name\}|\.(?:scene_template\.v1|anytime-progress\.v1|eval_layout\.v2|layout-table\.v1))?)"',

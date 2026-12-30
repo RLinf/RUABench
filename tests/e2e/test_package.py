@@ -12,16 +12,31 @@ from ruabench.runner.evaluation.policy_spec import (
     resolve_entry,
 )
 
+# Keep this release inventory independent of the installed package. Discovery
+# alone cannot detect an adapter that the build omitted entirely.
+REQUIRED_POLICIES = {
+    "vla": {"gr00t", "gr00t-wave01", "pi05", "pi05-wave01"},
+    "wam": {"fastwam"},
+    "agent": {"rpent"},
+}
+
 
 def test_packaged_configuration_defaults():
     for group in CONFIG_GROUPS:
         assert read_document(group_default_path(group)), group
 
 
-@pytest.mark.parametrize("kind", POLICY_KINDS)
+def test_policy_kinds_match_inventory():
+    assert set(POLICY_KINDS) == set(REQUIRED_POLICIES)
+
+
+@pytest.mark.parametrize("kind", REQUIRED_POLICIES)
 def test_packaged_policy_adapters(kind):
     names = discover_policy_names(kind)
-    assert names and len(names) == len(set(names))
+    missing = REQUIRED_POLICIES[kind].difference(names)
+    assert not missing, f"Missing packaged {kind} policies: {', '.join(sorted(missing))}"
+    assert set(names) == REQUIRED_POLICIES[kind], f"Update the {kind} release inventory"
+    assert len(names) == len(set(names)), f"Duplicate {kind} policy names: {names}"
     for name in names:
         spec = load_policy_spec(kind, name)
         if kind == "agent":

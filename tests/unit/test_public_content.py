@@ -24,6 +24,10 @@ def test_compatibility_does_not_exempt_other_content():
     assert not list(findings(path, line, None))
     assert list(findings(path, line + f" # {legacy}", None)) == ["project reference"]
     assert list(findings("scripts/install.sh", f"# internal {adapter}", None))
+    inventory = "tests/e2e/test_package.py"
+    declaration = f'"agent": {{"{adapter}"}},'
+    assert not list(findings(inventory, declaration, None))
+    assert list(findings(inventory, declaration + f" # {adapter}", None)) == ["project reference"]
     assert list(
         findings(rules["ADAPTER"] + "client.py", "from " + adapter + " # /" + "home/u", None)
     ) == ["absolute path"]

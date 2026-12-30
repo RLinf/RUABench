@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   checks:
-    name: Public content, Ruff and READMEs
+    name: Public content, Ruff, READMEs and installer
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -27,6 +27,7 @@ jobs:
         id: public
         run: python3 .github/scripts/check_public_content.py
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        id: uv
         with:
           version: '0.12.18'
           enable-cache: false
@@ -37,6 +38,20 @@ jobs:
       - name: Check bilingual README links and images
         if: ${{ !cancelled() && steps.public.outcome == 'success' }}
         run: python3 .github/scripts/check_readmes.py
+      - name: Test the checkout installer without installing RUABench
+        if: ${{ !cancelled() && steps.public.outcome == 'success' && steps.uv.outcome == 'success' }}
+        run: |
+          uv run --no-project --isolated --python 3.11 --with 'pytest>=8,<10' \
+            python -I -m pytest -q --import-mode=importlib -m "not gpu" tests/unit/test_nono_install.py \
+            --junitxml=outputs/ci/installer.xml
+      - name: Save installer test results
+        if: ${{ !cancelled() && steps.public.outcome == 'success' && steps.uv.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installer-${{ github.sha }}
+          path: outputs/ci/installer.xml
+          if-no-files-found: error
+          retention-days: 14
 
   unit-test:
     name: Unit tests (NumPy ${{ matrix.numpy }})
@@ -60,7 +75,7 @@ jobs:
         run: |
           uv run --no-project --isolated --python 3.11 --with . \
             --with 'numpy==${{ matrix.numpy }}' --with 'pytest>=8,<10' \
-            python -I -m pytest -q --import-mode=importlib tests --ignore=tests/e2e \
+            python -I -m pytest -q --import-mode=importlib -m "not gpu" tests/unit --ignore=tests/unit/test_nono_install.py \
             --junitxml=outputs/ci/unit.xml
       - name: Save unit test results
         if: ${{ !cancelled() }}
@@ -135,7 +150,7 @@ jobs:
             echo
             echo "| Check | Result |"
             echo "| --- | --- |"
-            echo "| Public content, Ruff and READMEs | ${{ needs.checks.result }} |"
+            echo "| Public content, Ruff, READMEs and installer | ${{ needs.checks.result }} |"
             echo "| Unit tests (NumPy 1.26 and 2.x) | ${{ needs.unit-test.result }} |"
             echo "| Build and E2E (wheel, sdist, extras) | ${{ needs.e2e-test.result }} |"
             echo "| GPU smoke test | Manual, not run by CI |"
