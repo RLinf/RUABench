@@ -8,6 +8,7 @@ import numpy as np
 import pytest
 from omegaconf import OmegaConf
 
+from policy.common.embodiment import EMBODIMENT_PRESETS, EmbodimentContract
 from ruabench.core.config import merge, read_document
 from ruabench.env.camera.render.process import RenderProcess
 from ruabench.env.planner.actions import (
@@ -20,8 +21,9 @@ from ruabench.env.planner.arm_actions import ArmActions
 from ruabench.env.robot.manager import RobotManager
 from ruabench.env.robot.profile import ROBOT_CONFIGS, load_robot_profile, resolve_robot_config
 from ruabench.runner.environment import RUABenchEnvironment
+from ruabench.runner.evaluation.run.layouts import check_policy_arms
 from ruabench.runner.interactive import InteractiveBridgeGroup, Request
-from ruabench.runner.recording.eval_layout import robot_embodiment
+from ruabench.runner.recording.eval_layout import layout_target, robot_embodiment
 from ruabench.task.registry import task_config_path
 
 
@@ -402,3 +404,27 @@ def test_ee_targets_use_the_measured_link(embodiment):
         goal = resolve_action(action, robot, {})
         assert goal.robot_id == name
         assert goal.tool_frame == spec["ee_link"]
+
+
+def test_only_supported_embodiments_are_registered(tmp_path):
+    assert set(ROBOT_CONFIGS) == set(EMBODIMENT_PRESETS)
+    dual = resolve_robot_config(read_document(ROBOT_CONFIGS["dual_arx5_sharpa"]))
+    with pytest.raises(ValueError, match="unknown layout embodiment"):
+        robot_embodiment({"arms": {"arm": dict(dual.arms.right)}})
+    with pytest.raises(ValueError, match="Unsupported layout embodiment"):
+        layout_target(tmp_path / "trial.json", {"embodiment": "arx5_dexterous"}, b"")
+
+
+@pytest.mark.parametrize("embodiment", EMBODIMENT_PRESETS)
+def test_policy_arm_contract_matches_robot(embodiment):
+    arms = EmbodimentContract(EMBODIMENT_PRESETS[embodiment]).metadata()["contract"]["arms"]
+    check_policy_arms(embodiment, arms)
+    arm = arms[0]
+    joints = arm["hand_joint_names"] or arm["joint_names"]
+    joints.reverse()
+    with pytest.raises(ValueError, match="joint order"):
+        check_policy_arms(embodiment, arms)
+    joints.reverse()
+    arm["arm_id"] = "unregistered"
+    with pytest.raises(ValueError, match="arm IDs"):
+        check_policy_arms(embodiment, arms)

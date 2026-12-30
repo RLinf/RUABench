@@ -17,7 +17,6 @@ MODELS_DIR = ROBOTS_DIR / "models"
 ROBOT_CONFIGS = {
     "panda_gripper": ROBOTS_DIR / "panda_single.yaml",
     "fr3_sharpa": ROBOTS_DIR / "fr3_sharpa_single.yaml",
-    "arx5_dexterous": ROBOTS_DIR / "arx5_sharpa_single.yaml",
     "dual_arx5_gripper": ROBOTS_DIR / "arx5_dual.yaml",
     "dual_arx5_sharpa": ROBOTS_DIR / "arx5_sharpa_dual.yaml",
 }

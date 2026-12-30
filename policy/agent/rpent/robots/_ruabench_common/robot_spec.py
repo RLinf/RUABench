@@ -293,18 +293,20 @@ def _resolve_robot_config_path(robot_config: Path) -> Path:
     return robot_config if robot_config.is_absolute() else CONFIG_DIR.parents[1] / robot_config
 
 
-def _env_args_robot_override(args):
-    options = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
-    options.add_argument("--robot-config", type=Path)
-    launch, _ = options.parse_known_args(shlex.split(getattr(args, "env_args", "") or ""))
-    if launch.robot_config is None:
-        return None
+def _layout_robot_config(args, embodiment):
     from omegaconf import OmegaConf
 
     from ruabench.core.config import read_document
-    from ruabench.env.robot.profile import resolve_robot_config
+    from ruabench.env.robot.profile import ROBOT_CONFIGS, resolve_robot_config
 
-    path = _resolve_robot_config_path(launch.robot_config)
+    if embodiment not in ROBOT_CONFIGS:
+        raise ValueError(f"Unsupported layout embodiment: {embodiment!r}")
+    options = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    options.add_argument("--robot-config", type=Path)
+    launch, _ = options.parse_known_args(shlex.split(getattr(args, "env_args", "") or ""))
+    path = ROBOT_CONFIGS[embodiment]
+    if launch.robot_config is not None:
+        path = _resolve_robot_config_path(launch.robot_config)
     resolved = resolve_robot_config(read_document(path), base_dir=path.parent)
     return OmegaConf.to_container(resolved, resolve=True)
 
@@ -426,28 +428,13 @@ def _configure_episode(args, config):
         if layout_path is not None:
             layout = json.loads(layout_path.read_text(encoding="utf-8"))
             args._ruabench_layout_identity = layout["task_id"], layout["source_seed"]
-            embodiment = layout.get("embodiment") or "panda_gripper"
+            embodiment = layout.get("embodiment")
             proto = layout.get("protocol") or {}
             owned_environment = {
                 "scene": {"kind": layout["scene"]},
                 "simulation": {"tactile_feedback": bool(proto.get("tactile_feedback", False))},
-                "robot": {
-                    "arms": (
-                        {"left": {"name": "arx5_sharpa"}, "right": {"name": "arx5_sharpa"}}
-                        if embodiment == "dual_arx5_sharpa"
-                        else {"left": {"name": "arx5"}, "right": {"name": "arx5"}}
-                        if embodiment == "dual_arx5_gripper"
-                        else {"robot": {"name": "fr3_sharpa"}}
-                        if embodiment == "fr3_sharpa"
-                        else {"robot": {"name": "arx5_sharpa"}}
-                        if embodiment == "arx5_dexterous"
-                        else {"robot": {"name": "panda"}}
-                    )
-                },
+                "robot": _layout_robot_config(args, embodiment),
             }
-            robot_override = _env_args_robot_override(args)
-            if robot_override is not None:
-                owned_environment["robot"] = robot_override
             layout_source_embodiment = (
                 "panda_gripper"
                 if getattr(args, "robot_name", None) == "ruabench_fr3_sharpa"
