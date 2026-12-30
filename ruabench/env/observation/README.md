@@ -17,7 +17,7 @@ the interactive queue. Use `group.select(env_id)` to select a bridge in a batch.
 
 ```python
 metadata = bridge.get_policy_metadata()  # waits for setup, leaves the clock stopped
-obs = bridge.call("observe_policy")      # first request starts the episode
+obs = bridge.call("observe_policy")  # first request starts the episode
 
 for camera_id, spec in metadata["cameras"].items():
     view = obs["vision"][camera_id]
