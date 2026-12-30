@@ -13,6 +13,18 @@ class SimulationSettings:
 
     # Kit main-loop settings do not replace the fixed timestep specified by physics_hz.
     DEFAULT_FREQUENCY = {"/app/runLoops/main/rateLimitFrequency": 125}
+    # When the physics process runs without Fabric or a local renderer (split-process
+    # Renderer Kit or headless CPU physics), PhysX still defaults to writing every dynamic
+    # prim's transform/velocity back to the USD SdfLayer on every physics substep and
+    # firing UsdNotice.ObjectsChanged. Runtime state and render_poses() read directly from
+    # PhysX Tensor Views, so disabling USD writeback avoids that overhead with bit-exact
+    # physics.
+    NO_USD_WRITEBACK = {
+        "/physics/updateToUsd": False,
+        "/physics/updateVelocitiesToUsd": False,
+        "/physics/updateParticlesToUsd": False,
+        "/physics/updateResidualsToUsd": False,
+    }
 
     @staticmethod
     def solver_batch_size(config):
@@ -55,6 +67,8 @@ class SimulationSettings:
         for name, value in config.simulation.physx.items():
             setattr(cfg.physx, name, value)
         cfg.render.carb_settings = dict(SimulationSettings.DEFAULT_FREQUENCY)
+        if not configure_renderer and not cfg.use_fabric:
+            cfg.render.carb_settings.update(SimulationSettings.NO_USD_WRITEBACK)
         if configure_renderer:
             for name, value in config.rendering.settings.items():
                 if name != "carb_settings":
