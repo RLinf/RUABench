@@ -279,6 +279,15 @@ def _apply_difficulty_layers(run, layers):
     run.difficulty = resolved_preset
 
 
+def _configure_tactile_feedback(sim, arms, *, explicit):
+    """An explicit choice gates both paths. Each has its own hardware default."""
+    if not explicit:
+        sim.tactile_feedback = any(arm.get("tactile_feedback") for arm in arms.values())
+    sim.fingertip_feedback = any(arm.get("tactile_pads") for arm in arms.values()) and (
+        not explicit or sim.tactile_feedback
+    )
+
+
 def _align_eval_hz(simulation, control_hz):
     eval_hz = simulation.get("eval_hz")
     physics_hz = simulation.physics_hz
@@ -584,6 +593,11 @@ def _resolve_layout(args, *, parallel):
     if "tactile_feedback" not in args and layout_proto.get("tactile_feedback") is not None:
         env.simulation.tactile_feedback = _require_protocol_bool(
             layout_proto["tactile_feedback"], "tactile_feedback"
+        )
+        # A frozen layout with just the original flag governs both readings.
+        env.simulation.fingertip_feedback = _require_protocol_bool(
+            layout_proto.get("fingertip_feedback", env.simulation.tactile_feedback),
+            "fingertip_feedback",
         )
 
     protocol = None
@@ -899,10 +913,9 @@ def _resolve_episode(
                 prepare_paths(cli.get(name, {}), name, Path.cwd() / "cli.yaml"),
             )
             objects[name] = robot.resolve_robot_config(merged_robot, sources=sources)
-            if not tactile_explicit and any(
-                arm.get("tactile_feedback") for arm in objects[name].arms.values()
-            ):
-                objects["simulation"].tactile_feedback = True
+            _configure_tactile_feedback(
+                objects["simulation"], objects[name].arms, explicit=tactile_explicit
+            )
             continue
         if name == "camera" and not explicit_layers:
             robot_cam_layer = _robot_wrist_camera_layer(objects["robot"], sources)

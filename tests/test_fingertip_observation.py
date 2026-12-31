@@ -10,6 +10,7 @@ from ruabench.env.observation.manager import _robot_state
 from ruabench.env.robot.manager import RobotManager
 from ruabench.env.robot.profile import load_model_spec, profile_from_spec
 from ruabench.env.robot.state import _pad_rotations
+from ruabench.runner.config import _configure_tactile_feedback
 
 
 class CpuRows(np.ndarray):
@@ -21,11 +22,24 @@ class CpuRows(np.ndarray):
 
 
 @pytest.mark.parametrize(
-    "model", ["panda", "arx5", "fr3_sharpa", "arx5_sharpa_left", "arx5_sharpa_right"]
+    "models,pads,native",
+    [
+        (["panda"], False, False),
+        (["arx5", "arx5"], False, False),
+        (["fr3_sharpa"], True, True),
+        (["arx5_sharpa_left", "arx5_sharpa_right"], True, False),
+    ],
 )
-def test_only_instrumented_hands_enable_feedback_by_default(model):
-    spec = load_model_spec(model)
-    assert spec.get("tactile_feedback", False) is bool(spec.get("tactile_pads"))
+def test_pad_defaults_are_independent_of_native_contact_control(models, pads, native):
+    arms = {i: load_model_spec(name) for i, name in enumerate(models)}
+    sim = NS(tactile_feedback=False)
+    _configure_tactile_feedback(sim, arms, explicit=False)
+    assert (sim.fingertip_feedback, sim.tactile_feedback) == (pads, native)
+    if pads:
+        for enabled in (True, False):
+            sim.tactile_feedback = enabled
+            _configure_tactile_feedback(sim, arms, explicit=True)
+            assert (sim.fingertip_feedback, sim.tactile_feedback) == (enabled, enabled)
 
 
 @pytest.mark.parametrize("model", ["fr3_sharpa", "arx5_sharpa_left", "arx5_sharpa_right"])
@@ -59,10 +73,7 @@ def test_pad_wrenches_are_local_owned_and_keyed_by_finger(model, monkeypatch):
     assert robot.tactile_pads == links
     snapshot = robot.sensor_readings()
     proprio = {"joint_vel": [6, 4], "hand_joint_vel": [7, 5]}
-    if model == "fr3_sharpa":
-        proprio["joint_torque_nm"] = [6, 4]
-    else:
-        projected.assert_not_called()
+    proprio["joint_torque_nm"] = [6, 4]
     incoming.fill(100)
     assert snapshot.pop("tactile") == {
         digit: [3, -2, i, 0.03, -0.02, 0.01] for i, digit in enumerate(digits)
@@ -87,6 +98,9 @@ def test_pad_rotation_follows_the_usd_child_frame():
         joint = UsdPhysics.FixedJoint.Define(stage, f"/Robot/{link}_joint")
         joint.CreateBody1Rel().SetTargets([f"/Robot/{link}"])
     joint.CreateLocalRot1Attr(Gf.Quatf(1, 0, 1, 0).GetNormalized())
+    disabled = UsdPhysics.FixedJoint.Define(stage, "/Robot/unused")
+    disabled.CreateBody1Rel().SetTargets(["/Robot/thumb"])
+    disabled.CreateJointEnabledAttr(False)
     paths = ["/Robot/index", "/Robot/thumb"]
     rotations = _pad_rotations(root, paths)
     np.testing.assert_allclose([1, 2, 3] @ rotations, [[3, 2, -1], [1, 2, 3]], atol=1e-6)
@@ -97,8 +111,9 @@ def test_pad_rotation_follows_the_usd_child_frame():
         _pad_rotations(root, paths)
 
 
-def test_gripper_only_reads_arm_torque():
-    robot = RobotManager({"model": "panda"})
+@pytest.mark.parametrize("model", ["panda", "arx5", "arx5_harvest_shears"])
+def test_gripper_only_reads_arm_torque(model):
+    robot = RobotManager({"model": model})
     values = np.array([[1, -2, 99]]).view(CpuRows)
     robot.articulation = NS(
         data=NS(joint_vel=np.zeros((1, 3)).view(CpuRows)),
@@ -142,3 +157,37 @@ def test_disabled_missing_and_malformed_tactile_samples():
         sensors["tactile"]["thumb"] = bad
         with pytest.raises(ValueError):
             _robot_state(sample, [0], sensors, spec, 0)
+
+
+def test_shared_arm_reads_once_per_pose_snapshot_and_owns_rows():
+    values = np.arange(8).reshape(2, 4).view(CpuRows)
+    loads = np.arange(60).reshape(2, 5, 6).view(CpuRows)
+    view = NS(
+        get_dof_projected_joint_forces=Mock(return_value=values),
+        get_link_incoming_joint_force=Mock(return_value=loads),
+    )
+    art = NS(_ruabench_state_cache=object(), data=NS(joint_vel=values), root_physx_view=view)
+    arms = [RobotManager({"model": "arx5_sharpa_left"}) for _ in range(2)]
+    for index, arm in enumerate(arms):
+        arm.articulation, arm.env_index = art, index
+        arm.arm_ids, arm.hand_ids = (2, 0), (1, 3)
+        arm.tactile_pads = arm.profile.tactile_pads
+        arm._pad_indices = list(range(5))
+        arm._pad_rotations = np.repeat(np.eye(3)[None], 5, axis=0)
+    second = arms[1].sensor_readings()
+    values.fill(0)
+    loads.fill(0)
+    first = arms[0].sensor_readings()
+    assert first["joint_vel"] == [2, 0]
+    assert second["joint_torque_nm"] == [6, 4]
+    assert first["tactile"]["thumb"][1] == -1
+    assert second["tactile"]["thumb"][1] == -31
+    first["joint_torque_nm"][0] = 90
+    assert arms[0].sensor_readings()["joint_torque_nm"] == [2, 0]
+    view.get_link_incoming_joint_force.assert_called_once_with()
+    view.get_dof_projected_joint_forces.assert_called_once_with()
+    art._ruabench_state_cache = object()
+    assert arms[1].sensor_readings()["joint_torque_nm"] == [0, 0]
+    assert second["tactile"]["thumb"][1] == -31
+    assert view.get_link_incoming_joint_force.call_count == 2
+    assert view.get_dof_projected_joint_forces.call_count == 2

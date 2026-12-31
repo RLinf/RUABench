@@ -194,14 +194,14 @@ class RobotManager(RobotStateReads):
                     if get_targets is None or target not in get_targets():
                         rel.AddTarget(target)
 
-    def initialize(self, dt, *, tactile_feedback=False):
+    def initialize(self, dt, *, fingertip_feedback=True):
         self._cache_state_config()
         if self.articulation is None:
             return
         self.articulation.reset(self.env_ids)
         self.articulation.update(dt)
         self._initialize_control()
-        self.bind_tactile_pads(tactile_feedback)
+        self.bind_tactile_pads(fingertip_feedback)
         if self.articulation.device == "cpu" and self.articulation.actuators:
             # Precompile arithmetic only, without advancing physics or changing initial contact state.
             IsaacControlAdapter.warmup_control(self.articulation.actuators)

@@ -177,13 +177,12 @@ def test_policy_observation(embodiment):
         native = run.slots[1].world.robots[name]
         native.arm_positions.assert_not_called()
         hand = not native.profile.supports_gripper_width
-        measured_torque = native.profile.name in {"panda", "fr3_sharpa"}
         assert robot == {
             "model": native.profile.name,
             "ee_link": native.ee_link,
             "base_pose": {"position_m": [i, 0, 0], "orientation_wxyz": [1, 0, 0, 0]},
             "joint_names": list(native.joint_names),
-            "has_joint_torque_sensors": measured_torque,
+            "has_joint_torque_sensors": True,
             "joint_limits_rad": [list(pair) for pair in native.joint_limits],
             "end_effector": "hand" if hand else "gripper",
             **(
@@ -200,7 +199,7 @@ def test_policy_observation(embodiment):
             "timestamp": 0.09,
             "joint_pos": native.arm_positions.return_value,
             "joint_vel": [-v for v in native.arm_positions.return_value],
-            **({"joint_torque_nm": [0.5] * 7} if measured_torque else {}),
+            "joint_torque_nm": [0.5] * len(native.arm_ids),
             "ee_pose": {"position_m": [i, 0, 0.5], "orientation_wxyz": [1, 0, 0, 0]},
             "end_effector": {
                 "joint_pos": [j / 100 for j in range(22)],

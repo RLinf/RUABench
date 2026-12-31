@@ -55,6 +55,8 @@ def _pad_rotations(root, pad_paths):
         if not prim.IsA(UsdPhysics.FixedJoint):
             continue
         joint = UsdPhysics.FixedJoint(prim)
+        if not joint.GetJointEnabledAttr().Get():
+            continue
         for target in joint.GetBody1Rel().GetTargets():
             path = str(target)
             if path not in pad_paths:
@@ -85,31 +87,46 @@ class RobotStateReads:
                 ],
             )
 
-    def sensor_readings(self):
-        """Own the additional measurements for this physics snapshot."""
-        hand_ids = () if self.supports_gripper_width else self.hand_ids
-        velocity = self.joint_velocities(self.arm_ids + hand_ids)
-        readings = {"joint_vel": velocity[: len(self.arm_ids)]}
-        if hand_ids:
-            readings["hand_joint_vel"] = velocity[len(self.arm_ids) :]
+    def _sensor_batch(self):
+        """Read each tensor once for the environments sharing this articulation."""
+        arm = list(self.arm_ids)
+        joints = arm if self.supports_gripper_width else arm + list(self.hand_ids)
+        velocity = self.articulation.data.joint_vel[:, joints].cpu().tolist()
+        torque = loads = None
         if self.profile.has_joint_torque_sensors:
             projected = self.articulation.root_physx_view.get_dof_projected_joint_forces()
-            readings["joint_torque_nm"] = (
-                projected[self.env_index, list(self.arm_ids)].cpu().tolist()
-            )
+            torque = projected[:, arm].cpu().tolist()
         if self.tactile_pads:
             # Convert parent-on-child loads to pad-on-support loads in pad axes.
             incoming = self.articulation.root_physx_view.get_link_incoming_joint_force()
-            loads = incoming[self.env_index, self._pad_indices].cpu().numpy()
-            local = -loads.reshape(-1, 2, 3) @ self._pad_rotations
-            readings["tactile"] = dict(
-                zip(self.tactile_pads, local.reshape(-1, 6).tolist(), strict=True)
-            )
-        return readings
+            pads = incoming[:, self._pad_indices].cpu().numpy()
+            local = -pads.reshape(*pads.shape[:2], 2, 3) @ self._pad_rotations
+            loads = local.reshape(pads.shape)
+        return velocity, torque, loads
 
-    def joint_velocities(self, joint_ids):
-        """Read joint velocities in the requested robot configuration order."""
-        return self.articulation.data.joint_vel[self.env_index, list(joint_ids)].cpu().tolist()
+    def sensor_readings(self):
+        """Return owned rows with the same lifetime boundary as the pose snapshot."""
+        art = self.articulation
+        # Both scene refresh and robot reset invalidate the shared pose cache.
+        state = getattr(art, "_ruabench_state_cache", None)
+        cached = getattr(art, "_ruabench_sensor_cache", None)
+        if state is None or cached is None or cached[0] is not state:
+            batch = self._sensor_batch()
+            if state is not None:
+                art._ruabench_sensor_cache = (state, batch)
+        else:
+            batch = cached[1]
+        velocity, torque, loads = batch
+        i = self.env_index
+        n = len(self.arm_ids)
+        readings = {"joint_vel": velocity[i][:n]}
+        if not self.supports_gripper_width:
+            readings["hand_joint_vel"] = velocity[i][n:]
+        if torque is not None:
+            readings["joint_torque_nm"] = torque[i].copy()
+        if loads is not None:
+            readings["tactile"] = dict(zip(self.tactile_pads, loads[i].tolist(), strict=True))
+        return readings
 
     @staticmethod
     def _shared_robot_rows(

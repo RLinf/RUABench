@@ -58,6 +58,8 @@ def configure_layout_protocol(env, args, layout, source, *, task_config=None):
     if not isinstance(tactile, (bool, np.bool_)):
         raise ValueError("tactile feedback must be boolean")
     env.simulation.tactile_feedback = bool(tactile)
+    if "tactile_feedback" in args:
+        env.simulation.fingertip_feedback = bool(tactile)
     protocol.update(robot_profile=profile, tactile_feedback=bool(tactile))
     return protocol
 

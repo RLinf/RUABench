@@ -446,6 +446,8 @@ def capture(slot, initial, *, settle_time_s=None):
         "wrist_camera_enabled": bool(wrist.get("enabled", True)),
         "tactile_feedback": bool(sim.get("tactile_feedback", False)),
     }
+    if sim.get("fingertip_feedback", protocol["tactile_feedback"]) != protocol["tactile_feedback"]:
+        protocol["fingertip_feedback"] = bool(sim["fingertip_feedback"])
     if run.get("max_env_steps") is not None:
         protocol["max_env_steps"] = int(run["max_env_steps"])
     if run.get("max_sim_time_s") is not None:

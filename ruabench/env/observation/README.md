@@ -96,12 +96,15 @@ a valid depth d at pixel centre (u,v), use the camera point
 `[(u-cx)*d/fx, -(v-cy)*d/fy, -d, 1]` as a column vector.
 
 Arm `joint_pos` and `joint_vel` follow `joint_names`. When
-`has_joint_torque_sensors` is true (Panda and FR3), `state[id].joint_torque_nm`
+`has_joint_torque_sensors` is true (Panda, FR3 and ARX5), `state[id].joint_torque_nm`
 reports the [simulated joint loads projected onto the motion axes](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/sensors/isaacsim_sensors_physics_articulation_force.html)
 in that same order, in N·m. Positive torque acts along the positive joint axis.
-This ideal reading includes the effects of the simulated drives and constraints.
-ARX5 and hand joint torques are omitted. Motor current estimates and commanded
-efforts are excluded.
+The flag describes the simulated observation capability. Loads include the
+effects of drives and constraints, so they can differ from commanded effort
+at a velocity limit. The supplied arms disable gravity on the robot links,
+excluding their own weight. ARX5 uses the same ideal simulation measurement
+as the other arms. It does not reproduce the hardware motor-current estimate.
+Finger and tool joint torques are excluded.
 
 Base and tool poses use `position_m` and `orientation_wxyz` in that same
 episode world. Grippers report `width_m`. Hands report `joint_pos` (rad)
@@ -115,8 +118,12 @@ geometry are excluded, even if native tactile feedback is enabled.
 ## Fingertip sensing
 
 FR3 and both ARX5 Sharpa hands enable fingertip feedback by default.
-Frozen layouts keep their recorded setting unless explicitly overridden
-with `--tactile-feedback` or `--no-tactile-feedback`. When enabled, each hand
+The public pad sensors operate independently of native whole-hand contact
+control. Native control keeps its previous defaults (on for FR3, off for
+dual ARX5). Explicit `--tactile-feedback` and `--no-tactile-feedback` select
+both paths. A frozen layout with only `tactile_feedback` applies it to both.
+New layouts record `fingertip_feedback` when the settings differ.
+When enabled, each hand
 advertises `tactile_pads` in its metadata, mapping each finger to a pad link.
 Grippers and hands with feedback disabled omit both the map and the readings.
 
