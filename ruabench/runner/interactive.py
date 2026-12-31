@@ -954,7 +954,6 @@ def shared_render_device(run):
         uuid
         and uuid == roles.get("renderer", {}).get("cuda_uuid")
         and len(run.renderer.view_names) >= 3
-        and hasattr(run.renderer, "pending")
     ):
         return uuid
     return None
