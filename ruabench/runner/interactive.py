@@ -239,6 +239,7 @@ class InteractiveBridge:
             ),
             "instruction": episode_instruction(slot.task),
             "robot_id": slot.world.robot.robot_id,
+            "robot_profile": slot.world.robot.profile.name,
             "robot_base_pose": self.observations.base_poses[slot.world.robot.robot_id],
             "joint_names": list(slot.world.robot.joint_names),
             "gripper_max_width_m": slot.world.robot.gripper_max_width_m,
@@ -301,7 +302,6 @@ class InteractiveBridge:
         if not getattr(slot.world.robot, "supports_gripper_width", True):
             robot = slot.world.robot
             self.metadata.update(
-                robot_profile=robot.profile.name,
                 hand_joint_names=list(robot.hand_joint_names),
                 hand_joint_units=robot.profile.hand_joint_units,
                 hand_joint_limits=[list(pair) for pair in robot.hand_joint_limits],
@@ -363,10 +363,12 @@ class InteractiveBridge:
         if request.method == "observe":
             request.resolve(self.observation(run))
             return
-        self._sync_observation(run)
+        slot = run.slots[self.env_id]
+        if slot.active:
+            self._sync_observation(run)
         try:
             result = self.observations.get_obs(
-                run.slots[self.env_id],
+                slot,
                 run.renderer,
                 step=run.steps,
                 physics_hz=run.config.environment.simulation.physics_hz,
@@ -1123,7 +1125,7 @@ class InteractivePathPlanner:
                         self.FR3_SHARPA_CONTACT_CLAMP_TOLERANCE_RAD
                         if (
                             "sharpa" in str(getattr(getattr(target, "profile", None), "name", ""))
-                            or str(getattr(target, "tool_frame", "")).endswith("_C_MC")
+                            or str(target.ee_link).endswith("_C_MC")
                         )
                         else self.HAND_CONTACT_CLAMP_TOLERANCE_RAD
                     ),
@@ -1167,13 +1169,13 @@ class InteractivePathPlanner:
             goal = EEGoal(
                 robot.robot_id,
                 pose,
-                tool_frame=robot.tool_frame,
+                tool_frame=robot.ee_link,
                 path_position_cost_scale=3.0,
             )
-            self._fallback_goal = EEGoal(robot.robot_id, pose, tool_frame=robot.tool_frame)
+            self._fallback_goal = EEGoal(robot.robot_id, pose, tool_frame=robot.ee_link)
             self._fallback_scene = scene
         else:
-            goal = EEGoal(robot.robot_id, pose, tool_frame=robot.tool_frame)
+            goal = EEGoal(robot.robot_id, pose, tool_frame=robot.ee_link)
             self._fallback_goal = None
             self._fallback_scene = None
         self.locked_hand = (
@@ -1204,7 +1206,7 @@ class InteractivePathPlanner:
         if self.locked_hand is not None:
             is_sharpa = "sharpa" in str(
                 getattr(getattr(robot, "profile", None), "name", "")
-            ) or str(getattr(robot, "tool_frame", "")).endswith("_C_MC")
+            ) or str(robot.ee_link).endswith("_C_MC")
             try:
                 clamp_kwargs = (
                     {

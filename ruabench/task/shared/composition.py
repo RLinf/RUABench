@@ -20,10 +20,12 @@ def grasped_with_contact(entity):
 def merge_scene(builder, primary, secondary, shared):
     for entity in primary:
         builder.add(entity)
-    known = {e.entity_id for e in primary}
+    known = {e.entity_id: e.role for e in primary}
     for entity in secondary:
         if entity.entity_id in known:
-            if entity.entity_id not in shared:
+            if entity.entity_id not in shared and not (
+                entity.role == known[entity.entity_id] == "robot"
+            ):
                 raise ValueError(f"unbound duplicate entity: {entity.entity_id}")
             continue
         builder.add(entity)

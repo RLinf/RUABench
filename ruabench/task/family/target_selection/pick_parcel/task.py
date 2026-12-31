@@ -180,7 +180,7 @@ class ConveyorPickTask(BaseTask):
             parameters = dict(entity.parameters)
             if entity.role == "conveyor":
                 parameters["speed_m_s"] = self.config.belt_speed_m_s
-            if entity.entity_id == "panda":
+            if entity.role == "robot":
                 dx, dy = self.sampled.get("robot_offset_xy", (0.0, 0.0))
                 entity = replace(
                     entity,
@@ -435,7 +435,7 @@ def build(task, builder):
         parameters = dict(entity.parameters)
         if entity.role == "conveyor":
             parameters["speed_m_s"] = task.config.belt_speed_m_s
-        if entity.entity_id == "panda":
+        if entity.role == "robot":
             dx, dy = task.sampled.get("robot_offset_xy", (0.0, 0.0))
             entity = replace(
                 entity,

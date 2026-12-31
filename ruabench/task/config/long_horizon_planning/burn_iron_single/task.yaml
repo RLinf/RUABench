@@ -182,7 +182,7 @@ overrides:
     profile_timing: true
   robot:
     arms:
-      panda:
+      arm:
         actuators:
           panda_shoulder: {stiffness: 4000.0, damping: 200.0}
           panda_forearm: {stiffness: 4000.0, damping: 200.0}

@@ -35,6 +35,13 @@ def _pose(position, orientation, offset=(0, 0, 0)):
     }
 
 
+def _sample_time(seconds, now):
+    # A reset at step k can subtract k / hz from k * (1 / hz).
+    if not -1e-9 <= seconds <= now + 1e-9:
+        raise ValueError("sensor sample outside the current episode")
+    return max(0.0, seconds)
+
+
 def _robot_state(sample, arm_ids, spec, sampled_at_s):
     joints = [sample["joint_pos"][i] for i in arm_ids]
     if spec["end_effector"] == "hand":
@@ -108,7 +115,7 @@ class ObservationManager:
             gripper = getattr(robot, "supports_gripper_width", True)
             spec = {
                 "model": robot.profile.name,
-                "ee_link": robot.tool_frame,
+                "ee_link": robot.ee_link,
                 "joint_names": list(robot.joint_names),
                 "joint_limits_rad": [list(bounds) for bounds in robot.joint_limits],
                 "base_pose": _pose(base["position_m"], base["orientation_wxyz"], self._offset),
@@ -146,18 +153,18 @@ class ObservationManager:
     def get_obs(self, slot, renderer, *, step, physics_hz):
         """Read the last completed frame and measured joints without stepping or polling."""
         self._require_rgbd()
+        if not slot.active:
+            raise ValueError("episode has ended")
         if (slot.index, slot.episode_id) != self._episode:
             raise ValueError("observation belongs to a different environment or episode")
         frame = renderer.last
         if not frame or renderer.depth_buffers is None:
             raise ValueError("policy observation requires a completed RGB-D frame")
         start_s = slot.start_step / physics_hz
-        captured_at_s = float(frame["sim_time_s"]) - start_s
         timestamp = (step - slot.start_step) / physics_hz
+        captured_at_s = _sample_time(float(frame["sim_time_s"]) - start_s, timestamp)
         # TaskEnv has already localized both robot poses and their sample time.
-        sampled_at_s = float(slot.state["sim_time_s"])
-        if not (0 <= captured_at_s <= timestamp + 1e-9 and 0 <= sampled_at_s <= timestamp + 1e-9):
-            raise ValueError("sensor sample outside the current episode")
+        sampled_at_s = _sample_time(float(slot.state["sim_time_s"]), timestamp)
         vision = {}
         for name, c in self.calibration.items():
             pose = frame["cameras"][name]["poses"][slot.index]

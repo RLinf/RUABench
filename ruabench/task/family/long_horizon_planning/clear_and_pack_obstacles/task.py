@@ -151,7 +151,7 @@ class TrackPackTask(ScoredCartonShipTask):
         self.track_config = source_config("TRACK-CLEAR-01")
         self.track_config.center_xy_m = [-0.46, -0.49]
         for entity in self.track_config.entities:
-            if entity.entity_id not in {"panda", "table_support", "recovery"}:
+            if entity.role != "robot" and entity.entity_id not in {"table_support", "recovery"}:
                 entity.position = [
                     entity.position[0] - 0.46,
                     entity.position[1] - 0.49,
@@ -362,7 +362,7 @@ class TrackPackTask(ScoredCartonShipTask):
             builder,
             primary,
             secondary,
-            {"panda", "table_support", *self.cargo_ids},
+            {"table_support", *self.cargo_ids},
         )
 
     def reset(self, context, rng):

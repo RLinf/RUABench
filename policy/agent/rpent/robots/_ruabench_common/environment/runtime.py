@@ -57,9 +57,9 @@ def episode_args(args, output_dir):
             and not has_robot_config
             and _layout_is_single_panda(layout_path)
         ):
-            from ruabench.core.config import CONFIG_DIR
+            from ruabench.env.robot.profile import ROBOT_CONFIGS
 
-            identity.extend(("--robot-config", str(CONFIG_DIR / "robots/fr3_sharpa.yaml")))
+            identity.extend(("--robot-config", str(ROBOT_CONFIGS["fr3_sharpa"])))
     else:
         config_path = getattr(args, "config", None)
         if config_path is not None:

@@ -10,7 +10,8 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from ruabench.core.config import get_task_registry
+from ruabench.core.config import get_task_registry, read_document
+from ruabench.env.robot.profile import ROBOT_CONFIGS, load_robot_profile
 from ruabench.runner.evaluation.policy_spec import PolicySpec
 from ruabench.runner.evaluation.report.trial import member as member
 from ruabench.runner.evaluation.report.trial import read_json as read_json
@@ -30,7 +31,6 @@ DEFAULT_ASSET_REVISION = "main"
 SUPPORTED_ASSET_REPOS = {
     ASSET_REPO: ("asset", DEFAULT_ASSET_REVISION),
 }
-DUAL_ARX5 = "dual_arx5_gripper"
 ALL_SCENES = ("home", "laboratory", "warehouse")
 
 LAYOUT_RUNTIME_DEFAULTS = {
@@ -195,18 +195,31 @@ def select_trials(
     return sharded, missing_tasks
 
 
+def check_policy_arms(embodiment: str, contract_arms: list[dict]) -> None:
+    """Validate the policy once against the target robot, including mirrored layouts."""
+    arms = read_document(ROBOT_CONFIGS[embodiment])["arms"]
+    if len(contract_arms) != len(arms) or {a["arm_id"] for a in contract_arms} != set(arms):
+        raise ValueError(f"Policy arm IDs do not match {embodiment}")
+    for arm in contract_arms:
+        profile = load_robot_profile(arms[arm["arm_id"]])
+        hand_joints = () if profile.supports_gripper_width else profile.hand_joint_names
+        if (
+            tuple(arm["joint_names"]) != profile.arm_joint_names
+            or tuple(arm.get("hand_joint_names") or ()) != hand_joints
+        ):
+            raise ValueError(f"Policy joint order for {arm['arm_id']} does not match {embodiment}")
+
+
 def check_layout(
     layout_path: Path,
     row: dict[str, Any],
     *,
     contract_metadata: dict | None = None,
     expected_embodiment: str | None = None,
-    target_embodiment: str | None = None,
 ) -> None:
     data = layout_path.read_bytes()
     obj = json.loads(data)
     check_layout_identity(obj, data, row, expected_embodiment)
-    actual_emb = target_embodiment or obj.get("embodiment")
     if contract_metadata is not None:
         contract = contract_metadata["contract"]
         protocol = obj.get("protocol") or {}
@@ -221,29 +234,6 @@ def check_layout(
             raise ValueError(
                 f"policy evaluation requires 200 Hz physics and {expected_hz} Hz cameras: "
                 f"{layout_path}"
-            )
-        contract_arms = contract["arms"]
-        expected_dexterous = any(bool(arm.get("hand_joint_names")) for arm in contract_arms)
-        if len(contract_arms) == 1:
-            if expected_dexterous:
-                arm0 = contract_arms[0]
-                arm_id = str(arm0.get("arm_id") or "").lower()
-                joint_names = tuple(arm0.get("joint_names") or ())
-                is_arx5 = arm_id.startswith("arx5") or (
-                    len(joint_names) == 6
-                    and all(str(joint).startswith("joint") for joint in joint_names)
-                )
-                expected_contract_emb = "arx5_dexterous" if is_arx5 else "fr3_sharpa"
-            else:
-                expected_contract_emb = "panda_gripper"
-        elif len(contract_arms) == 2:
-            expected_contract_emb = "dual_arx5_sharpa" if expected_dexterous else DUAL_ARX5
-        else:
-            raise ValueError(f"unsupported contract arm count: {len(contract_arms)}")
-        if actual_emb != expected_contract_emb:
-            raise ValueError(
-                f"frozen robot embodiment {actual_emb!r} differs from the policy contract "
-                f"{expected_contract_emb!r}: {layout_path}"
             )
 
 
@@ -397,7 +387,6 @@ def detect_task_embodiment(task: str) -> str:
         config_default_path,
         group_default_path,
         merge,
-        read_document,
         read_task_layers,
     )
     from ruabench.env.robot.profile import resolve_robot_config
