@@ -27,6 +27,7 @@ from ruabench.core.types import (
     clamp_measured_positions,
     ordered_positions,
 )
+from ruabench.env.observation import ObservationManager
 from ruabench.env.planner.sharpa import DualSharpaMotion, MotionConflict, SharpaArm
 from ruabench.runner.recording.eval_layout import trial_task_id
 from ruabench.runner.recording.reporting import collider_metadata
@@ -90,13 +91,20 @@ class InteractiveBridge:
         self.policy_error = None
         self._lock = threading.Lock()
 
-    def get_metadata(self, timeout_s=None):
+    def _wait_ready(self, timeout_s):
         wait_s = _default_startup_timeout_s() if timeout_s is None else timeout_s
         if not self.ready.wait(wait_s):
             raise TimeoutError("RUABench environment is not ready")
         if self.metadata is None:
             raise RuntimeError("RUABench failed before initialization")
+
+    def get_metadata(self, timeout_s=None):
+        self._wait_ready(timeout_s)
         return copy.deepcopy(self.metadata)
+
+    def get_policy_metadata(self, timeout_s=None):
+        self._wait_ready(timeout_s)
+        return self.observations.get_metadata()
 
     @staticmethod
     def _expected_sim_duration_s(method, payload, *, control_hz=None):
@@ -145,6 +153,7 @@ class InteractiveBridge:
         """Called only by client threads. A timeout aborts the episode, not retries."""
         if method not in {
             "observe",
+            "observe_policy",
             "motion_state",
             "plan_path",
             "execute",
@@ -206,31 +215,10 @@ class InteractiveBridge:
             slot.actions.frame_error = motion.frame_error
         config = run.episode_configs[self.env_id] if hasattr(run, "episode_configs") else run.config
         camera = config.environment.camera
-        for name in run.renderer.view_names:
-            if name == "external":
-                fov = slot.world.camera.camera_pose(camera.view)["vertical_fov_degrees"]
-            elif name == "wrist":
-                fov = camera.wrist.vertical_fov_degrees
-            else:
-                from ruabench.env.camera import CameraUtils
-
-                fov = CameraUtils.wrist_mount(camera, name)["vertical_fov_degrees"]
-            # Match Camera._camera_cfg's square pixels and centred pinhole aperture.
-            focal = camera.height / (2 * math.tan(math.radians(fov) / 2))
-            self.camera_calibration[name] = {
-                "width": camera.width,
-                "height": camera.height,
-                "intrinsic_matrix": [
-                    [focal, 0.0, camera.width / 2],
-                    [0.0, focal, camera.height / 2],
-                    [0.0, 0.0, 1.0],
-                ],
-                "pose_convention": "opengl",
-                "pose_frame": "world",
-                "depth_type": "distance_to_image_plane",
-                "depth_units": "m",
-                "depth_enabled": bool(camera.depth),
-            }
+        self.observations = ObservationManager(
+            slot, camera, run.renderer.view_names, run.config.run.control_hz
+        )
+        self.camera_calibration = self.observations.calibration
         mode = str(getattr(run.config.run, "mode", "realtime"))
         difficulty = difficulty_metadata(
             mode=mode,
@@ -251,7 +239,7 @@ class InteractiveBridge:
             ),
             "instruction": episode_instruction(slot.task),
             "robot_id": slot.world.robot.robot_id,
-            "robot_base_pose": slot.world.robot.description()["base_pose"],
+            "robot_base_pose": self.observations.base_poses[slot.world.robot.robot_id],
             "joint_names": list(slot.world.robot.joint_names),
             "gripper_max_width_m": slot.world.robot.gripper_max_width_m,
             "cameras": list(run.renderer.view_names),
@@ -287,7 +275,7 @@ class InteractiveBridge:
                         if getattr(robot, "profile", None) is not None
                         else {}
                     ),
-                    "robot_base_pose": robot.description()["base_pose"],
+                    "robot_base_pose": self.observations.base_poses[name],
                     "joint_names": list(robot.joint_names),
                     "joint_limits_rad": getattr(robot, "joint_limits", None),
                     "hand_joint_names": list(getattr(robot, "hand_joint_names", ())),
@@ -353,7 +341,7 @@ class InteractiveBridge:
             and (self.pending is None or self.pending.method == "plan_path")
         )
 
-    def observation(self, run):
+    def _sync_observation(self, run):
         # Offline callers must see the final action state even between regular
         # video capture ticks. Render that state without taking a physics step.
         if getattr(run, "_offline", False):
@@ -372,6 +360,26 @@ class InteractiveBridge:
                 # Extra observation frames are not extra fixed-rate video frames.
                 run.renderer.drain(use_finish_time=False)
                 run.sync_render_frame()
+
+    def _resolve_observation(self, run, request):
+        if request.method == "observe":
+            request.resolve(self.observation(run))
+            return
+        self._sync_observation(run)
+        try:
+            result = self.observations.get_obs(
+                run.slots[self.env_id],
+                run.renderer,
+                step=run.steps,
+                physics_hz=run.config.environment.simulation.physics_hz,
+            )
+        except (ValueError, TypeError, KeyError) as exc:
+            request.resolve(error=exc)
+        else:
+            request.resolve(result)
+
+    def observation(self, run):
+        self._sync_observation(run)
         slot = run.slots[self.env_id]
         result = run.policy_observation(
             slot, run.steps / run.config.environment.simulation.physics_hz
@@ -562,7 +570,7 @@ class InteractiveBridge:
                     run.stop.set()
         if self._deferred_observation is not None and self._fresh_observation_ready(run, slot):
             request, self._deferred_observation = self._deferred_observation, None
-            request.resolve(self.observation(run))
+            self._resolve_observation(run, request)
         if (
             self.pending is not None
             and self.pending.method != "plan_path"
@@ -595,9 +603,9 @@ class InteractiveBridge:
                     and request.payload["episode_id"] != slot.episode_id
                 ):
                     raise ValueError("request belongs to a different episode")
-                if request.method == "observe":
+                if request.method in {"observe", "observe_policy"}:
                     if self._fresh_observation_ready(run, slot):
-                        request.resolve(self.observation(run))
+                        self._resolve_observation(run, request)
                     elif self._deferred_observation is not None:
                         raise ValueError("an observation request is already pending")
                     else:
@@ -821,7 +829,7 @@ class InteractiveBridge:
             self.started.set()
             if self._deferred_observation is not None:
                 request, self._deferred_observation = self._deferred_observation, None
-                if self.last_observation is not None:
+                if request.method == "observe" and self.last_observation is not None:
                     request.resolve(copy.deepcopy(self.last_observation))
                 else:
                     request.resolve(error=RuntimeError(reason))
@@ -886,6 +894,9 @@ class InteractiveBridgeGroup:
 
     def get_metadata(self, timeout_s=None, *, env_id=None):
         return self.select(env_id).get_metadata(timeout_s)
+
+    def get_policy_metadata(self, timeout_s=None, *, env_id=None):
+        return self.select(env_id).get_policy_metadata(timeout_s)
 
     def call(self, method, payload=None, *, env_id=None, timeout_s=_DEFAULT_TIMEOUT):
         payload = dict(payload or {})
