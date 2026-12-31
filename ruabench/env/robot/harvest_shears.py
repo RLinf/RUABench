@@ -124,7 +124,7 @@ class HarvestShearRobot(RobotManager):
         self.shear_bodies = {
             name: i
             for i, name in enumerate(art.body_names)
-            if name == self.tool_frame or name.startswith("shear_")
+            if name == self.ee_link or name.startswith("shear_")
         }
         self.shear_dofs = {
             name: i for i, name in enumerate(art.joint_names) if name.startswith("shear_")

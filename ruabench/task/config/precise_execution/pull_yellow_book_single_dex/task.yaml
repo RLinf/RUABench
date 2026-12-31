@@ -1,6 +1,6 @@
 task_id: BOOK-EXTRACT-01-DEX
 defaults:
-  robot: robots/fr3_sharpa.yaml
+  robot: robots/fr3_sharpa_single.yaml
   realtime_rendering: rendering/realtime_single.yaml
   scene: ../../../../../assets/scenes/workcells/warehouse/configs/warehouse_process.yaml
 parameters:
