@@ -280,9 +280,7 @@ class CupBounceTask(ReboundTask):
         }
 
     def build_scene(self, builder):
-        merge_scene(
-            builder, self.definitions, self.search.definitions, {"panda", "table_support", "ball"}
-        )
+        merge_scene(builder, self.definitions, self.search.definitions, {"table_support", "ball"})
 
     def scene_spec(self):
         scene = super().scene_spec()

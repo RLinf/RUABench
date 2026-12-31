@@ -54,12 +54,20 @@ Grippers report `gripper_max_width_m` for the full opening. Hands report
 [lower, upper] pair in radians in the corresponding joint name order.
 The limits come from the initialized robot used for action validation.
 
-Read arm and camera IDs from the metadata, including for a single arm.
-Use the arm ID to route observations and actions within an episode.
-Select the robot description by `model`.
+Use the configured arm and camera IDs even for a single arm. An arm ID routes
+observations and actions within an episode. Single-arm Panda and FR3 + Sharpa
+episodes use `arm`. Dual-arm episodes use `left` and `right` regardless of
+dictionary order. Use the same IDs as keys in the action payload's `arms`
+mapping. Select the robot description by `model`. For example, the tomato
+harvesting task uses `arx5_harvest_shears` on the left and `arx5` on the
+right. Both use the `gripper` width interface.
 Match joints by name to the declared order, even if a URDF lists them in a
 different order. The `ee_link` names the link measured by `ee_pose`. On
 ARX5 this is `link6`, which differs from the gripper's grasp centre `tcp`.
+
+When upgrading from a checkout that used `panda` as the single-arm ID,
+refresh the public layouts with `bash scripts/download_layouts.sh`. Use
+`robots/fr3_sharpa_single.yaml` for the FR3 configuration.
 
 Dual wrist views have distinct IDs. The native compatibility alias for the
 primary wrist is omitted.
@@ -134,8 +142,9 @@ wrenches, contact locations, object identities or peak values are published.
 
 ## Native SDK batches
 
-The native `env.observe()` call supports RGB-D, RGB only and no camera.
-It returns batched `proprio`, `images`, `instruction` and `task_description`.
+The [native SDK](sdk.py) assembles batches for trusted environment clients.
+`env.observe()` supports RGB-D, RGB only and no camera. It returns batched
+`proprio`, `images`, `instruction` and `task_description`.
 Use `env.observation_spec` for their shapes and data types. SDK `tcp_pose`
 uses the robot base as its reference frame. Policy `ee_pose` uses the
 episode world. Native SDK depth has a trailing singleton channel and a

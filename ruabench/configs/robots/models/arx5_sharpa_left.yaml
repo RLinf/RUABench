@@ -5,7 +5,7 @@ tactile_feedback: true
 usd_path: ../../../../assets/robots/arx5_sharpa/arx5_sharpa_left_compliant.usda
 planner_model: ../../../../assets/robots/arx5_sharpa/curobo_left_compact.yml
 wrist_camera: ../../cameras/arx5_sharpa_wrist.yaml
-tool_frame: link6
+ee_link: link6
 palm_frame: left_hand_C_MC
 arm_joint_names:
 - joint1

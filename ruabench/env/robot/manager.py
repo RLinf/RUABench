@@ -58,8 +58,8 @@ class RobotManager(RobotStateReads):
         self._tactile_self_sign = -1.0
         self.env_index = 0
         self.batch_size = 1
-        self.robot_id = data.get("robot_id", "panda")
-        self.tool_frame = self.profile.tool_frame
+        self.robot_id = data.get("robot_id", "arm")
+        self.ee_link = self.profile.ee_link
 
     def _cache_state_config(self):
         if hasattr(self.config, "gripper_mode"):
@@ -210,7 +210,7 @@ class RobotManager(RobotStateReads):
             self.right_finger_id = self.articulation.find_bodies(self.finger_links[1])[0][0]
 
     def _initialize_control(self):
-        self.hand_id = self.articulation.find_bodies(self.tool_frame)[0][0]
+        self.hand_id = self.articulation.find_bodies(self.ee_link)[0][0]
         self.joint_names = tuple(self.profile.arm_joint_names)
         self.arm_ids = tuple(self.articulation.joint_names.index(n) for n in self.joint_names)
         self.finger_ids = tuple(
@@ -567,7 +567,7 @@ class RobotManager(RobotStateReads):
                 0.35
                 if (
                     "sharpa" in str(getattr(getattr(self, "profile", None), "name", ""))
-                    or str(getattr(self, "tool_frame", "")).endswith("_C_MC")
+                    or str(self.ee_link).endswith("_C_MC")
                 )
                 else 1e-4
             )
@@ -588,7 +588,7 @@ class RobotManager(RobotStateReads):
         return {
             "robot_id": self.robot_id,
             "joint_names": list(self.joint_names),
-            "tool_frame": self.tool_frame,
+            "tool_frame": self.ee_link,
             "planner_model": self.profile.planner_model,
             "profile": self.profile.name,
             "asset_id": self.profile.asset_id,
@@ -729,7 +729,7 @@ class RobotManager(RobotStateReads):
                 value.item() if isinstance(value, np.generic) else value for value in initial
             ]
         entity = {
-            "entity_id": data.get("robot_id", "panda"),
+            "entity_id": data.get("robot_id", "arm"),
             "role": "robot",
             "asset_id": profile.asset_id,
             "position": list(data.position_m),

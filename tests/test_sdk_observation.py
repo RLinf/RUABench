@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from ruabench.env.camera.render import Renderer
-from ruabench.env.observation import ObservationManager
+from ruabench.env.observation import sdk
 from ruabench.env.robot.state import RobotStateReads
 from ruabench.runner import parallel
 from ruabench.runner.environment import RemoteEnvironmentClient, RUABenchEnvironment
@@ -28,7 +28,7 @@ def make_slot(index, *, dual=False, hand=False):
             data=NS(joint_vel=np.arange(8, dtype=float).reshape(2, 4).view(CpuRows))
         )
         arm.supports_gripper_width = not hand
-        arm.arm_positions = Mock(return_value=(0.25, 0.75))
+        arm.arm_positions = Mock(return_value=(9.0, 8.0))
         arm.model = {"fingertip_links": ["thumb"]}
         arm.frame_pose = Mock(return_value=(17, 1, 0))
         arm.description = Mock(
@@ -36,6 +36,7 @@ def make_slot(index, *, dual=False, hand=False):
         )
         robots[name] = arm
         states[name] = {
+            "joint_pos": [0.75, 0.2, 0.25, 0.6],
             "hand_position": [16, 0, 2 if name == "right" else 1],
             "hand_quaternion": [1, 0, 0, 0],
             "finger_gap": 0.03,
@@ -78,6 +79,7 @@ def test_no_camera_sdk_keeps_base_frame_and_joint_order(dual, hand):
         expected |= {"hand_joint_position", "hand_joint_velocity"} if hand else {"gripper_width"}
         assert set(row) == expected
         assert all(array.dtype == np.float32 for array in row.values())
+        np.testing.assert_array_equal(row["joint_position"], [[0.25, 0.75], [0.25, 0.75]])
         np.testing.assert_array_equal(row["joint_velocity"], [[2, 0], [6, 4]])
         np.testing.assert_array_equal(
             row["tcp_pose"][1], [0, 0, 2 if name == "right" else 1, 1, 0, 0, 0]
@@ -88,6 +90,16 @@ def test_no_camera_sdk_keeps_base_frame_and_joint_order(dual, hand):
             np.testing.assert_allclose(row["gripper_width"], [[0.03], [0.03]])
         row_spec = spec["proprio"][name] if dual else spec["proprio"]
         assert row_spec["tcp_pose"] == {"shape": (2, 7), "dtype": "float32"}
+
+
+def test_missing_world_snapshot_cannot_mix_local_pose_with_world_base():
+    env = sdk_env()
+    slot = env.slots[1]
+    slot.offset = (16, 0, 0)
+    slot.state["robot"] = {**slot.world_state["robot"], "hand_position": [0, 0, 1]}
+    slot.world_state = {}
+    with pytest.raises(RuntimeError, match="world snapshot"):
+        env.observe()
 
 
 def test_only_offline_manual_sdk_reads_fingertips():
@@ -115,9 +127,9 @@ def test_frozen_rows_survive_buffer_reuse_and_transport(monkeypatch, depth):
     renderer.last = {"buffer": 0}
     stopped = env.slots[1]
     stopped.active = False
-    stopped.terminal_proprio = ObservationManager.proprioception(stopped, include_fingertips=False)
+    stopped.terminal_proprio = sdk.proprioception(stopped, include_fingertips=False)
     stopped.terminal_images = {v: renderer.snapshot_view(1, v) for v in renderer.view_names}
-    stopped.world.robot.arm_positions.side_effect = AssertionError("resampled a stopped arm")
+    stopped.world.robot.description.side_effect = AssertionError("resampled a stopped arm")
     renderer.buffers.fill(88)
     if depth:
         renderer.depth_buffers.fill(1.5)

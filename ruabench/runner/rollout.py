@@ -620,6 +620,7 @@ class RolloutRunner:
             env.renderer.wait_initial(
                 env.render_poses(),
                 visuals=env.render_visuals(),
+                on_frame=env.record_frame,
                 frame_processors=frame_processors,
             )
             env._mark_visuals_synced()
@@ -961,6 +962,7 @@ class RolloutRunner:
                     env.render_poses(),
                     sim_time_s=env.steps / env.config.environment.simulation.physics_hz,
                     visuals=env.render_visuals(),
+                    on_frame=env.record_frame,
                     frame_processors=frame_processors,
                 )
                 env._mark_visuals_synced()

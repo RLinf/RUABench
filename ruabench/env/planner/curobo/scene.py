@@ -120,9 +120,9 @@ class PlanningScene:
                 continue
             self._peer_arms[arm_id] = arm
             gripper_links = set(getattr(arm, "finger_links", ()))
-            tool_frame = getattr(arm, "tool_frame", None)
-            if tool_frame:
-                gripper_links.add(tool_frame)
+            ee_link = getattr(arm, "ee_link", None)
+            if ee_link:
+                gripper_links.add(ee_link)
             for index, link in enumerate(arm.articulation.body_names):
                 identity = f"robot:{arm_id}/{link}"
                 roots[identity] = arm.prim_path + "/" + link
@@ -750,9 +750,9 @@ class PlanningScene:
                         other_arm, link_name = owner.split(":", 1)[1].split("/", 1)
                         other_robot, _link_index = self.other_arm_links[owner]
                         gripper_links = set(getattr(other_robot, "finger_links", ()))
-                        tool_frame = getattr(other_robot, "tool_frame", None)
-                        if tool_frame:
-                            gripper_links.add(tool_frame)
+                        ee_link = getattr(other_robot, "ee_link", None)
+                        if ee_link:
+                            gripper_links.add(ee_link)
                         if link_name in gripper_links and other_arm in co_holding:
                             continue
                 arm, link_index = self.other_arm_links[owner]

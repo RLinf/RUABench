@@ -8,11 +8,7 @@ import numpy as np
 from ruabench.env.camera.mounts import CameraMounts
 
 
-class CameraConfig(CameraMounts):
-    """Validate capture settings and decide whether views can share an RGBD product."""
-
-
-class CameraUtils(CameraConfig):
+class CameraUtils(CameraMounts):
     """Camera configuration, orientation and RGB-D conversion."""
 
     @staticmethod

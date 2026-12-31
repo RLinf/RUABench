@@ -12,7 +12,14 @@ from omegaconf import OmegaConf
 
 from ruabench.core.config import CONFIG_DIR, as_bool, read_document, resolve_path
 
-MODELS_DIR = CONFIG_DIR / "robots" / "models"
+ROBOTS_DIR = CONFIG_DIR / "robots"
+MODELS_DIR = ROBOTS_DIR / "models"
+ROBOT_CONFIGS = {
+    "panda_gripper": ROBOTS_DIR / "panda_single.yaml",
+    "fr3_sharpa": ROBOTS_DIR / "fr3_sharpa_single.yaml",
+    "dual_arx5_gripper": ROBOTS_DIR / "arx5_dual.yaml",
+    "dual_arx5_sharpa": ROBOTS_DIR / "arx5_sharpa_dual.yaml",
+}
 MANAGERS = {"harvest_shears": ("ruabench.env.robot.harvest_shears", "HarvestShearRobot")}
 _ARM_META_KEYS = frozenset({"model", "position_m", "orientation_wxyz", "prim_path", "robot_id"})
 _DEEP_MERGE_KEYS = frozenset({"actuators", "initial_joint_positions"})
@@ -22,7 +29,7 @@ _DEEP_MERGE_KEYS = frozenset({"actuators", "initial_joint_positions"})
 class RobotProfile:
     name: str
     asset_id: str
-    tool_frame: str
+    ee_link: str
     arm_joint_names: tuple[str, ...]
     hand_joint_names: tuple[str, ...]
     contact_links: tuple[str, ...]
@@ -77,11 +84,11 @@ def _resolve_model_path(model_ref: str | Path, base_dir: Path | None) -> Path:
     if ref.is_absolute():
         return ref
     if ref.suffix in {".yaml", ".yml"} or "/" in str(model_ref):
-        root = base_dir if base_dir is not None else CONFIG_DIR / "robots"
+        root = base_dir if base_dir is not None else ROBOTS_DIR
         candidate = (root / ref).resolve()
         if candidate.is_file():
             return candidate
-        return (CONFIG_DIR / "robots" / ref).resolve()
+        return (ROBOTS_DIR / ref).resolve()
     return (MODELS_DIR / f"{model_ref}.yaml").resolve()
 
 
@@ -194,7 +201,7 @@ def profile_from_spec(spec: Mapping) -> RobotProfile:
     arm_joints = tuple(data["arm_joint_names"])
     hand_joints = tuple(data.get("hand_joint_names") or ())
     links = tuple(data.get("contact_links") or ())
-    tool_frame = data["tool_frame"]
+    ee_link = data["ee_link"]
     max_width = data.get("gripper_max_width_m")
     open_pos = data.get("open_hand_positions")
     if open_pos is None:
@@ -208,12 +215,12 @@ def profile_from_spec(spec: Mapping) -> RobotProfile:
         or any(link not in links or groups.get(link) != digit for digit, link in pads.items())
     ):
         raise ValueError("tactile_pads must identify distinct hand links in their finger groups")
-    body_paths = dict(data.get("body_paths") or {link: link for link in (*links, tool_frame)})
+    body_paths = dict(data.get("body_paths") or {link: link for link in (*links, ee_link)})
     exclusions = tuple(tuple(pair) for pair in (data.get("collision_exclusions") or ()))
     return RobotProfile(
         name=name,
         asset_id="isaac/" + name,
-        tool_frame=tool_frame,
+        ee_link=ee_link,
         arm_joint_names=arm_joints,
         hand_joint_names=hand_joints,
         contact_links=links,

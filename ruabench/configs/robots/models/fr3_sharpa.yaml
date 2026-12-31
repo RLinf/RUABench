@@ -6,7 +6,7 @@ tactile_feedback: true
 usd_path: ../../../../assets/robots/fr3_sharpa/FR3_Sharpa_right.usd
 planner_model: ../../../../assets/robots/fr3_sharpa/curobo.yaml
 wrist_camera: ../../cameras/fr3_sharpa_wrist.yaml
-tool_frame: right_hand_C_MC
+ee_link: right_hand_C_MC
 arm_joint_names:
 - fr3_joint1
 - fr3_joint2
