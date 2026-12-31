@@ -260,6 +260,48 @@ def test_deferred_public_read_never_receives_terminal_cache(finish):
     assert request.done.is_set()
 
 
+@pytest.mark.parametrize("deferred", [False, True])
+def test_inactive_slot_rejects_policy_read_before_group_closes(deferred):
+    group, run = _episode()
+    bridge = group.select(1)
+    run.slots[0] = NS(active=True)
+    run.visual_observation_ready = lambda: False
+    request = Request("observe_policy", {})
+    bridge.requests.put(request)
+    if deferred:
+        group.service(run)
+        assert not request.done.is_set()
+
+    slot = run.slots[1]
+    slot.active = False
+    slot.metrics = NS(start=0)
+    run.reporter = Mock()
+    run.reporter.episode_metrics.return_value = {"score": 1}
+    run.steps += 1
+    group.service(run)
+
+    assert request.done.is_set() and request.result is None
+    assert request.error is not None and bridge.closed.is_set()
+    assert bridge.call("observe")["evaluation"] == {"score": 1}
+    assert not group.select(0).closed.is_set()
+
+
+@pytest.mark.parametrize("hz", [60, 120, 240])
+def test_first_sample_after_reset_tolerates_roundoff(hz):
+    group, run = _episode()
+    slot = run.slots[1]
+    slot.start_step = 23
+    frame_s = slot.start_step * (1 / hz)
+    run.renderer.last["sim_time_s"] = frame_s
+    slot.state["sim_time_s"] = frame_s - slot.start_step / hz
+    obs = group.select(1).observations.get_obs(
+        slot, run.renderer, step=slot.start_step, physics_hz=hz
+    )
+    assert obs["timestamp"] == 0
+    assert all(view["timestamp"] == 0 for view in obs["vision"].values())
+    assert all(arm["timestamp"] == 0 for arm in obs["state"].values())
+
+
 @pytest.mark.parametrize("time_s", [0.99, 1.11, float("nan")])
 def test_reject_invalid_frame_time(time_s):
     group, run = _episode()
