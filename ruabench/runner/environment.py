@@ -17,7 +17,7 @@ import numpy as np
 
 from ruabench.core.language import episode_instruction, sample_episode_language, task_language
 from ruabench.core.state import local_prim_path, state_json
-from ruabench.env.observation import ObservationManager
+from ruabench.env.observation import sdk
 from ruabench.env.planner.arm_actions import pending_chunk_ids
 from ruabench.env.scene.assets import collider_policy_for_mode
 from ruabench.env.task_env import TaskEnv, TaskSlot
@@ -720,6 +720,7 @@ class RUABenchEnvironment(TaskEnv):
                     warmup=bool(render_paths),
                     sim_time_s=self.steps / self.config.environment.simulation.physics_hz,
                     visuals=self.render_visuals(),
+                    on_frame=self.record_frame,
                     frame_processors=frame_processors,
                     reset_history=True,
                 )
@@ -820,7 +821,7 @@ class RUABenchEnvironment(TaskEnv):
         if self._offline and self.renderer is not None:
             self.renderer.drain(on_frame=self.record_frame, use_finish_time=not self._offline)
             self.sync_render_frame()
-        return ObservationManager.batch(
+        return sdk.batch(
             self.slots,
             self.renderer,
             include_fingertips=self._offline_manual_sdk(),
@@ -829,7 +830,7 @@ class RUABenchEnvironment(TaskEnv):
 
     @property
     def observation_spec(self):
-        return ObservationManager.observation_spec(self.observe())
+        return sdk.observation_spec(self.observe())
 
     def step(self, action):
         return self.chunk_step(_expand_step_action(action))
@@ -1239,13 +1240,13 @@ class RUABenchEnvironment(TaskEnv):
         return cleanup_errors
 
     def sync_render_frame(self):
+        """Expose the latest image. Only capture callbacks enqueue video frames."""
         frame = self.renderer.last
         if frame is not None:
             self.frames = self.renderer.frame
             self.frame_time = frame["sim_time_s"]
             self.camera.capture_started_s = frame["snapshot_s"]
             self.camera.capture_finished_s = frame["finished_s"]
-            self.record_frame(frame)
 
     def visual_observation_ready(self):
         guard = self._realtime_guard

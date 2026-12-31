@@ -453,6 +453,7 @@ class Renderer:
         visuals=(),
         reset_history=False,
         frame_processors=(),
+        on_frame=None,
     ):
         """Wait for a fresh image at startup or while episode time is paused for reset."""
         if self._pending:
@@ -501,7 +502,7 @@ class Renderer:
                     else:
                         client.acquire(message["buffer"])
                     waiting.remove(client)
-        self._publish(first, initial, None, None)
+        self._publish(first, initial, on_frame, None)
         self.snapshot(0)
         return self.frame
 

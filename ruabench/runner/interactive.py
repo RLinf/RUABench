@@ -345,16 +345,11 @@ class InteractiveBridge:
         if getattr(run, "_offline", False):
             run.renderer.drain(on_frame=run.record_frame, use_finish_time=False)
             run.sync_render_frame()
-            now = run.steps / run.config.environment.simulation.physics_hz
+            physics_hz = run.config.environment.simulation.physics_hz
+            now = run.steps / physics_hz
             if run.frame_time < now - 1e-9:
-                frame_processors = run.render_frame_processors()
-                run.renderer.submit(
-                    run.render_poses(),
-                    now,
-                    visuals=run.render_visuals(),
-                    frame_processors=frame_processors,
-                )
-                run._mark_visuals_synced()
+                run.project_capture_visuals(1 / physics_hz)
+                run.submit_render_frame(now)
                 # Extra observation frames are not extra fixed-rate video frames.
                 run.renderer.drain(use_finish_time=False)
                 run.sync_render_frame()

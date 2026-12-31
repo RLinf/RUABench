@@ -50,6 +50,8 @@ def _episode(embodiment="panda_gripper", *, depth=True, overrides=None):
     renderer.view_names = (
         ("external", "wrist_left", "wrist_right") if dual else ("external", "wrist")
     )
+    if dual:
+        renderer.primary_wrist_view = "wrist_right"
     # Two environment slots per view. Only the second one may be read.
     renderer.buffers = np.zeros((1, len(renderer.view_names) * 2, 2, 3, 4), np.uint8)
     renderer.depth_buffers = np.zeros(renderer.buffers.shape[:-1], np.float32) if depth else None
@@ -224,6 +226,17 @@ def test_fr3_hand_action_maps_observed_joints_by_name():
     assert list(resolve_hand_action(action, robot)) == measured
 
 
+@pytest.mark.parametrize("embodiment", ["dual_arx5_gripper", "dual_arx5_sharpa"])
+def test_selected_wrist_alias_is_native_only(embodiment):
+    group, run = _episode(embodiment)
+    bridge = group.select(1)
+    assert bridge.get_metadata()["primary_wrist_camera"] == "wrist_right"
+    cameras = bridge.observation(run)["cameras"]
+    assert cameras["wrist"] == cameras["wrist_right"]
+    assert cameras["wrist"]["pose"] != cameras["wrist_left"]["pose"]
+    assert set(bridge.get_policy_metadata()["cameras"]) == {"external", "wrist_left", "wrist_right"}
+
+
 def test_rgb_only_native_client_remains_available():
     group, run = _episode(depth=False)
     bridge = group.select(1)
@@ -333,26 +346,30 @@ def test_offline_read_refreshes_once_without_advancing_physics():
     group, run = _episode()
     bridge = group.select(1)
     run._offline = True
+    run.camera = NS()
     run.record_frame = Mock()
+    run.renderer.last.update(snapshot_s=0, finished_s=1)
     run.renderer.drain = Mock()
-    run.render_frame_processors = Mock(return_value=[])
+    run.renderer.visual_revisions = None
+    run.visual_objects = []
     run.render_poses = Mock(return_value=[])
-    run.render_visuals = Mock(return_value=[])
-    run.project_capture_visuals = Mock()
-    run._mark_visuals_synced = Mock()
+    run.slots[0] = NS(active=False, start_step=0, terminal_state={}, task=NS(frame_processors=()))
+    slot = run.slots[1]
+    slot.terminal_state = {}
+    slot.task.frame_processors = ()
+    slot.task.visual_commands_at_capture = Mock(return_value=["spark"])
+    slot.world.apply_devices = Mock()
 
     def submit(poses, now, **kwargs):
+        slot.world.apply_devices.assert_called_once_with(["spark"])
         run.renderer.last.update(frame_id=8, sim_time_s=now)
 
-    def sync():
-        run.frame_time = run.renderer.last["sim_time_s"]
-
     run.renderer.submit = Mock(side_effect=submit)
-    run.sync_render_frame = sync
     for _ in range(2):
         request = Request("observe_policy", {})
         bridge.requests.put(request)
         bridge.service(run)
+        run.record_frame.assert_not_called()
         view = request.result["vision"]["external"]
         assert view["frame_id"] == 8 and view["timestamp"] == pytest.approx(0.1)
     run.renderer.submit.assert_called_once()

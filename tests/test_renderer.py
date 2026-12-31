@@ -72,6 +72,21 @@ def test_batch_slot_view_pixels_and_invalid_depth():
     assert np.isinf(depth[1, 0, 1])
 
 
+def test_reset_frame_is_published_to_recorder_once():
+    r = single()
+    r.sent = r.received
+    r.wait_for_frame = lambda timeout: True
+    client = r.clients[0]
+    client.check_startup = client.verify_priority = lambda: None
+    client.send = lambda *args, **kwargs: None
+    client.send_command = lambda command: None
+    client.has_reply = lambda: True
+    client.receive = lambda: frame(1, 1)
+    recorded = []
+    r.wait_initial([], reset_history=True, on_frame=recorded.append)
+    assert recorded == [r.last] and r.last["frame_id"] == 1
+
+
 def test_recorder_backpressure_and_release_order():
     r = single()
     incoming = deque([frame(1, 1)])
@@ -196,19 +211,16 @@ def test_interactive_observation_no_extra_step(offline, stale):
         frame_time=0.025 if stale else 0.05,
         renderer=renderer,
         record_frame=lambda m: None,
-        render_frame_processors=list,
-        render_poses=list,
-        render_visuals=list,
-        _mark_visuals_synced=lambda: None,
+        project_capture_visuals=lambda dt: calls.append(("project", dt)),
         policy_observation=lambda slot, now: dict(captured_sim_time_s=run.frame_time),
     )
     renderer.drain = lambda **kw: calls.append(("drain", "on_frame" in kw))
 
-    def submit(poses, t, **kw):
+    def submit(t):
         calls.append(("submit", t))
         renderer.last = {"frame_id": 8, "cameras": {"external": {"poses": [[8]]}}}
 
-    renderer.submit = submit
+    run.submit_render_frame = submit
 
     def sync():
         if renderer.last["frame_id"] == 8:
@@ -218,7 +230,7 @@ def test_interactive_observation_no_extra_step(offline, stale):
     obs = bridge.observation(run)
     expected = [("drain", True)] if offline else []
     if offline and stale:
-        expected += [("submit", 0.05), ("drain", False)]
+        expected += [("project", 0.005), ("submit", 0.05), ("drain", False)]
     assert calls == expected and run.steps == 10
     cam = obs["cameras"]["external"]
     assert cam["frame_id"] == cam["pose"][0] == (8 if offline and stale else 7)

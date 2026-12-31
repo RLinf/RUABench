@@ -15,7 +15,7 @@ from pathlib import Path
 
 from ruabench.core.clock import RealtimeOverrun
 from ruabench.core.resources import fd_readiness
-from ruabench.env.observation.manager import ImageBatch
+from ruabench.env.observation.sdk import ImageBatch
 from ruabench.env.planner.arm_actions import pending_chunk_ids
 
 

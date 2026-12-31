@@ -94,8 +94,9 @@ geometry are excluded, even if native tactile feedback is enabled.
 
 ## Native SDK batches
 
-The native `env.observe()` call supports RGB-D, RGB only and no camera.
-It returns batched `proprio`, `images`, `instruction` and `task_description`.
+The [native SDK](sdk.py) assembles batches for trusted environment clients.
+`env.observe()` supports RGB-D, RGB only and no camera. It returns batched
+`proprio`, `images`, `instruction` and `task_description`.
 Use `env.observation_spec` for their shapes and data types. SDK `tcp_pose`
 uses the robot base as its reference frame. Policy `ee_pose` uses the
 episode world. Native SDK depth has a trailing singleton channel and a
