@@ -12,7 +12,7 @@ from ruabench.env.camera.render import Renderer, RenderWorker, renderer
 from ruabench.env.camera.render.client import RenderClient
 from ruabench.env.world import IsaacWorld
 from ruabench.runner import rollout
-from ruabench.runner.interactive import InteractiveBridge
+from ruabench.runner.interactive import InteractiveBridge, shared_render_device
 from ruabench.runner.rollout import RealtimeGuard, RolloutRunner
 
 
@@ -348,3 +348,18 @@ def test_invalid_environment_index_cannot_cross_into_another_view(index):
     for read in (renderer.snapshot, renderer.snapshot_depth, renderer.snapshot_view):
         with pytest.raises(IndexError, match="environment index"):
             read(index, "wrist_left")
+
+
+def test_shared_render_device_uses_physical_identity_even_with_empty_queue():
+    roles = {"planner": {"cuda_uuid": "GPU-a"}, "renderer": {"cuda_uuid": "GPU-a"}}
+    run = NS(config=NS(run=NS(mode="realtime")), renderer=single(), device_roles=roles)
+    assert run.renderer.oldest_pending_s is None
+    assert shared_render_device(run) == "GPU-a"
+    roles["renderer"]["cuda_uuid"] = "GPU-b"
+    assert shared_render_device(run) is None
+    roles["renderer"]["cuda_uuid"] = "GPU-a"
+    run.config.run.mode = "offline"
+    assert shared_render_device(run) is None
+    run.config.run.mode = "realtime"
+    run.renderer.view_names = ("external", "wrist")
+    assert shared_render_device(run) is None
