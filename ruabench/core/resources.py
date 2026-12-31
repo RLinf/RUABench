@@ -254,13 +254,10 @@ class RenderSlot:
             raise ValueError("expected a user-owned GPU lock file")
         return os.fdopen(fd, "r+b", buffering=0)
 
-    def observe(self, pending):
-        if pending:
+    def observe(self, oldest_pending_s):
+        if oldest_pending_s is not None:
             now = time.monotonic_ns()
-            if (
-                now * 1e-9 - next(iter(pending.values())) > 0.080
-                and now - self.last_signal > 5_000_000
-            ):
+            if now * 1e-9 - oldest_pending_s > 0.080 and now - self.last_signal > 5_000_000:
                 os.pwrite(self.file.fileno(), now.to_bytes(8, "little"), 0)
                 self.last_signal = now
 

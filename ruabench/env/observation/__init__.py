@@ -1,29 +1,5 @@
-"""Simulator-independent camera capture helpers and state projection."""
+"""Projection of captured images and robot state into observations."""
 
-from .projection import (
-    VK_ERROR_NOT_PERMITTED_EXT,
-    capture_view,
-    local_prim_path,
-    observation_spec,
-    project_capture_visuals,
-    render_frame_processors,
-    render_poses,
-    render_visuals,
-    state_json,
-    sync_render_frame,
-    visual_observation_ready,
-)
+from .projection import capture_view, local_prim_path, observation_spec, state_json
 
-__all__ = [
-    "VK_ERROR_NOT_PERMITTED_EXT",
-    "capture_view",
-    "local_prim_path",
-    "observation_spec",
-    "project_capture_visuals",
-    "render_frame_processors",
-    "render_poses",
-    "render_visuals",
-    "state_json",
-    "sync_render_frame",
-    "visual_observation_ready",
-]
+__all__ = ["capture_view", "local_prim_path", "observation_spec", "state_json"]

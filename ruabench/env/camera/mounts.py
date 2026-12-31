@@ -208,6 +208,29 @@ class WristCameraMounts:
 
     mounts = CameraMounts
 
+    def bind_wrist_parents(self, worlds, poses, paths, body_poses):
+        """Bind the exported wrist cameras to the same links as the render worker."""
+        views = self.mounts.wrist_views(self.config)
+        by_path = dict(zip(paths, body_poses, strict=True))
+        parent_poses = {view: [] for view in views}
+        for world, pose in zip(worlds, poses, strict=True):
+            parents = {}
+            for view in views:
+                arm = world.robot if view == "wrist" else world.robots[view.removeprefix("wrist_")]
+                link = self.mounts.wrist_mount(self.config, view)["parent_frame"]
+                matches = [
+                    path
+                    for path in paths
+                    if path.startswith(arm.prim_path + "/") and path.rsplit("/", 1)[-1] == link
+                ]
+                if len(matches) != 1:
+                    raise ValueError(f"Wrist parent link not found for {view}")
+                parents[view] = matches[0]
+                parent_poses[view].append(by_path[matches[0]])
+            pose["wrist_parent_paths"] = parents
+            pose["wrist_parent_path"] = parents[views[0]]
+        self.sync_source_wrist_poses(parent_poses)
+
     def update_wrist(self, parent_poses):
         """Mount every wrist on its own measured link snapshot in the same frame."""
         if self.wrist_camera is None:

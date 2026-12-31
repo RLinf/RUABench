@@ -357,7 +357,7 @@ class InteractiveBridge:
         # Offline callers must see the final action state even between regular
         # video capture ticks. Render that state without taking a physics step.
         if getattr(run, "_offline", False):
-            run.renderer.drain(on_frame=run.record_frame)
+            run.renderer.drain(on_frame=run.record_frame, use_finish_time=False)
             run.sync_render_frame()
             now = run.steps / run.config.environment.simulation.physics_hz
             if run.frame_time < now - 1e-9:
@@ -370,7 +370,7 @@ class InteractiveBridge:
                 )
                 run._mark_visuals_synced()
                 # Extra observation frames are not extra fixed-rate video frames.
-                run.renderer.drain()
+                run.renderer.drain(use_finish_time=False)
                 run.sync_render_frame()
         slot = run.slots[self.env_id]
         result = run.policy_observation(
@@ -514,7 +514,7 @@ class InteractiveBridge:
         slot = run.slots[self.env_id]
         render_slot = getattr(self.path_planner, "render_slot", None)
         if render_slot is not None:
-            render_slot.observe(run.renderer.pending)
+            render_slot.observe(run.renderer.oldest_pending_s)
         if self.closed.is_set():
             if slot.active:
                 if self.policy_failure:

@@ -304,7 +304,9 @@ class IsaacWorld:
             self.initialize_robots(simulation_cfg.dt)
             self.scene.initialize(simulation_cfg.dt)
             self._update_wrist_cameras()
-            self.camera.initialize(self.sim)
+            if self.camera.camera is not None:
+                self.camera.initialize(self.sim.device)
+                self._warmup_camera()
 
     @staticmethod
     def build_batch(worlds, specs, *, shared_sim):
@@ -1032,9 +1034,79 @@ class IsaacWorld:
         if parents:
             self.camera.update_wrist(parents)
 
+    def _warmup_camera(self):
+        """Wait for an actual RTX image without advancing the physics clock."""
+        image_range = None
+        for attempt in range(1, 301):
+            self.sim.render()
+            pixels, _ = self.camera.read_pixels()
+            if pixels.ndim != 3 or pixels.shape[-1] < 3:
+                continue
+            pixels = pixels[:, :, :3]
+            image_range = (int(pixels.min()), int(pixels.max()))
+            if image_range[1] - image_range[0] >= 5:
+                self.camera.warmup_render_count = attempt
+                return pixels
+        raise RuntimeError(
+            f"RTX camera did not produce an image during 300 warmup renders: {image_range}"
+        )
+
+    def warmup_for_recording(self):
+        """Pre-render the reset scene, checking both views without stepping physics.
+
+        A nonblank first image does not mean textures and temporal history are
+        ready. The settling check is a bounded screening heuristic, not proof
+        that every asynchronously loaded material has completed.
+        """
+        minimum = self.config.camera.get("recording_warmup_renders", 0)
+        if not isinstance(minimum, int) or isinstance(minimum, bool) or minimum < 0:
+            raise ValueError("recording_warmup_renders must be a nonnegative integer")
+        if self.camera.camera is None or self.camera.batch or not minimum:
+            return
+        previous, stable = None, 0
+        maximum = max(minimum + 120, 160)
+        last_change = None
+        for attempt in range(1, maximum + 1):
+            self.sim.render()
+            main, _ = self.camera.read_pixels()
+            views = [main[..., :3]]
+            if self.camera.wrist_enabled:
+                views.append(self.camera.wrist_frame)
+            valid = all(CameraUtils.rgb_has_variation(frame) for frame in views)
+            current = (
+                [np.asarray(frame, dtype=np.float32).copy() for frame in views] if valid else None
+            )
+            if current is not None and previous is not None:
+                last_change = max(
+                    float(np.abs(frame - before).mean()) for frame, before in zip(current, previous)
+                )
+                stable = stable + 1 if last_change <= 1.0 else 0
+            else:
+                stable = 0
+            previous = current
+            if attempt >= minimum and stable >= 6:
+                self.camera.recording_warmup_report = {
+                    "renders": attempt,
+                    "minimum_renders": minimum,
+                    "stable_comparisons": stable,
+                    "maximum_view_mean_rgb_change": last_change,
+                    "physics_steps": 0,
+                    "criterion": "nonblank_both_views_and_six_mean_rgb_changes_at_most_1",
+                }
+                return
+        raise RuntimeError(
+            f"reset cameras did not settle before recording after {maximum} renders; "
+            f"last mean RGB change={last_change}"
+        )
+
     def capture(self):
         self._update_wrist_cameras()
-        return self.camera.capture(self.sim, self.timings if self.profiled else None)
+        if self.camera.camera is None:
+            return None
+        timings = self.timings if self.profiled else None
+        self.camera.begin_capture(timings)
+        self.sim.render()
+        return self.camera.read(timings, retry=self._warmup_camera)
 
     def close(self):
         try:

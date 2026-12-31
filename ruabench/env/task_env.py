@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gc
+import os
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from types import SimpleNamespace
@@ -15,6 +16,7 @@ from ruabench.core.config import get_task_registry
 from ruabench.core.language import sample_episode_language
 from ruabench.core.resources import simulation_worker_scope
 from ruabench.core.state import local_prim_path
+from ruabench.env.camera.render import scene_sync
 from ruabench.env.observation import projection as observation_projection
 from ruabench.env.robot import controllers as robot_controllers
 from ruabench.env.robot.state import localize_robot_positions
@@ -698,40 +700,123 @@ class TaskEnv:
     def observation_spec(self):
         return observation_projection.observation_spec(self)
 
-    def _build_renderer(self, settings, poses):
-        with simulation_worker_scope(self):
-            return observation_projection._build_renderer(self, settings, poses)
+    def _build_renderer(self, settings, poses, *, max_pending, submission_phase_s):
+        from ruabench.env.camera import CameraMounts
 
-    def render_poses(self):
-        return observation_projection.render_poses(self)
+        with simulation_worker_scope(self):
+            output = self.output / "renderer"
+            output.mkdir()
+            self.sim.forward()
+            paths = self._render_paths()
+            if CameraMounts.wrist_views(settings.camera):
+                self.camera.bind_wrist_parents(
+                    (slot.world for slot in self.slots), poses, paths, self.render_poses()
+                )
+            self.sim.stage.GetRootLayer().Export(str(output / "stage.usda"))
+            self.renderer = self.session.own(
+                self._create_renderer(output, paths, poses, max_pending, submission_phase_s)
+            )
+            if self.resource_meter is not None:
+                self.resource_meter.pids.update(self.renderer.worker_pids)
+            processors = self.render_frame_processors()
+            self.frames = self.renderer.wait_initial(
+                self.render_poses(),
+                warmup=True,
+                visuals=self.render_visuals(),
+                frame_processors=processors,
+            )
+            self._start_render_recording()
+
+    def _create_renderer(self, output, paths, poses, max_pending, submission_phase_s):
+        from ruabench.env.camera import CameraMounts
+        from ruabench.env.camera.render import Renderer
+
+        config = self.config.environment
+        pool = config.rendering.get("render_pool", ())
+        workers = [
+            (self.device_roles["renderer" if i == 0 else f"renderer_{i}"], worker.get("cpus", ()))
+            for i, worker in enumerate(pool)
+        ] or [(self.device_roles["renderer"], ())]
+        grouped = (
+            len(workers) == 1
+            and os.environ.get("RUABENCH_EXPERIMENTAL_GROUP_RGBD_VIEWS", "0") == "1"
+            and CameraMounts.can_group_rgbd_views(
+                config.camera,
+                len(self.slots),
+                has_frame_processors=any(
+                    not getattr(processor, "supports_grouped_rgbd_views", False)
+                    for slot in self.slots
+                    for processor in slot.task.frame_processors
+                ),
+            )
+        )
+        return Renderer(
+            config,
+            output,
+            paths,
+            poses,
+            workers=workers,
+            max_pending=max_pending,
+            group_rgbd_views=grouped,
+            submission_phase_s=submission_phase_s,
+        )
 
     def _render_paths(self):
-        return observation_projection._render_paths(self)
+        paths, self.render_indices = scene_sync.collect_paths(
+            self.interactive_scene, self.sim.stage
+        )
+        return paths
 
-    def project_capture_visuals(self, dt):
-        return observation_projection.project_capture_visuals(self, dt)
-
-    def render_frame_processors(self):
-        return observation_projection.render_frame_processors(self)
-
-    @staticmethod
-    def _emit_visual_entries(entries, prim_path, part, values):
-        return observation_projection._emit_visual_entries(entries, prim_path, part, values)
-
-    def _mark_visuals_synced(self):
-        return observation_projection._mark_visuals_synced(self)
-
-    def _collect_render_visuals(self, *, incremental=False):
-        return observation_projection._collect_render_visuals(self, incremental=incremental)
+    def render_poses(self):
+        return scene_sync.collect_poses(self.interactive_scene, self.render_indices)
 
     def render_visuals(self):
-        return observation_projection.render_visuals(self)
+        visuals, _ = scene_sync.collect_visuals(self.visual_objects)
+        return visuals
 
-    def sync_render_frame(self):
-        return observation_projection.sync_render_frame(self)
+    def _mark_visuals_synced(self):
+        if self.renderer is not None and self.renderer.visual_revisions is not None:
+            self.renderer.visual_revisions.remember(self.visual_objects)
 
-    def visual_observation_ready(self):
-        return observation_projection.visual_observation_ready(self)
+    def submit_render_frame(self, sim_time_s):
+        """Freeze the task visuals and remember only updates accepted by the renderer."""
+        processors = self.render_frame_processors()
+        visuals, pending = scene_sync.collect_visuals(
+            self.visual_objects, self.renderer.visual_revisions
+        )
+        self.renderer.submit(
+            self.render_poses(),
+            sim_time_s,
+            visuals=visuals,
+            frame_processors=processors,
+        )
+        if pending is not None:
+            self.renderer.visual_revisions.update(pending)
+
+    def project_capture_visuals(self, dt):
+        """Project task geometry at the exposure time when no frame processor owns it."""
+        for slot in self.slots:
+            terminal_time = slot.start_step * dt + slot.terminal_state.get("sim_time_s", -1)
+            task = slot.task
+            if (
+                slot.active or abs(terminal_time - self.steps * dt) < dt / 2
+            ) and not task.frame_processors:
+                commands = task.visual_commands_at_capture
+                if commands is not None:
+                    slot.world.apply_devices(commands(slot.state))
+
+    def render_frame_processors(self):
+        """Freeze task display state with each submitted render snapshot."""
+        snapshots = []
+        for slot in self.slots:
+            task = slot.task
+            processors = task.frame_processors
+            if processors:
+                capture_visuals = task.visual_commands_at_capture
+                if capture_visuals is not None:
+                    slot.world.apply_devices(capture_visuals(slot.state))
+                snapshots.extend(processor.snapshot() for processor in processors)
+        return snapshots
 
     def snapshot_slot(self, slot, *, include_contact_history=True, evaluate=False):
         task = slot.task
