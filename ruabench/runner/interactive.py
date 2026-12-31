@@ -365,10 +365,12 @@ class InteractiveBridge:
         if request.method == "observe":
             request.resolve(self.observation(run))
             return
-        self._sync_observation(run)
+        slot = run.slots[self.env_id]
+        if slot.active:
+            self._sync_observation(run)
         try:
             result = self.observations.get_obs(
-                run.slots[self.env_id],
+                slot,
                 run.renderer,
                 step=run.steps,
                 physics_hz=run.config.environment.simulation.physics_hz,
