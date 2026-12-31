@@ -285,9 +285,7 @@ class InteractiveBridge:
                 }
                 for name, robot in robots.items()
             }
-            alias = getattr(run.renderer, "_view_alias", None)
-            if alias is not None:
-                self.metadata["primary_wrist_camera"] = alias("wrist")
+            self.metadata["primary_wrist_camera"] = run.renderer.view_alias("wrist")
         action_spec = self.metadata["action_spec"] = {
             "kinds": ["joint_abs", "joint_delta", "ee_abs", "ee_delta"],
             "joint_names": list(slot.world.robot.joint_names),

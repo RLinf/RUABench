@@ -2,6 +2,7 @@
 
 from collections import deque
 from types import SimpleNamespace as NS
+from unittest.mock import Mock
 
 import numpy as np
 import pytest
@@ -306,6 +307,16 @@ def test_realtime_guard_rejects_expired_frame_before_publication(monkeypatch):
     with pytest.raises(RealtimeOverrun):
         runner.poll_renderer()
     assert not seen and r.last["frame_id"] == 0 and c.borrowed == 0
+    assert r.received == c.received == 1
+    assert r._pending == c.pending == {1: incoming[0]["snapshot_s"]}
+
+    # Draining after the guard stops must still publish this reply exactly once.
+    c.send_command = Mock()
+    r.poll(on_frame=seen.append)
+    assert [m["frame_id"] for m in seen] == [1]
+    assert r.received == c.received == 2
+    assert not r._pending and not c.pending and not incoming
+    c.send_command.assert_called_once_with({"type": "release", "buffer": 0})
 
 
 @pytest.mark.parametrize(
