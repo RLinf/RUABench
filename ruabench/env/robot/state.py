@@ -47,6 +47,10 @@ def rotate_vec_by_quat_inv(vec, quat_wxyz):
 
 
 class RobotStateReads:
+    def joint_velocities(self, joint_ids):
+        """Read joint velocities in the requested robot configuration order."""
+        return self.articulation.data.joint_vel[self.env_index, list(joint_ids)].cpu().tolist()
+
     @staticmethod
     def _shared_robot_rows(
         body,

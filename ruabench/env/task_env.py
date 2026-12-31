@@ -17,7 +17,6 @@ from ruabench.core.language import sample_episode_language
 from ruabench.core.resources import simulation_worker_scope
 from ruabench.core.state import local_prim_path
 from ruabench.env.camera.render import scene_sync
-from ruabench.env.observation import projection as observation_projection
 from ruabench.env.robot import controllers as robot_controllers
 from ruabench.env.robot.state import localize_robot_positions
 from ruabench.env.scene.backgrounds import (
@@ -109,7 +108,6 @@ class TaskEnv:
     actual_broadphase: str | None = None
     command_bridge = None
     factory = None
-    _client = False
     _manual = False
     _offline = False
     collider_policy = None
@@ -685,20 +683,7 @@ class TaskEnv:
             self.resource_meter.pids.add(ik.process.pid)
         return ik
 
-    # --- Observation projection & rendering ---
-
-    def _slot_proprio(self, slot):
-        return observation_projection._slot_proprio(self, slot)
-
-    def _robot_observation(self, slot, arm_id=None):
-        return observation_projection._robot_observation(self, slot, arm_id)
-
-    def _view_observation(self, slot, view):
-        return observation_projection._view_observation(self, slot, view)
-
-    @property
-    def observation_spec(self):
-        return observation_projection.observation_spec(self)
+    # --- Rendering ---
 
     def _build_renderer(self, settings, poses, *, max_pending, submission_phase_s):
         from ruabench.env.camera import CameraMounts

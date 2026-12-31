@@ -13,6 +13,7 @@ from ruabench.core.io import write_json_atomic
 from ruabench.core.language import episode_instruction, episode_language, task_language
 from ruabench.core.native import load_optional
 from ruabench.core.state import copy_state_fields
+from ruabench.env.observation import ObservationManager
 from ruabench.runner.evaluation.metrics.episode_metrics import (
     TASK_TERMINALS,
     EpisodeMetrics,
@@ -401,10 +402,13 @@ class EpisodeReporter:
         slot.metrics.drained = time.monotonic()
         slot.active, slot.valid, slot.outcome = False, slot.valid and valid, outcome
         if env._manual and env._initialized:
-            slot.terminal_proprio = env._slot_proprio(slot)
+            slot.terminal_proprio = ObservationManager.proprioception(
+                slot, include_fingertips=env._offline_manual_sdk()
+            )
             if env.renderer is not None:
                 slot.terminal_images = {
-                    view: env._view_observation(slot, view) for view in env.renderer.view_names
+                    view: env.renderer.snapshot_view(slot.index, view)
+                    for view in env.renderer.view_names
                 }
                 slot.terminal_frame_time = env.frame_time
         slot.terminal_state = _copy_terminal_state(slot.state)

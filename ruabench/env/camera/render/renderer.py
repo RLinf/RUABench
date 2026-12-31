@@ -10,9 +10,9 @@ from multiprocessing.connection import wait
 from pathlib import Path
 from time import monotonic, sleep
 
-import cv2
 import numpy as np
 
+from ruabench.env.camera.config import CameraUtils
 from ruabench.env.camera.mounts import CameraMounts
 from ruabench.env.camera.render.client import RenderClient
 from ruabench.env.camera.render.scene_sync import VisualRevisions
@@ -353,13 +353,18 @@ class Renderer:
             else name
         )
 
+    def _view_row(self, env_index, camera_name):
+        count = self.buffers.shape[1] // len(self.view_names)
+        if not 0 <= env_index < count:
+            raise IndexError("environment index outside the camera batch")
+        view_index = self.view_names.index(self.view_alias(camera_name))
+        return self.last["buffer"], view_index * count + env_index
+
     def snapshot_depth(self, env_index, camera_name="external"):
         """Own metric optical-axis depth from the same slot and frame as RGB; infinity means no hit."""
         if self.depth_buffers is None:
             return None
-        count = self.buffers.shape[1] // len(self.view_names)
-        index = self.view_names.index(self.view_alias(camera_name)) * count + env_index
-        return self.depth_buffers[self.last["buffer"], index].copy()
+        return self.depth_buffers[self._view_row(env_index, camera_name)].copy()
 
     @property
     def rgba_frames(self):
@@ -370,12 +375,13 @@ class Renderer:
 
     def snapshot(self, env_index, camera_name="external"):
         """Copy one environment's latest shared RGBA frame into an owned RGB image."""
-        count = self.buffers.shape[1] // len(self.view_names)
-        index = self.view_names.index(self.view_alias(camera_name)) * count + env_index
-        rgba = self.buffers[self.last["buffer"], index]
-        # One row keeps channel packing local; no global OpenCV thread setting changes.
-        rgb = cv2.cvtColor(rgba.reshape(1, -1, 4), cv2.COLOR_RGBA2RGB)
-        return rgb.reshape(*rgba.shape[:2], 3)
+        return CameraUtils.rgb(self.buffers[self._view_row(env_index, camera_name)])
+
+    def snapshot_view(self, env_index, camera_name="external"):
+        """Copy one view with the same RGB and valid-depth convention as a batch."""
+        row = self._view_row(env_index, camera_name)
+        depth = self.depth_buffers[row] if self.depth_buffers is not None else None
+        return CameraUtils.observation(self.buffers[row], depth)
 
     def borrow_batch(self, camera_name="external"):
         """Borrow aligned pixels until the next poll; consumers must finish copying first."""
@@ -392,8 +398,6 @@ class Renderer:
 
     def snapshot_batch(self, camera_name="external"):
         """Own one camera's RGB-D batch without copying each row before stacking."""
-        from ruabench.env.camera.config import CameraUtils
-
         return CameraUtils.observation(*self.borrow_batch(camera_name))
 
     def drain(self, *, on_frame=None, use_finish_time=True):

@@ -9,7 +9,6 @@ import pytest
 from ruabench.core.clock import RealtimeOverrun
 from ruabench.env.camera.render import Renderer, RenderWorker, renderer
 from ruabench.env.camera.render.client import RenderClient
-from ruabench.env.observation import capture_view
 from ruabench.env.world import IsaacWorld
 from ruabench.runner import rollout
 from ruabench.runner.interactive import InteractiveBridge
@@ -57,7 +56,7 @@ def test_batch_slot_view_pixels_and_invalid_depth():
     r = single()
     r.buffers[0, 5, ..., :3] = [11, 22, 33]
     r.depth_buffers[0, 5] = [[1.5, np.inf], [-1, np.nan]]
-    one = capture_view(r, 1, "wrist")
+    one = r.snapshot_view(1, "wrist")
     batch = r.snapshot_batch("wrist_right")
     for key in ("rgb", "depth", "depth_valid"):
         np.testing.assert_array_equal(one[key], batch[key][1])
@@ -318,3 +317,11 @@ def test_render_capacity_matches_image_budget(replicas, grace, expected):
     runner = RolloutRunner(NS(config=NS(environment=settings), _realtime_guard=guard))
     runner._image_budget = lambda: guard.soft_image_s
     assert runner.render_capacity() == expected
+
+
+@pytest.mark.parametrize("index", [-1, 2])
+def test_invalid_environment_index_cannot_cross_into_another_view(index):
+    renderer = single()
+    for read in (renderer.snapshot, renderer.snapshot_depth, renderer.snapshot_view):
+        with pytest.raises(IndexError, match="environment index"):
+            read(index, "wrist_left")
