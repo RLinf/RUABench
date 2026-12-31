@@ -25,14 +25,14 @@ class ImageBatch:
         return image
 
 
-def _arm_proprioception(robot, state, include_fingertips):
+def _arm_proprioception(robot, state, sensors, include_fingertips):
     base = Pose(**robot.description()["base_pose"])
     pose = Pose(state["hand_position"], state["hand_quaternion"]).relative_to(base)
     observation = {
         "joint_position": np.asarray(
             [state["joint_pos"][i] for i in robot.arm_ids], dtype=np.float32
         ),
-        "joint_velocity": np.asarray(robot.joint_velocities(robot.arm_ids), dtype=np.float32),
+        "joint_velocity": np.asarray(sensors["joint_vel"], dtype=np.float32),
         "tcp_pose": np.asarray((*pose.position_m, *pose.orientation_wxyz), dtype=np.float32),
     }
     if robot.supports_gripper_width:
@@ -41,9 +41,7 @@ def _arm_proprioception(robot, state, include_fingertips):
         # Preserve real hand DOFs; angular joints are not a parallel-gripper width.
         # Joint names, order and units are published in robot.description().
         observation["hand_joint_position"] = np.asarray(state["hand_joint_pos"], dtype=np.float32)
-        observation["hand_joint_velocity"] = np.asarray(
-            robot.joint_velocities(robot.hand_ids), dtype=np.float32
-        )
+        observation["hand_joint_velocity"] = np.asarray(sensors["hand_joint_vel"], dtype=np.float32)
         # Offline task scripts read measured link poses as hand proprioception.
         if include_fingertips and (links := robot.model.get("fingertip_links")):
             world_to_base = base.inverse()
@@ -69,12 +67,17 @@ def proprioception(slot, *, include_fingertips):
     if not state:
         raise RuntimeError("SDK proprioception requires a world snapshot")
     robots = slot.world.robots
-    if len(robots) > 1:
-        return {
-            name: _arm_proprioception(robot, state["robots"][name], include_fingertips)
-            for name, robot in robots.items()
-        }
-    return _arm_proprioception(slot.world.robot, state["robot"], include_fingertips)
+    if len(robots) == 1:
+        name, robot = next(iter(robots.items()))
+        return _arm_proprioception(
+            robot, state["robot"], state["sensors"][name], include_fingertips
+        )
+    return {
+        name: _arm_proprioception(
+            robot, state["robots"][name], state["sensors"][name], include_fingertips
+        )
+        for name, robot in robots.items()
+    }
 
 
 def batch(slots, renderer, *, include_fingertips, borrow_images=False):

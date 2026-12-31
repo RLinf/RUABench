@@ -19,7 +19,7 @@ class CpuRows(np.ndarray):
 
 
 def make_slot(index, *, dual=False, hand=False):
-    robots, states = {}, {}
+    robots, states, sensors = {}, {}, {}
     for name in ("left", "right") if dual else ("arm",):
         arm = RobotStateReads()
         arm.env_index = index
@@ -28,6 +28,11 @@ def make_slot(index, *, dual=False, hand=False):
             data=NS(joint_vel=np.arange(8, dtype=float).reshape(2, 4).view(CpuRows))
         )
         arm.supports_gripper_width = not hand
+        arm.profile = NS(has_joint_torque_sensors=False)
+        arm.tactile_pads = {}
+        sensors[name] = arm.sensor_readings()
+        # Advance the live articulation after the snapshot.
+        arm.articulation.data.joint_vel.fill(-100)
         arm.arm_positions = Mock(return_value=(9.0, 8.0))
         arm.model = {"fingertip_links": ["thumb"]}
         arm.frame_pose = Mock(return_value=(17, 1, 0))
@@ -48,7 +53,7 @@ def make_slot(index, *, dual=False, hand=False):
         task=NS(instruction="move"),
         active=True,
         world=NS(robot=next(iter(robots.values())), robots=robots),
-        world_state={"robot": next(iter(states.values())), "robots": states},
+        world_state={"robot": next(iter(states.values())), "robots": states, "sensors": sensors},
         state={"robot": {"hand_position": [0, 0, 1]}},
     )
 
