@@ -863,6 +863,10 @@ class TaskEnv:
                         localize(slot.state["robots"][name], slot.offset)
                         if name == slot.world.robot.robot_id:
                             localize(slot.state["robot"], slot.offset)
+        # Sample alongside the pose, before task hooks. Keep the native task payload unchanged.
+        slot.world_state["sensors"] = {
+            name: robot.sensor_readings() for name, robot in robots.items()
+        }
         # Both readers return contacts and ray hits in the shared stage frame.
         localize_contacts(
             slot.state, slot.offset, slot.world.namespace, slot.local_contact_pairs, pairs_ver

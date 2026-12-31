@@ -47,6 +47,24 @@ def rotate_vec_by_quat_inv(vec, quat_wxyz):
 
 
 class RobotStateReads:
+    def bind_tactile_pads(self, enabled):
+        """Resolve the instrumented links once per articulation, in model order."""
+        self.tactile_pads = self.profile.tactile_pads if enabled else {}
+        self._pad_indices = [
+            self.articulation.body_names.index(link) for link in self.tactile_pads.values()
+        ]
+
+    def sensor_readings(self):
+        """Own the additional measurements for this physics snapshot."""
+        readings = {"joint_vel": self.joint_velocities(self.arm_ids)}
+        if self.tactile_pads:
+            # PhysX reports parent-on-child loads in the child joint frame.
+            # Negate both components to report the pad load on its support.
+            incoming = self.articulation.root_physx_view.get_link_incoming_joint_force()
+            loads = -incoming[self.env_index, self._pad_indices]
+            readings["tactile"] = dict(zip(self.tactile_pads, loads.cpu().tolist(), strict=True))
+        return readings
+
     def joint_velocities(self, joint_ids):
         """Read joint velocities in the requested robot configuration order."""
         return self.articulation.data.joint_vel[self.env_index, list(joint_ids)].cpu().tolist()

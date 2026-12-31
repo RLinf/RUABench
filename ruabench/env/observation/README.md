@@ -1,9 +1,9 @@
 # Policy observations
 
-Enable RGB-D with `--depth` for policy reads. [ObservationManager](manager.py)
-assembles the metadata and observation for each episode. Each image comes from
-[Renderer.snapshot_view](../camera/render/renderer.py) with its own RGB and
-depth arrays. The [interactive runner](../../runner/interactive.py) decides
+The benchmark selects RGB or RGB-D (`--depth`) before an episode starts.
+[ObservationManager](manager.py) assembles metadata and observations for that
+episode. [Renderer.snapshot_view](../camera/render/renderer.py) returns owned
+images. The [interactive runner](../../runner/interactive.py) decides
 when to synchronize a frame. Reading the observation never advances physics.
 
 ## Reading from the runner
@@ -17,12 +17,15 @@ obs = bridge.call("observe_policy")  # first request starts the episode
 
 for camera_id, spec in metadata["cameras"].items():
     view = obs["vision"][camera_id]
-    rgb, depth_m = view["rgb"], view["depth_m"]
+    rgb = view["rgb"]
+    if spec["depth_enabled"]:
+        depth_m = view["depth_m"]
     frame_age_s = obs["timestamp"] - view["timestamp"]
 
 for arm_id, spec in metadata["robots"].items():
     arm = obs["state"][arm_id]
     joints = dict(zip(spec["joint_names"], arm["joint_pos"], strict=True))
+    velocities = dict(zip(spec["joint_names"], arm["joint_vel"], strict=True))
     effector = arm["end_effector"]
 ```
 
@@ -39,7 +42,7 @@ pending reads, so a cached native terminal record cannot become an observation.
 | --- | --- |
 | `version` | `ruabench.observation.v1` |
 | `control_hz` | Nominal control frequency in Hz |
-| `cameras[id]` | `resolution` as [width, height], pinhole `intrinsics` as a 3×3 matrix in pixels, nominal `fps` |
+| `cameras[id]` | `resolution` as [width, height], pinhole `intrinsics` as a 3×3 matrix in pixels, nominal `fps`, `clipping_range_m` as [near, far] in metres and `depth_enabled` |
 | `robots[id]` | Robot `model`, `ee_link`, `base_pose`, ordered `joint_names`, `joint_limits_rad` and `end_effector` (`gripper` or `hand`) |
 
 Grippers report `gripper_max_width_m` for the full opening. Hands report
@@ -69,20 +72,51 @@ do not advance physics.
 | `timestamp` | Simulation time when the owner assembles the observation |
 | `instruction` | Selected task instruction for this episode |
 | `vision[id]` | `frame_id`, capture `timestamp`, `rgb`, `depth_m` and the same frame's `camera_to_world` |
-| `state[id]` | Sample `timestamp`, measured arm `joint_pos` in radians, `ee_pose` of the declared link and measured `end_effector` |
+| `state[id]` | Sample `timestamp`, measured arm `joint_pos` (rad) and `joint_vel` (rad/s), `ee_pose` of the declared link and measured `end_effector` |
 
-RGB is an owned H×W×3 uint8 array. Depth is an H×W float32 array in metres
+RGB is an owned H×W×3 uint8 array. Each camera has its own clipping planes.
+With depth disabled, `depth_m` is `None`. A missing depth image with depth enabled
+fails the read. Enabled depth is an H×W float32 array in metres
 along the optical axis. Zero marks a missing, nonpositive or nonfinite value.
 The 4×4 `camera_to_world` matrix maps OpenGL camera points to the local
 episode world (+X right, +Y up, −Z forward in camera coordinates). To back-project
 a valid depth d at pixel centre (u,v), use the camera point
 `[(u-cx)*d/fx, -(v-cy)*d/fy, -d, 1]` as a column vector.
 
+Arm positions and velocities share the same physics sample and `joint_names`
+order. Hand joints expose positions only.
 Base and tool poses use `position_m` and `orientation_wxyz` in that same
 episode world. Grippers report `width_m`. Hands report `joint_pos` in radians
 in the declared hand order. No action target substitutes for a measurement.
 The current all-link contact summaries, applied efforts and derived hand
 geometry are excluded, even if native tactile feedback is enabled.
+
+## Fingertip sensing
+
+With `--tactile-feedback`, an instrumented hand advertises `tactile_pads` in
+its robot metadata. It maps each finger to a physical pad link. With sensing
+disabled or on a gripper, the metadata and measurement keys are absent.
+Use the same lookup for the single FR3 hand and either ARX5 hand.
+
+```python
+for arm_id, spec in metadata["robots"].items():
+    for finger, link in spec.get("tactile_pads", {}).items():
+        pad = obs["state"][arm_id]["end_effector"]["tactile"][finger]
+        force_n, torque_nm = pad["force_n"], pad["torque_nm"]
+```
+
+Each vector has three components in XYZ order at the arm sample timestamp.
+The sensor frame is the child frame of the pad's fixed joint in the robot
+USD. Torque is taken about that joint origin. For the current Wave01 models
+the origin coincides with the elastomer link origin and the joint frame is
+rotated +90° about the link's Y axis.
+
+The values model the load the pad transmits to its support. They negate
+the [PhysX incoming joint wrench](https://nvidia-omniverse.github.io/PhysX/physx/5.5.1/docs/Articulations.html#link-incoming-joint-force)
+and include inertial loads and physical self-contact. The simulation uses
+an ideal six-axis sensor without hardware noise or calibration. A nonzero
+reading alone cannot establish contact with a task object. No other link
+wrenches, contact locations, object identities or peak values are published.
 
 ## Native SDK batches
 
@@ -108,4 +142,4 @@ Separate sample times make asynchronous image and robot updates visible.
 A common arm ID connects each measurement to its joint order across embodiments.
 Action history and evaluation results stay outside the sensor interface.
 
-Run `python -m pytest tests/test_policy_observation.py tests/test_sdk_observation.py` for CPU contract checks.
+Run `python -m pytest tests/test_*observation.py` for CPU contract checks.

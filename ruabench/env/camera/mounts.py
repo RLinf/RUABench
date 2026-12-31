@@ -7,9 +7,19 @@ import numpy as np
 from omegaconf import OmegaConf
 from scipy.spatial.transform import Rotation
 
+from ruabench.core.types import finite_tuple
+
 
 class CameraMounts:
     """Resolve single and named wrist mounts independently of the rendering SDK."""
+
+    @staticmethod
+    def clipping_range_m(mount):
+        """Return the near and far planes for one resolved camera mount."""
+        near, far = finite_tuple(mount.get("clipping_range_m", (0.01, 100.0)), 2)
+        if not 0 < near < far:
+            raise ValueError("clipping_range_m requires 0 < near < far")
+        return float(near), float(far)
 
     @staticmethod
     def wrist_views(config):
@@ -142,13 +152,13 @@ class CameraMounts:
         ):
             return False
         ext_fov = config.get("vertical_fov_degrees")
-        ext_clip = config.get("clipping_range")
+        ext_clip = cls.clipping_range_m(config)
         return all(
             (
                 mount.get("width", config.width),
                 mount.get("height", config.height),
                 mount.get("vertical_fov_degrees", ext_fov),
-                mount.get("clipping_range", ext_clip),
+                cls.clipping_range_m(mount),
             )
             == (config.width, config.height, ext_fov, ext_clip)
             for mount in (cls.wrist_mount(config, view) for view in cls.wrist_views(config))

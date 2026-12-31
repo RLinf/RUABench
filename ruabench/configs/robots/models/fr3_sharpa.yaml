@@ -62,6 +62,12 @@ open_hand_positions:
 - 0.0
 - 0.0
 - 0.0
+tactile_pads:
+  thumb: right_thumb_elastomer
+  index: right_index_elastomer
+  middle: right_middle_elastomer
+  ring: right_ring_elastomer
+  pinky: right_pinky_elastomer
 contact_links:
 - right_hand_wrist
 - right_hand_C_MC

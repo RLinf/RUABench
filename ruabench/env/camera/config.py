@@ -20,9 +20,11 @@ class CameraUtils(CameraConfig):
         calibration = {}
         for name in view_names:
             if name == "external":
+                mount = camera
                 fov = sensor.camera_pose(camera.view)["vertical_fov_degrees"]
             else:
-                fov = CameraUtils.wrist_mount(camera, name)["vertical_fov_degrees"]
+                mount = CameraUtils.wrist_mount(camera, name)
+                fov = mount["vertical_fov_degrees"]
             # Match Camera._camera_cfg's square pixels and centred pinhole aperture.
             focal = camera.height / (2 * math.tan(math.radians(fov) / 2))
             calibration[name] = {
@@ -38,6 +40,7 @@ class CameraUtils(CameraConfig):
                 "depth_type": "distance_to_image_plane",
                 "depth_units": "m",
                 "depth_enabled": bool(camera.depth),
+                "clipping_range_m": CameraUtils.clipping_range_m(mount),
             }
         return calibration
 

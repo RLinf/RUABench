@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from omegaconf import OmegaConf
 
-from ruabench.env.camera import CameraManager
+from ruabench.env.camera import CameraManager, CameraMounts
 from ruabench.env.camera.render import Renderer, scene_sync
 from ruabench.env.camera.render.client import RenderClient
 from ruabench.env.task_env import TaskEnv
@@ -71,6 +71,30 @@ def test_usd_visual_updates_apply_to_replica():
         visuals = [("/display", "indicator", {"translation": (x, 0.0, 0.0)})]
         scene_sync.apply_visuals(stage, visuals, inputs, state, batch_notices=True)
         assert tuple(target.GetLocalTransformation().ExtractTranslation()) == (x, 0, 0)
+
+
+def test_grouping_requires_equal_clipping_planes_for_all_views():
+    config = OmegaConf.create(
+        dict(
+            enabled=True,
+            depth=True,
+            width=640,
+            height=480,
+            vertical_fov_degrees=60,
+            wrist=dict(enabled=True, arm_ids=["left", "right"], clipping_range_m=[0.01, 5]),
+        )
+    )
+    assert not CameraMounts.can_group_rgbd_views(config, 1)
+    config.wrist.clipping_range_m = [0.01, 100]
+    assert CameraMounts.can_group_rgbd_views(config, 1)
+    config.wrist.per_arm = {"right": {"clipping_range_m": [0.01, 2]}}
+    assert not CameraMounts.can_group_rgbd_views(config, 1)
+
+
+@pytest.mark.parametrize("planes", [[0, 5], [2, 1], [1, 1], [1], [1, float("inf")]])
+def test_invalid_camera_clipping_planes_are_rejected(planes):
+    with pytest.raises(ValueError):
+        CameraMounts.clipping_range_m({"clipping_range_m": planes})
 
 
 def test_dual_wrist_binding_uses_arm_and_slot():

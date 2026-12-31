@@ -183,7 +183,9 @@ class IsaacWorld:
 
     def initialize_robots(self, dt):
         for robot in self.robots.values():
-            robot.initialize(dt)
+            robot.initialize(
+                dt, tactile_feedback=self.config.simulation.get("tactile_feedback", False)
+            )
 
     def control_robots(self, *, write=True):
         for robot in self.robots.values():

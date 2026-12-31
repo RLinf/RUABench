@@ -61,6 +61,12 @@ open_hand_positions:
 - 0.0
 - 0.0
 - 0.0
+tactile_pads:
+  thumb: left_thumb_elastomer
+  index: left_index_elastomer
+  middle: left_middle_elastomer
+  ring: left_ring_elastomer
+  pinky: left_pinky_elastomer
 contact_links:
 - left_thumb_elastomer
 - left_thumb_DP

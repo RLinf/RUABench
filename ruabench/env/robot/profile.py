@@ -35,6 +35,7 @@ class RobotProfile:
     hand_joint_units: str
     articulation_factory: Callable = field(repr=False, compare=False)
     collision_exclusions: tuple[tuple[str, str], ...] = ()
+    tactile_pads: dict[str, str] = field(default_factory=dict)
 
     @property
     def supports_gripper_width(self) -> bool:
@@ -199,6 +200,13 @@ def profile_from_spec(spec: Mapping) -> RobotProfile:
         fill = max_width / 2.0 if max_width is not None else 0.0
         open_pos = (fill,) * len(hand_joints)
     groups = dict(data.get("contact_link_groups") or {link: link for link in links})
+    pads = dict(data.get("tactile_pads", {}))
+    if pads and (
+        max_width is not None
+        or len(set(pads.values())) != len(pads)
+        or any(link not in links or groups.get(link) != digit for digit, link in pads.items())
+    ):
+        raise ValueError("tactile_pads must identify distinct hand links in their finger groups")
     body_paths = dict(data.get("body_paths") or {link: link for link in (*links, tool_frame)})
     exclusions = tuple(tuple(pair) for pair in (data.get("collision_exclusions") or ()))
     return RobotProfile(
@@ -217,6 +225,7 @@ def profile_from_spec(spec: Mapping) -> RobotProfile:
         hand_joint_units=data.get("hand_joint_units", "m" if max_width is not None else "rad"),
         articulation_factory=partial(build_articulation_cfg, spec=data),
         collision_exclusions=exclusions,
+        tactile_pads=pads,
     )
 
 

@@ -52,7 +52,7 @@ def test_snapshot_localizes_once_and_preserves_scoring_order(paired, evaluate_fi
             "contact_points": [("/env/arm", "/env/Static/box", (11, 1, 2), (0, 0, 1))],
         }
 
-    robot = NS(robot_id="arm")
+    robot = NS(robot_id="arm", sensor_readings=lambda: {"joint_vel": [1, 0]})
     world = NS(robot=robot, robots={"arm": robot}, namespace="/env", physics_hz=200)
     if paired:
         world.scene = NS(contact_pairs=None)
@@ -71,6 +71,8 @@ def test_snapshot_localizes_once_and_preserves_scoring_order(paired, evaluate_fi
     assert result == (0 if evaluate_first else 3)
     assert slot.state["score"] == 3
     assert slot.state["sim_time_s"] == slot.world_state["sim_time_s"] == 1.0
+    assert slot.world_state["sensors"] == {"arm": {"joint_vel": [1, 0]}}
+    assert "sensors" not in slot.state
     assert slot.world_state["robot"]["hand_position"][0] == 11
     assert (
         slot.state["robot"]["hand_position"][0] == slot.state["entities"]["box"]["position"][0] == 1
@@ -125,8 +127,12 @@ def test_dual_arm_snapshots_preserve_world_positions(paired):
 
     world = object.__new__(IsaacWorld)
     world.robots = {
-        "left": NS(robot_id="left", get_state=lambda: arm(11)),
-        "right": NS(robot_id="right", get_state=lambda: arm(12)),
+        "left": NS(
+            robot_id="left", get_state=lambda: arm(11), sensor_readings=lambda: {"joint_vel": [1]}
+        ),
+        "right": NS(
+            robot_id="right", get_state=lambda: arm(12), sensor_readings=lambda: {"joint_vel": [2]}
+        ),
     }
     world.scene = NS(
         get_state=lambda robot: {},
@@ -144,6 +150,7 @@ def test_dual_arm_snapshots_preserve_world_positions(paired):
     )
     object.__new__(TaskEnv).snapshot_slot(slot)
     assert slot.world_state["robots"] == {"left": arm(11), "right": arm(12)}
+    assert slot.world_state["sensors"] == {"left": {"joint_vel": [1]}, "right": {"joint_vel": [2]}}
     assert slot.state["robot"] == slot.state["robots"]["left"]
     for i, row in enumerate(slot.state["robots"].values(), 1):
         assert row["hand_position"] == [i, 0, 1]

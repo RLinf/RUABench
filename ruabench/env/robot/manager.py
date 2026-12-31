@@ -47,6 +47,7 @@ class RobotManager(RobotStateReads):
         self.articulation = None
         self.gripper_closing_effort_n = 0.0
         self._tactile_sensor = None
+        self.tactile_pads = {}
         self._tactile_env_index = 0
         self._tactile_link_map = None
         self._tactile_latest_w = {}
@@ -193,13 +194,14 @@ class RobotManager(RobotStateReads):
                     if get_targets is None or target not in get_targets():
                         rel.AddTarget(target)
 
-    def initialize(self, dt):
+    def initialize(self, dt, *, tactile_feedback=False):
         self._cache_state_config()
         if self.articulation is None:
             return
         self.articulation.reset(self.env_ids)
         self.articulation.update(dt)
         self._initialize_control()
+        self.bind_tactile_pads(tactile_feedback)
         if self.articulation.device == "cpu" and self.articulation.actuators:
             # Precompile arithmetic only, without advancing physics or changing initial contact state.
             IsaacControlAdapter.warmup_control(self.articulation.actuators)

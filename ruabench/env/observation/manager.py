@@ -35,17 +35,24 @@ def _pose(position, orientation, offset=(0, 0, 0)):
     }
 
 
-def _robot_state(sample, arm_ids, spec, sampled_at_s):
+def _robot_state(sample, arm_ids, sensors, spec, sampled_at_s):
     joints = [sample["joint_pos"][i] for i in arm_ids]
     if spec["end_effector"] == "hand":
         hand = finite_tuple(sample["hand_joint_pos"], len(spec["hand_joint_names"]))
         effector = {"joint_pos": list(map(float, hand))}
+        if "tactile_pads" in spec:
+            tactile = {}
+            for digit in spec["tactile_pads"]:
+                load = list(map(float, finite_tuple(sensors["tactile"][digit], 6)))
+                tactile[digit] = {"force_n": load[:3], "torque_nm": load[3:]}
+            effector["tactile"] = tactile
     else:
         (width,) = finite_tuple([sample["finger_gap"]])
         effector = {"width_m": float(width)}
     return {
         "timestamp": sampled_at_s,
         "joint_pos": list(map(float, finite_tuple(joints, len(spec["joint_names"])))),
+        "joint_vel": list(map(float, finite_tuple(sensors["joint_vel"], len(spec["joint_names"])))),
         "ee_pose": _pose(sample["hand_position"], sample["hand_quaternion"]),
         "end_effector": effector,
     }
@@ -119,16 +126,18 @@ class ObservationManager:
             else:
                 spec["hand_joint_names"] = list(robot.hand_joint_names)
                 spec["hand_joint_limits_rad"] = [list(bounds) for bounds in robot.hand_joint_limits]
+                if robot.tactile_pads:
+                    spec["tactile_pads"] = dict(robot.tactile_pads)
             self._robots[name] = spec
             self._arm_ids[name] = tuple(robot.arm_ids)
 
-    def _require_rgbd(self):
-        if not self.calibration or not all(c["depth_enabled"] for c in self.calibration.values()):
-            raise ValueError("policy observations require RGB-D cameras (enable --depth)")
+    def _require_cameras(self):
+        if not self.calibration:
+            raise ValueError("policy observations require at least one RGB camera")
 
     def get_metadata(self):
         """Return an owned description without any episode language or task identifiers."""
-        self._require_rgbd()
+        self._require_cameras()
         return {
             "version": "ruabench.observation.v1",
             "control_hz": self._control_hz,
@@ -137,6 +146,8 @@ class ObservationManager:
                     "resolution": [c["width"], c["height"]],
                     "intrinsics": copy.deepcopy(c["intrinsic_matrix"]),
                     "fps": self._fps,
+                    "depth_enabled": c["depth_enabled"],
+                    "clipping_range_m": list(c["clipping_range_m"]),
                 }
                 for name, c in self.calibration.items()
             },
@@ -145,12 +156,12 @@ class ObservationManager:
 
     def get_obs(self, slot, renderer, *, step, physics_hz):
         """Read the last completed frame and measured joints without stepping or polling."""
-        self._require_rgbd()
+        self._require_cameras()
         if (slot.index, slot.episode_id) != self._episode:
             raise ValueError("observation belongs to a different environment or episode")
         frame = renderer.last
-        if not frame or renderer.depth_buffers is None:
-            raise ValueError("policy observation requires a completed RGB-D frame")
+        if not frame:
+            raise ValueError("policy observation requires a completed frame")
         start_s = slot.start_step / physics_hz
         captured_at_s = float(frame["sim_time_s"]) - start_s
         timestamp = (step - slot.start_step) / physics_hz
@@ -168,14 +179,17 @@ class ObservationManager:
             size = (c["height"], c["width"])
             if image["rgb"].dtype != np.uint8 or image["rgb"].shape != (*size, 3):
                 raise ValueError("invalid RGB image")
-            if image["depth"].shape != (*size, 1):
-                raise ValueError("invalid depth image")
+            depth = image.get("depth") if c["depth_enabled"] else None
+            if c["depth_enabled"] and (
+                depth is None or depth.dtype != np.float32 or depth.shape != (*size, 1)
+            ):
+                raise ValueError("missing or invalid depth image")
             vision[name] = {
                 "frame_id": int(frame["frame_id"]),
                 "timestamp": captured_at_s,
                 "camera_to_world": transform.tolist(),
                 "rgb": image["rgb"],
-                "depth_m": image["depth"][..., 0],
+                "depth_m": depth[..., 0] if depth is not None else None,
             }
         samples = slot.state.get("robots") or {slot.world.robot.robot_id: slot.state["robot"]}
         return {
@@ -183,7 +197,13 @@ class ObservationManager:
             "instruction": episode_instruction(slot.task),
             "vision": vision,
             "state": {
-                name: _robot_state(samples[name], self._arm_ids[name], spec, sampled_at_s)
+                name: _robot_state(
+                    samples[name],
+                    self._arm_ids[name],
+                    slot.world_state["sensors"][name],
+                    spec,
+                    sampled_at_s,
+                )
                 for name, spec in self._robots.items()
             },
         }

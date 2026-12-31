@@ -423,10 +423,8 @@ class CameraManager(WristCameraMounts):
             focal_length=focal,
             horizontal_aperture=vertical * self.config.width / self.config.height,
             vertical_aperture=vertical,
-            clipping_range=(
-                tuple(mount.get("clipping_range_m", (0.01, 100.0)))
-                if mount is not None
-                else (0.01, 100.0)
+            clipping_range=CameraMounts.clipping_range_m(
+                mount if mount is not None else self.config
             ),
         )
 

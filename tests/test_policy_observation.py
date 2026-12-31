@@ -29,7 +29,8 @@ def _episode(model="panda_single", *, depth=True):
             "view": "front",
             "wrist": {
                 "vertical_fov_degrees": 90,
-                "per_arm": {"right": {"vertical_fov_degrees": 60}},
+                "clipping_range_m": [0.01, 5],
+                "per_arm": {"right": {"vertical_fov_degrees": 60, "clipping_range_m": [0.02, 4]}},
             },
         }
     )
@@ -63,6 +64,7 @@ def _episode(model="panda_single", *, depth=True):
             supports_gripper_width=profile.supports_gripper_width,
             gripper_max_width_m=profile.gripper_max_width_m,
             profile=profile,
+            tactile_pads=profile.tactile_pads,
             tool_frame=profile.tool_frame,
             hand_joint_names=profile.hand_joint_names,
             hand_joint_limits=((-1, 1),) * fingers,
@@ -89,6 +91,21 @@ def _episode(model="panda_single", *, depth=True):
         index=1,
         world=world,
         state=state,
+        world_state={
+            "sensors": {
+                name: {
+                    "joint_vel": [-i - j / 10 for j in range(len(robot.arm_ids))],
+                    "tactile": {
+                        **{
+                            finger: [i, j, 3, 4, 5, 6]
+                            for j, finger in enumerate(robot.tactile_pads)
+                        },
+                        "palm": [42] * 6,
+                    },
+                }
+                for i, (name, robot) in enumerate(robots.items())
+            }
+        },
         offset=(32, 0, 0),
         start_step=200,
         active=True,
@@ -133,7 +150,10 @@ def test_policy_observation(model):
     assert meta["control_hz"] == 20
     assert set(meta["cameras"]) == set(run.renderer.view_names)
     for name, c in meta["cameras"].items():
-        assert set(c) == {"resolution", "intrinsics", "fps"}
+        assert set(c) == {"resolution", "intrinsics", "fps", "depth_enabled", "clipping_range_m"}
+        assert c["depth_enabled"] is True
+        clips = {"external": [0.01, 100], "wrist_right": [0.02, 4]}
+        assert c["clipping_range_m"] == clips.get(name, [0.01, 5])
         assert c["resolution"] == [3, 2] and c["fps"] == 10
         focal = np.sqrt(3) if name == "wrist_right" else 1
         np.testing.assert_allclose(c["intrinsics"], [[focal, 0, 1.5], [0, focal, 1], [0, 0, 1]])
@@ -160,6 +180,7 @@ def test_policy_observation(model):
                 {
                     "hand_joint_names": list(native.hand_joint_names),
                     "hand_joint_limits_rad": [list(pair) for pair in native.hand_joint_limits],
+                    "tactile_pads": native.profile.tactile_pads,
                 }
                 if hand
                 else {"gripper_max_width_m": native.profile.gripper_max_width_m}
@@ -168,8 +189,15 @@ def test_policy_observation(model):
         assert obs["state"][name] == {
             "timestamp": 0.09,
             "joint_pos": native.arm_positions.return_value,
+            "joint_vel": [-v for v in native.arm_positions.return_value],
             "ee_pose": {"position_m": [i, 0, 0.5], "orientation_wxyz": [1, 0, 0, 0]},
-            "end_effector": {"joint_pos": [j / 100 for j in range(22)]}
+            "end_effector": {
+                "joint_pos": [j / 100 for j in range(22)],
+                "tactile": {
+                    finger: {"force_n": [i, j, 3], "torque_nm": [4, 5, 6]}
+                    for j, finger in enumerate(("thumb", "index", "middle", "ring", "pinky"))
+                },
+            }
             if hand
             else {"width_m": 0.04},
         }
@@ -228,8 +256,32 @@ def test_rgb_only_native_client_remains_available():
     assert "depth_frames" not in native
     assert native["cameras"]["external"]["pose"][0] == 32
     assert native["robots"]["panda"]["state"]["tactile"]
-    with pytest.raises(ValueError, match="--depth"):
-        bridge.get_policy_metadata()
+    metadata = bridge.get_policy_metadata()
+    assert all(not c["depth_enabled"] for c in metadata["cameras"].values())
+    request = Request("observe_policy", {})
+    bridge.requests.put(request)
+    bridge.service(run)
+    assert request.error is None
+    assert set(request.result["vision"]) == set(metadata["cameras"])
+    for frame in request.result["vision"].values():
+        assert frame["depth_m"] is None and frame["rgb"].shape == (2, 3, 3)
+
+
+@pytest.mark.parametrize(
+    "fault", ["depth_missing", "depth_dtype", "velocity_nan", "velocity_count"]
+)
+def test_policy_read_rejects_inconsistent_sensor_data(fault):
+    group, run = _episode()
+    bridge = group.select(1)
+    velocity = next(iter(run.slots[1].world_state["sensors"].values()))["joint_vel"]
+    if fault == "depth_missing":
+        run.renderer.depth_buffers = None
+    elif fault == "depth_dtype":
+        run.renderer.depth_buffers = run.renderer.depth_buffers.astype(np.float64)
+    elif fault == "velocity_nan":
+        velocity[0] = float("nan")
+    else:
+        velocity.pop()
     request = Request("observe_policy", {})
     bridge.requests.put(request)
     bridge.service(run)
