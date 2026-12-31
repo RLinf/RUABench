@@ -95,6 +95,8 @@ def _episode(model="panda_single", *, depth=True):
             "sensors": {
                 name: {
                     "joint_vel": [-i - j / 10 for j in range(len(robot.arm_ids))],
+                    "hand_joint_vel": [i - j / 100 for j in range(len(robot.hand_joint_names))],
+                    "joint_torque_nm": [0.5] * len(robot.arm_ids),
                     "tactile": {
                         **{
                             finger: [i, j, 3, 4, 5, 6]
@@ -169,11 +171,13 @@ def test_policy_observation(model):
         native = run.slots[1].world.robots[name]
         native.arm_positions.assert_not_called()
         hand = not native.profile.supports_gripper_width
+        measured_torque = native.profile.name in {"panda", "fr3_sharpa"}
         assert robot == {
             "model": native.profile.name,
             "ee_link": native.tool_frame,
             "base_pose": {"position_m": [i, 0, 0], "orientation_wxyz": [1, 0, 0, 0]},
             "joint_names": list(native.joint_names),
+            "has_joint_torque_sensors": measured_torque,
             "joint_limits_rad": [list(pair) for pair in native.joint_limits],
             "end_effector": "hand" if hand else "gripper",
             **(
@@ -190,9 +194,11 @@ def test_policy_observation(model):
             "timestamp": 0.09,
             "joint_pos": native.arm_positions.return_value,
             "joint_vel": [-v for v in native.arm_positions.return_value],
+            **({"joint_torque_nm": [0.5] * 7} if measured_torque else {}),
             "ee_pose": {"position_m": [i, 0, 0.5], "orientation_wxyz": [1, 0, 0, 0]},
             "end_effector": {
                 "joint_pos": [j / 100 for j in range(22)],
+                "joint_vel": [i - j / 100 for j in range(22)],
                 "tactile": {
                     finger: {"force_n": [i, j, 3], "torque_nm": [4, 5, 6]}
                     for j, finger in enumerate(("thumb", "index", "middle", "ring", "pinky"))
@@ -268,20 +274,25 @@ def test_rgb_only_native_client_remains_available():
 
 
 @pytest.mark.parametrize(
-    "fault", ["depth_missing", "depth_dtype", "velocity_nan", "velocity_count"]
+    "fault",
+    ["depth_missing", "depth_dtype", "velocity_nan", "velocity_count", "torque_nan", "hand_count"],
 )
 def test_policy_read_rejects_inconsistent_sensor_data(fault):
-    group, run = _episode()
+    group, run = _episode("fr3_sharpa")
     bridge = group.select(1)
-    velocity = next(iter(run.slots[1].world_state["sensors"].values()))["joint_vel"]
+    sensors = next(iter(run.slots[1].world_state["sensors"].values()))
     if fault == "depth_missing":
         run.renderer.depth_buffers = None
     elif fault == "depth_dtype":
         run.renderer.depth_buffers = run.renderer.depth_buffers.astype(np.float64)
     elif fault == "velocity_nan":
-        velocity[0] = float("nan")
+        sensors["joint_vel"][0] = float("nan")
+    elif fault == "torque_nan":
+        sensors["joint_torque_nm"][0] = float("nan")
+    elif fault == "hand_count":
+        sensors["hand_joint_vel"].pop()
     else:
-        velocity.pop()
+        sensors["joint_vel"].pop()
     request = Request("observe_policy", {})
     bridge.requests.put(request)
     bridge.service(run)

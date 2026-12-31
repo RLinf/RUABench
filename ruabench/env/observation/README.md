@@ -26,7 +26,11 @@ for arm_id, spec in metadata["robots"].items():
     arm = obs["state"][arm_id]
     joints = dict(zip(spec["joint_names"], arm["joint_pos"], strict=True))
     velocities = dict(zip(spec["joint_names"], arm["joint_vel"], strict=True))
+    if spec["has_joint_torque_sensors"]:
+        torques = dict(zip(spec["joint_names"], arm["joint_torque_nm"], strict=True))
     effector = arm["end_effector"]
+    if spec["end_effector"] == "hand":
+        finger_rates = dict(zip(spec["hand_joint_names"], effector["joint_vel"], strict=True))
 ```
 
 Only pass the returned metadata and observations to a policy. The bridge is
@@ -43,7 +47,7 @@ pending reads, so a cached native terminal record cannot become an observation.
 | `version` | `ruabench.observation.v1` |
 | `control_hz` | Nominal control frequency in Hz |
 | `cameras[id]` | `resolution` as [width, height], pinhole `intrinsics` as a 3×3 matrix in pixels, nominal `fps`, `clipping_range_m` as [near, far] in metres and `depth_enabled` |
-| `robots[id]` | Robot `model`, `ee_link`, `base_pose`, ordered `joint_names`, `joint_limits_rad` and `end_effector` (`gripper` or `hand`) |
+| `robots[id]` | Robot `model`, `ee_link`, `base_pose`, ordered `joint_names`, `joint_limits_rad`, `has_joint_torque_sensors` and `end_effector` (`gripper` or `hand`) |
 
 Grippers report `gripper_max_width_m` for the full opening. Hands report
 `hand_joint_names` and `hand_joint_limits_rad`. Each position limit is a
@@ -83,11 +87,20 @@ episode world (+X right, +Y up, −Z forward in camera coordinates). To back-pro
 a valid depth d at pixel centre (u,v), use the camera point
 `[(u-cx)*d/fx, -(v-cy)*d/fy, -d, 1]` as a column vector.
 
-Arm positions and velocities share the same physics sample and `joint_names`
-order. Hand joints expose positions only.
+Arm `joint_pos` and `joint_vel` follow `joint_names`. When
+`has_joint_torque_sensors` is true (Panda and FR3), `state[id].joint_torque_nm`
+reports the [simulated joint loads projected onto the motion axes](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/sensors/isaacsim_sensors_physics_articulation_force.html)
+in that same order, in N·m. Positive torque acts along the positive joint axis.
+This ideal reading includes the effects of the simulated drives and constraints.
+ARX5 and hand joint torques are omitted. Motor current estimates and commanded
+efforts are excluded.
+
 Base and tool poses use `position_m` and `orientation_wxyz` in that same
-episode world. Grippers report `width_m`. Hands report `joint_pos` in radians
-in the declared hand order. No action target substitutes for a measurement.
+episode world. Grippers report `width_m`. Hands report `joint_pos` (rad)
+and `joint_vel` (rad/s) under `end_effector` in `hand_joint_names` order,
+including when tactile feedback is disabled. These are simulated joint rates.
+Wave01 firmware feedback and filtering have not been validated on hardware.
+All joint measurements share one physics sample.
 The current all-link contact summaries, applied efforts and derived hand
 geometry are excluded, even if native tactile feedback is enabled.
 
@@ -106,10 +119,10 @@ for arm_id, spec in metadata["robots"].items():
 ```
 
 Each vector has three components in XYZ order at the arm sample timestamp.
-The sensor frame is the child frame of the pad's fixed joint in the robot
-USD. Torque is taken about that joint origin. For the current Wave01 models
-the origin coincides with the elastomer link origin and the joint frame is
-rotated +90° about the link's Y axis.
+Force and torque use the local axes of the `*_elastomer` link identified
+by `tactile_pads`, following the [SharpaDex frame convention](https://huggingface.co/datasets/Sharpa-Robotics/SharpaDex-v1.0).
+Torque is taken about the link origin. The benchmark resolves each pad's
+fixed joint rotation at initialization and requires coincident origins.
 
 The values model the load the pad transmits to its support. They negate
 the [PhysX incoming joint wrench](https://nvidia-omniverse.github.io/PhysX/physx/5.5.1/docs/Articulations.html#link-incoming-joint-force)

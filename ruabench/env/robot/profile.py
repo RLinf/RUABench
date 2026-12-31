@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 from omegaconf import OmegaConf
 
-from ruabench.core.config import CONFIG_DIR, read_document, resolve_path
+from ruabench.core.config import CONFIG_DIR, as_bool, read_document, resolve_path
 
 MODELS_DIR = CONFIG_DIR / "robots" / "models"
 MANAGERS = {"harvest_shears": ("ruabench.env.robot.harvest_shears", "HarvestShearRobot")}
@@ -36,6 +36,7 @@ class RobotProfile:
     articulation_factory: Callable = field(repr=False, compare=False)
     collision_exclusions: tuple[tuple[str, str], ...] = ()
     tactile_pads: dict[str, str] = field(default_factory=dict)
+    has_joint_torque_sensors: bool = False
 
     @property
     def supports_gripper_width(self) -> bool:
@@ -226,6 +227,9 @@ def profile_from_spec(spec: Mapping) -> RobotProfile:
         articulation_factory=partial(build_articulation_cfg, spec=data),
         collision_exclusions=exclusions,
         tactile_pads=pads,
+        has_joint_torque_sensors=as_bool(
+            data.get("has_joint_torque_sensors", False), "has_joint_torque_sensors"
+        ),
     )
 
 

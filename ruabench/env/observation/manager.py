@@ -38,8 +38,11 @@ def _pose(position, orientation, offset=(0, 0, 0)):
 def _robot_state(sample, arm_ids, sensors, spec, sampled_at_s):
     joints = [sample["joint_pos"][i] for i in arm_ids]
     if spec["end_effector"] == "hand":
-        hand = finite_tuple(sample["hand_joint_pos"], len(spec["hand_joint_names"]))
-        effector = {"joint_pos": list(map(float, hand))}
+        count = len(spec["hand_joint_names"])
+        effector = {
+            "joint_pos": list(map(float, finite_tuple(sample["hand_joint_pos"], count))),
+            "joint_vel": list(map(float, finite_tuple(sensors["hand_joint_vel"], count))),
+        }
         if "tactile_pads" in spec:
             tactile = {}
             for digit in spec["tactile_pads"]:
@@ -49,13 +52,17 @@ def _robot_state(sample, arm_ids, sensors, spec, sampled_at_s):
     else:
         (width,) = finite_tuple([sample["finger_gap"]])
         effector = {"width_m": float(width)}
-    return {
+    count = len(spec["joint_names"])
+    state = {
         "timestamp": sampled_at_s,
-        "joint_pos": list(map(float, finite_tuple(joints, len(spec["joint_names"])))),
-        "joint_vel": list(map(float, finite_tuple(sensors["joint_vel"], len(spec["joint_names"])))),
+        "joint_pos": list(map(float, finite_tuple(joints, count))),
+        "joint_vel": list(map(float, finite_tuple(sensors["joint_vel"], count))),
         "ee_pose": _pose(sample["hand_position"], sample["hand_quaternion"]),
         "end_effector": effector,
     }
+    if spec["has_joint_torque_sensors"]:
+        state["joint_torque_nm"] = list(map(float, finite_tuple(sensors["joint_torque_nm"], count)))
+    return state
 
 
 def _arm_proprioception(robot, state, include_fingertips):
@@ -117,6 +124,7 @@ class ObservationManager:
                 "model": robot.profile.name,
                 "ee_link": robot.tool_frame,
                 "joint_names": list(robot.joint_names),
+                "has_joint_torque_sensors": robot.profile.has_joint_torque_sensors,
                 "joint_limits_rad": [list(bounds) for bounds in robot.joint_limits],
                 "base_pose": _pose(base["position_m"], base["orientation_wxyz"], self._offset),
                 "end_effector": "gripper" if gripper else "hand",

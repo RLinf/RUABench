@@ -46,6 +46,29 @@ def rotate_vec_by_quat_inv(vec, quat_wxyz):
     ]
 
 
+def _pad_rotations(root, pad_paths):
+    """Return USD row-vector rotations from each fixed joint to its pad link."""
+    from pxr import Gf, Usd, UsdPhysics
+
+    rotations = {}
+    for prim in Usd.PrimRange(root, Usd.TraverseInstanceProxies()):
+        if not prim.IsA(UsdPhysics.FixedJoint):
+            continue
+        joint = UsdPhysics.FixedJoint(prim)
+        for target in joint.GetBody1Rel().GetTargets():
+            path = str(target)
+            if path not in pad_paths:
+                continue
+            # A displaced joint would also require a moment-arm correction.
+            if path in rotations or joint.GetLocalPos1Attr().Get().GetLength() > 1e-8:
+                raise ValueError(f"expected one fixed joint at the pad origin: {path}")
+            q = Gf.Quatd(joint.GetLocalRot1Attr().Get()).GetNormalized()
+            rotations[path] = Gf.Matrix3d(q)
+    if missing := set(pad_paths) - rotations.keys():
+        raise ValueError(f"missing pad fixed joints: {sorted(missing)}")
+    return np.asarray([rotations[path] for path in pad_paths], dtype=np.float32)
+
+
 class RobotStateReads:
     def bind_tactile_pads(self, enabled):
         """Resolve the instrumented links once per articulation, in model order."""
@@ -53,16 +76,35 @@ class RobotStateReads:
         self._pad_indices = [
             self.articulation.body_names.index(link) for link in self.tactile_pads.values()
         ]
+        if self.tactile_pads:
+            self._pad_rotations = _pad_rotations(
+                self.sim.stage.GetPrimAtPath(self.prim_path),
+                [
+                    f"{self.prim_path}/{self.profile.body_paths[link]}"
+                    for link in self.tactile_pads.values()
+                ],
+            )
 
     def sensor_readings(self):
         """Own the additional measurements for this physics snapshot."""
-        readings = {"joint_vel": self.joint_velocities(self.arm_ids)}
+        hand_ids = () if self.supports_gripper_width else self.hand_ids
+        velocity = self.joint_velocities(self.arm_ids + hand_ids)
+        readings = {"joint_vel": velocity[: len(self.arm_ids)]}
+        if hand_ids:
+            readings["hand_joint_vel"] = velocity[len(self.arm_ids) :]
+        if self.profile.has_joint_torque_sensors:
+            projected = self.articulation.root_physx_view.get_dof_projected_joint_forces()
+            readings["joint_torque_nm"] = (
+                projected[self.env_index, list(self.arm_ids)].cpu().tolist()
+            )
         if self.tactile_pads:
-            # PhysX reports parent-on-child loads in the child joint frame.
-            # Negate both components to report the pad load on its support.
+            # Convert parent-on-child loads to pad-on-support loads in pad axes.
             incoming = self.articulation.root_physx_view.get_link_incoming_joint_force()
-            loads = -incoming[self.env_index, self._pad_indices]
-            readings["tactile"] = dict(zip(self.tactile_pads, loads.cpu().tolist(), strict=True))
+            loads = incoming[self.env_index, self._pad_indices].cpu().numpy()
+            local = -loads.reshape(-1, 2, 3) @ self._pad_rotations
+            readings["tactile"] = dict(
+                zip(self.tactile_pads, local.reshape(-1, 6).tolist(), strict=True)
+            )
         return readings
 
     def joint_velocities(self, joint_ids):
