@@ -288,9 +288,9 @@ class Renderer:
         else:
             client = self.clients[0]
             while client.has_reply() and self._can_publish(on_frame):
-                message = client.receive()
                 if before_publish is not None:
                     before_publish()
+                message = client.receive()
                 self._publish(client, message, on_frame, use_finish_time)
         return self.frame
 
