@@ -20,6 +20,14 @@ class CpuRows(np.ndarray):
         return np.asarray(self)
 
 
+@pytest.mark.parametrize(
+    "model", ["panda", "arx5", "fr3_sharpa", "arx5_sharpa_left", "arx5_sharpa_right"]
+)
+def test_only_instrumented_hands_enable_feedback_by_default(model):
+    spec = load_model_spec(model)
+    assert spec.get("tactile_feedback", False) is bool(spec.get("tactile_pads"))
+
+
 @pytest.mark.parametrize("model", ["fr3_sharpa", "arx5_sharpa_left", "arx5_sharpa_right"])
 def test_pad_wrenches_are_local_owned_and_keyed_by_finger(model, monkeypatch):
     robot = RobotManager({"model": model})

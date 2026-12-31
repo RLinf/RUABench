@@ -106,10 +106,11 @@ geometry are excluded, even if native tactile feedback is enabled.
 
 ## Fingertip sensing
 
-With `--tactile-feedback`, an instrumented hand advertises `tactile_pads` in
-its robot metadata. It maps each finger to a physical pad link. With sensing
-disabled or on a gripper, the metadata and measurement keys are absent.
-Use the same lookup for the single FR3 hand and either ARX5 hand.
+FR3 and both ARX5 Sharpa hands enable fingertip feedback by default.
+Frozen layouts keep their recorded setting unless explicitly overridden
+with `--tactile-feedback` or `--no-tactile-feedback`. When enabled, each hand
+advertises `tactile_pads` in its metadata, mapping each finger to a pad link.
+Grippers and hands with feedback disabled omit both the map and the readings.
 
 ```python
 for arm_id, spec in metadata["robots"].items():
