@@ -17,6 +17,7 @@ from omegaconf import DictConfig, ListConfig, OmegaConf
 
 from ruabench.core import config as core_config
 from ruabench.core.config import get_task_declarations, get_task_registry
+from ruabench.env.robot.profile import ROBOT_CONFIGS
 
 _registry = get_task_registry()
 TASK_IDS = _registry.TASK_IDS
@@ -278,6 +279,15 @@ def _apply_difficulty_layers(run, layers):
     run.difficulty = resolved_preset
 
 
+def _configure_tactile_feedback(sim, arms, *, explicit):
+    """An explicit choice gates both paths. Each has its own hardware default."""
+    if not explicit:
+        sim.tactile_feedback = any(arm.get("tactile_feedback") for arm in arms.values())
+    sim.fingertip_feedback = any(arm.get("tactile_pads") for arm in arms.values()) and (
+        not explicit or sim.tactile_feedback
+    )
+
+
 def _align_eval_hz(simulation, control_hz):
     eval_hz = simulation.get("eval_hz")
     physics_hz = simulation.physics_hz
@@ -381,15 +391,6 @@ def _validate_policy(policy, run, env):
         validate_vla_mode(run.mode, camera_enabled=env.camera.enabled)
     elif policy.factory is not None:
         raise ValueError("policy.factory is only used by kind: vla")
-
-
-_EMBODIMENT_ROBOT_CONFIGS = {
-    "panda_gripper": CONFIG_DIR / "robots/panda_single.yaml",
-    "fr3_sharpa": CONFIG_DIR / "robots/fr3_sharpa.yaml",
-    "arx5_dexterous": CONFIG_DIR / "robots/arx5_sharpa_single.yaml",
-    "dual_arx5_gripper": CONFIG_DIR / "robots/arx5_dual.yaml",
-    "dual_arx5_sharpa": CONFIG_DIR / "robots/arx5_sharpa_dual.yaml",
-}
 
 
 def _require_protocol_bool(value, name: str) -> bool:
@@ -513,7 +514,7 @@ def _resolve_layout(args, *, parallel):
         raise ValueError("--steps exceeds the frozen layout budget")
 
     layout_emb = layout["embodiment"]
-    fr3_config = _EMBODIMENT_ROBOT_CONFIGS["fr3_sharpa"]
+    fr3_config = ROBOT_CONFIGS["fr3_sharpa"]
     requested = (
         "fr3_sharpa"
         if "robot_config" in args and Path(args["robot_config"]).resolve() == fr3_config.resolve()
@@ -547,11 +548,11 @@ def _resolve_layout(args, *, parallel):
     if (
         "robot_config" not in args
         and resolved_emb != layout_emb
-        and layout_emb in _EMBODIMENT_ROBOT_CONFIGS
+        and layout_emb in ROBOT_CONFIGS
         and len(episode.environment.robot.arms) == (2 if layout_emb.startswith("dual_") else 1)
     ):
         episode = _resolve_episode(
-            {**native_args, "robot_config": _EMBODIMENT_ROBOT_CONFIGS[layout_emb]},
+            {**native_args, "robot_config": ROBOT_CONFIGS[layout_emb]},
             parallel=False,
         )
         resolved_emb = robot_embodiment(episode.environment.robot)
@@ -592,6 +593,11 @@ def _resolve_layout(args, *, parallel):
     if "tactile_feedback" not in args and layout_proto.get("tactile_feedback") is not None:
         env.simulation.tactile_feedback = _require_protocol_bool(
             layout_proto["tactile_feedback"], "tactile_feedback"
+        )
+        # A frozen layout with just the original flag governs both readings.
+        env.simulation.fingertip_feedback = _require_protocol_bool(
+            layout_proto.get("fingertip_feedback", env.simulation.tactile_feedback),
+            "fingertip_feedback",
         )
 
     protocol = None
@@ -749,7 +755,7 @@ def _resolve_episode(
     original_task = args.get("task")
     if original_task and "config" not in args and args.get("robot_config"):
         robot_path = Path(args["robot_config"]).resolve()
-        for embodiment, path in _EMBODIMENT_ROBOT_CONFIGS.items():
+        for embodiment, path in ROBOT_CONFIGS.items():
             if path.resolve() == robot_path:
                 args["task"] = _registry.task_for_embodiment(original_task, embodiment)
                 break
@@ -907,10 +913,9 @@ def _resolve_episode(
                 prepare_paths(cli.get(name, {}), name, Path.cwd() / "cli.yaml"),
             )
             objects[name] = robot.resolve_robot_config(merged_robot, sources=sources)
-            if not tactile_explicit and any(
-                arm.get("tactile_feedback") for arm in objects[name].arms.values()
-            ):
-                objects["simulation"].tactile_feedback = True
+            _configure_tactile_feedback(
+                objects["simulation"], objects[name].arms, explicit=tactile_explicit
+            )
             continue
         if name == "camera" and not explicit_layers:
             robot_cam_layer = _robot_wrist_camera_layer(objects["robot"], sources)

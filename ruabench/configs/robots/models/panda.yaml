@@ -1,9 +1,10 @@
 # Franka Emika Panda parallel-gripper hardware model (IsaacLab HIGH_PD defaults).
 name: panda
+has_joint_torque_sensors: true
 usd_path: ../../../../assets/robots/panda/panda_instanceable.usd
 planner_model: franka.yml
 wrist_camera: ../../cameras/standard.yaml
-tool_frame: panda_hand
+ee_link: panda_hand
 arm_joint_names:
 - panda_joint1
 - panda_joint2

@@ -200,7 +200,7 @@ def resolve_action(
         target_pose = Pose(action.values[:3], action.values[3:])
     else:
         measured = state["robot"]
-        if measured["tool_frame"] != robot.tool_frame:
+        if measured["tool_frame"] != robot.ee_link:
             raise ValueError("measured TCP differs from configured tool frame")
         current_pose = Pose(measured["hand_position"], measured["hand_quaternion"]).relative_to(
             base_pose
@@ -216,7 +216,7 @@ def resolve_action(
             tuple(a + b for a, b in zip(current_pose.position_m, action.values[:3])),
             orientation,
         )
-    return EEGoal(robot.robot_id, base_pose.compose(target_pose), robot.tool_frame)
+    return EEGoal(robot.robot_id, base_pose.compose(target_pose), robot.ee_link)
 
 
 def resolve_hand_action(action, robot):
@@ -231,7 +231,7 @@ def resolve_hand_action(action, robot):
                 0.35
                 if (
                     "sharpa" in str(getattr(getattr(robot, "profile", None), "name", ""))
-                    or str(getattr(robot, "tool_frame", "")).endswith("_C_MC")
+                    or str(robot.ee_link).endswith("_C_MC")
                 )
                 else 1e-4
             )

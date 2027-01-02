@@ -1,9 +1,10 @@
 # ARX5 (X5A) parallel-gripper hardware model (curobo_compact planner).
 name: arx5
+has_joint_torque_sensors: true
 usd_path: ../../../../assets/robots/arx5/robot.usd
 planner_model: ../../../../assets/robots/arx5/curobo_compact.yml
 wrist_camera: ../../cameras/arx5_wrist.yaml
-tool_frame: link6
+ee_link: link6
 arm_joint_names:
 - joint1
 - joint2

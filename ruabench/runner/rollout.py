@@ -347,6 +347,79 @@ class RolloutRunner:
                 env._policy_router.apply_metrics(env.slots)
             env.command_bridge.service(env)
 
+    def _image_budget(self):
+        run = self.env.config.run
+        return self.env.clock.image_age_budget_s(run.max_lag_s, run.get("max_image_age_s"))
+
+    def render_capacity(self):
+        config = self.env.config.environment
+        hz = config.camera.frequency_hz
+        guard = self.env._realtime_guard
+        if config.rendering.get("render_pool") and not (guard and guard.grace_s):
+            return max(1, int(hz * self._image_budget()))
+        budget = guard.hard_image_s if guard is not None else self._image_budget()
+        return max(1, math.ceil(hz * budget) + 1)
+
+    def check_image_age(self):
+        """Check the oldest unpublished snapshot, including the last frame of an episode."""
+        guard = self.env._realtime_guard
+        if guard is None or not guard.enabled:
+            return
+        renderer = self.env.renderer
+        now = time.monotonic()
+        try:
+            guard.check_image(renderer.pending_age(now), now)
+        except RealtimeOverrun:
+            renderer.dump_worker_stacks()
+            raise
+
+    def poll_renderer(self):
+        env = self.env
+        if env._offline:
+            env.renderer.poll(on_frame=env.record_frame)
+            env.renderer.pending_age(time.monotonic())
+            return
+        env.renderer.poll(before_publish=self.check_image_age, on_frame=env.record_frame)
+        self.check_image_age()
+
+    def wait_for_render_capacity(self, tick_deadline_s):
+        if tick_deadline_s is None:
+            return
+        renderer = self.env.renderer
+        guard = self.env._realtime_guard
+        if guard is not None and (not guard.enabled or not guard.grace_s):
+            guard = None
+        while renderer.full:
+            self.poll_renderer()
+            now_s = time.monotonic()
+            if guard is not None:
+                guard.check_lag(now_s - tick_deadline_s, now_s)
+            if not renderer.full:
+                break
+            oldest_s = renderer.oldest_pending_s
+            if guard is None:
+                remaining_s = min(tick_deadline_s, oldest_s + self._image_budget()) - now_s
+                if remaining_s <= 0:
+                    return
+            else:
+                remaining_s = min(
+                    tick_deadline_s + guard.hard_lag_s - now_s,
+                    oldest_s + guard.hard_image_s - now_s,
+                    guard.remaining_lag_grace_s(now_s),
+                    guard.remaining_image_grace_s(now_s),
+                )
+                lag_warning_s = tick_deadline_s + guard.soft_lag_s
+                image_warning_s = oldest_s + guard.soft_image_s
+                if lag_warning_s >= now_s:
+                    remaining_s = min(remaining_s, math.nextafter(lag_warning_s, math.inf) - now_s)
+                if image_warning_s >= now_s:
+                    remaining_s = min(
+                        remaining_s, math.nextafter(image_warning_s, math.inf) - now_s
+                    )
+                # Crossing a strict bound can require one additional clock tick.
+                remaining_s = max(remaining_s, math.nextafter(now_s, math.inf) - now_s)
+            renderer.wait_for_frame(remaining_s)
+
     def receive(self):
         env = self.env
         video_writer = getattr(env, "video_writer", None)
@@ -356,18 +429,16 @@ class RolloutRunner:
         if video_writer is not None and (env._offline or on_control_tick):
             video_writer.poll()
         if env.renderer is not None:
-            if env._offline:
-                env.renderer.poll(check_age=False, on_frame=env.record_frame)
-                env.sync_render_frame()
-            elif env.renderer.pending or on_control_tick:
-                if on_control_tick or (
-                    env.renderer.pending
-                    and (time.monotonic() - next(iter(env.renderer.pending.values()))) >= 0.016
-                ):
-                    prev_received = env.renderer.received
-                    env.renderer.poll(on_frame=env.record_frame)
-                    if env.renderer.received != prev_received:
-                        env.sync_render_frame()
+            oldest = env.renderer.oldest_pending_s
+            if (
+                env._offline
+                or on_control_tick
+                or (oldest is not None and time.monotonic() - oldest >= 0.016)
+            ):
+                previous = env.renderer.received
+                self.poll_renderer()
+                if env._offline or env.renderer.received != previous:
+                    env.sync_render_frame()
         self.receive_control()
 
     def handle_action_error(self, slot):
@@ -474,11 +545,8 @@ class RolloutRunner:
             if env.renderer is None:
                 env.stop.wait(remaining)
                 return waited
-            wait = getattr(env.renderer, "wait_for_frame", None)
-            if wait is None:
-                wait = env.renderer.connection.poll
-            if wait(remaining):
-                env.renderer.poll(on_frame=env.record_frame)
+            if env.renderer.wait_for_frame(remaining):
+                self.poll_renderer()
                 env.sync_render_frame()
         return waited
 
@@ -552,6 +620,7 @@ class RolloutRunner:
             env.renderer.wait_initial(
                 env.render_poses(),
                 visuals=env.render_visuals(),
+                on_frame=env.record_frame,
                 frame_processors=frame_processors,
             )
             env._mark_visuals_synced()
@@ -773,26 +842,16 @@ class RolloutRunner:
                 started = time.perf_counter() if profiled else 0.0
                 if offline:
                     # Offline capture applies backpressure without consuming simulation time.
-                    env.renderer.drain(on_frame=env.record_frame)
+                    env.renderer.drain(on_frame=env.record_frame, use_finish_time=not env._offline)
                     env.sync_render_frame()
                 env.project_capture_visuals(dt)
-                frame_processors = env.render_frame_processors()
-                visuals_payload, pending_visual_revs = env._collect_render_visuals(incremental=True)
                 capacity_deadline = None
                 if not offline:
                     # A full render queue and the step loop share the same pacing clock.
                     next_step = env.steps if guard is not None and guard.grace_s else env.steps + 1
                     capacity_deadline = env.clock.deadline_for(next_step * dt)
-                env.renderer.submit(
-                    env.render_poses(),
-                    env.steps * dt,
-                    visuals=visuals_payload,
-                    frame_processors=frame_processors,
-                    capacity_deadline_s=capacity_deadline,
-                    on_frame=env.record_frame,
-                )
-                if pending_visual_revs is not None:
-                    env.renderer.record_visual_revisions(*pending_visual_revs)
+                self.wait_for_render_capacity(capacity_deadline)
+                env.submit_render_frame(env.steps * dt)
                 env.sync_render_frame()
                 if profiled:
                     capture_duration = time.perf_counter() - started
@@ -897,12 +956,13 @@ class RolloutRunner:
                 env._finish_setup(setup_started)
             if manual_handoff and env.renderer is not None:
                 setup_started = time.monotonic()
-                env.renderer.drain(on_frame=env.record_frame)
+                env.renderer.drain(on_frame=env.record_frame, use_finish_time=not env._offline)
                 frame_processors = env.render_frame_processors()
                 env.renderer.wait_initial(
                     env.render_poses(),
                     sim_time_s=env.steps / env.config.environment.simulation.physics_hz,
                     visuals=env.render_visuals(),
+                    on_frame=env.record_frame,
                     frame_processors=frame_processors,
                 )
                 env._mark_visuals_synced()

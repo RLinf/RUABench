@@ -15,6 +15,7 @@ from omegaconf import OmegaConf
 
 from ruabench.core.config import get_task_registry
 from ruabench.core.language import episode_instruction, task_language
+from ruabench.env.robot.profile import ROBOT_CONFIGS
 from ruabench.env.scene.assets import asset_root, inside
 
 SCHEMA = "eval_layout.v2"
@@ -184,6 +185,8 @@ def layout_target(path, layout, data, requested=None):
     source = layout.get("embodiment") if isinstance(layout, dict) else None
     if not isinstance(source, str) or not source:
         raise ValueError(f"portable layout missing embodiment: {path}")
+    if source not in ROBOT_CONFIGS:
+        raise ValueError(f"Unsupported layout embodiment {source!r}: {path}")
     for parent in path.parents:
         manifest = parent / "manifest.json"
         if not manifest.is_file():
@@ -212,11 +215,7 @@ def layout_target(path, layout, data, requested=None):
     else:
         target = requested or source
         track = next((p.parent.name for p in path.parents if p.name == "layouts"), None)
-        if (
-            not requested
-            and track in {"panda_gripper", "fr3_sharpa", DUAL_ARX5, "dual_arx5_sharpa"}
-            and track != source
-        ):
+        if not requested and track in ROBOT_CONFIGS and track != source:
             raise ValueError(
                 f"{path} is under {track}/layouts without manifest.json; "
                 f"pass --embodiment {track} for eval or supply the matching robot config for run"
@@ -265,8 +264,6 @@ def robot_embodiment(robot) -> str:
     if len(arms) == 1:
         if names[0].startswith("fr3") and hands[0]:
             return "fr3_sharpa"
-        if names[0].startswith("arx5") and hands[0]:
-            return "arx5_dexterous"
         if names[0].startswith(("panda", "fr3")) and not hands[0]:
             return "panda_gripper"
     if len(arms) == 2 and all(name.startswith("arx5") for name in names):
@@ -449,6 +446,8 @@ def capture(slot, initial, *, settle_time_s=None):
         "wrist_camera_enabled": bool(wrist.get("enabled", True)),
         "tactile_feedback": bool(sim.get("tactile_feedback", False)),
     }
+    if sim.get("fingertip_feedback", protocol["tactile_feedback"]) != protocol["tactile_feedback"]:
+        protocol["fingertip_feedback"] = bool(sim["fingertip_feedback"])
     if run.get("max_env_steps") is not None:
         protocol["max_env_steps"] = int(run["max_env_steps"])
     if run.get("max_sim_time_s") is not None:

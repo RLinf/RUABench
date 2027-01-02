@@ -1,10 +1,11 @@
 # ARX5 (X5A) + Sharpa Wave01 right dexterous hand (6 arm + 22 hand = 28 DoF).
 name: arx5_sharpa_right
+has_joint_torque_sensors: true
 end_effector_type: dexterous_hand
 usd_path: ../../../../assets/robots/arx5_sharpa/arx5_sharpa_right_compliant.usda
 planner_model: ../../../../assets/robots/arx5_sharpa/curobo_right_compact.yml
 wrist_camera: ../../cameras/arx5_sharpa_wrist.yaml
-tool_frame: link6
+ee_link: link6
 palm_frame: right_hand_C_MC
 arm_joint_names:
 - joint1
@@ -61,6 +62,12 @@ open_hand_positions:
 - 0.0
 - 0.0
 - 0.0
+tactile_pads:
+  thumb: right_thumb_elastomer
+  index: right_index_elastomer
+  middle: right_middle_elastomer
+  ring: right_ring_elastomer
+  pinky: right_pinky_elastomer
 contact_links:
 - right_thumb_elastomer
 - right_thumb_DP

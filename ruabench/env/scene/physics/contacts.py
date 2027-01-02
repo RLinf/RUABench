@@ -5,7 +5,94 @@ from importlib import import_module
 from math import hypot, isfinite
 from warnings import warn
 
+from ruabench.core.state import local_prim_path
+
 _STAGE_DISPATCHERS = weakref.WeakKeyDictionary()
+
+
+def _local_pair(pair, namespace, prefix, root):
+    """Keep contacts within this environment or between it and the shared stage."""
+    belongs = False
+    for path in pair:
+        if path.startswith(prefix):
+            belongs = True
+        elif path.startswith(root):
+            return None
+    if belongs:
+        return tuple(local_prim_path(path, namespace) for path in pair)
+    return None
+
+
+def _local_pairs(raw_pairs, namespace, cache, version):
+    # The SDK publishes lists of immutable path tuples. Reuse only a matching snapshot.
+    reusable = isinstance(raw_pairs, list)
+    previous = cache.get(None)
+    if reusable and previous is not None and previous[0] == namespace:
+        if (version is not None and previous[3] == version) or raw_pairs == previous[1]:
+            return list(previous[2])
+
+    prefix = namespace + "/"
+    root = namespace.rsplit("/", 1)[0] + "/"
+    pairs = []
+    snapshot = []
+    for contact in raw_pairs:
+        pair = tuple(contact)
+        snapshot.append(pair)
+        if pair not in cache:
+            cache[pair] = _local_pair(pair, namespace, prefix, root)
+        local = cache[pair]
+        if local is not None:
+            pairs.append(local)
+    if reusable:
+        cache[None] = (namespace, snapshot, tuple(pairs), version)
+    else:
+        cache.pop(None, None)
+    return pairs
+
+
+def local_contact_points(points, offset, namespace, cache=None):
+    """Map contact positions and paths while preserving the original surface normals."""
+    if not points:
+        return []
+    if cache is None:
+        cache = {}
+    x, y, z = offset
+    result = []
+    for target, support, point, normal in points:
+        if namespace:
+            if target not in cache:
+                cache[target] = local_prim_path(target, namespace)
+            if support not in cache:
+                cache[support] = local_prim_path(support, namespace)
+            target, support = cache[target], cache[support]
+        result.append((target, support, (point[0] - x, point[1] - y, point[2] - z), normal))
+    return result
+
+
+def localize_contacts(state, offset, namespace, contact_pair_cache, pairs_ver=None):
+    """Convert the contact fields of a fresh snapshot to one environment's namespace."""
+    if not namespace and not any(offset):
+        return
+    if namespace and "robot_indirect_contact_history" in state and "contact_pair_history" in state:
+        prefix = namespace + "/"
+        root = namespace.rsplit("/", 1)[0] + "/"
+        history = []
+        for record in state["contact_pair_history"]:
+            pair = record.get("pair", ())
+            if len(pair) != 2 or not all(isinstance(path, str) for path in pair):
+                continue
+            local = _local_pair(pair, namespace, prefix, root)
+            if local is not None:
+                history.append({**record, "pair": list(local)})
+        state["contact_pair_history"] = history
+
+    cache = {} if contact_pair_cache is None else contact_pair_cache
+    if "contact_points" in state:
+        state["contact_points"] = local_contact_points(
+            state["contact_points"], offset, namespace, cache
+        )
+    if namespace and "contact_pairs" in state:
+        state["contact_pairs"] = _local_pairs(state["contact_pairs"], namespace, cache, pairs_ver)
 
 
 class _StageContactDispatcher:

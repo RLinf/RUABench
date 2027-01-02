@@ -3,7 +3,7 @@
 import copy
 import math
 from concurrent.futures import ThreadPoolExecutor
-from time import monotonic, perf_counter, process_time, sleep, thread_time
+from time import monotonic, perf_counter, process_time, thread_time
 
 import numpy as np
 
@@ -11,7 +11,7 @@ from ruabench.env.camera.mounts import CameraMounts, WristCameraMounts
 
 
 class CameraManager(WristCameraMounts):
-    """Manage camera creation, warmup, capture, and shutdown."""
+    """Configure sensors and read pixels and poses for each view."""
 
     def __init__(self, config, *, submission_phase_s=None):
         self.config = config
@@ -220,6 +220,27 @@ class CameraManager(WristCameraMounts):
     def _slice_view(self, view, data):
         return data[self.view_rows(view)] if self.grouped_views else data
 
+    def frame_metadata(self, external_poses, wrist_indices, poses, *, profiled):
+        """Read extrinsics from the same view batch that produced these pixels."""
+        cameras = {"external": {"poses": external_poses}}
+        for view in CameraMounts.wrist_views(self.config):
+            cameras[view] = {"poses": self.wrist_poses_by_view[view]}
+        if profiled:
+            cameras["external"]["sensor_frames"] = (
+                self._slice_view("external", self.camera.frame).cpu().tolist()
+            )
+            for view in CameraMounts.wrist_views(self.config):
+                wrist = self.view_sensor(view)
+                cameras[view].update(
+                    parent_poses=[poses[i] for i in wrist_indices[view]],
+                    sensor_frames=self._slice_view(view, wrist.frame).cpu().tolist(),
+                    actual_positions=self._slice_view(view, wrist.data.pos_w).cpu().tolist(),
+                    actual_orientations=CameraMounts.world_to_opengl(
+                        self._slice_view(view, wrist.data.quat_w_world).cpu().numpy()
+                    ),
+                )
+        return cameras
+
     def view_optics(self, view):
         prims = self.view_sensor(view)._sensor_prims[self.view_rows(view)]
         return [
@@ -233,40 +254,21 @@ class CameraManager(WristCameraMounts):
             for prim in prims
         ]
 
-    def initialize(self, sim, *, progress=None):
-        """Initialize individual or batched cameras, completing all warmup before episode timing."""
+    def initialize(self, device):
+        """Set initial sensor poses before the owner renders the first frame."""
         if self.camera is None:
             return
         import torch
 
         if self.batch:
             self.camera.set_world_poses(
-                torch.tensor([p["position"] for p in self.batch_poses], device=sim.device),
-                torch.tensor([p["orientation"] for p in self.batch_poses], device=sim.device),
+                torch.tensor([p["position"] for p in self.batch_poses], device=device),
+                torch.tensor([p["orientation"] for p in self.batch_poses], device=device),
                 convention="opengl",
                 env_ids=list(range(len(self.batch_poses))),
             )
-            sim.render()
-            for attempt in range(16):
-                if progress is not None:
-                    progress(f"initial camera capture {attempt + 1} started")
-                try:
-                    frames = self.capture(sim)
-                except (ValueError, TypeError):
-                    if attempt == 15:
-                        raise
-                    sleep(0.025)
-                    sim.render()
-                    continue
-                if progress is not None:
-                    progress(f"initial camera capture {attempt + 1} returned")
-                if all(CameraMounts.rgb_has_variation(frame) for frame in frames):
-                    self.batch_ready = True
-                    return frames
-                sleep(0.015)
-            raise RuntimeError("tiled camera did not warm up within 16 passes")
-        self.set_camera_pose(self.camera, sim.device, view=self.config.view)
-        self._warmup(sim)
+        else:
+            self.set_camera_pose(self.camera, device, view=self.config.view)
 
     def set_frame_processors(self, processors):
         """Register optional processors with attach, process and close lifecycle methods."""
@@ -311,20 +313,30 @@ class CameraManager(WristCameraMounts):
         self._frame_processors = ()
         self._processor_specs = ()
 
-    def capture(self, sim, timings=None, *, schedule=False, snapshot_s=None):
-        if self.camera is None:
-            return None
+    def begin_capture(self, timings=None):
         self.capture_started_s = monotonic()
-        self._schedule_capture = schedule
-        pixels, (started, rendered, updated) = self._render_rgb(
-            sim, timed=timings is not None, snapshot_s=snapshot_s
-        )
+        if timings is not None:
+            self._render_start = perf_counter(), thread_time(), process_time()
+
+    def read(self, timings=None, *, schedule_wait=0.0, retry=None):
+        """Read the current render products without stepping physics or drawing another frame."""
+        if timings is not None:
+            started, thread_started, process_started = self._render_start
+            rendered = perf_counter()
+            self.render_cpu_times = {
+                "render_thread_cpu": thread_time() - thread_started,
+                "render_process_cpu": process_time() - process_started,
+                "render_schedule_wait": schedule_wait,
+            }
+        pixels, updated = self.read_pixels(timed=timings is not None)
         if self.batch:
             # Batch buffers are borrowed until the next capture; requests take ownership.
             frame = pixels[:, :, :, :3]
         else:
             pixels = pixels[:, :, :3]
-            frame = (pixels if CameraMounts.rgb_has_variation(pixels) else self._warmup(sim)).copy()
+            if retry is not None and not CameraMounts.rgb_has_variation(pixels):
+                pixels = retry()
+            frame = pixels.copy()
         if self._frame_processors:
             views = [("batch" if self.batch else "main", frame)]
             for name, sensor in self.wrist_sensors.items():
@@ -411,39 +423,13 @@ class CameraManager(WristCameraMounts):
             focal_length=focal,
             horizontal_aperture=vertical * self.config.width / self.config.height,
             vertical_aperture=vertical,
-            clipping_range=(
-                tuple(mount.get("clipping_range_m", (0.01, 100.0)))
-                if mount is not None
-                else (0.01, 100.0)
+            clipping_range=CameraMounts.clipping_range_m(
+                mount if mount is not None else self.config
             ),
         )
 
-    def _render_rgb(self, sim, *, timed=False, snapshot_s=None):
-        """Render and read back once, returning timestamps for capture's existing three timing
-        phases."""
-        schedule_wait = 0.0
-        phase = self.submission_phase_s
-        if getattr(self, "_schedule_capture", False) and phase is not None:
-            period = 1 / self.config.frequency_hz
-            before_wait = monotonic()
-            # Keep the phase assigned to the original snapshot. If its slot
-            # already passed, draw it immediately instead of deferring it again.
-            anchor = before_wait if snapshot_s is None else snapshot_s
-            deadline = (math.floor((anchor - phase) / period) + 1) * period + phase
-            if (delay := deadline - monotonic()) > 0:
-                sleep(delay)
-            schedule_wait = monotonic() - before_wait
-        started = perf_counter() if timed else 0.0
-        thread_started = thread_time() if timed else 0.0
-        process_started = process_time() if timed else 0.0
-        sim.render()
-        rendered = perf_counter() if timed else 0.0
-        if timed:
-            self.render_cpu_times = {
-                "render_thread_cpu": thread_time() - thread_started,
-                "render_process_cpu": process_time() - process_started,
-                "render_schedule_wait": schedule_wait,
-            }
+    def read_pixels(self, *, timed=False):
+        """Refresh camera tensors once, after the owning scene has rendered."""
         self.camera.update(0.0, force_recompute=True)
         for sensor in self.wrist_sensors.values():
             sensor.update(0.0, force_recompute=True)
@@ -474,70 +460,7 @@ class CameraManager(WristCameraMounts):
         pixels = self._view_tensor("external", "rgb")
         if not self.batch:
             pixels = pixels[0]
-        return pixels.cpu().numpy(), (started, rendered, updated)
-
-    def _warmup(self, sim):
-        """Wait for an actual RTX image without advancing the physics clock."""
-        image_range = None
-        for attempt in range(1, 301):
-            pixels, _ = self._render_rgb(sim)
-            if pixels.ndim != 3 or pixels.shape[-1] < 3:
-                continue
-            pixels = pixels[:, :, :3]
-            image_range = (int(pixels.min()), int(pixels.max()))
-            if image_range[1] - image_range[0] >= 5:
-                self.warmup_render_count = attempt
-                return pixels
-        raise RuntimeError(
-            f"RTX camera did not produce an image during 300 warmup renders: {image_range}"
-        )
-
-    def warmup_for_recording(self, sim):
-        """Pre-render the reset scene, checking both views without stepping physics.
-
-        A nonblank first image does not mean textures and temporal history are
-        ready. The settling check is a bounded screening heuristic, not proof
-        that every asynchronously loaded material has completed.
-        """
-        minimum = self.config.get("recording_warmup_renders", 0)
-        if not isinstance(minimum, int) or isinstance(minimum, bool) or minimum < 0:
-            raise ValueError("recording_warmup_renders must be a nonnegative integer")
-        if self.camera is None or self.batch or not minimum:
-            return
-        previous, stable = None, 0
-        maximum = max(minimum + 120, 160)
-        last_change = None
-        for attempt in range(1, maximum + 1):
-            main, _ = self._render_rgb(sim)
-            views = [main[..., :3]]
-            if self.wrist_enabled:
-                views.append(self.wrist_frame)
-            valid = all(CameraMounts.rgb_has_variation(frame) for frame in views)
-            current = (
-                [np.asarray(frame, dtype=np.float32).copy() for frame in views] if valid else None
-            )
-            if current is not None and previous is not None:
-                last_change = max(
-                    float(np.abs(frame - before).mean()) for frame, before in zip(current, previous)
-                )
-                stable = stable + 1 if last_change <= 1.0 else 0
-            else:
-                stable = 0
-            previous = current
-            if attempt >= minimum and stable >= 6:
-                self.recording_warmup_report = {
-                    "renders": attempt,
-                    "minimum_renders": minimum,
-                    "stable_comparisons": stable,
-                    "maximum_view_mean_rgb_change": last_change,
-                    "physics_steps": 0,
-                    "criterion": "nonblank_both_views_and_six_mean_rgb_changes_at_most_1",
-                }
-                return
-        raise RuntimeError(
-            f"reset cameras did not settle before recording after {maximum} renders; "
-            f"last mean RGB change={last_change}"
-        )
+        return pixels.cpu().numpy(), updated
 
     @staticmethod
     def _create_tiled_camera(cfg):
@@ -645,13 +568,6 @@ class CameraManager(WristCameraMounts):
                     self._render_product = None
                 self._render_product_paths = []
                 self._sanitize_synthetic_data(rp_paths)
-
-            def reset_render_product(self, sim):
-                """Rebind one tiled RTX product with the original per-camera flush."""
-                self.detach_render_product()
-                sim.render()
-                sleep(0.075)
-                self.attach_render_product()
 
             def attach_render_product(self):
                 """Create a new tiled RTX product after the detached stage was flushed."""

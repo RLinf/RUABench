@@ -16,10 +16,8 @@ from uuid import uuid4
 import numpy as np
 
 from ruabench.core.language import episode_instruction, sample_episode_language, task_language
-from ruabench.env.observation import (
-    VK_ERROR_NOT_PERMITTED_EXT as VK_ERROR_NOT_PERMITTED_EXT,
-)
-from ruabench.env.observation import local_prim_path, state_json
+from ruabench.core.state import local_prim_path, state_json
+from ruabench.env.observation import sdk
 from ruabench.env.planner.arm_actions import pending_chunk_ids
 from ruabench.env.scene.assets import collider_policy_for_mode
 from ruabench.env.task_env import TaskEnv, TaskSlot
@@ -176,8 +174,6 @@ EnvironmentSlot.__init__ = _compat_environment_slot_init
 
 class RemoteEnvironmentClient:
     """Caller-side RPC client communicating with a spawned simulation worker process."""
-
-    _client = True
 
     def __init__(
         self,
@@ -504,7 +500,7 @@ class RUABenchEnvironment(TaskEnv):
                 # Publish terminal frames before synchronous episode sampling.
                 # A broken renderer still invalidates reset; sampling errors do not.
                 self._reset_mutated = True
-                self.renderer.drain(on_frame=self.record_frame)
+                self.renderer.drain(on_frame=self.record_frame, use_finish_time=not self._offline)
                 self._reset_mutated = False
             # Sample and validate every replacement before changing physical state.
             phase_started = time.monotonic()
@@ -724,6 +720,7 @@ class RUABenchEnvironment(TaskEnv):
                     warmup=bool(render_paths),
                     sim_time_s=self.steps / self.config.environment.simulation.physics_hz,
                     visuals=self.render_visuals(),
+                    on_frame=self.record_frame,
                     frame_processors=frame_processors,
                     reset_history=True,
                 )
@@ -822,48 +819,18 @@ class RUABenchEnvironment(TaskEnv):
             raise RuntimeError("reset must precede observation")
 
         if self._offline and self.renderer is not None:
-            self.renderer.drain(on_frame=self.record_frame)
+            self.renderer.drain(on_frame=self.record_frame, use_finish_time=not self._offline)
             self.sync_render_frame()
-        proprio = [
-            slot.terminal_proprio
-            if not slot.active and slot.terminal_proprio is not None
-            else self._slot_proprio(slot)
-            for slot in self.slots
-        ]
+        return sdk.batch(
+            self.slots,
+            self.renderer,
+            include_fingertips=self._offline_manual_sdk(),
+            borrow_images=_transport,
+        )
 
-        def stack(rows):
-            return {
-                key: stack([row[key] for row in rows])
-                if isinstance(value, dict)
-                else np.stack([row[key] for row in rows])
-                for key, value in rows[0].items()
-            }
-
-        obs = {
-            "proprio": stack(proprio),
-            "instruction": [episode_instruction(slot.task) for slot in self.slots],
-            "task_description": [task_language(slot.task).description for slot in self.slots],
-            "images": {},
-        }
-        if self.renderer is not None:
-            for view in self.renderer.view_names:
-                if _transport:
-                    obs["images"][view] = _parallel_helpers._ImageReply(
-                        *self.renderer.borrow_batch(view),
-                        tuple(
-                            (slot.index, slot.terminal_images[view])
-                            for slot in self.slots
-                            if not slot.active and view in slot.terminal_images
-                        ),
-                    )
-                    continue
-                image = self.renderer.snapshot_batch(view)
-                for slot in self.slots:
-                    if not slot.active and view in slot.terminal_images:
-                        for key, value in slot.terminal_images[view].items():
-                            image[key][slot.index] = value
-                obs["images"][view] = image
-        return obs
+    @property
+    def observation_spec(self):
+        return sdk.observation_spec(self.observe())
 
     def step(self, action):
         return self.chunk_step(_expand_step_action(action))
@@ -959,7 +926,16 @@ class RUABenchEnvironment(TaskEnv):
             ),
         )
         if settings.camera.enabled:
-            self._build_renderer(settings, poses)
+            self._build_renderer(
+                settings,
+                poses,
+                max_pending=self.rollout_runner.render_capacity(),
+                submission_phase_s=(
+                    settings.rendering.get("submission_phase_s")
+                    if self.config.run.mode == "realtime"
+                    else None
+                ),
+            )
             if getattr(self, "collection_readiness", False) and len(self.slots) == 1:
                 self.reporter.record_readiness()
         for slot in self.slots:
@@ -977,16 +953,14 @@ class RUABenchEnvironment(TaskEnv):
         reset_background_clutter(task, context)
 
     def policy_observation(self, slot, now):
-        """Capture public RGB-D and robot feedback for policy and interactive clients."""
+        """Build the trusted native request. External policy reads use ObservationManager.get_obs."""
         # Draining the renderer can publish a final image after the last physics tick.
         # The image buffers, camera poses and capture timestamps share this receipt.
         frame = getattr(self.renderer, "last", None) or {}
         captured_sim_s = frame.get("sim_time_s", frame.get("time_s", self.frame_time))
-        frames = {"external": self.renderer.snapshot(slot.index)}
-        if self.renderer.wrist_frame is not None:
-            for view in self.renderer.view_names:
-                if view != "external":
-                    frames[view] = self.renderer.snapshot(slot.index, view)
+        frames = {
+            view: self.renderer.snapshot(slot.index, view) for view in self.renderer.view_names
+        }
         robots = getattr(slot.world, "robots", None) or {
             slot.world.robot.robot_id: slot.world.robot
         }
@@ -1046,12 +1020,10 @@ class RUABenchEnvironment(TaskEnv):
                 for name, metadata in frame["cameras"].items()
             }
         if self.renderer.depth_buffers is not None:
-            depth_frames = {"external": self.renderer.snapshot_depth(slot.index)}
-            if self.renderer.wrist_frame is not None:
-                for view in self.renderer.view_names:
-                    if view != "external":
-                        depth_frames[view] = self.renderer.snapshot_depth(slot.index, view)
-            request["depth_frames"] = depth_frames
+            request["depth_frames"] = {
+                view: self.renderer.snapshot_depth(slot.index, view)
+                for view in self.renderer.view_names
+            }
             request["depth_units"] = "m"
         return request
 
@@ -1201,7 +1173,7 @@ class RUABenchEnvironment(TaskEnv):
                 slot_error(slot, f"event log cleanup: {exc}")
         if self.renderer is not None and self.infrastructure_error is None:
             try:
-                self.renderer.drain(on_frame=self.record_frame)
+                self.renderer.drain(on_frame=self.record_frame, use_finish_time=not self._offline)
             except Exception as exc:
                 cleanup_errors.append(f"renderer drain before cleanup: {exc}")
         if self.command_bridge is not None:
@@ -1266,6 +1238,23 @@ class RUABenchEnvironment(TaskEnv):
         if interrupted is not None:
             raise interrupted
         return cleanup_errors
+
+    def sync_render_frame(self):
+        """Expose the latest image. Only capture callbacks enqueue video frames."""
+        frame = self.renderer.last
+        if frame is not None:
+            self.frames = self.renderer.frame
+            self.frame_time = frame["sim_time_s"]
+            self.camera.capture_started_s = frame["snapshot_s"]
+            self.camera.capture_finished_s = frame["finished_s"]
+
+    def visual_observation_ready(self):
+        guard = self._realtime_guard
+        return (
+            guard is None
+            or self.renderer is None
+            or guard.image_ready(self.renderer.last, time.monotonic())
+        )
 
     def _resolve_run_clock(self):
         return self.clock

@@ -7,9 +7,19 @@ import numpy as np
 from omegaconf import OmegaConf
 from scipy.spatial.transform import Rotation
 
+from ruabench.core.types import finite_tuple
+
 
 class CameraMounts:
     """Resolve single and named wrist mounts independently of the rendering SDK."""
+
+    @staticmethod
+    def clipping_range_m(mount):
+        """Return the near and far planes for one resolved camera mount."""
+        near, far = finite_tuple(mount.get("clipping_range_m", (0.01, 100.0)), 2)
+        if not 0 < near < far:
+            raise ValueError("clipping_range_m requires 0 < near < far")
+        return float(near), float(far)
 
     @staticmethod
     def wrist_views(config):
@@ -142,13 +152,13 @@ class CameraMounts:
         ):
             return False
         ext_fov = config.get("vertical_fov_degrees")
-        ext_clip = config.get("clipping_range")
+        ext_clip = cls.clipping_range_m(config)
         return all(
             (
                 mount.get("width", config.width),
                 mount.get("height", config.height),
                 mount.get("vertical_fov_degrees", ext_fov),
-                mount.get("clipping_range", ext_clip),
+                cls.clipping_range_m(mount),
             )
             == (config.width, config.height, ext_fov, ext_clip)
             for mount in (cls.wrist_mount(config, view) for view in cls.wrist_views(config))
@@ -207,6 +217,29 @@ class WristCameraMounts:
     """Apply physical mounts to the live and exported camera views."""
 
     mounts = CameraMounts
+
+    def bind_wrist_parents(self, worlds, poses, paths, body_poses):
+        """Bind the exported wrist cameras to the same links as the render worker."""
+        views = self.mounts.wrist_views(self.config)
+        by_path = dict(zip(paths, body_poses, strict=True))
+        parent_poses = {view: [] for view in views}
+        for world, pose in zip(worlds, poses, strict=True):
+            parents = {}
+            for view in views:
+                arm = world.robot if view == "wrist" else world.robots[view.removeprefix("wrist_")]
+                link = self.mounts.wrist_mount(self.config, view)["parent_frame"]
+                matches = [
+                    path
+                    for path in paths
+                    if path.startswith(arm.prim_path + "/") and path.rsplit("/", 1)[-1] == link
+                ]
+                if len(matches) != 1:
+                    raise ValueError(f"Wrist parent link not found for {view}")
+                parents[view] = matches[0]
+                parent_poses[view].append(by_path[matches[0]])
+            pose["wrist_parent_paths"] = parents
+            pose["wrist_parent_path"] = parents[views[0]]
+        self.sync_source_wrist_poses(parent_poses)
 
     def update_wrist(self, parent_poses):
         """Mount every wrist on its own measured link snapshot in the same frame."""

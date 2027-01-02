@@ -4,7 +4,7 @@ import math
 import os
 import sys
 
-from ruabench.core.state import set_arm_contact_evidence
+from ruabench.core.state import local_prim_path, set_arm_contact_evidence
 from ruabench.env.scene.objects import SceneObject, translate_entity_state
 from ruabench.env.scene.physics.contacts import (
     contact_source,
@@ -85,6 +85,30 @@ class _LazyRays(dict):
     def __repr__(self):
         self._materialize()
         return super().__repr__()
+
+
+def localize_rays(rays, offset, namespace):
+    """Localize cached and future ray hits without forcing a physics query."""
+    if not rays:
+        return
+    has_offset = any(offset)
+    if not namespace and not has_offset:
+        return
+
+    def localize_ray(ray):
+        if namespace:
+            ray["collision_path"] = local_prim_path(ray["collision_path"], namespace)
+        if has_offset:
+            x, y, z = offset
+            for key in ("position", "origin"):
+                p = ray[key]
+                ray[key] = [p[0] - x, p[1] - y, p[2] - z]
+
+    if hasattr(rays, "set_postprocess"):
+        rays.set_postprocess(localize_ray)
+    else:
+        for ray in rays.values():
+            localize_ray(ray)
 
 
 def contact_forces_by_robot(forces, net, filters, robot_paths):

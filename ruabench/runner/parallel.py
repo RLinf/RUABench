@@ -15,6 +15,7 @@ from pathlib import Path
 
 from ruabench.core.clock import RealtimeOverrun
 from ruabench.core.resources import fd_readiness
+from ruabench.env.observation.sdk import ImageBatch
 from ruabench.env.planner.arm_actions import pending_chunk_ids
 
 
@@ -25,22 +26,6 @@ class _SharedReply:
     sizes: tuple[int, ...]
     reusable: bool = False
     tracker_id: int = 0
-
-
-@dataclass(frozen=True)
-class _ImageReply:
-    rgba: object
-    depth: object = None
-    terminal: tuple = ()
-
-    def owned(self):
-        from ruabench.env.camera import CameraUtils
-
-        image = CameraUtils.observation(self.rgba, self.depth)
-        for index, frozen in self.terminal:
-            for key, value in frozen.items():
-                image[key][index] = value
-        return image
 
 
 class SharedReplies:
@@ -134,7 +119,7 @@ class SharedReplies:
         import numpy as np
 
         def owned(item):
-            if isinstance(item, _ImageReply):
+            if isinstance(item, ImageBatch):
                 return item.owned()
             if isinstance(item, np.ndarray):
                 return item.copy()
