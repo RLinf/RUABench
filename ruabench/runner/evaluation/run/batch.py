@@ -21,6 +21,7 @@ from typing import Any
 import numpy as np
 
 from ruabench.core.io import write_json_atomic
+from ruabench.env.robot.profile import ROBOT_CONFIGS
 from ruabench.runner.evaluation.metrics.anytime import verify_progress
 from ruabench.runner.evaluation.policy_spec import PolicySpec, default_contract_for, resolve_entry
 from ruabench.runner.evaluation.report.summary import summarize_results
@@ -46,6 +47,7 @@ from .layouts import (
     asset_source,
     build_identity,
     check_layout,
+    check_policy_arms,
     identity_matches,
     load_layout_source,
     member,
@@ -445,8 +447,8 @@ def _run_tier(spec, args, tier, extra, *, written_summaries=None):
         tasks = list(dict.fromkeys([*tasks, *scope_tasks]))
 
     embodiment = task_track(tasks, args.embodiment) or "panda_gripper"
-    if not re.fullmatch(r"[A-Za-z0-9_-]+", embodiment):
-        raise ValueError("--embodiment must be a single manifest directory name")
+    if embodiment not in ROBOT_CONFIGS:
+        raise ValueError(f"Unsupported layout embodiment: {embodiment!r}")
     factory = resolve_entry(spec, embodiment) if spec.kind != "agent" else None
     version_doc, manifest_path, table, fetch = load_layout_source(
         local_layouts=args.suite, embodiment=embodiment
@@ -467,6 +469,8 @@ def _run_tier(spec, args, tier, extra, *, written_summaries=None):
         else {}
     )
     contract_metadata = expected_metadata if "contract" in expected_metadata else None
+    if contract_metadata is not None:
+        check_policy_arms(embodiment, contract_metadata["contract"]["arms"])
     default_ckpt = _default_checkpoint_for(
         spec,
         embodiment=embodiment,
@@ -685,7 +689,6 @@ def _run_tier(spec, args, tier, extra, *, written_summaries=None):
             row,
             contract_metadata=contract_metadata,
             expected_embodiment=source_embodiment,
-            target_embodiment=embodiment,
         )
         return layout
 

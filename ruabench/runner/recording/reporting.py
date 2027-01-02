@@ -13,6 +13,7 @@ from ruabench.core.io import write_json_atomic
 from ruabench.core.language import episode_instruction, episode_language, task_language
 from ruabench.core.native import load_optional
 from ruabench.core.state import copy_state_fields
+from ruabench.env.observation import sdk
 from ruabench.runner.evaluation.metrics.episode_metrics import (
     TASK_TERMINALS,
     EpisodeMetrics,
@@ -372,7 +373,7 @@ class EpisodeReporter:
             sim_time_s = env.steps / env.config.environment.simulation.physics_hz
             guard.check_lag(env.clock.lag_s(sim_time_s, now_wall_s=stopped), stopped)
             if env.renderer is not None:
-                env.renderer.check_image_age(check_age=True, measure_age=True)
+                env.rollout_runner.check_image_age()
         slot.metrics.stop = stopped
         planner = getattr(slot.motion, "planner", None)
         bridge = env.command_bridge
@@ -401,10 +402,13 @@ class EpisodeReporter:
         slot.metrics.drained = time.monotonic()
         slot.active, slot.valid, slot.outcome = False, slot.valid and valid, outcome
         if env._manual and env._initialized:
-            slot.terminal_proprio = env._slot_proprio(slot)
+            slot.terminal_proprio = sdk.proprioception(
+                slot, include_fingertips=env._offline_manual_sdk()
+            )
             if env.renderer is not None:
                 slot.terminal_images = {
-                    view: env._view_observation(slot, view) for view in env.renderer.view_names
+                    view: env.renderer.snapshot_view(slot.index, view)
+                    for view in env.renderer.view_names
                 }
                 slot.terminal_frame_time = env.frame_time
         slot.terminal_state = _copy_terminal_state(slot.state)
@@ -483,11 +487,11 @@ class EpisodeReporter:
             env.infrastructure_error is None
             and env.renderer is not None
             and not env.renderer.closed
-            and env.renderer.pending
+            and env.renderer.pending_count
         ):
             # Complete the stopped episode's frames before report or reset preparation can
             # leave already-rendered images waiting in the pipe. Keep every frame for recording.
-            env.renderer.drain(on_frame=env.record_frame)
+            env.renderer.drain(on_frame=env.record_frame, use_finish_time=not env._offline)
             env.sync_render_frame()
         env._report_started_at_s = started
         meter = env.resource_meter
@@ -761,7 +765,7 @@ class EpisodeReporter:
     def link_episode_outputs(self, slot):
         env = self.env
         video = slot.output / "video"
-        primary = env.renderer._view_alias("wrist") if env.renderer is not None else "wrist"
+        primary = env.renderer.view_alias("wrist") if env.renderer is not None else "wrist"
         for name, source in (
             ("events.jsonl", slot.output / "events.jsonl"),
             ("review.mp4", video / "review.mp4"),

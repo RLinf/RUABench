@@ -3,7 +3,7 @@ name: arx5
 usd_path: ../../../../assets/robots/arx5/robot.usd
 planner_model: ../../../../assets/robots/arx5/curobo_compact.yml
 wrist_camera: ../../cameras/arx5_wrist.yaml
-tool_frame: link6
+ee_link: link6
 arm_joint_names:
 - joint1
 - joint2

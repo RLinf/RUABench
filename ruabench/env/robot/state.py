@@ -13,6 +13,20 @@ _FAST_KINEMATICS = load_optional("_fast_kinematics")
 TACTILE_CONTACT_THRESHOLD_N = 0.05
 
 
+def localize_robot_positions(row, offset):
+    """Translate one owned robot reading into task coordinates, keeping directions unchanged."""
+    x, y, z = offset
+    for key in (
+        "hand_position",
+        "finger_mid_position",
+        "left_finger_position",
+        "right_finger_position",
+    ):
+        if key in row:
+            p = row[key]
+            row[key] = [p[0] - x, p[1] - y, p[2] - z] if x or y or z else list(p)
+
+
 def rotate_vec_by_quat_inv(vec, quat_wxyz):
     """Rotate a 3D world vector into a local frame given orientation quaternion (w, x, y, z)."""
     w, x, y, z = quat_wxyz
@@ -33,6 +47,10 @@ def rotate_vec_by_quat_inv(vec, quat_wxyz):
 
 
 class RobotStateReads:
+    def joint_velocities(self, joint_ids):
+        """Read joint velocities in the requested robot configuration order."""
+        return self.articulation.data.joint_vel[self.env_index, list(joint_ids)].cpu().tolist()
+
     @staticmethod
     def _shared_robot_rows(
         body,
@@ -616,7 +634,7 @@ class RobotStateReads:
         return {
             "robot_id": self.robot_id,
             "joint_names": jn_l.copy(),
-            "tool_frame": self.tool_frame,
+            "tool_frame": self.ee_link,
             "finger_links": self.finger_links,
             "gripper_max_width_m": self.gripper_max_width_m,
             "gripper_mode": self.gripper_mode,
@@ -754,7 +772,7 @@ class RobotStateReads:
         state = {
             "robot_id": self.robot_id,
             "profile": self.profile.name,
-            "tool_frame": self.tool_frame,
+            "tool_frame": self.ee_link,
             "joint_names": art_jn,
             "arm_joint_names": arm_jn,
             "hand_joint_names": hand_jn,
@@ -785,7 +803,7 @@ class RobotStateReads:
             quat = state.get("palm_quaternion") or state["hand_quaternion"]
             fname = (
                 "palm"
-                if ("palm_quaternion" in state or str(self.tool_frame).endswith("_C_MC"))
+                if ("palm_quaternion" in state or str(self.ee_link).endswith("_C_MC"))
                 else "hand"
             )
             tac = self.tactile_state(frame_quat_wxyz=quat, frame_name=fname, _fast_snap=fast_snap)
@@ -802,7 +820,7 @@ class RobotStateReads:
         return state
 
     # Distal rubber pad collision-sphere centers & radii in each Sharpa elastomer link frame
-    # (from ruabench/motion/robots/fr3_sharpa.yaml) for single-arm FR3 + Sharpa (*_C_MC).
+    # for single-arm FR3 + Sharpa (*_C_MC).
     _FR3_SHARPA_ELASTOMER_PAD = {
         "thumb": ((-0.000976, -0.026193, 0.001750), 0.007672),
         "index": ((-0.001674, -0.018084, -0.003388), 0.011122),
@@ -823,7 +841,7 @@ class RobotStateReads:
         """Estimate world-frame contact points on the Sharpa finger pads from link poses."""
         from ruabench.env.scene.objects import rotation_matrix
 
-        use_elastomer_pad = str(getattr(self, "tool_frame", "")).endswith("_C_MC")
+        use_elastomer_pad = str(self.ee_link).endswith("_C_MC")
         tip_specs = getattr(self, "_dex_tip_specs", False)
         if tip_specs is False:
             body_names = tuple(map(str, self.articulation.body_names))
@@ -913,7 +931,7 @@ class RobotStateReads:
                 middle_i,
                 has_middle,
             ) = cpp_plan
-            use_link6 = 1 if (quat_frame != "palm" and self.tool_frame == "link6") else 0
+            use_link6 = 1 if (quat_frame != "palm" and self.ee_link == "link6") else 0
             return _FAST_KINEMATICS.dexterous_hand_geometry(
                 poses,
                 digits,
@@ -968,7 +986,7 @@ class RobotStateReads:
             quat = tuple(map(float, hand_quat_wxyz))
             if 1e-9 < math.hypot(*quat) < math.inf:
                 x_axis, y_axis, z_axis = zip(*rotation_matrix(quat), strict=True)
-                if quat_frame != "palm" and self.tool_frame == "link6":
+                if quat_frame != "palm" and self.ee_link == "link6":
                     palm_dir = [-v for v in z_axis]
                     finger_dir = x_axis
                 else:
