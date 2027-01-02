@@ -59,7 +59,7 @@
 
 <br>
 
-物理环境永远不会在模型思考时按下暂停键。但传统基准要么在推理期间冻结物理仿真、彻底抹去延迟代价，要么仅在动作返回后回放预设或实测延迟，使机器人无法在运动中途观测变化或及时撤回。以 *Pick Parcel*（`C-TR-01`）为例，传送带以 2.2 cm/s 持续前进：单次 2 秒的推理调用期间，包裹在 **Online-Real-Time（1×）** 中会移动 **4.4 cm**，在 **Online-Medium（1/4×）** 中移动 **1.1 cm**，而在 **Offline** 模式下纹丝不动。RUABench 让物理仿真与墙钟推理同步推进，使 **“何时出手”** 与 **“做什么决策”** 同样决定成败，由三类连续动态机制驱动：
+物理环境永远不会在模型思考时按下暂停键。但传统基准要么在推理期间冻结物理仿真、彻底抹去延迟代价，要么仅在动作返回后回放预设或实测延迟，使机器人无法在运动中途观测变化或及时撤回。以 *Pick Parcel*（`pick_parcel_single`）为例，传送带以 2.2 cm/s 持续前进：单次 2 秒的推理调用期间，包裹在 **Online-Real-Time（1×）** 中会移动 **4.4 cm**，在 **Online-Medium（1/4×）** 中移动 **1.1 cm**，而在 **Offline** 模式下纹丝不动。RUABench 让物理仿真与墙钟推理同步推进，使 **“何时出手”** 与 **“做什么决策”** 同样决定成败，由三类连续动态机制驱动：
 
 - **物体运动（Object Motion）**：传送带、旋转转盘、滚动小球与漂移目标持续移动，必须在滑出可达范围前完成拦截。
 - **过程演进（Process Evolution）**：连续的物理、化学与热力学过程，包括带混匀滞后的滴定、酸洗除锈、蒸馏、蔓延漏水与冷柜升温。
@@ -137,15 +137,15 @@ bash scripts/download_assets.sh --dir ./assets
 # 列出全部 65 项任务（共 73 项评测配置，无需 GPU）
 python -m ruabench list
 
-# 校验 C-TR-01 的配置合并 —— 单臂夹爪传送带包裹入篮任务
-python -m ruabench run --task C-TR-01 --check-config
+# 校验 pick_parcel_single 的配置合并 —— 单臂夹爪传送带包裹入篮任务
+python -m ruabench run --task pick_parcel_single --check-config
 
 # 无需加载资产或启动 Isaac Sim，直接预览完整评测命令
-python -m ruabench eval vla pi05 --task C-TR-01 --scene warehouse --seed 42 \
+python -m ruabench eval vla pi05 --task pick_parcel_single --scene warehouse --seed 42 \
   --mode offline --output runs/pick-parcel-offline --dry-run
 
-# 在 C-TR-01 上运行 5 步无界面 GPU 冒烟测试
-python -m ruabench run --task C-TR-01 --steps 5 --output runs/ruabench_smoke
+# 在 pick_parcel_single 上运行 5 步无界面 GPU 冒烟测试
+python -m ruabench run --task pick_parcel_single --steps 5 --output runs/ruabench_smoke
 ```
 
 - **下载** — 两个脚本均支持 `--use-mirror`。若镜像返回 HTTP 429，稍后去掉该选项并对同一资产目录重试。
@@ -167,15 +167,15 @@ python -m infra.replay panda_gripper/pi05
 
 ## 📚 文档导航
 
-完整的中英文在线文档位于 [RUABench 文档站](https://ruabench.github.io/docs/zh/)（[English Docs](https://ruabench.github.io/docs/)）。
+完整的中英文文档既可在线访问 [RUABench 文档站](https://ruabench.github.io/docs/zh/)（[English Docs](https://ruabench.github.io/docs/)），也可直接在仓库内离线阅读 Markdown 文档 [docs/zh/](docs/zh/README.md)（[docs/en/](docs/en/README.md)，总目录见 [docs/README.md](docs/README.md)）。
 
 | 章节 | 说明 |
 | :--- | :--- |
-| **[使用指南](https://ruabench.github.io/docs/zh/usage.html)** | 涵盖 [安装与下载](https://ruabench.github.io/docs/zh/installation.html)、[策略接入](https://ruabench.github.io/docs/zh/policy-integration.html)、[配置说明](https://ruabench.github.io/docs/zh/configuration.html) 与 [快速评测](https://ruabench.github.io/docs/zh/evaluation-protocol.html#quick-evaluation)。 |
-| **[仿真操控台与 Skydive 评测](scripts/skydive/README.zh-CN.md)** | 通过 SSH 操控机械臂、夹爪和灵巧手，生成实验计划并导出原生评测结果。 |
-| **[评测](https://ruabench.github.io/docs/zh/evaluation-protocol.html)** | 说明 [评测协议与计时](https://ruabench.github.io/docs/zh/evaluation-protocol.html#evaluation-protocol-match-the-trial-conditions)、[评分指标（SR、Score、AT-Score）](https://ruabench.github.io/docs/zh/evaluation-protocol.html#evaluation-protocol-read-the-scores)、[回合有效性](https://ruabench.github.io/docs/zh/evaluation-protocol.html#evaluation-protocol-interpret-invalid-trials) 与 [榜单提交](https://ruabench.github.io/docs/zh/submission.html)。 |
-| **[仿真任务](https://ruabench.github.io/docs/zh/simulation.html)** | 介绍 [本体与任务划分](https://ruabench.github.io/docs/zh/embodiments.html)、[时间模式](https://ruabench.github.io/docs/zh/evaluation-protocol.html#evaluation-protocol-match-the-trial-conditions)、[域随机化](https://ruabench.github.io/docs/zh/domain-randomization.html)、[并行环境](https://ruabench.github.io/docs/zh/parallel-environments.html)，以及全部 65 项任务（73 项配置）的评分细则。 |
-| **[常见问题](https://ruabench.github.io/docs/zh/common-issues.html)** | 排查 [安装问题](https://ruabench.github.io/docs/zh/installation-issues.html) 与 [评测问题](https://ruabench.github.io/docs/zh/evaluation-issues.html)（含无界面 GPU 渲染与资产加载排错）。 |
+| **[使用指南](docs/zh/usage/README.md)**（[网页 ↗](https://ruabench.github.io/docs/zh/usage.html)） | 涵盖 [安装与下载](docs/zh/usage/installation.md)、[策略接入](docs/zh/usage/policy-integration.md)、[仿真操控台](docs/zh/usage/interactive-console.md)、[配置与 CLI](docs/zh/usage/configuration.md) 与 [快速评测](docs/zh/usage/evaluation.md#quick-evaluation)。 |
+| **[仿真操控台与 Skydive 评测](scripts/skydive/README.zh-CN.md)**（[文档](docs/zh/usage/interactive-console.md) · [网页 ↗](https://ruabench.github.io/docs/zh/interactive-console.html)） | 通过 SSH 操控机械臂、夹爪和灵巧手，生成实验计划并导出原生评测结果。 |
+| **[评测](docs/zh/usage/evaluation.md)**（[网页 ↗](https://ruabench.github.io/docs/zh/evaluation-protocol.html)） | 说明 [评测协议与计时](docs/zh/usage/evaluation.md#evaluation-protocol-match-the-trial-conditions)、[评分指标（SR、Score、AT-Score）](docs/zh/usage/evaluation.md#evaluation-protocol-read-the-scores)、[回合有效性](docs/zh/usage/evaluation.md#evaluation-protocol-interpret-invalid-trials) 与 [榜单提交](docs/zh/usage/submission.md)。 |
+| **[仿真任务](docs/zh/simulation/README.md)**（[网页 ↗](https://ruabench.github.io/docs/zh/simulation.html)） | 介绍 [本体与任务划分](docs/zh/simulation/embodiments.md)、[任务 ID 对照](docs/zh/simulation/task-id-map.md)、[域随机化](docs/zh/simulation/domain-randomization.md)、[并行环境](docs/zh/simulation/parallel-environments.md)，以及全部 65 项任务（73 项配置）的完整离线细则。 |
+| **[常见问题](docs/zh/troubleshooting/README.md)**（[网页 ↗](https://ruabench.github.io/docs/zh/common-issues.html)） | 排查 [安装问题](docs/zh/troubleshooting/installation-issues.md) 与 [评测问题](docs/zh/troubleshooting/evaluation-issues.md)（含无界面 GPU 渲染与资产加载排错）。 |
 
 ## 🤝 参与贡献
 

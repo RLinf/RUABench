@@ -59,7 +59,7 @@ Robot-use agents can plan complex manipulation tasks, but in a live physical wor
 
 <br>
 
-Physical environments never pause while a model deliberates. Yet conventional benchmarks either freeze physics during inference, removing latency altogether, or replay preset or measured delays only after an action returns, preventing mid-motion observation and cancellation. In *Pick Parcel* (`C-TR-01`), for example, the conveyor moves at 2.2 cm/s: during a single 2-second inference call, the parcel travels **4.4 cm** in **Online-Real-Time (1×)** and **1.1 cm** in **Online-Medium (1/4×)**, whereas it stays frozen in **Offline**. RUABench advances physics continuously alongside wall-clock inference so **when** a system acts matters as much as **what** it decides, driven by three continuous temporal dynamics:
+Physical environments never pause while a model deliberates. Yet conventional benchmarks either freeze physics during inference, removing latency altogether, or replay preset or measured delays only after an action returns, preventing mid-motion observation and cancellation. In *Pick Parcel* (`pick_parcel_single`), for example, the conveyor moves at 2.2 cm/s: during a single 2-second inference call, the parcel travels **4.4 cm** in **Online-Real-Time (1×)** and **1.1 cm** in **Online-Medium (1/4×)**, whereas it stays frozen in **Offline**. RUABench advances physics continuously alongside wall-clock inference so **when** a system acts matters as much as **what** it decides, driven by three continuous temporal dynamics:
 
 - **Object Motion**: moving conveyors, rotating turntables, rolling balls, and drifting targets that must be intercepted before leaving reach.
 - **Process Evolution**: continuous physical, chemical, and thermal processes, including titration with mixing lag, acid rust removal, distillation, spreading leaks, and warming cold storage.
@@ -137,15 +137,15 @@ bash scripts/download_assets.sh --dir ./assets
 # List all 65 registered tasks across 73 configs (zero GPU)
 python -m ruabench list
 
-# Check YAML config on C-TR-01 — single-arm conveyor parcel picking task
-python -m ruabench run --task C-TR-01 --check-config
+# Check YAML config on pick_parcel_single — single-arm conveyor parcel picking task
+python -m ruabench run --task pick_parcel_single --check-config
 
 # Preview the resolved evaluation command without loading assets or starting Isaac Sim
-python -m ruabench eval vla pi05 --task C-TR-01 --scene warehouse --seed 42 \
+python -m ruabench eval vla pi05 --task pick_parcel_single --scene warehouse --seed 42 \
   --mode offline --output runs/pick-parcel-offline --dry-run
 
-# Run a 5-step headless GPU smoke test on C-TR-01
-python -m ruabench run --task C-TR-01 --steps 5 --output runs/ruabench_smoke
+# Run a 5-step headless GPU smoke test on pick_parcel_single
+python -m ruabench run --task pick_parcel_single --steps 5 --output runs/ruabench_smoke
 ```
 
 - **Downloads** — Both scripts accept `--use-mirror`. If a mirror returns HTTP 429, wait and retry the same asset directory without the flag.
@@ -167,15 +167,15 @@ python -m infra.replay panda_gripper/pi05
 
 ## 📚 Documentation
 
-Full bilingual documentation is hosted at [RUABench Docs](https://ruabench.github.io/docs/) ([Chinese Docs](https://ruabench.github.io/docs/zh/)).
+Full bilingual documentation is available online at [RUABench Docs](https://ruabench.github.io/docs/) ([Chinese Docs](https://ruabench.github.io/docs/zh/)) and locally in Markdown under [docs/en/](docs/en/README.md) ([docs/zh/](docs/zh/README.md), index in [docs/README.md](docs/README.md)).
 
 | Section | Description |
 | :--- | :--- |
-| **[Usage](https://ruabench.github.io/docs/usage.html)** | Covers [Install & Download](https://ruabench.github.io/docs/installation.html), [Policy Integration](https://ruabench.github.io/docs/policy-integration.html), [Configuration](https://ruabench.github.io/docs/configuration.html), and [Quick Evaluation](https://ruabench.github.io/docs/evaluation-protocol.html#quick-evaluation). |
-| **[Interactive console and Skydive evaluation](scripts/skydive/README.md)** | Control simulated arms over SSH and export native episode results. |
-| **[Evaluation](https://ruabench.github.io/docs/evaluation-protocol.html)** | Explains the [protocol & timing](https://ruabench.github.io/docs/evaluation-protocol.html#evaluation-protocol-match-the-trial-conditions), [metrics (SR, Score, AT-Score)](https://ruabench.github.io/docs/evaluation-protocol.html#evaluation-protocol-read-the-scores), [trial validity](https://ruabench.github.io/docs/evaluation-protocol.html#evaluation-protocol-interpret-invalid-trials), and [RUABench Submission](https://ruabench.github.io/docs/submission.html). |
-| **[Simulation Tasks](https://ruabench.github.io/docs/simulation.html)** | Documents [embodiments & splits](https://ruabench.github.io/docs/embodiments.html), [timing modes](https://ruabench.github.io/docs/evaluation-protocol.html#evaluation-protocol-match-the-trial-conditions), [domain randomization](https://ruabench.github.io/docs/domain-randomization.html), [parallel environments](https://ruabench.github.io/docs/parallel-environments.html), and all 65 tasks (73 configurations). |
-| **[Common Issues](https://ruabench.github.io/docs/common-issues.html)** | Troubleshoots [installation issues](https://ruabench.github.io/docs/installation-issues.html) and [evaluation issues](https://ruabench.github.io/docs/evaluation-issues.html), including headless GPU rendering and asset loading. |
+| **[Usage](docs/en/usage/README.md)** ([Web ↗](https://ruabench.github.io/docs/usage.html)) | Covers [Install & Download](docs/en/usage/installation.md), [Policy Integration](docs/en/usage/policy-integration.md), [Simulation Console](docs/en/usage/interactive-console.md), [Configurations & CLI](docs/en/usage/configuration.md), and [Quick Evaluation](docs/en/usage/evaluation.md#quick-evaluation). |
+| **[Interactive console and Skydive evaluation](scripts/skydive/README.md)** ([Docs](docs/en/usage/interactive-console.md) · [Web ↗](https://ruabench.github.io/docs/interactive-console.html)) | Control simulated arms over SSH and export native episode results. |
+| **[Evaluation](docs/en/usage/evaluation.md)** ([Web ↗](https://ruabench.github.io/docs/evaluation-protocol.html)) | Explains the [protocol & timing](docs/en/usage/evaluation.md#evaluation-protocol-match-the-trial-conditions), [metrics (SR, Score, AT-Score)](docs/en/usage/evaluation.md#evaluation-protocol-read-the-scores), [trial validity](docs/en/usage/evaluation.md#evaluation-protocol-interpret-invalid-trials), and [RUABench Submission](docs/en/usage/submission.md). |
+| **[Simulation Tasks](docs/en/simulation/README.md)** ([Web ↗](https://ruabench.github.io/docs/simulation.html)) | Documents [embodiments & splits](docs/en/simulation/embodiments.md), [task ID lookup](docs/en/simulation/task-id-map.md), [domain randomization](docs/en/simulation/domain-randomization.md), [parallel environments](docs/en/simulation/parallel-environments.md), and offline specs for all 65 tasks (73 configurations). |
+| **[Common Issues](docs/en/troubleshooting/README.md)** ([Web ↗](https://ruabench.github.io/docs/common-issues.html)) | Troubleshoots [installation issues](docs/en/troubleshooting/installation-issues.md) and [evaluation issues](docs/en/troubleshooting/evaluation-issues.md), including headless GPU rendering and asset loading. |
 
 ## 🤝 Contributing
 
