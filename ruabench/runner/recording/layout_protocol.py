@@ -5,11 +5,9 @@ from pathlib import Path
 
 import numpy as np
 
-from ruabench.core.config import CONFIG_DIR
-from ruabench.env.robot.profile import load_robot_profile
+from ruabench.env.robot.profile import ROBOT_CONFIGS, load_robot_profile
 from ruabench.runner.recording.eval_layout import LayoutMismatch, robot_embodiment
 
-FR3_CONFIG = CONFIG_DIR / "robots/fr3_sharpa.yaml"
 SCHEMA = "layout-protocol.v1"
 _ROBOT_FIELDS = ("robot", "position_target", "effort_target", "gripper_force")
 
@@ -22,11 +20,12 @@ def configure_layout_protocol(env, args, layout, source, *, task_config=None):
         "overlay": None,
     }
     if "robot_config" in args:
+        fr3_config = ROBOT_CONFIGS["fr3_sharpa"]
         arms_map = env.robot.get("arms") or {}
         only_arm = next(iter(arms_map.values())) if len(arms_map) == 1 else None
         source_arms = [e for e in layout.get("entities", ()) if e["role"] == "robot"]
         if (
-            Path(args["robot_config"]).resolve() != FR3_CONFIG.resolve()
+            Path(args["robot_config"]).resolve() != fr3_config.resolve()
             or layout.get("embodiment") != "panda_gripper"
             or only_arm is None
             or only_arm.get("name") != "fr3_sharpa"
@@ -36,7 +35,8 @@ def configure_layout_protocol(env, args, layout, source, *, task_config=None):
             or len(layout["physics"]["robot"]["position"][0]) != 9
         ):
             raise ValueError(
-                "frozen --robot-config requires a single 9-joint Panda layout and the shipped robots/fr3_sharpa.yaml"
+                "frozen --robot-config requires a single 9-joint Panda layout "
+                f"and the shipped robots/{fr3_config.name}"
             )
         if task_config is not None and "entities" in task_config:
             arms = [entity for entity in task_config["entities"] if entity["role"] == "robot"]
@@ -45,7 +45,7 @@ def configure_layout_protocol(env, args, layout, source, *, task_config=None):
         camera_path = Path(only_arm["wrist_camera"])
         protocol.update(
             overlay="fr3_sharpa",
-            robot_config_sha256=hashlib.sha256(FR3_CONFIG.read_bytes()).hexdigest(),
+            robot_config_sha256=hashlib.sha256(fr3_config.read_bytes()).hexdigest(),
             camera_config_sha256=hashlib.sha256(camera_path.read_bytes()).hexdigest(),
         )
     arm_names = [arm.get("name", "") for arm in (env.robot.get("arms") or {}).values()]

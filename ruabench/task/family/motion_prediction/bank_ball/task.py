@@ -60,8 +60,8 @@ class ReboundTask(InteractionClutter, ContinuousTask):
             obstacles = [
                 footprint(e)
                 for e in self.definitions
-                if e.entity_id
-                not in {"panda", "table_support", self.config.ball_id, "gate0", "reflector"}
+                if e.role != "robot"
+                and e.entity_id not in {"table_support", self.config.ball_id, "gate0", "reflector"}
             ]
             obstacles += self.ball_exclusion_boxes(specs)
             # Keep the small functional clearing object off either candidate board.

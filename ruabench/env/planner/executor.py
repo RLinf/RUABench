@@ -129,7 +129,7 @@ class MotionExecutor:
             self.robot, "supports_gripper_width", True
         ):
             raise ValueError("this robot requires named hand joint actions, not gripper width")
-        if isinstance(goal, EEGoal) and goal.tool_frame not in (None, self.robot.tool_frame):
+        if isinstance(goal, EEGoal) and goal.tool_frame not in (None, self.robot.ee_link):
             raise ValueError("unknown tool frame")
         if isinstance(goal, JointGoal):
             ordered_positions(
@@ -145,7 +145,7 @@ class MotionExecutor:
         self.contact_arrived = False
         self.action_interval = False
         if isinstance(goal, EEGoal) and goal.tool_frame is None:
-            goal = replace(goal, tool_frame=self.robot.tool_frame)
+            goal = replace(goal, tool_frame=self.robot.ee_link)
         if held:
             contacts = (
                 *contacts,
