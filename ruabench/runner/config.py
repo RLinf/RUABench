@@ -17,6 +17,7 @@ from omegaconf import DictConfig, ListConfig, OmegaConf
 
 from ruabench.core import config as core_config
 from ruabench.core.config import get_task_declarations, get_task_registry
+from ruabench.env.robot.profile import ROBOT_CONFIGS
 
 _registry = get_task_registry()
 TASK_IDS = _registry.TASK_IDS
@@ -383,15 +384,6 @@ def _validate_policy(policy, run, env):
         raise ValueError("policy.factory is only used by kind: vla")
 
 
-_EMBODIMENT_ROBOT_CONFIGS = {
-    "panda_gripper": CONFIG_DIR / "robots/panda_single.yaml",
-    "fr3_sharpa": CONFIG_DIR / "robots/fr3_sharpa.yaml",
-    "arx5_dexterous": CONFIG_DIR / "robots/arx5_sharpa_single.yaml",
-    "dual_arx5_gripper": CONFIG_DIR / "robots/arx5_dual.yaml",
-    "dual_arx5_sharpa": CONFIG_DIR / "robots/arx5_sharpa_dual.yaml",
-}
-
-
 def _require_protocol_bool(value, name: str) -> bool:
     if not isinstance(value, (bool, np.bool_)):
         raise ValueError(f"layout protocol.{name} must be boolean")
@@ -513,7 +505,7 @@ def _resolve_layout(args, *, parallel):
         raise ValueError("--steps exceeds the frozen layout budget")
 
     layout_emb = layout["embodiment"]
-    fr3_config = _EMBODIMENT_ROBOT_CONFIGS["fr3_sharpa"]
+    fr3_config = ROBOT_CONFIGS["fr3_sharpa"]
     requested = (
         "fr3_sharpa"
         if "robot_config" in args and Path(args["robot_config"]).resolve() == fr3_config.resolve()
@@ -547,11 +539,11 @@ def _resolve_layout(args, *, parallel):
     if (
         "robot_config" not in args
         and resolved_emb != layout_emb
-        and layout_emb in _EMBODIMENT_ROBOT_CONFIGS
+        and layout_emb in ROBOT_CONFIGS
         and len(episode.environment.robot.arms) == (2 if layout_emb.startswith("dual_") else 1)
     ):
         episode = _resolve_episode(
-            {**native_args, "robot_config": _EMBODIMENT_ROBOT_CONFIGS[layout_emb]},
+            {**native_args, "robot_config": ROBOT_CONFIGS[layout_emb]},
             parallel=False,
         )
         resolved_emb = robot_embodiment(episode.environment.robot)
@@ -749,7 +741,7 @@ def _resolve_episode(
     original_task = args.get("task")
     if original_task and "config" not in args and args.get("robot_config"):
         robot_path = Path(args["robot_config"]).resolve()
-        for embodiment, path in _EMBODIMENT_ROBOT_CONFIGS.items():
+        for embodiment, path in ROBOT_CONFIGS.items():
             if path.resolve() == robot_path:
                 args["task"] = _registry.task_for_embodiment(original_task, embodiment)
                 break

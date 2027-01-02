@@ -1,5 +1,6 @@
 """Simulator-independent camera capture helpers and state projection."""
 
+from .manager import ObservationManager
 from .projection import (
     VK_ERROR_NOT_PERMITTED_EXT,
     capture_view,
@@ -15,6 +16,7 @@ from .projection import (
 )
 
 __all__ = [
+    "ObservationManager",
     "VK_ERROR_NOT_PERMITTED_EXT",
     "capture_view",
     "local_prim_path",

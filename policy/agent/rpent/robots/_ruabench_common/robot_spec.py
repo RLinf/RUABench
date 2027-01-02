@@ -259,7 +259,7 @@ def _entry_is_dexterous(entry):
         return True
     if any(
         "sharpa" in str(entry.get(key, "")).lower()
-        for key in ("name", "profile", "robot_profile", "robot_name", "robot_id")
+        for key in ("name", "profile", "robot_profile", "robot_name")
     ):
         return True
     if entry.get("gripper_max_width_m") is not None:
@@ -328,9 +328,11 @@ def _validate_owned_robot(robot_name, robot):
             )
     elif robot_name == "ruabench_fr3_sharpa":
         if len(names) != 1 or names[0] != "fr3_sharpa":
+            from ruabench.env.robot.profile import ROBOT_CONFIGS
+
             raise ValueError(
                 "ruabench_fr3_sharpa requires a frozen fr3_sharpa --layout "
-                "(or --env-args='--robot-config ruabench/configs/robots/fr3_sharpa.yaml')"
+                f"(or --env-args='--robot-config {ROBOT_CONFIGS['fr3_sharpa']}')"
             )
     elif robot_name == "ruabench_dual_arx5_gripper":
         if len(names) != 2 or not all(n.startswith("arx5") and "sharpa" not in n for n in names):
@@ -349,13 +351,12 @@ def _owned_task_defaults(args):
     from omegaconf import OmegaConf
 
     from ruabench.core.config import (
-        CONFIG_DIR,
         config_default_path,
         group_default_path,
         merge,
         read_document,
     )
-    from ruabench.env.robot.profile import resolve_robot_config
+    from ruabench.env.robot.profile import ROBOT_CONFIGS, resolve_robot_config
     from ruabench.task.registry import resolve_task_id, task_config_path, task_for_embodiment
     from ruabench.task.shared.configuration import read_task_layers
 
@@ -372,10 +373,7 @@ def _owned_task_defaults(args):
         source = task
     if source is None:
         # Match the runner's legacy FR3 selection before reading the task and its variants.
-        if (
-            robot_path is not None
-            and robot_path.resolve() == (CONFIG_DIR / "robots/fr3_sharpa.yaml").resolve()
-        ):
+        if robot_path is not None and robot_path.resolve() == ROBOT_CONFIGS["fr3_sharpa"].resolve():
             task = task_for_embodiment(resolve_task_id(task), "fr3_sharpa")
         source = task_config_path(task)
     task_id, selections, overrides = task, {}, {}
@@ -556,8 +554,7 @@ def _init_runtime(args, output_dir, dashboard_events, components):
 
     def validate(metadata):
         if getattr(args, "robot_name", None) == "ruabench_panda_gripper" and (
-            metadata_uses_bimanual(metadata)
-            or metadata.get("robot_profile", metadata.get("robot_id")) != "panda"
+            metadata_uses_bimanual(metadata) or metadata.get("robot_profile") != "panda"
         ):
             raise ValueError(
                 "ruabench_panda_gripper requires a single Panda with a parallel gripper"

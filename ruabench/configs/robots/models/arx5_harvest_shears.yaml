@@ -4,7 +4,7 @@ manager: harvest_shears
 usd_path: ../../../../assets/tasks/B-TOMATO-PICK-01/arx5_harvest_shears.usda
 planner_model: ../../../../assets/tasks/B-TOMATO-PICK-01/curobo_shears.yml
 wrist_camera: ../../cameras/arx5_wrist.yaml
-tool_frame: link6
+ee_link: link6
 arm_joint_names:
 - joint1
 - joint2

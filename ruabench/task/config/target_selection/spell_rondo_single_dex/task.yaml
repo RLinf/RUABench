@@ -1,7 +1,7 @@
 # Clean split: randomized asset variants, poses, and task goals; rand inherits this file.
 task_id: WORD-ASSEMBLY-01-DEX
 defaults:
-  robot: robots/fr3_sharpa.yaml
+  robot: robots/fr3_sharpa_single.yaml
   realtime_rendering: rendering/realtime_single.yaml
   scene: ../../../../../assets/scenes/workcells/warehouse/configs/word_assembly.yaml
 parameters:
