@@ -44,6 +44,21 @@ let state = null,
   pictured = {},
   bigCam = null;
 const editor = $('editor');
+const starPrompt = $('starPrompt');
+const starDismissed = 'ruabench.starDismissed';
+try {
+  if (sessionStorage.getItem(starDismissed)) starPrompt.remove();
+} catch {
+  // Storage can be disabled in the operator's browser.
+}
+starPrompt.querySelector('button').onclick = starPrompt.querySelector('a').onclick = () => {
+  starPrompt.remove();
+  try {
+    sessionStorage.setItem(starDismissed, '1');
+  } catch {
+    // Dismissal still lasts for this page.
+  }
+};
 
 function metrics(id, names, values) {
   const n = $(id);
@@ -197,6 +212,11 @@ function display(s, images) {
 async function poll() {
   try {
     const {s, parts} = await readView(revision);
+    // Closing a simulation restores the idle phase but keeps the previous run ID.
+    if (starPrompt.isConnected) {
+      if (s.phase !== 'idle' || s.run !== 'idle') starPrompt.remove();
+      else if (starPrompt.hidden) starPrompt.hidden = false;
+    }
     s.message = localNotice(s.message);
     for (const item of s.history) if (item.error) item.error = localNotice(item.error);
     if (uncertain && s.episode === uncertain.ep) {
@@ -218,6 +238,7 @@ async function poll() {
       images?.forEach(image => image.close());
     }
   } catch (e) {
+    starPrompt.remove();
     network = false;
     revision = '';
     resetVideo();

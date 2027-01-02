@@ -686,6 +686,131 @@ footer {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+#starPrompt {
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 8px 11px 12px;
+  border: 1px solid #242427;
+  border-radius: 15px;
+  color: #f5f5f7;
+  background: radial-gradient(ellipse at 0 80%, #2c191a, transparent 52%), #0c0c0e;
+  box-shadow: inset 0 0 0 1px #ffffff0c, 0 5px 16px #13212f21;
+}
+body:has(#modal[open]) #starPrompt {
+  visibility: hidden;
+}
+.starMark {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 57px;
+  height: 54px;
+}
+.starMark::before {
+  content: '';
+  position: absolute;
+  inset: -10px -8px -10px -12px;
+  background: radial-gradient(#fa9e8c70 1px, transparent 1.3px) 0 0 / 5px 5px;
+  mask-image: radial-gradient(ellipse, transparent 25%, #000 45%, transparent 72%);
+}
+.starMark svg {
+  position: relative;
+  width: 41px;
+  height: 47px;
+}
+#starPrompt strong {
+  display: block;
+  font: 650 15px/1.3 system-ui, sans-serif;
+  letter-spacing: -0.25px;
+}
+#starPrompt a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  min-height: 28px;
+  padding: 0 9px;
+  border: 1px solid #ffffff24;
+  border-radius: 9px;
+  background: #ffffff0a;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  color: inherit;
+}
+#starPrompt a svg:first-child {
+  color: #f3b5a5;
+  fill: currentColor;
+  width: 14px;
+}
+#starPrompt a svg:last-child {
+  width: 15px;
+  color: #aaaab0;
+}
+#starPrompt a:hover,
+#starPrompt a:focus-visible {
+  border-color: #f3b5a58c;
+  background: #f3b5a51a;
+}
+#starPrompt button {
+  align-self: flex-start;
+  margin: -6px -2px 0 0;
+  color: #aaaab0;
+  border: none;
+}
+#starPrompt button:hover {
+  background: #ffffff1a;
+  color: white;
+}
+#starPrompt :focus-visible {
+  outline: 2px solid #f3b5a5;
+  outline-offset: 2px;
+}
+/* Use the empty corner on wide screens. Stay below the controls on smaller ones. */
+@media (min-width: 1200px) and (min-height: 720px) {
+  #starPrompt {
+    position: fixed;
+    right: max(20px, (100vw - 2020px) / 2);
+    bottom: 16px;
+  }
+  .workspace:has(#starPrompt:not([hidden])) + footer {
+    padding-right: 320px;
+  }
+}
+@media (max-width: 1199px) {
+  .controls:has(+ #starPrompt:not([hidden])) {
+    flex-grow: 0;
+  }
+}
+@media (max-height: 767px) {
+  #starPrompt {
+    padding: 6px 7px 6px 11px;
+    border-radius: 12px;
+    bottom: 7px;
+  }
+  .starMark,
+  .starMark svg {
+    width: 23px;
+    height: 27px;
+  }
+  .starMark::before,
+  #starPrompt strong {
+    display: none;
+  }
+  #starPrompt a,
+  #starPrompt button {
+    margin: 0;
+  }
+  #starPrompt a {
+    padding: 0 6px 0 10px;
+    border: none;
+    border-left: 1px solid #ffffff24;
+    border-radius: 0;
+    background: none;
+  }
+}
 dialog {
   color: var(--ink);
   padding: 0 20px 20px;

@@ -67,6 +67,7 @@ function sessionInfo() {
 }
 $('taskhelp').onclick = $('details').onclick = sessionInfo;
 async function session(operation, mode, seed, run, task = state.task, tactile = state.tactile || false) {
+  if (operation === 'start') starPrompt.remove();
   dismiss();
   hint();
   try {
