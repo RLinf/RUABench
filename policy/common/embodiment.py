@@ -91,7 +91,7 @@ class ArmContract:
 EMBODIMENT_PRESETS: dict[str, tuple[ArmContract, ...]] = {
     "panda_gripper": (
         ArmContract(
-            arm_id="panda",
+            arm_id="arm",
             joint_names=PANDA_JOINTS,
             wrist_view="wrist",
             gripper_encoding="width_m",
@@ -113,7 +113,7 @@ EMBODIMENT_PRESETS: dict[str, tuple[ArmContract, ...]] = {
     ),
     "fr3_sharpa": (
         ArmContract(
-            arm_id="fr3_sharpa",
+            arm_id="arm",
             joint_names=FR3_JOINTS,
             hand_joint_names=SHARPA_HAND_JOINTS,
             wrist_view="wrist",

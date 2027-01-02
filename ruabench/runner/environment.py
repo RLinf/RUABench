@@ -16,10 +16,7 @@ from uuid import uuid4
 import numpy as np
 
 from ruabench.core.language import episode_instruction, sample_episode_language, task_language
-from ruabench.env.observation import (
-    VK_ERROR_NOT_PERMITTED_EXT as VK_ERROR_NOT_PERMITTED_EXT,
-)
-from ruabench.env.observation import local_prim_path, state_json
+from ruabench.core.state import local_prim_path, state_json
 from ruabench.env.planner.arm_actions import pending_chunk_ids
 from ruabench.env.scene.assets import collider_policy_for_mode
 from ruabench.env.task_env import TaskEnv, TaskSlot
@@ -504,7 +501,7 @@ class RUABenchEnvironment(TaskEnv):
                 # Publish terminal frames before synchronous episode sampling.
                 # A broken renderer still invalidates reset; sampling errors do not.
                 self._reset_mutated = True
-                self.renderer.drain(on_frame=self.record_frame)
+                self.renderer.drain(on_frame=self.record_frame, use_finish_time=not self._offline)
                 self._reset_mutated = False
             # Sample and validate every replacement before changing physical state.
             phase_started = time.monotonic()
@@ -822,7 +819,7 @@ class RUABenchEnvironment(TaskEnv):
             raise RuntimeError("reset must precede observation")
 
         if self._offline and self.renderer is not None:
-            self.renderer.drain(on_frame=self.record_frame)
+            self.renderer.drain(on_frame=self.record_frame, use_finish_time=not self._offline)
             self.sync_render_frame()
         proprio = [
             slot.terminal_proprio
@@ -959,7 +956,16 @@ class RUABenchEnvironment(TaskEnv):
             ),
         )
         if settings.camera.enabled:
-            self._build_renderer(settings, poses)
+            self._build_renderer(
+                settings,
+                poses,
+                max_pending=self.rollout_runner.render_capacity(),
+                submission_phase_s=(
+                    settings.rendering.get("submission_phase_s")
+                    if self.config.run.mode == "realtime"
+                    else None
+                ),
+            )
             if getattr(self, "collection_readiness", False) and len(self.slots) == 1:
                 self.reporter.record_readiness()
         for slot in self.slots:
@@ -1201,7 +1207,7 @@ class RUABenchEnvironment(TaskEnv):
                 slot_error(slot, f"event log cleanup: {exc}")
         if self.renderer is not None and self.infrastructure_error is None:
             try:
-                self.renderer.drain(on_frame=self.record_frame)
+                self.renderer.drain(on_frame=self.record_frame, use_finish_time=not self._offline)
             except Exception as exc:
                 cleanup_errors.append(f"renderer drain before cleanup: {exc}")
         if self.command_bridge is not None:
@@ -1266,6 +1272,23 @@ class RUABenchEnvironment(TaskEnv):
         if interrupted is not None:
             raise interrupted
         return cleanup_errors
+
+    def sync_render_frame(self):
+        frame = self.renderer.last
+        if frame is not None:
+            self.frames = self.renderer.frame
+            self.frame_time = frame["sim_time_s"]
+            self.camera.capture_started_s = frame["snapshot_s"]
+            self.camera.capture_finished_s = frame["finished_s"]
+            self.record_frame(frame)
+
+    def visual_observation_ready(self):
+        guard = self._realtime_guard
+        return (
+            guard is None
+            or self.renderer is None
+            or guard.image_ready(self.renderer.last, time.monotonic())
+        )
 
     def _resolve_run_clock(self):
         return self.clock

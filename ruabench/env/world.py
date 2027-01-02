@@ -13,6 +13,7 @@ from omegaconf import OmegaConf
 from ruabench.core.clock import difficulty_metadata, validate_time_scale
 from ruabench.env.camera import CameraManager, CameraUtils
 from ruabench.env.robot import RobotManager
+from ruabench.env.robot.state import localize_robot_positions
 from ruabench.env.scene.objects import SceneObject
 from ruabench.env.scene.scene_manager import (
     SceneAppearance,
@@ -303,7 +304,9 @@ class IsaacWorld:
             self.initialize_robots(simulation_cfg.dt)
             self.scene.initialize(simulation_cfg.dt)
             self._update_wrist_cameras()
-            self.camera.initialize(self.sim)
+            if self.camera.camera is not None:
+                self.camera.initialize(self.sim.device)
+                self._warmup_camera()
 
     @staticmethod
     def build_batch(worlds, specs, *, shared_sim):
@@ -918,7 +921,6 @@ class IsaacWorld:
             dict(arm_states[self.robot.robot_id]) if arm_states else self.robot.get_state()
         )
         sim_time_s = self.steps * self.physics_dt
-        world_needed = not local_only
         x, y, z = offset
         if (
             local_only
@@ -939,39 +941,11 @@ class IsaacWorld:
                 "robot": robot_world,
                 "entities": world_entities,
             }
-        if "finger_mid_position" in robot_world:
-            hp = robot_world["hand_position"]
-            fm = robot_world["finger_mid_position"]
-            lf = robot_world["left_finger_position"]
-            rf = robot_world["right_finger_position"]
-            if x or y or z:
-                local_robot = {
-                    **robot_world,
-                    "hand_position": [hp[0] - x, hp[1] - y, hp[2] - z],
-                    "finger_mid_position": [fm[0] - x, fm[1] - y, fm[2] - z],
-                    "left_finger_position": [lf[0] - x, lf[1] - y, lf[2] - z],
-                    "right_finger_position": [rf[0] - x, rf[1] - y, rf[2] - z],
-                }
-            else:
-                local_robot = {
-                    **robot_world,
-                    "hand_position": list(hp),
-                    "finger_mid_position": list(fm),
-                    "left_finger_position": list(lf),
-                    "right_finger_position": list(rf),
-                }
-        elif "hand_position" in robot_world:
-            hp = robot_world["hand_position"]
-            local_robot = (
-                robot_world
-                if (local_only and not (x or y or z))
-                else {
-                    **robot_world,
-                    "hand_position": [hp[0] - x, hp[1] - y, hp[2] - z],
-                }
-            )
+        if local_only and not (x or y or z) and "finger_mid_position" not in robot_world:
+            local_robot = robot_world
         else:
-            local_robot = robot_world if local_only else dict(robot_world)
+            local_robot = dict(robot_world)
+            localize_robot_positions(local_robot, offset)
         local_state = {
             "sim_time_s": sim_time_s,
             "robot": local_robot,
@@ -985,15 +959,7 @@ class IsaacWorld:
                 local_arms = {}
                 for name, arm_state in arm_states.items():
                     row = dict(arm_state)
-                    for field in (
-                        "hand_position",
-                        "finger_mid_position",
-                        "left_finger_position",
-                        "right_finger_position",
-                    ):
-                        if field in row:
-                            px, py, pz = row[field]
-                            row[field] = [px - x, py - y, pz - z]
+                    localize_robot_positions(row, offset)
                     if (x or y or z) and (
                         localize := getattr(robots[name], "localize_tool_state", None)
                     ):
@@ -1068,9 +1034,79 @@ class IsaacWorld:
         if parents:
             self.camera.update_wrist(parents)
 
+    def _warmup_camera(self):
+        """Wait for an actual RTX image without advancing the physics clock."""
+        image_range = None
+        for attempt in range(1, 301):
+            self.sim.render()
+            pixels, _ = self.camera.read_pixels()
+            if pixels.ndim != 3 or pixels.shape[-1] < 3:
+                continue
+            pixels = pixels[:, :, :3]
+            image_range = (int(pixels.min()), int(pixels.max()))
+            if image_range[1] - image_range[0] >= 5:
+                self.camera.warmup_render_count = attempt
+                return pixels
+        raise RuntimeError(
+            f"RTX camera did not produce an image during 300 warmup renders: {image_range}"
+        )
+
+    def warmup_for_recording(self):
+        """Pre-render the reset scene, checking both views without stepping physics.
+
+        A nonblank first image does not mean textures and temporal history are
+        ready. The settling check is a bounded screening heuristic, not proof
+        that every asynchronously loaded material has completed.
+        """
+        minimum = self.config.camera.get("recording_warmup_renders", 0)
+        if not isinstance(minimum, int) or isinstance(minimum, bool) or minimum < 0:
+            raise ValueError("recording_warmup_renders must be a nonnegative integer")
+        if self.camera.camera is None or self.camera.batch or not minimum:
+            return
+        previous, stable = None, 0
+        maximum = max(minimum + 120, 160)
+        last_change = None
+        for attempt in range(1, maximum + 1):
+            self.sim.render()
+            main, _ = self.camera.read_pixels()
+            views = [main[..., :3]]
+            if self.camera.wrist_enabled:
+                views.append(self.camera.wrist_frame)
+            valid = all(CameraUtils.rgb_has_variation(frame) for frame in views)
+            current = (
+                [np.asarray(frame, dtype=np.float32).copy() for frame in views] if valid else None
+            )
+            if current is not None and previous is not None:
+                last_change = max(
+                    float(np.abs(frame - before).mean()) for frame, before in zip(current, previous)
+                )
+                stable = stable + 1 if last_change <= 1.0 else 0
+            else:
+                stable = 0
+            previous = current
+            if attempt >= minimum and stable >= 6:
+                self.camera.recording_warmup_report = {
+                    "renders": attempt,
+                    "minimum_renders": minimum,
+                    "stable_comparisons": stable,
+                    "maximum_view_mean_rgb_change": last_change,
+                    "physics_steps": 0,
+                    "criterion": "nonblank_both_views_and_six_mean_rgb_changes_at_most_1",
+                }
+                return
+        raise RuntimeError(
+            f"reset cameras did not settle before recording after {maximum} renders; "
+            f"last mean RGB change={last_change}"
+        )
+
     def capture(self):
         self._update_wrist_cameras()
-        return self.camera.capture(self.sim, self.timings if self.profiled else None)
+        if self.camera.camera is None:
+            return None
+        timings = self.timings if self.profiled else None
+        self.camera.begin_capture(timings)
+        self.sim.render()
+        return self.camera.read(timings, retry=self._warmup_camera)
 
     def close(self):
         try:

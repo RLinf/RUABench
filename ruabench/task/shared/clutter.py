@@ -418,8 +418,7 @@ class InteractionClutter:
         reservations = [
             footprint(e)
             for e in self.definitions
-            if e.role != "robot"
-            and e.entity_id not in {"panda", "table_support", "ball", "ball0", "gate0"}
+            if e.role != "robot" and e.entity_id not in {"table_support", "ball", "ball0", "gate0"}
         ]
         support, anchor, z, extra_reserved = self.clutter_layout(specs, rng)
         reservations += extra_reserved
@@ -517,7 +516,7 @@ class InteractionClutter:
                 footprint(e)
                 for e in self.definitions
                 if e.role != "robot"
-                and e.entity_id not in {"panda", "table_support", "ball", "ball0", "gate0"} | ignore
+                and e.entity_id not in {"table_support", "ball", "ball0", "gate0"} | ignore
             ]
             placed = [footprint(e) for e in sampled]
             if index > 0:

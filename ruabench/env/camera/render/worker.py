@@ -3,6 +3,7 @@
 import faulthandler
 import gc
 import json
+import math
 import os
 import queue
 import signal
@@ -14,11 +15,55 @@ import numpy as np
 from omegaconf import OmegaConf
 
 from ruabench.core.resources import FrameStorage, watch_parent_process
-from ruabench.env.camera.config import CameraUtils
+from ruabench.env.camera.mounts import CameraMounts
+from ruabench.env.camera.render import scene_sync
 from ruabench.env.camera.sensors import CameraManager
 
 
 class RenderWorker:
+    """Own the visual scene and drive rendering in the child process."""
+
+    @staticmethod
+    def _capture(sim, camera, timings=None, *, schedule=False, snapshot_s=None):
+        schedule_wait = 0.0
+        phase = camera.submission_phase_s
+        if schedule and phase is not None:
+            period = 1 / camera.config.frequency_hz
+            before_wait = monotonic()
+            # Keep the phase assigned to the original snapshot. If its slot
+            # already passed, draw it immediately instead of deferring it again.
+            anchor = before_wait if snapshot_s is None else snapshot_s
+            deadline = (math.floor((anchor - phase) / period) + 1) * period + phase
+            if (delay := deadline - monotonic()) > 0:
+                sleep(delay)
+            schedule_wait = monotonic() - before_wait
+        camera.begin_capture(timings)
+        sim.render()
+        return camera.read(timings, schedule_wait=schedule_wait)
+
+    @classmethod
+    def _initialize_cameras(cls, sim, camera, progress):
+        camera.initialize(sim.device)
+        sim.render()
+        for attempt in range(16):
+            if progress is not None:
+                progress(f"initial camera capture {attempt + 1} started")
+            try:
+                frames = cls._capture(sim, camera)
+            except (ValueError, TypeError):
+                if attempt == 15:
+                    raise
+                sleep(0.025)
+                sim.render()
+                continue
+            if progress is not None:
+                progress(f"initial camera capture {attempt + 1} returned")
+            if all(CameraMounts.rgb_has_variation(frame) for frame in frames):
+                camera.batch_ready = True
+                return frames
+            sleep(0.015)
+        raise RuntimeError("tiled camera did not warm up within 16 passes")
+
     @staticmethod
     def _reset_render_products(sim, sensors):
         shared_flush = len(sensors) >= 3
@@ -33,7 +78,10 @@ class RenderWorker:
             if shared_flush:
                 sensor.attach_render_product()
             else:
-                sensor.reset_render_product(sim)
+                sensor.detach_render_product()
+                sim.render()
+                sleep(0.075)
+                sensor.attach_render_product()
         sleep(0.11)
 
     @staticmethod
@@ -304,7 +352,7 @@ class RenderWorker:
                 sleep(min(0.40, max(0.15, dt_r * 0.85)))
 
     @classmethod
-    def _run(
+    def run(
         cls,
         config,
         output,
@@ -366,7 +414,9 @@ class RenderWorker:
                 import torch
 
                 torch.cuda.set_device(render_gpu)
-            session = cls.create_render_session()
+            from ruabench.env.session import SimulationSession
+
+            session = SimulationSession()
             session.launch(
                 config,
                 create_world=False,
@@ -448,7 +498,7 @@ class RenderWorker:
                 "render_product_count": len(sensors),
                 "optics_by_view": {
                     view: camera.view_optics(view)
-                    for view in ("external", *CameraUtils.wrist_views(config.camera))
+                    for view in ("external", *CameraMounts.wrist_views(config.camera))
                 },
                 "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
             }
@@ -480,32 +530,7 @@ class RenderWorker:
                 )
                 depths.fill(0)
 
-            def bind_transforms(body_paths):
-                cache = UsdGeom.XformCache()
-                values = []
-                for path in body_paths:
-                    prim = stage.GetPrimAtPath(path)
-                    if not prim.IsValid():
-                        raise ValueError(f"render body missing from exported scene: {path}")
-                    scale = Gf.Transform(cache.GetLocalToWorldTransform(prim)).GetScale()
-                    xform = UsdGeom.Xformable(prim)
-                    op = next(
-                        (
-                            item
-                            for item in xform.GetOrderedXformOps()
-                            if item.GetOpName() == "xformOp:transform:renderSnapshot"
-                        ),
-                        None,
-                    )
-                    if op is None:
-                        op = xform.AddTransformOp(opSuffix="renderSnapshot")
-                    xform.SetXformOpOrder([op], resetXformStack=True)
-                    transform = Gf.Transform()
-                    transform.SetScale(scale)
-                    values.append((op, transform))
-                return values
-
-            transforms = bind_transforms(paths)
+            transforms = scene_sync.bind_transforms(stage, paths)
             previous_poses = [None] * len(transforms)
 
             def wrist_binding():
@@ -518,7 +543,7 @@ class RenderWorker:
                         )
                         for pose in camera_poses
                     ]
-                    for view in CameraUtils.wrist_views(config.camera)
+                    for view in CameraMounts.wrist_views(config.camera)
                 }
 
             wrist_indices = wrist_binding()
@@ -590,7 +615,7 @@ class RenderWorker:
                             stage, message["paths"], reloaded=message["changed_paths"]
                         )
                     paths = tuple(message["paths"])
-                    transforms = bind_transforms(paths)
+                    transforms = scene_sync.bind_transforms(stage, paths)
                     previous_poses = [None] * len(transforms)
                     if hasattr(camera, "_prev_wrist_parents"):
                         camera._prev_wrist_parents.clear()
@@ -647,7 +672,7 @@ class RenderWorker:
                     previous_poses[:] = [None] * len(transforms)
                     if hasattr(camera, "_prev_wrist_parents"):
                         camera._prev_wrist_parents.clear()
-                CameraUtils.apply_poses(transforms, message["poses"], previous_poses)
+                scene_sync.apply_poses(transforms, message["poses"], previous_poses)
                 poses_applied = monotonic() if profiled else None
                 for path in message.get("reset_visual_paths", ()):
                     SceneObject.restore_visual_inputs(visual_inputs.pop(path, {}))
@@ -661,7 +686,7 @@ class RenderWorker:
                     # opaque VisualInstanceMaterial shader permutations on initially hidden process
                     # prims (e.g. drops/vapor/meniscus) before shrinking them to 1e-6.
                     mark_startup("camera initialization")
-                    camera.initialize(sim, progress=mark_startup)
+                    cls._initialize_cameras(sim, camera, mark_startup)
                     if wrist_indices and not wrist_shaders_warmed:
                         wrist_shaders_warmed = True
                         # Sweep wrist cameras across room quadrants during warmup so frustum-culled
@@ -735,14 +760,18 @@ class RenderWorker:
                     if orig_mesh_pts:
                         sim.render()
                         if is_reload_warmup:
-                            sleep(0.20 if len(CameraUtils.wrist_views(config.camera)) > 1 else 0.15)
+                            sleep(
+                                0.20 if len(CameraMounts.wrist_views(config.camera)) > 1 else 0.15
+                            )
                         for m, pts_attr, pts_val, norm_val in orig_mesh_pts:
                             pts_attr.Set(pts_val)
                             if norm_val is not None:
                                 m.GetNormalsAttr().Set(norm_val)
                         sim.render()
                         if is_reload_warmup:
-                            sleep(0.20 if len(CameraUtils.wrist_views(config.camera)) > 1 else 0.15)
+                            sleep(
+                                0.20 if len(CameraMounts.wrist_views(config.camera)) > 1 else 0.15
+                            )
                     if raw_visuals:
                         expanded_visuals = []
                         has_hidden = False
@@ -781,7 +810,7 @@ class RenderWorker:
                                         for v, rows in wrist_indices.items()
                                     }
                                 )
-                            CameraUtils.apply_visuals(
+                            scene_sync.apply_visuals(
                                 stage,
                                 expanded_visuals,
                                 visual_inputs,
@@ -792,11 +821,11 @@ class RenderWorker:
                             t_hid = monotonic()
                             sim.render()
                             if is_reload_warmup:
-                                if len(CameraUtils.wrist_views(config.camera)) > 1:
+                                if len(CameraMounts.wrist_views(config.camera)) > 1:
                                     sleep(min(0.45, max(0.20, (monotonic() - t_hid) * 0.80)))
                                 else:
                                     sleep(min(0.35, max(0.15, (monotonic() - t_hid) * 0.70)))
-                CameraUtils.apply_visuals(
+                scene_sync.apply_visuals(
                     stage,
                     raw_visuals,
                     visual_inputs,
@@ -876,7 +905,7 @@ class RenderWorker:
                     mark_startup("final warmup capture started")
                     t_cap = monotonic()
                     t_cap_cpu = process_time()
-                    camera.capture(sim)
+                    cls._capture(sim, camera)
                     if message["warmup"] and not is_pathtracing:
                         for _ in range(2):
                             if (
@@ -884,20 +913,23 @@ class RenderWorker:
                                 and process_time() - t_cap_cpu <= cpu_limit
                             ):
                                 break
-                            sleep(0.05 if len(CameraUtils.wrist_views(config.camera)) > 1 else 0.06)
+                            sleep(
+                                0.05 if len(CameraMounts.wrist_views(config.camera)) > 1 else 0.06
+                            )
                             t_cap = monotonic()
                             t_cap_cpu = process_time()
-                            camera.capture(sim)
+                            cls._capture(sim, camera)
                     if not reset_history:
-                        camera.capture(sim, schedule=True)
+                        cls._capture(sim, camera, schedule=True)
                     mark_startup("final warmup capture returned")
                     if depths is not None and not all(
                         np.any(np.isfinite(view) & (view > 0)) for view in depths[index]
                     ):
                         raise RuntimeError("renderer warmup produced an empty depth view")
                 else:
-                    camera.capture(
+                    cls._capture(
                         sim,
+                        camera,
                         timings=capture_timings,
                         schedule=True,
                         snapshot_s=message["snapshot_s"],
@@ -911,25 +943,9 @@ class RenderWorker:
                         gc.freeze()
                         scene_frozen = True
                 rendered = monotonic()
-                cameras = {"external": {"poses": external_poses}}
-                for view in CameraUtils.wrist_views(config.camera):
-                    cameras[view] = {"poses": camera.wrist_poses_by_view[view]}
-                if profiled:
-                    cameras["external"]["sensor_frames"] = (
-                        camera._slice_view("external", camera.camera.frame).cpu().tolist()
-                    )
-                    for view in CameraUtils.wrist_views(config.camera):
-                        wrist = camera.view_sensor(view)
-                        cameras[view].update(
-                            parent_poses=[message["poses"][i] for i in wrist_indices[view]],
-                            sensor_frames=camera._slice_view(view, wrist.frame).cpu().tolist(),
-                            actual_positions=camera._slice_view(view, wrist.data.pos_w)
-                            .cpu()
-                            .tolist(),
-                            actual_orientations=CameraUtils.world_to_opengl(
-                                camera._slice_view(view, wrist.data.quat_w_world).cpu().numpy()
-                            ),
-                        )
+                cameras = camera.frame_metadata(
+                    external_poses, wrist_indices, message["poses"], profiled=profiled
+                )
                 if message["warmup"] and not reset_history:
                     log.flush()
                     mark_startup("first frame ready")

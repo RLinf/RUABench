@@ -4,7 +4,7 @@ gripper_mode: binary
 gripper_step_m: 0.004
 motion: {}
 arms:
-  panda:
+  arm:
     model: models/panda.yaml
     position_m: [-0.56, 0.0, 0.852]
     orientation_wxyz: [1.0, 0.0, 0.0, 0.0]

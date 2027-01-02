@@ -80,7 +80,7 @@ def action_spec(self):
                 arm_id: {
                     **describe(robot),
                     "robot_name": robot.model["name"],
-                    "tool_frame": robot.tool_frame,
+                    "tool_frame": robot.ee_link,
                     "gripper_width_range_m": (0.0, robot.gripper_max_width_m),
                 }
                 for arm_id, robot in world.robots.items()
