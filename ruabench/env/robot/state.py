@@ -13,6 +13,20 @@ _FAST_KINEMATICS = load_optional("_fast_kinematics")
 TACTILE_CONTACT_THRESHOLD_N = 0.05
 
 
+def localize_robot_positions(row, offset):
+    """Translate one owned robot reading into task coordinates, keeping directions unchanged."""
+    x, y, z = offset
+    for key in (
+        "hand_position",
+        "finger_mid_position",
+        "left_finger_position",
+        "right_finger_position",
+    ):
+        if key in row:
+            p = row[key]
+            row[key] = [p[0] - x, p[1] - y, p[2] - z] if x or y or z else list(p)
+
+
 def rotate_vec_by_quat_inv(vec, quat_wxyz):
     """Rotate a 3D world vector into a local frame given orientation quaternion (w, x, y, z)."""
     w, x, y, z = quat_wxyz

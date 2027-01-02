@@ -1,4 +1,4 @@
-"""Project simulation state, cameras and contacts into runtime observations."""
+"""Capture camera frames and project robot readings into runtime observations."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import json
 import os
 import time
 
+from ruabench.core.state import local_prim_path as local_prim_path
 from ruabench.core.state import state_json as state_json
 
 VK_ERROR_NOT_PERMITTED_EXT = -1000174001
@@ -24,14 +25,6 @@ def capture_view(renderer, slot_index, view):
         depth[~valid] = 0
         image.update(depth=depth, depth_valid=valid)
     return image
-
-
-def local_prim_path(path, namespace):
-    """Use the task namespace for the same paths published in local state."""
-    if not path:
-        return path
-    prefix = namespace + "/Static" if path.startswith(namespace + "/Static/") else namespace
-    return "/World" + path[len(prefix) :] if path.startswith(prefix + "/") else path
 
 
 def _slot_proprio(self, slot):
@@ -257,79 +250,6 @@ def _build_renderer(self, settings, poses):
     self._start_render_recording()
 
 
-def _update_state(self, dt, *, advance_process=True, process_dt=None):
-    """Update the official scene once per outer tick, then invalidate read-only row caches."""
-    scene = self.interactive_scene
-    scene.update(dt)
-    batch = getattr(scene, "_ruabench_rigid_state", None)
-    if batch is not None:
-        unbatched = getattr(scene, "_ruabench_unbatched_assets", None)
-        if unbatched is None:
-            batched_ids = {id(b) for b in batch.bodies} | {id(s) for s in batch.sensors}
-            unbatched = scene._ruabench_unbatched_assets = tuple(
-                asset
-                for collection in (scene.articulations, scene.rigid_objects, scene.sensors)
-                for asset in collection.values()
-                if id(asset) not in batched_ids
-            )
-        for asset in unbatched:
-            asset._ruabench_state_cache = None
-            asset._ruabench_fast_cache = None
-            asset._ruabench_contact_norms = None
-            asset._ruabench_peak_contact_norms = None
-            asset._ruabench_contact_np = None
-            asset._ruabench_link_transforms = None
-        batch.refresh(dt)
-    else:
-        for collection in (scene.articulations, scene.rigid_objects, scene.sensors):
-            for asset in collection.values():
-                asset._ruabench_state_cache = None
-                asset._ruabench_fast_cache = None
-                asset._ruabench_contact_norms = None
-                asset._ruabench_peak_contact_norms = None
-                asset._ruabench_contact_np = None
-                asset._ruabench_link_transforms = None
-        if len(scene.rigid_objects) >= 1:
-            from ruabench.env.scene.objects import RigidStateBatch
-
-            batch = scene._ruabench_rigid_state = RigidStateBatch(
-                scene.rigid_objects.values(), scene.sensors.values()
-            )
-            members = {id(sensor) for sensor in batch.sensors}
-            for name, sensor in tuple(scene.sensors.items()):
-                if id(sensor) in members:
-                    del scene.sensors[name]
-            if batch.sensors:
-                scene.sensors["rigid_state"] = batch
-            scene._ruabench_unbatched_assets = None
-            batch.refresh(dt)
-    if self.config.environment.simulation.get("tactile_feedback", False):
-        for slot in self.slots:
-            for robot in slot.world.robots.values():
-                robot.record_tactile_step()
-    if advance_process:
-        step_process_dt = dt if process_dt is None else process_dt
-        proc_objs = getattr(scene, "_ruabench_process_objects", None)
-        if proc_objs is None:
-            from ruabench.env.scene.objects import SceneObject
-
-            proc_objs = scene._ruabench_process_objects = tuple(
-                obj
-                for slot in self.slots
-                for obj in slot.world.scene.objects.values()
-                if type(obj).update_process is not SceneObject.update_process
-            )
-        for obj in proc_objs:
-            obj.update_process(step_process_dt)
-
-
-def _augment_snapshot(self, slot):
-    """Attach task-specific measurements to the local snapshot used for scoring."""
-    augment = slot.task.augment_snapshot
-    if augment is not None:
-        slot.state = augment(slot.state, slot.world, slot.offset)
-
-
 def render_poses(self):
     poses = []
     for articulation in self.interactive_scene.articulations.values():
@@ -514,130 +434,3 @@ def visual_observation_ready(self):
         or self.renderer is None
         or guard.image_ready(self.renderer.last, time.monotonic())
     )
-
-
-def _translate_local_contacts_and_rays(
-    state, offset, namespace, contact_pair_cache, pairs_ver=None
-):
-    x, y, z = offset
-    has_offset = bool(x or y or z)
-    rays = state.get("rays")
-
-    def local_path(path):
-        return local_prim_path(path, namespace) if namespace else path
-
-    if namespace and "robot_indirect_contact_history" in state and "contact_pair_history" in state:
-        env_prefix = namespace + "/"
-        env_root = namespace.rsplit("/", 1)[0] + "/"
-        history = []
-        for record in state["contact_pair_history"]:
-            pair = record.get("pair", ())
-            if len(pair) != 2 or not all(isinstance(path, str) for path in pair):
-                continue
-            inside = [path.startswith(env_prefix) for path in pair]
-            foreign = any(not own and path.startswith(env_root) for own, path in zip(inside, pair))
-            if any(inside) and not foreign:
-                history.append({**record, "pair": [local_path(path) for path in pair]})
-        state["contact_pair_history"] = history
-
-    if "contact_points" in state:
-        if namespace:
-            cache = contact_pair_cache
-            if cache is not None:
-                translated_points = []
-                for target, support, point, normal in state["contact_points"]:
-                    lt = cache.get(target)
-                    if lt is None:
-                        lt = cache[target] = local_prim_path(target, namespace)
-                    ls = cache.get(support)
-                    if ls is None:
-                        ls = cache[support] = local_prim_path(support, namespace)
-                    translated_points.append(
-                        (lt, ls, (point[0] - x, point[1] - y, point[2] - z), normal)
-                    )
-                state["contact_points"] = translated_points
-            else:
-                state["contact_points"] = [
-                    (
-                        local_prim_path(target, namespace),
-                        local_prim_path(support, namespace),
-                        (point[0] - x, point[1] - y, point[2] - z),
-                        normal,
-                    )
-                    for target, support, point, normal in state["contact_points"]
-                ]
-        elif has_offset:
-            state["contact_points"] = [
-                (target, support, (point[0] - x, point[1] - y, point[2] - z), normal)
-                for target, support, point, normal in state["contact_points"]
-            ]
-    if namespace and ("contact_pairs" in state or rays):
-        if "contact_pairs" in state:
-            env_root = namespace.rsplit("/", 1)[0] + "/"
-            env_prefix = namespace + "/"
-            # Cache path translation only. Each snapshot still uses this step's contacts.
-            cache = {} if contact_pair_cache is None else contact_pair_cache
-            raw_pairs = state["contact_pairs"]
-            # SDK snapshots contain immutable path tuples. Compare the current
-            # snapshot exactly; contact loss and recontact still update every step.
-            reusable = isinstance(raw_pairs, list)
-            previous = cache.get(None)
-            if (
-                reusable
-                and previous is not None
-                and previous[0] == namespace
-                and (
-                    (pairs_ver is not None and len(previous) > 3 and previous[3] == pairs_ver)
-                    or raw_pairs == previous[1]
-                )
-            ):
-                state["contact_pairs"] = list(previous[2])
-            else:
-                pairs = []
-                snapshot = []
-                for contact in raw_pairs:
-                    pair = tuple(contact)
-                    snapshot.append(pair)
-                    try:
-                        local = cache[pair]
-                    except KeyError:
-                        inside = tuple(path.startswith(env_prefix) for path in pair)
-                        belongs = any(inside)
-                        foreign = any(
-                            not own and path.startswith(env_root) for own, path in zip(inside, pair)
-                        )
-                        local = (
-                            tuple(local_path(path) for path in pair)
-                            if belongs and not foreign
-                            else None
-                        )
-                        cache[pair] = local
-                    if local is not None:
-                        pairs.append(local)
-                if reusable:
-                    cache[None] = (namespace, snapshot, tuple(pairs), pairs_ver)
-                else:
-                    cache.pop(None, None)
-                state["contact_pairs"] = pairs
-        if rays and not hasattr(rays, "set_postprocess"):
-            for ray in rays.values():
-                ray["collision_path"] = local_path(ray["collision_path"])
-    if rays and hasattr(rays, "set_postprocess"):
-        if namespace or has_offset:
-
-            def _post_ray(ray):
-                if namespace:
-                    ray["collision_path"] = local_path(ray["collision_path"])
-                if has_offset:
-                    p = ray["position"]
-                    ray["position"] = [p[0] - x, p[1] - y, p[2] - z]
-                    o = ray["origin"]
-                    ray["origin"] = [o[0] - x, o[1] - y, o[2] - z]
-
-            rays.set_postprocess(_post_ray)
-    elif rays and has_offset:
-        for ray in rays.values():
-            for key in ("position", "origin"):
-                position = ray[key]
-                ray[key] = [position[0] - x, position[1] - y, position[2] - z]
-    return state
