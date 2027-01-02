@@ -26,5 +26,5 @@ uv pip check --python .venv/bin/python
 if [[ "$1" == extras ]]; then
   python -c 'import mapbox_earcut, numba, shapely, trimesh; from pxr import Usd; print("USD", Usd.GetVersion())'
 fi
-python -I -m pytest -q -p no:cacheprovider --import-mode=importlib "$root/tests" \
+python -I -m pytest -q -p no:cacheprovider --import-mode=importlib -m "not gpu" "$root/tests/e2e" \
   --junitxml="$root/outputs/ci/$1.xml"

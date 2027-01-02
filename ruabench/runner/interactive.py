@@ -1035,7 +1035,6 @@ class InteractivePathPlanner:
             output /= arm_id
         output.mkdir(parents=True, exist_ok=True)
         config = OmegaConf.to_container(run.config.environment.robot.motion, resolve=True)
-        # Match the inspected RoboDojo planner's search budgets, not its robot model.
         # Check both arms on the actual synchronized path at dispatch. A frozen
         # peer in each independent solve cannot represent a simultaneous move.
         config.update(

@@ -1,4 +1,4 @@
-"""Full cuRobo paths sampled like RPent's RoboDojo primitives."""
+"""Sample waypoints along full cuRobo paths."""
 
 import math
 

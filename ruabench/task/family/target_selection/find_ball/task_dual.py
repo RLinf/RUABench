@@ -24,7 +24,7 @@ def catcher_arm_for(hidden_cup):
 
 
 def cup_lightness(entity):
-    """Higher means open this cup first. Faceted RoboDojo cups read as white."""
+    """Higher means open this cup first. Faceted cups read as white."""
     path = str(entity.parameters.get("usd_path", ""))
     if "faceted_inverted" in path:
         return 3

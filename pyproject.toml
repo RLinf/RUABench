@@ -55,6 +55,10 @@ include = ["ruabench*", "policy", "policy.common", "policy.vla*", "policy.wam*",
     "shared/clutter/*.yaml",
 ]
 
+[tool.pytest.ini_options]
+addopts = ["--strict-markers"]
+markers = ["gpu: requires a manually allocated GPU and simulator"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py311"

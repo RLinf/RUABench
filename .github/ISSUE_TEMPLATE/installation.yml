@@ -10,7 +10,7 @@ body:
       options:
         - Python package or CLI
         - Isaac Sim or Isaac Lab
-        - Planner, RPent or GR00T
+        - Planner, agent or GR00T
         - Scene assets
         - Other
     validations:
@@ -19,7 +19,7 @@ body:
     id: command
     attributes:
       label: Command and error
-      description: Include the exact command and first error. Remove access tokens, private URLs and credentials.
+      description: Include the exact command and first error. Remove credentials, names, host addresses and local paths.
       placeholder: |
         bash scripts/install.sh isaac
         ...

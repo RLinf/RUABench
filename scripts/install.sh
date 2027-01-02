@@ -224,7 +224,8 @@ PY
   if [[ -x "$venv/bin/nono" && "$("$venv/bin/nono" --version)" == "nono $NONO_VERSION" ]]; then
     exit 0
   fi
-  local tmp
+  # This function runs in a subshell. Bash 3 drops function locals before
+  # the EXIT trap when a download or checksum check fails under set -e.
   tmp="$(mktemp -d "${TMPDIR:-/tmp}/ruabench-nono.XXXXXX")"
   trap 'rm -rf -- "$tmp"' EXIT
   local archive="nono-v${NONO_VERSION}-x86_64-unknown-linux-musl.tar.gz"

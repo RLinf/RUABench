@@ -153,17 +153,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         if extras:
             parser.error(f"unknown arguments: {' '.join(extras)}")
         registry = get_task_registry()
-        found = registry.tasks()
+        # Listing needs the catalogue and language files only. Import implementations at runtime.
         rows = [
             {
                 "task_id": registry.public_task_id(task_id),
                 "config_id": task_id,
-                "instruction": task_instruction(task_id, found[task_id]),
+                "instruction": task_instruction(task_id),
             }
-            for task_id in [
-                *filter(found.__contains__, registry.TASK_IDS),
-                *sorted(set(found) - set(registry.TASK_IDS)),
-            ]
+            for task_id in registry.TASK_IDS
         ]
         if args.json:
             print(json.dumps(rows, indent=2))

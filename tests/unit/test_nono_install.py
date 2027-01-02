@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 import pytest
 
-INSTALLER = Path(__file__).resolve().parents[1] / "scripts/install.sh"
+INSTALLER = Path(__file__).resolve().parents[2] / "scripts/install.sh"
 
 
 def executable(path, source):
@@ -51,6 +51,13 @@ def setup(tmp_path):
         "NONO_TEST_CURL_LOG": str(tmp_path / "curl.log"),
         "GITHUB_PREFIX": "https://mirror.example/",
     }
+    if sys.platform != "linux":
+        # uname already emulates the Linux target. Keep the real library check
+        # on Linux and simulate only the lookup on other development hosts.
+        (tmp_path / "ctypes.py").write_text(
+            "def CDLL(name):\n    assert name == 'libseccomp.so.2'\n"
+        )
+        env["PYTHONPATH"] = str(tmp_path)
     return SimpleNamespace(
         root=tmp_path,
         venv=venv,
