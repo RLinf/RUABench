@@ -55,9 +55,9 @@ TOOL_OVERRIDES = {
             "   - approach_dir: world direction the hand approaches the object (e.g. [0,0,-1] top-down,\n"
             "     [1,0,0] horizontal reach-in).\n"
             "   - jaw_dir: world axis across the object between thumb and opposing fingers (e.g. [1,0,0]\n"
-            "     or [0,1,0]). Automatically pitches the hand 45 deg so thumb pulp and index/middle pulps\n"
+            "     or [0,1,0]). Automatically pitches the hand 55 deg so thumb pulp and index/middle pulps\n"
             "     arrive LEVEL along jaw_dir, and canonicalizes jaw_dir sign when needed (unless\n"
-            "     strict_jaw_sign=True) to avoid inward/upside-down 135-deg wrist twists.\n"
+            "     strict_jaw_sign=True) to avoid inward/upside-down wrist twists.\n"
             "2. Direct palm/finger mode: pass finger_dir (wrist-to-fingertips in world) and palm_dir\n"
             "   (inner palm normal in world)."
         ),
@@ -66,16 +66,16 @@ TOOL_OVERRIDES = {
         "exclude": ("arm_id",),
         "description": (
             "Execute a URDF rubber-pulp-calibrated dexterous-hand synergy with 200 Hz tactile stopping.\n\n"
-            "All closing/pre-shape synergies share a stationary pinch center and a constant 45-deg jaw\n"
+            "All closing/pre-shape synergies share a stationary pinch center and a constant 55-deg jaw\n"
             "axis (matching hand_quat(approach_dir=..., jaw_dir=...)), closing thumb pulp and\n"
             "opposing finger pulps straight together without scissoring or sideways drift. Control opening\n"
             "continuously via aperture_m (metres between rubber pads) OR closure in [0.0..1.0]:\n"
             "- open: all fingers flat/straight (~11.5 cm span), no force stop.\n"
-            "- pregrasp: 5-finger opposed pre-shape (0.5..10.8 cm, default 10.8 cm), no force stop.\n"
-            "- pinch_pregrasp: 3-finger tripod pre-shape with ring/pinky tucked (0.2..9.2 cm, default 5.8 cm), no force stop.\n"
-            "- pinch: 3-finger tripod opposing closure down to 0.16 cm (ring/pinky tucked); defaults to\n"
-            "  closure=0.92, max_contact_force_n=6.5 N.\n"
-            "- power: 5-finger opposing wrap closure down to 0.5 cm; defaults to closure=0.90,\n"
+            "- pregrasp: 5-finger opposed pre-shape (0..10.49 cm, default 10.49 cm), no force stop.\n"
+            "- pinch_pregrasp: 3-finger tripod pre-shape with ring/pinky tucked (0..8.99 cm, default 6.0 cm), no force stop.\n"
+            "- pinch: 3-finger tripod opposing closure with pad preload (ring/pinky tucked); defaults to\n"
+            "  closure=0.98, max_contact_force_n=6.5 N.\n"
+            "- power: 5-finger opposing wrap closure with pad preload; defaults to closure=0.98,\n"
             "  max_contact_force_n=10.0 N."
         ),
     },

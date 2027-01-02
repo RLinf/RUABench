@@ -44,11 +44,24 @@ def _rotation(quaternion):
     return Rotation.from_quat(q, scalar_first=True)
 
 
-def _angles(rotation):
+def _absolute_angle(rotation, tool_frame, *, pitch):
     matrix = rotation.as_matrix()
+    if tool_frame == "link6":
+        # At the ARX5 top-down reference, +X points down and +Z points along world +X.
+        if pitch:
+            _, y, z = matrix[:, 0]
+            if np.hypot(y, z) < 1e-6:
+                raise ValueError("link6 X axis is parallel to world X; pitch is undefined")
+            return math.atan2(y, -z)
+        x, y, _ = matrix[:, 2]
+        if np.hypot(x, y) < 1e-6:
+            raise ValueError("link6 Z axis is vertical; yaw is undefined")
+        return math.atan2(y, x)
     if np.hypot(matrix[0, 0], matrix[1, 0]) < 1e-6:
         raise ValueError("hand X axis is vertical; yaw is undefined at this orientation")
-    return math.atan2(matrix[1, 0], matrix[0, 0]), math.atan2(matrix[1, 2], -matrix[2, 2])
+    if pitch:
+        return math.atan2(matrix[1, 2], -matrix[2, 2])
+    return math.atan2(matrix[1, 0], matrix[0, 0])
 
 
 _SHARPA_DEFAULT_LIMITS = {
@@ -336,12 +349,25 @@ def _planned_path(plan, samples):
     }
 
 
+def _sample_peak_fingers(sample):
+    # The sensor tests unrounded forces. Even an empty list is authoritative.
+    if "peak_active_fingers" in sample:
+        return list(sample["peak_active_fingers"])
+    threshold = sample.get("contact_threshold_n", 0.05)
+    return [
+        finger
+        for finger, entry in (sample.get("by_finger") or {}).items()
+        if entry.get("peak_force_n", 0.0) >= threshold
+    ]
+
+
 def _merge_tactile_peaks(acc, cur):
     if cur is None:
         return acc
     if acc is None:
         return {
             **cur,
+            "peak_active_fingers": _sample_peak_fingers(cur),
             "by_finger": {k: dict(v) for k, v in (cur.get("by_finger") or {}).items()},
             "by_link_n": dict(cur.get("by_link_n") or {}),
             "peak_by_link_n": dict(cur.get("peak_by_link_n") or {}),
@@ -366,10 +392,10 @@ def _merge_tactile_peaks(acc, cur):
             **entry,
             "peak_force_n": round(max(prev_peak, entry.get("peak_force_n", 0.0)), 3),
         }
-    thresh = cur.get("contact_threshold_n", 0.05)
-    merged["peak_active_fingers"] = [
-        g for g, entry in merged["by_finger"].items() if entry.get("peak_force_n", 0.0) >= thresh
-    ]
+    active = _sample_peak_fingers(acc) + _sample_peak_fingers(cur)
+    # Preserve sensor order, including reported fingers absent from sparse samples.
+    order = dict.fromkeys([*acc_bf, *cur_bf, *active])
+    merged["peak_active_fingers"] = [finger for finger in order if finger in active]
     return merged
 
 
@@ -874,6 +900,8 @@ class BimanualPrimitives:
             for aid in active_arms
         }
         max_drifts = {aid: 0.0 for aid in active_arms}
+        # Each execute RPC resets the sensor peaks, including during settling.
+        tactile = dict.fromkeys(active_arms)
         used = 0
         period = self._period()
         for step_idx in range(n_steps):
@@ -898,7 +926,9 @@ class BimanualPrimitives:
             feedback = self.env.control("execute", payload)
             used += 1
             for aid in active_arms:
-                pos = np.asarray(feedback["robots"][aid]["state"]["hand_position"], dtype=float)
+                state = feedback["robots"][aid]["state"]
+                tactile[aid] = _merge_tactile_peaks(tactile[aid], state.get("tactile"))
+                pos = np.asarray(state["hand_position"], dtype=float)
                 max_drifts[aid] = max(max_drifts[aid], float(np.linalg.norm(pos - starts[aid])))
 
         path_done = used == n_steps
@@ -954,6 +984,7 @@ class BimanualPrimitives:
                     all_stalled = True
                     for aid in active_arms:
                         st_a = feedback["robots"][aid]["state"]
+                        tactile[aid] = _merge_tactile_peaks(tactile[aid], st_a.get("tactile"))
                         cur_p = np.asarray(st_a["hand_position"], dtype=float)
                         cur_r = _rotation(st_a["hand_quaternion"])
                         max_drifts[aid] = max(
@@ -988,7 +1019,7 @@ class BimanualPrimitives:
                 "final_orientation_error_rad": angle,
                 "converged": distance < tol and angle < ori_tol,
                 "max_pos_drift_m": max_drifts[aid],
-                **({"tactile": actual["tactile"]} if "tactile" in actual else {}),
+                **({"tactile": tactile[aid]} if tactile[aid] is not None else {}),
             }
         completed = path_done
         return ToolResult(
@@ -1025,8 +1056,8 @@ class BimanualPrimitives:
         """Plan to world XYZ metres and an explicit world wxyz target_quaternion for the
         arm's tool frame. substeps defaults to 25 and accepts integers from 1 through 25;
         named-arm, dexterous or tactile sessions may settle at the end of the path when
-        substeps >= 5. For parallel grippers, [0,1,0,0] points fingers down with jaws
-        opening along world Y. For dexterous hands, use hand_quat(approach_dir=...,
+        substeps >= 5. For ARX5 grippers, [0.70710678,0,0.70710678,0] points link6 +X
+        down with jaws opening along world Y. For dexterous hands, use hand_quat(approach_dir=...,
         jaw_dir=..., arm_id=...) instead of guessing quaternions. Omitted gripper commands
         are held. Pass arm_id in dual-arm tasks. Planning checks robot self/table
         collisions only, not objects or held cargo. Use stop_on_contact_n (at least 12 N)
@@ -1060,7 +1091,8 @@ class BimanualPrimitives:
         )
         rotation = _rotation(state["hand_quaternion"])
         if target is not None:
-            delta = _wrap(target - _angles(rotation)[1 if pitch else 0])
+            frame = state.get("tool_frame") or self._resolve_hand_frame(arm_id)[0]
+            delta = _wrap(target - _absolute_angle(rotation, frame, pitch=pitch))
         axis = [delta, 0, 0] if pitch else [0, 0, delta]
         result = self._move(
             name,
@@ -1089,8 +1121,9 @@ class BimanualPrimitives:
         arm_id: str | None = None,
     ) -> ToolResult:
         """Plan a world-Z rotation in radians at current hand XYZ.
-        Supply target_yaw OR delta_yaw. Full planning may move the hand along the
-        path; position_hold_ok checks sampled feedback, not continuous safety.
+        Supply target_yaw (world XY heading of link6 +Z or C_MC +X) OR delta_yaw.
+        Full planning may move the hand along the path; position_hold_ok checks
+        sampled feedback, not continuous safety.
         Omitted gripper command is held. Same substeps choices as move_pose.
         """
         return self._rotate(
@@ -1110,9 +1143,9 @@ class BimanualPrimitives:
         arm_id: str | None = None,
     ) -> ToolResult:
         """Plan a world-X rotation in radians at current hand XYZ.
-        Supply target_pitch (atan2(R12,-R22)) OR delta_pitch. Use move_pose for
-        general 3-D orientation. Same sampling as move_pose. Inspect position_hold_ok;
-        the path need not keep hand position fixed.
+        Supply target_pitch (tilt of link6 +X or C_MC +Z from world -Z toward +Y)
+        OR delta_pitch. Use move_pose for general 3-D orientation. Same sampling as
+        move_pose. Inspect position_hold_ok; the path need not keep hand position fixed.
         """
         return self._rotate(
             "rotate_pitch", target_pitch, delta_pitch, True, gripper, substeps, tol, pos_tol, arm_id

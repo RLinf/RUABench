@@ -43,7 +43,8 @@ TOOL_OVERRIDES = {
         "exclude": ("gripper",),
         "description": (
             "Plan a world-Z rotation in radians at current hand XYZ for the selected arm_id. "
-            "Supply target_yaw OR delta_yaw. Full planning may move the hand along the path; "
+            "Supply target_yaw (heading of link6 +Z in world XY from +X) OR delta_yaw. "
+            "Full planning may move the hand along the path; "
             "position_hold_ok checks sampled feedback, not continuous safety. "
             "Same substeps choices as move_pose."
         ),
@@ -52,9 +53,9 @@ TOOL_OVERRIDES = {
         "exclude": ("gripper",),
         "description": (
             "Plan a world-X rotation in radians at current hand XYZ for the selected arm_id. "
-            "Supply target_pitch (atan2(R12,-R22)) OR delta_pitch. Use move_pose for "
-            "general 3-D orientation. Same sampling as move_pose. Inspect position_hold_ok; "
-            "the path need not keep hand position fixed."
+            "Supply target_pitch (tilt of link6 +X from world -Z toward +Y) OR delta_pitch. "
+            "Use move_pose for general 3-D orientation. Same sampling as move_pose. "
+            "Inspect position_hold_ok; the path need not keep hand position fixed."
         ),
     },
     "hand_quat": {

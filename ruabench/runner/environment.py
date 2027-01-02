@@ -976,7 +976,7 @@ class RUABenchEnvironment(TaskEnv):
 
         reset_background_clutter(task, context)
 
-    def policy_observation(self, slot, now):
+    def policy_observation(self, slot, now, *, robot_snapshot=None):
         """Capture public RGB-D and robot feedback for policy and interactive clients."""
         # Draining the renderer can publish a final image after the last physics tick.
         # The image buffers, camera poses and capture timestamps share this receipt.
@@ -990,7 +990,11 @@ class RUABenchEnvironment(TaskEnv):
         robots = getattr(slot.world, "robots", None) or {
             slot.world.robot.robot_id: slot.world.robot
         }
-        arm_states = slot.state.get("robots") or {slot.world.robot.robot_id: slot.state["robot"]}
+        if robot_snapshot is None:
+            robot_snapshot = slot.state
+        arm_states = robot_snapshot.get("robots") or {
+            slot.world.robot.robot_id: robot_snapshot["robot"]
+        }
         specs = getattr(slot.world, "entity_specs", {})
         robot_samples = {}
         wave01_meta = None

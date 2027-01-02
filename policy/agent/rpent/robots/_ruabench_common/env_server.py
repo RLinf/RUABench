@@ -283,6 +283,9 @@ def main(argv=None):
     if values.get("policy_factory"):
         parser.error("RPent owns the policy; do not supply --policy-factory")
     values.update(mode=values.get("mode") or "realtime", evaluation_method_kind="agent")
+    # RPent always plans paths. Frozen layouts enable planning during resolution.
+    if "layout" not in values:
+        values.setdefault("enable_planner", True)
     config = resolve_episode(values, parallel="layout" not in values)
     configure_warp_cache()
     bridge = InteractiveBridgeGroup(config.run.num_envs, plan_paths=True)
